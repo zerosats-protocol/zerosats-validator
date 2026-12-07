@@ -1,0 +1,338 @@
+{
+  "step": "2c",
+  "status": "complete",
+  "network": "regtest",
+  "datadir": "/tmp/zerosats-m3-strict-mini",
+  "startHeight": 900,
+  "cancel": [
+    {
+      "txid": "eeffa6a10ca9e887500c97b3be92058d11a68781e04cac483b52ba90406c7960",
+      "amountSats": "330",
+      "lotIndexes": [
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "be9fa749814615ce59ff3a724970efd559e077fe4be4821a076b90feaa76f9dd",
+      "amountSats": "660",
+      "listingTxid": "4484853fa80ad89548cb401b1ee65269528a25aa40db7a07710523379e59d60b",
+      "lotIndexes": [
+        0,
+        1
+      ],
+      "accepted": true
+    }
+  ],
+  "refundTickets": {
+    "anchorSpendTxid": "ac834cf8e4c5b03f636d252ebfe5df3b5f3d3aa96e438334911b836c841e1887",
+    "anchorSpendAccepted": true,
+    "anchorSpendAmountAtomic": "45000000000000",
+    "tickets": [
+      {
+        "listingTxid": "f8af4cc9b96791cf865e2032fe7f030e711c53002bc38f3d188527157316d49b",
+        "lotIndex": 0,
+        "commitment": "19107746707466068244967922840871185434993900301310879285456050054096429931484",
+        "amountAtomic": "227222222220"
+      },
+      {
+        "listingTxid": "780fc5b5093aa8d6fccd3ca830f41410af264c1e81be522d4f8e0fee3a9a074e",
+        "lotIndex": 0,
+        "commitment": "13557540683526857774588981775464176587860361418047363625800854661841294154880",
+        "amountAtomic": "36320000000000"
+      }
+    ],
+    "spends": [
+      {
+        "txid": "6b9d0f48346803bbcca049652689983cc811ef785332503154e8534a2f93ff08",
+        "listingTxid": "f8af4cc9b96791cf865e2032fe7f030e711c53002bc38f3d188527157316d49b",
+        "amountAtomic": "227222222220",
+        "accepted": true,
+        "nullifiers": [
+          "19617306924455403869758580187685392886620912971741828985490962859795019643201",
+          "9507268757048516459661447181773449879859616534798435465010542489881101778588"
+        ]
+      },
+      {
+        "txid": "e0656090897e2684c2f81999d1f3eabc09b43d77442a620ab45d79b14997df30",
+        "listingTxid": "780fc5b5093aa8d6fccd3ca830f41410af264c1e81be522d4f8e0fee3a9a074e",
+        "amountAtomic": "36320000000000",
+        "accepted": true,
+        "nullifiers": [
+          "9585782434993567834302285271172011986449475759879444060863133586885840991613",
+          "8055837132141046665846643509071445516847303091425320101726306303433765483043"
+        ]
+      }
+    ]
+  },
+  "duplicateNullifier": {
+    "firstTxid": "6b9d0f48346803bbcca049652689983cc811ef785332503154e8534a2f93ff08",
+    "secondTxid": "ba431b00fa72898c65f13926aec93350c522d7798d5718de93233ba9511254a6",
+    "reason": "TRANSFER reuses a spent note nullifier",
+    "accepted": false,
+    "stateRootBefore": "ecd085acb6086fc6281066e8e39c777bff93b330d5a9369379a6dca213300f79",
+    "stateRootAfter": "909566730e2fd80127ef166f622568983a2ce50b716540b5c13849a8096595b9",
+    "stateUnchanged": true,
+    "differingPaths": [],
+    "comparisonMethod": "比较 state、ledger、nodeLedger，忽略高度/历史/价格事件/rawUtxos 等链高派生字段；拒绝交易仅推进 Bitcoin UTXO 与无效事件记录。",
+    "firstAmountAtomic": "227222222220",
+    "secondAmountAtomic": "227222222220"
+  },
+  "priceChanges": {
+    "increase": {
+      "txid": "b87ef958d51fe5a8f47a1d09d1927835672efedee37d7a8dabf73fc0d9490483",
+      "amountSats": "102759",
+      "from": "18",
+      "to": "19",
+      "event": {
+        "height": 1068,
+        "from": 18,
+        "to": 19,
+        "trigger": "current_price_lots_bought_out_with_higher_sale"
+      }
+    },
+    "decrease": {
+      "txid": "057d064e55916e683ec4b3e1408358675e522ca58c0c9412235b5d97dc913200",
+      "amountSats": "100614",
+      "from": "19",
+      "to": "18",
+      "event": {
+        "height": 1086,
+        "from": 19,
+        "to": 18,
+        "trigger": "burned_low_price_sales"
+      },
+      "lowPriceListingTxid": "f4ee52613283e68c5e4a0ca2ec9de46c01ddee31a19668fb9c0a4231253eb69f",
+      "sellerBurnAtomic": "614863333327"
+    }
+  },
+  "deviantDigest": {
+    "transactions": [
+      {
+        "txid": "5c394865bbcebebc5155f5e0ecc86f0b52438a233f5fdba4b46a90c0737084d6",
+        "amountSats": "1250048646",
+        "stakeTxid": "b81575ce844b5dfdfa4a9b751694c561f4b278ddb1d15b4b77934721f9746648",
+        "submittedStateRoot": "1b8bfd17eb930a8c53fd46b089c22229a0bd74891fb70333e0b601ef349df30a",
+        "accepted": true
+      },
+      {
+        "txid": "2bf0a2680171442bd20281d19f89f4600a7df014c6002fe1157089e17faac4cc",
+        "amountSats": "1250097139",
+        "stakeTxid": "37454fac6381019def19bc9df858183176cd072c8092b1ec3161f9f54725b75e",
+        "submittedStateRoot": "1b8bfd17eb930a8c53fd46b089c22229a0bd74891fb70333e0b601ef349df30a",
+        "accepted": true
+      },
+      {
+        "txid": "0e587542aefa198f22fa333bc1e7f98489cdb0ca249f69c83fea1d225b23d109",
+        "amountSats": "1250145632",
+        "stakeTxid": "fd85090808bf46348fadf81984c0065f7d74b564d471baf28918848821fd4f1c",
+        "submittedStateRoot": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "accepted": true
+      }
+    ],
+    "amountSats": "1250145632",
+    "accepted": true,
+    "submittedStateRoot": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "computedStateRoot": "1b8bfd17eb930a8c53fd46b089c22229a0bd74891fb70333e0b601ef349df30a",
+    "deviants": [
+      "fd85090808bf46348fadf81984c0065f7d74b564d471baf28918848821fd4f1c"
+    ],
+    "majorityRoot": "1b8bfd17eb930a8c53fd46b089c22229a0bd74891fb70333e0b601ef349df30a",
+    "postDigestUserTransfer": {
+      "txid": "281c52c1a299c417a1b132a05f2848db6884604428e8b176caa1dfab8c3a5477",
+      "amountAtomic": "113611111110",
+      "accepted": true
+    }
+  },
+  "carryover2b": {
+    "raceWinnerTxid": "1c725267cec16af165b37cdc6381aa0a808d6100d48e700c9f3d62a95d5dc095",
+    "raceLoserTxid": "0c416eaac75eda36eb7e1876ab6021fef5622d792006f179e23632a4bdb85b04",
+    "lowPriceListTxid": "b06668190af4cf77eefc8117a50b3f4955e569d0640f844b799525575d1d74f1",
+    "lowPriceListAmountSats": "99999"
+  },
+  "replay": {
+    "acceptedEventCount": 217,
+    "rejectedEventCount": 19,
+    "stateRoot": "6a42bfb381669ed14552ae72fa56a40c80ea6e6ab47f0c0cb78667078913ba98"
+  },
+  "priceNoteConsolidations": [
+    {
+      "txid": "9e28fd9c49bde818ae30f28dc30692f006e5fca7c3ea0b23b71c00093aa3f103",
+      "amountAtomic": "313611111110",
+      "inputsAtomic": [
+        "200000000000",
+        "113611111110"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "454c473a06a839fe09712f2a7841076d1f5d271f92d2fa1bc1f0593bbeb007cd",
+      "amountAtomic": "427222222220",
+      "inputsAtomic": [
+        "313611111110",
+        "113611111110"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "63823f0dbbef9b4323d046cd5616807c4cfd0d516aa64251ac5e8c99c9f8f914",
+      "amountAtomic": "540833333330",
+      "inputsAtomic": [
+        "427222222220",
+        "113611111110"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "0174bd6190938bb9ddc59b8e30ebe77ca104239126ebfa8ffcb8d9f310c316f1",
+      "amountAtomic": "227222222220",
+      "inputsAtomic": [
+        "113611111110",
+        "113611111110"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "c280b2ee9d22ed98a0a387b150c4393d1a51eb374d66a18cd17878657ca776ff",
+      "amountAtomic": "340833333330",
+      "inputsAtomic": [
+        "227222222220",
+        "113611111110"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "1bde50b3c5bed3d997e5aa1503029abec45b0aeb41232b95cc21825565ef97a8",
+      "amountAtomic": "454444444440",
+      "inputsAtomic": [
+        "340833333330",
+        "113611111110"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "361c408e285640a25d314b57410d3d7ac0441cb5be63355aea3aacb991859613",
+      "amountAtomic": "568055555550",
+      "inputsAtomic": [
+        "454444444440",
+        "113611111110"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "4fd6b2940f1e99cdaa3e3fb0624c296914de056df3d116bf9616fd87a998848e",
+      "amountAtomic": "681666666660",
+      "inputsAtomic": [
+        "568055555550",
+        "113611111110"
+      ],
+      "accepted": true
+    }
+  ],
+  "rejectedEvents": [
+    {
+      "txid": "5c1f1b16c0847a99e4bd3efed13d9f6c839a6ac33d11e0cc7339c0263b32bb23",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "a939e65a84821c912aa804d26b37948e941829f998d472a99d99f6ad4aebfa20",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "83c108d5154d8704bfc3aeed9746d59d62e799fd33ef2d3860b6bc1699b62597",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "9df6caacc9dee6821978f3eb93d06410302e624f2f0f5a00c0fa5fd4a7cc9da9",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "c41fe54c113cbafcfe6ebbe6402924d5a8017f08215a0407bcf970f173878a80",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "5aebf5419284a5e92b71d6bc546844fc1881c0af5911b87588c119ff8aa268e8",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "de7e56b224d1b0fd46852faeb58928de1588df82fef5a81cb14f8e9c7dc9e76e",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "57460da364599dd304e8428a06fc8cede8e89e14cf8b2f3a62db9744571fcf3a",
+      "type": "LIST",
+      "reason": "LIST proof root is not in the known note-root window"
+    },
+    {
+      "txid": "9685ecfc11754281865b96ab5643a7f97f754e7790306daaeb406352b74485e2",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "84ed2780bc353c5aea08ce4005673e5ea2601b98b5caf5f8f6124ead850ec596",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "1eb1afea275eccf1f26a0d1fa943595c9c2ec48b4b0a04b8f11c507b9982d564",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "e7adc9ec4dbecf2bb3294adb845fc094486fb732891a5551a73985fcf64aba33",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "5664f7da3915c85714dfc422931ece186dfd19579a6712f77c2466f795015e1a",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "0d6597efbf5c2a2d05d0199876463815179b047373fc99b5beefab01cd578945",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "0ce088bec46101bfe55fbdcffae3a5dc42ff8f54c8c7c5c4b53a13b148916b34",
+      "type": "LIST",
+      "reason": "LIST unit or rounded gross price table mismatch"
+    },
+    {
+      "txid": "b06668190af4cf77eefc8117a50b3f4955e569d0640f844b799525575d1d74f1",
+      "type": "LIST",
+      "reason": "lot 0 is below the minimum lot price"
+    },
+    {
+      "txid": "ac834cf8e4c5b03f636d252ebfe5df3b5f3d3aa96e438334911b836c841e1887",
+      "type": "UNKNOWN",
+      "reason": "no valid BUY envelope on anchor spend"
+    },
+    {
+      "txid": "ac834cf8e4c5b03f636d252ebfe5df3b5f3d3aa96e438334911b836c841e1887",
+      "type": "UNKNOWN",
+      "reason": "no valid BUY envelope on anchor spend"
+    },
+    {
+      "txid": "ba431b00fa72898c65f13926aec93350c522d7798d5718de93233ba9511254a6",
+      "type": "TRANSFER",
+      "reason": "TRANSFER reuses a spent note nullifier"
+    }
+  ],
+  "rejectionReasonCounts": {
+    "LIST anchor value or output index mismatch": 7,
+    "LIST proof root is not in the known note-root window": 1,
+    "LIST node payout script does not belong to a valid staked node at listing height": 6,
+    "LIST unit or rounded gross price table mismatch": 1,
+    "lot 0 is below the minimum lot price": 1,
+    "no valid BUY envelope on anchor spend": 2,
+    "TRANSFER reuses a spent note nullifier": 1
+  }
+}

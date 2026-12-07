@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "network": "isolated Bitcoin Core regtest only; canonical fixture blocks imported into a fresh Core process",
+  "sourceFixture": "fixtures/fresh-chain-mini/full-run",
+  "importedRawBlocks": 699,
+  "setupClaim": {
+    "commitTxid": "bdda689c312175a14cdf5418fff003c094133004f04d0f3669b6266a4bc08069",
+    "revealTxid": "9f2ffb2e7a8d38340b0a1c2d40519a8ea659593ff44a15a30fabe3553b1ae323",
+    "records": 1,
+    "credits": 5
+  },
+  "operation": "2-credit transfer and zero-value credit-only transfer, both broadcast, mined, and accepted by raw-block validator replay",
+  "transfers": [
+    {
+      "label": "TRANSFER value plus two credits",
+      "commitTxid": "1976dc2242bd286f88cec5fba1074419a680be4c435972b0bd260a49c417d0d5",
+      "revealTxid": "d7a8a4ac5709b6c7d69b1c67d1970550adc695917818b4891a9b9d17ae27fd63",
+      "requestedValueAtomic": "100000000000",
+      "inputCredits": "5",
+      "recipientCredits": 2,
+      "outputValues": [
+        "100000000000",
+        "0"
+      ],
+      "outputCredits": [
+        "2",
+        "3"
+      ],
+      "vsize": 796,
+      "feeSats": "1800",
+      "stateRoot": "fdc9aafb5e75d9046e4c7b9f2ec8c4f8613f1f60706e8823b3774a4b18cbc7fa"
+    },
+    {
+      "label": "TRANSFER zero value, credits only",
+      "commitTxid": "99f7501ad820305a121115baa221e99d60ea9b91f7b94a8f565d59b281b716a7",
+      "revealTxid": "86fcd71f51abb3a25ef10a5ff196c2c31d7e32077017324afb036eca802cbe63",
+      "requestedValueAtomic": "0",
+      "inputCredits": "3",
+      "recipientCredits": 1,
+      "outputValues": [
+        "0",
+        "0"
+      ],
+      "outputCredits": [
+        "1",
+        "2"
+      ],
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "0f0f2e5af2a66006a0579922430456c113b809f8df28537832ab701b688b4a8a"
+    }
+  ],
+  "finalStateRoot": "0f0f2e5af2a66006a0579922430456c113b809f8df28537832ab701b688b4a8a"
+}

@@ -1,0 +1,34 @@
+{
+  "chainReportPath": "e2e1/fixtures/stage-c-regtest/stage-c-report.json",
+  "fixtureDir": "e2e1/fixtures/stage-c-regtest",
+  "priorTransferPaths": [
+    "e2e1/fixtures/stage-c-regtest/d1_full_privacy_partial_note-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d2_semi_private-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d4_three_credits-transfer.json"
+  ],
+  "configPath": "e2e1/fixtures/stage-f1-regtest/config.json",
+  "sourceMintKeysPath": "e2e1/fixtures/stage-c-regtest/oversell_b-payload.json.keys.json",
+  "spendTransferPath": "e2e1/fixtures/stage-c-regtest/d4_three_credits-transfer.json",
+  "additionalPriorCommitments": [
+    "6129596148725318413470113765044261741611169527750555984483259995519817450967",
+    "7072113687173520732959536702339609487748657102962875384260449205716236718560",
+    "7133661849548009676870306910059901914467222572974334658923466149827574872385",
+    "14108167353252837696929405466593305346584710097349289974748268069971242387814"
+  ],
+  "stake": {
+    "stakeAtomic": "100000000000",
+    "nodePayoutScriptHex": "00140303030303030303030303030303030303030303",
+    "nodeSignPk": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "unstakeRefundPk": "123",
+    "outputs": [
+      {
+        "sats": 240,
+        "scriptHex": "51024e73"
+      },
+      {
+        "sats": 98760,
+        "scriptHex": "00140d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d"
+      }
+    ]
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "status": "passed",
+  "network": "Bitcoin Core regtest only",
+  "core_version": "Bitcoin Core daemon version v31.1.0 bitcoind",
+  "relay_policy_overrides": [],
+  "addresses": {
+    "treasury": "bcrt1qpkjxjtcx3tuufzu38d8sffnldmx55pav74u2jd",
+    "voucher_pool": "bcrt1q0npz79flyaq4s5pgny9r0al3vhm4c7zftvar8r"
+  },
+  "cases": [
+    {
+      "case": "mint_k1",
+      "commit_txid": "7624b96b2c9821797567933770c121024b069137503fdd1d41832285c88b3138",
+      "commit_height": 102,
+      "commit_block_hash": "6d6717af5d15c462a5c9a949147c98bd924ec9fb7f5bcd9279699c6642c6d86b",
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_txid": "cbf979706881dfbdc0e55c372cffbd40719f7ad7c259bde8e031893531cb9157",
+      "reveal_height": 103,
+      "reveal_block_hash": "4d23674f4de98f7c3d470455a5a762788a35514339eda93374ea7f4f46e46720",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "payload_bytes": 584,
+      "raw_commit_block": "e2e1/fixtures/stage-b-mint/mint_k1-commit-102.bin",
+      "raw_reveal_block": "e2e1/fixtures/stage-b-mint/mint_k1-reveal-103.bin",
+      "block_transactions": [
+        "49858cc484758ab671db406cc4126e100d6d4613b85d8a170b4a188e720d4785",
+        "cbf979706881dfbdc0e55c372cffbd40719f7ad7c259bde8e031893531cb9157"
+      ],
+      "raw_outputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 125000,
+          "scriptHex": "00140da4692f068af9c48b913b4f04a67f6ecd4a07ac"
+        },
+        {
+          "sats": 25000,
+          "scriptHex": "00147cc22f153f2741585028990a37f7f165f75c7849"
+        }
+      ],
+      "block_files": [
+        {
+          "height": 102,
+          "path": "e2e1/fixtures/stage-b-mint/mint_k1-commit-102.bin"
+        },
+        {
+          "height": 103,
+          "path": "e2e1/fixtures/stage-b-mint/mint_k1-reveal-103.bin"
+        }
+      ],
+      "expected_protocol_acceptance": true,
+      "requested_shares": 1,
+      "paid_shares": 1,
+      "treasury_payment_sats": 125000,
+      "voucher_payment_sats": 25000,
+      "protocol_actions_if_accepted": 6,
+      "voucher_credits_if_accepted": 5,
+      "proof_generation_ms": null,
+      "note_ciphertext_bytes": 352,
+      "recipient_decryption_and_commitment_check": "recognition ciphertexts are checked by recipient scan during replay"
+    },
+    {
+      "case": "mint_k3",
+      "commit_txid": "1b2e512d7c31f2d63d79bbcd8e29b5058190ef95ccd61cf7cd950d87b5ea2a71",
+      "commit_height": 104,
+      "commit_block_hash": "197e0f91a45b3a2fc0d545566bc939a13ceabfab04c95f1b824055832475dd2a",
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_txid": "f4b2d38b1514eda9775941678e87baaf67ba458b1ae61d6ae702869d8e75ce55",
+      "reveal_height": 105,
+      "reveal_block_hash": "1b71bb494ed91366e7729106230a08b87ffda099d5857221d8ba12fda235892a",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "payload_bytes": 584,
+      "raw_commit_block": "e2e1/fixtures/stage-b-mint/mint_k3-commit-104.bin",
+      "raw_reveal_block": "e2e1/fixtures/stage-b-mint/mint_k3-reveal-105.bin",
+      "block_transactions": [
+        "38d3156234a214d41c1ab41d4d30bda6966b425888243fbfc73d4e77d6b5d648",
+        "f4b2d38b1514eda9775941678e87baaf67ba458b1ae61d6ae702869d8e75ce55"
+      ],
+      "raw_outputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 375000,
+          "scriptHex": "00140da4692f068af9c48b913b4f04a67f6ecd4a07ac"
+        },
+        {
+          "sats": 25000,
+          "scriptHex": "00147cc22f153f2741585028990a37f7f165f75c7849"
+        }
+      ],
+      "block_files": [
+        {
+          "height": 104,
+          "path": "e2e1/fixtures/stage-b-mint/mint_k3-commit-104.bin"
+        },
+        {
+          "height": 105,
+          "path": "e2e1/fixtures/stage-b-mint/mint_k3-reveal-105.bin"
+        }
+      ],
+      "expected_protocol_acceptance": true,
+      "requested_shares": 3,
+      "paid_shares": 3,
+      "treasury_payment_sats": 375000,
+      "voucher_payment_sats": 25000,
+      "protocol_actions_if_accepted": 6,
+      "voucher_credits_if_accepted": 5,
+      "proof_generation_ms": null,
+      "note_ciphertext_bytes": 352,
+      "recipient_decryption_and_commitment_check": "recognition ciphertexts are checked by recipient scan during replay"
+    },
+    {
+      "case": "mint_k20",
+      "commit_txid": "298539e57dc4a51f132bd4a577b3a95de3b34b8e388d2be16b83c80a57d898ce",
+      "commit_height": 106,
+      "commit_block_hash": "3a8fe23ba8c413e27670346a375e11e86cee41c1cffe82acf452ea76ab15f278",
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_txid": "3506f5b7900bbf51cc18143ad056068b3aa7fe2c0e9d6fcfe09d48acc356af40",
+      "reveal_height": 107,
+      "reveal_block_hash": "33d2f21b1c639ef845a943e23110bf540e42518ae697bf706137459571de9e84",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "payload_bytes": 584,
+      "raw_commit_block": "e2e1/fixtures/stage-b-mint/mint_k20-commit-106.bin",
+      "raw_reveal_block": "e2e1/fixtures/stage-b-mint/mint_k20-reveal-107.bin",
+      "block_transactions": [
+        "c9104032f8a64084bf85491fc30710a5c5cea1d122de611c0c760112bfeed01d",
+        "3506f5b7900bbf51cc18143ad056068b3aa7fe2c0e9d6fcfe09d48acc356af40"
+      ],
+      "raw_outputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 2500000,
+          "scriptHex": "00140da4692f068af9c48b913b4f04a67f6ecd4a07ac"
+        },
+        {
+          "sats": 25000,
+          "scriptHex": "00147cc22f153f2741585028990a37f7f165f75c7849"
+        }
+      ],
+      "block_files": [
+        {
+          "height": 106,
+          "path": "e2e1/fixtures/stage-b-mint/mint_k20-commit-106.bin"
+        },
+        {
+          "height": 107,
+          "path": "e2e1/fixtures/stage-b-mint/mint_k20-reveal-107.bin"
+        }
+      ],
+      "expected_protocol_acceptance": true,
+      "requested_shares": 20,
+      "paid_shares": 20,
+      "treasury_payment_sats": 2500000,
+      "voucher_payment_sats": 25000,
+      "protocol_actions_if_accepted": 6,
+      "voucher_credits_if_accepted": 5,
+      "proof_generation_ms": null,
+      "note_ciphertext_bytes": 352,
+      "recipient_decryption_and_commitment_check": "recognition ciphertexts are checked by recipient scan during replay"
+    },
+    {
+      "case": "reject_treasury_minus_one_sat",
+      "commit_txid": "1ac1433ba407e8a1222ed3cfdedcef828def0faa6f6d9e3ef452e70ecbd972b1",
+      "commit_height": 108,
+      "commit_block_hash": "41aaa6d28a05c8f0b2073008b6e094347f852588fd092bc0a66046c6054b5286",
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_txid": "c4dc3e7f5ae3a405ebe28c09afade9126797d85981a126ad125b082c8e43c901",
+      "reveal_height": 109,
+      "reveal_block_hash": "3315828fb74025cb91cd1a7b1ab69e353c96d03aaa6de886620ea7b9f8dc232b",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "payload_bytes": 584,
+      "raw_commit_block": "e2e1/fixtures/stage-b-mint/reject_treasury_minus_one_sat-commit-108.bin",
+      "raw_reveal_block": "e2e1/fixtures/stage-b-mint/reject_treasury_minus_one_sat-reveal-109.bin",
+      "block_transactions": [
+        "329893240261b05974d13552f39450201b3b517c37df81874ba4b1d2f67e6c13",
+        "c4dc3e7f5ae3a405ebe28c09afade9126797d85981a126ad125b082c8e43c901"
+      ],
+      "raw_outputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 124999,
+          "scriptHex": "00140da4692f068af9c48b913b4f04a67f6ecd4a07ac"
+        },
+        {
+          "sats": 25000,
+          "scriptHex": "00147cc22f153f2741585028990a37f7f165f75c7849"
+        }
+      ],
+      "block_files": [
+        {
+          "height": 108,
+          "path": "e2e1/fixtures/stage-b-mint/reject_treasury_minus_one_sat-commit-108.bin"
+        },
+        {
+          "height": 109,
+          "path": "e2e1/fixtures/stage-b-mint/reject_treasury_minus_one_sat-reveal-109.bin"
+        }
+      ],
+      "expected_protocol_acceptance": false,
+      "requested_shares": 1,
+      "paid_shares": 1,
+      "treasury_payment_sats": 124999,
+      "voucher_payment_sats": 25000,
+      "protocol_actions_if_accepted": 1,
+      "voucher_credits_if_accepted": 0,
+      "proof_generation_ms": null,
+      "note_ciphertext_bytes": 352,
+      "recipient_decryption_and_commitment_check": "recognition ciphertexts are checked by recipient scan during replay"
+    },
+    {
+      "case": "reject_share_payment_mismatch",
+      "commit_txid": "77e3135a25b11b3f6e016bd146048bde1b00e299ff297927da8a2b5327440215",
+      "commit_height": 110,
+      "commit_block_hash": "04c9b70ae72a8e0064b57aba179fbdef8fa6beb977614e888fc6de669c62fd2d",
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_txid": "86cc9baa56a778065dc769d7a1619115dadb2ecdf01582ea3c241fc1f8f31bf6",
+      "reveal_height": 111,
+      "reveal_block_hash": "125ab47beedb60a9ff0b78a9a851aba6be0b3b3572eaa847d1d68b83afe489fd",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "payload_bytes": 584,
+      "raw_commit_block": "e2e1/fixtures/stage-b-mint/reject_share_payment_mismatch-commit-110.bin",
+      "raw_reveal_block": "e2e1/fixtures/stage-b-mint/reject_share_payment_mismatch-reveal-111.bin",
+      "block_transactions": [
+        "d41a0fb853eba003797641151515822ba953a3fc3439101bd26d8c20564af245",
+        "86cc9baa56a778065dc769d7a1619115dadb2ecdf01582ea3c241fc1f8f31bf6"
+      ],
+      "raw_outputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 125000,
+          "scriptHex": "00140da4692f068af9c48b913b4f04a67f6ecd4a07ac"
+        },
+        {
+          "sats": 25000,
+          "scriptHex": "00147cc22f153f2741585028990a37f7f165f75c7849"
+        }
+      ],
+      "block_files": [
+        {
+          "height": 110,
+          "path": "e2e1/fixtures/stage-b-mint/reject_share_payment_mismatch-commit-110.bin"
+        },
+        {
+          "height": 111,
+          "path": "e2e1/fixtures/stage-b-mint/reject_share_payment_mismatch-reveal-111.bin"
+        }
+      ],
+      "expected_protocol_acceptance": false,
+      "requested_shares": 2,
+      "paid_shares": 1,
+      "treasury_payment_sats": 125000,
+      "voucher_payment_sats": 25000,
+      "protocol_actions_if_accepted": 1,
+      "voucher_credits_if_accepted": 0,
+      "proof_generation_ms": null,
+      "note_ciphertext_bytes": 352,
+      "recipient_decryption_and_commitment_check": "recognition ciphertexts are checked by recipient scan during replay"
+    },
+    {
+      "case": "reject_missing_voucher",
+      "commit_txid": "dcd8b1d53cbca128afb89f6ef22391db272662a1d468585043311e8320367169",
+      "commit_height": 112,
+      "commit_block_hash": "352ca3c376489e959afc67af4aafe505cf3da6cbbc282292a6a5d59a5fcddfcc",
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_txid": "63a44c3fefc4bd4ed94236600a8b4f96055fe6f2d9c0623e554edb111dbe3692",
+      "reveal_height": 113,
+      "reveal_block_hash": "12ed5cdd948fefc8439b137837a1bf63fdd51fee19473d3c4e3cfa16879cd3a7",
+      "reveal_vsize": 278,
+      "reveal_fee_sats": 1000,
+      "payload_bytes": 584,
+      "raw_commit_block": "e2e1/fixtures/stage-b-mint/reject_missing_voucher-commit-112.bin",
+      "raw_reveal_block": "e2e1/fixtures/stage-b-mint/reject_missing_voucher-reveal-113.bin",
+      "block_transactions": [
+        "6712c6b4a5087efae5374a7890cb6a0305c4311840f59243a9aea2193de0f09e",
+        "63a44c3fefc4bd4ed94236600a8b4f96055fe6f2d9c0623e554edb111dbe3692"
+      ],
+      "raw_outputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 125000,
+          "scriptHex": "00140da4692f068af9c48b913b4f04a67f6ecd4a07ac"
+        }
+      ],
+      "block_files": [
+        {
+          "height": 112,
+          "path": "e2e1/fixtures/stage-b-mint/reject_missing_voucher-commit-112.bin"
+        },
+        {
+          "height": 113,
+          "path": "e2e1/fixtures/stage-b-mint/reject_missing_voucher-reveal-113.bin"
+        }
+      ],
+      "expected_protocol_acceptance": false,
+      "requested_shares": 1,
+      "paid_shares": 1,
+      "treasury_payment_sats": 125000,
+      "voucher_payment_sats": null,
+      "protocol_actions_if_accepted": 1,
+      "voucher_credits_if_accepted": 0,
+      "proof_generation_ms": null,
+      "note_ciphertext_bytes": 352,
+      "recipient_decryption_and_commitment_check": "recognition ciphertexts are checked by recipient scan during replay"
+    },
+    {
+      "case": "reject_voucher_minus_one_sat",
+      "commit_txid": "437b62ab3b9eaf188507f072832b560d11942d22fc16f97ba39475a01cc30d5c",
+      "commit_height": 114,
+      "commit_block_hash": "460905b70c2fd90b27ca6a3644b440a5751ac9d2bbecc786647c80a5c808e137",
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_txid": "5881d181c4e24615a5d0ed48350ed96620444e90b87007cc38884f369c6f4f1b",
+      "reveal_height": 115,
+      "reveal_block_hash": "7c25682f8a7d44ad4fe348fd3920e47b55e296b11317420803936c52c5c38e1b",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "payload_bytes": 584,
+      "raw_commit_block": "e2e1/fixtures/stage-b-mint/reject_voucher_minus_one_sat-commit-114.bin",
+      "raw_reveal_block": "e2e1/fixtures/stage-b-mint/reject_voucher_minus_one_sat-reveal-115.bin",
+      "block_transactions": [
+        "d781bd75baeccaf09ce071e15c9b9bdaa0cb1e145b08badc233013cdca52b259",
+        "5881d181c4e24615a5d0ed48350ed96620444e90b87007cc38884f369c6f4f1b"
+      ],
+      "raw_outputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 125000,
+          "scriptHex": "00140da4692f068af9c48b913b4f04a67f6ecd4a07ac"
+        },
+        {
+          "sats": 24999,
+          "scriptHex": "00147cc22f153f2741585028990a37f7f165f75c7849"
+        }
+      ],
+      "block_files": [
+        {
+          "height": 114,
+          "path": "e2e1/fixtures/stage-b-mint/reject_voucher_minus_one_sat-commit-114.bin"
+        },
+        {
+          "height": 115,
+          "path": "e2e1/fixtures/stage-b-mint/reject_voucher_minus_one_sat-reveal-115.bin"
+        }
+      ],
+      "expected_protocol_acceptance": false,
+      "requested_shares": 1,
+      "paid_shares": 1,
+      "treasury_payment_sats": 125000,
+      "voucher_payment_sats": 24999,
+      "protocol_actions_if_accepted": 1,
+      "voucher_credits_if_accepted": 0,
+      "proof_generation_ms": null,
+      "note_ciphertext_bytes": 352,
+      "recipient_decryption_and_commitment_check": "recognition ciphertexts are checked by recipient scan during replay"
+    }
+  ],
+  "replay": {
+    "raw_block_commitment_checks": "passed for every raw block from genesis through tip",
+    "raw_block_count": 116,
+    "height_range": [
+      0,
+      115
+    ],
+    "genesis_hash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+    "previous_hash_linkage": "passed for every consecutive raw block",
+    "mint_transactions_found": 7,
+    "accepted_cases": [
+      "mint_k1",
+      "mint_k3",
+      "mint_k20"
+    ],
+    "rejected_cases": [
+      {
+        "case": "reject_treasury_minus_one_sat",
+        "reason": "treasury payment does not match share count"
+      },
+      {
+        "case": "reject_share_payment_mismatch",
+        "reason": "treasury payment does not match share count"
+      },
+      {
+        "case": "reject_missing_voucher",
+        "reason": "mint outputs are incomplete"
+      },
+      {
+        "case": "reject_voucher_minus_one_sat",
+        "reason": "voucher pool payment must cover exactly five vouchers"
+      }
+    ],
+    "incremental_state_root": "6dd999832636f99a9da6b70230f5675c19138e0485d5ac32a9f8c70b4fc9c4dd",
+    "full_replay_state_root": "6dd999832636f99a9da6b70230f5675c19138e0485d5ac32a9f8c70b4fc9c4dd",
+    "independent_process_state_root": "6dd999832636f99a9da6b70230f5675c19138e0485d5ac32a9f8c70b4fc9c4dd",
+    "all_roots_equal": true,
+    "final_state": {
+      "asset_id": 0,
+      "minted_shares": 24,
+      "minted_atomic": "2666666666664",
+      "burned_atomic": "266666666664",
+      "circulating_atomic": "2400000000000",
+      "note_commitments": [
+        "19327005335786344215040499794997500946771321774354124174202730357908422602995",
+        "15732096370512354945041731151843777285350653108070028108939154638018565551672",
+        "19601068096366883834668036608068110605010210929964012605063525411255911894455"
+      ],
+      "note_root": "19232187234231696223075558959665354940178981327346434482906169042642383035747"
+    }
+  },
+  "cost_summary": {
+    "fee_rate_estimates_sat_vb": [
+      2,
+      10
+    ],
+    "transactions": [
+      {
+        "case": "mint_k1",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630
+      },
+      {
+        "case": "mint_k3",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630
+      },
+      {
+        "case": "mint_k20",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630
+      },
+      {
+        "case": "reject_treasury_minus_one_sat",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630
+      },
+      {
+        "case": "reject_share_payment_mismatch",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630
+      },
+      {
+        "case": "reject_missing_voucher",
+        "commit_vsize": 154,
+        "reveal_vsize": 278,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 432,
+        "estimated_fee_at_2_sat_vb": 864,
+        "estimated_fee_at_10_sat_vb": 4320
+      },
+      {
+        "case": "reject_voucher_minus_one_sat",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630
+      }
+    ]
+  },
+  "fixtures": [
+    "e2e1/fixtures/stage-b-mint/mint_k1-reveal-103.bin",
+    "e2e1/fixtures/stage-b-mint/mint_k3-reveal-105.bin",
+    "e2e1/fixtures/stage-b-mint/mint_k20-reveal-107.bin",
+    "e2e1/fixtures/stage-b-mint/reject_treasury_minus_one_sat-reveal-109.bin",
+    "e2e1/fixtures/stage-b-mint/reject_share_payment_mismatch-reveal-111.bin",
+    "e2e1/fixtures/stage-b-mint/reject_missing_voucher-reveal-113.bin",
+    "e2e1/fixtures/stage-b-mint/reject_voucher_minus_one_sat-reveal-115.bin"
+  ],
+  "spec_limitations": [
+    "MINT v3 is proofless. The public verifier derives txid/output-index-bound note commitments from confirmed chain position.",
+    "Recognition ciphertexts identify the intended buyer/referrer; recipients derive actual amount and rho from canonical replay and verify the resulting commitment against the note tree.",
+    "This stage uses a single-machine local test setup; the key is not production-ready."
+  ]
+}

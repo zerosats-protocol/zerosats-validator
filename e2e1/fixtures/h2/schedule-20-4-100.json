@@ -1,0 +1,1141 @@
+{
+  "seed": "z1-h2-v1",
+  "scale": {
+    "minters": 20,
+    "nodes": 4,
+    "operations": 100
+  },
+  "regtestParameters": {
+    "minters": 20,
+    "nodes": 4,
+    "operations": 100,
+    "totalSharesCap": 420,
+    "endBlocks": 2419,
+    "marketOpenNodeGate": 4,
+    "totalSharesDivisor": 5,
+    "mintTotalShares": 2100,
+    "mintDurationBlocks": 12096,
+    "mintStageShares": 100,
+    "mintStageUnitPricesSatsPerZsat": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40
+    ],
+    "maxMintSharesPerTransaction": 20
+  },
+  "mintPlan": {
+    "nodes": 4,
+    "minters": 20,
+    "totalSharesCap": 420,
+    "stageShares": 100,
+    "minimumStakeAtomic": "10000000000000",
+    "minimumStakeShares": 12,
+    "stakeChangeReserveShares": 2,
+    "minSharesPerTransaction": 1,
+    "maxSharesPerTransaction": 20,
+    "stakeSharesPerNode": 14,
+    "stakeSeedMintsPerNode": [
+      7,
+      7
+    ],
+    "minterSeedShares": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "mainMintShares": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      4
+    ],
+    "capFillShares": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      20,
+      4
+    ],
+    "minimumCapFillRecordCount": 56
+  },
+  "actions": [
+    {
+      "type": "MINT",
+      "minter": "minter-0",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-1",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-2",
+      "shares": 1,
+      "referral": "minter-1",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-3",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-4",
+      "shares": 1,
+      "referral": "minter-3",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-5",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-6",
+      "shares": 1,
+      "referral": "minter-5",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-7",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-8",
+      "shares": 1,
+      "referral": "minter-7",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-9",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-10",
+      "shares": 1,
+      "referral": "minter-9",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-11",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-12",
+      "shares": 1,
+      "referral": "minter-11",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-13",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-14",
+      "shares": 1,
+      "referral": "minter-13",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-15",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-16",
+      "shares": 1,
+      "referral": "minter-15",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-17",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-18",
+      "shares": 1,
+      "referral": "minter-17",
+      "oversellCandidate": false
+    },
+    {
+      "type": "MINT",
+      "minter": "minter-19",
+      "shares": 1,
+      "referral": null,
+      "oversellCandidate": true
+    },
+    {
+      "type": "MINT_CLOSE",
+      "reason": "sellout-or-end-height"
+    },
+    {
+      "type": "CLAIM",
+      "records": 50,
+      "ownerCount": 4,
+      "bulk": true
+    },
+    {
+      "type": "STAKE",
+      "node": "node-0",
+      "minter": "minter-0"
+    },
+    {
+      "type": "STAKE",
+      "node": "node-1",
+      "minter": "minter-1"
+    },
+    {
+      "type": "STAKE",
+      "node": "node-2",
+      "minter": "minter-2"
+    },
+    {
+      "type": "STAKE",
+      "node": "node-3",
+      "minter": "minter-3"
+    },
+    {
+      "type": "MARKET_OPEN",
+      "minimumNodes": 4
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 0,
+      "actor": "minter-15",
+      "listingId": "listing-0",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 1,
+      "actor": "minter-12",
+      "listingId": "listing-1",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 2,
+      "actor": "minter-13",
+      "recipient": "minter-7"
+    },
+    {
+      "type": "LIST",
+      "operation": 3,
+      "actor": "minter-4",
+      "listingId": "listing-3",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 4,
+      "actor": "minter-12",
+      "recipient": "minter-12"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 5,
+      "actor": "minter-15",
+      "recipient": "minter-3"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 6,
+      "actor": "minter-18",
+      "listings": [
+        "listing-0",
+        "listing-1",
+        "listing-3"
+      ]
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 7,
+      "actor": "minter-14",
+      "listingId": "listing-7",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 8,
+      "actor": "minter-19",
+      "listingId": "listing-8",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST",
+      "operation": 9,
+      "actor": "minter-1",
+      "listingId": "listing-9",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 10,
+      "actor": "minter-13",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 11,
+      "actor": "minter-3",
+      "listingId": "listing-11",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 12,
+      "actor": "minter-16",
+      "listingId": "listing-12",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST",
+      "operation": 13,
+      "actor": "minter-13",
+      "listingId": "listing-13",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 14,
+      "actor": "minter-5",
+      "recipient": "minter-1"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 15,
+      "actor": "minter-17",
+      "listingId": "listing-15",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 16,
+      "actor": "minter-12",
+      "listingId": "listing-16",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 17,
+      "actor": "minter-4",
+      "listings": [
+        "listing-13",
+        "listing-15",
+        "listing-16"
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 18,
+      "actor": "minter-15",
+      "listingId": "listing-18",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 19,
+      "actor": "minter-13",
+      "listingId": "listing-19",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "LIST",
+      "operation": 20,
+      "actor": "minter-4",
+      "listingId": "listing-20",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 21,
+      "actor": "minter-8",
+      "recipient": "minter-13"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 22,
+      "actor": "minter-10",
+      "listings": [
+        "listing-18",
+        "listing-19",
+        "listing-20"
+      ]
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 23,
+      "actor": "minter-17",
+      "recipient": "minter-6"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 24,
+      "actor": "minter-19",
+      "recipient": "minter-11"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 25,
+      "actor": "minter-5",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 26,
+      "actor": "minter-1",
+      "listings": [
+        "listing-18",
+        "listing-19",
+        "listing-20"
+      ]
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 27,
+      "actor": "minter-15",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 28,
+      "actor": "minter-18",
+      "listingId": "listing-28",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 29,
+      "actor": "minter-17",
+      "listings": [
+        "listing-19",
+        "listing-20",
+        "listing-28"
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 30,
+      "actor": "minter-5",
+      "listingId": "listing-30",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 31,
+      "actor": "minter-1",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 32,
+      "actor": "minter-11",
+      "listings": [
+        "listing-20",
+        "listing-28",
+        "listing-30"
+      ]
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 33,
+      "actor": "minter-19",
+      "listings": [
+        "listing-20",
+        "listing-28",
+        "listing-30"
+      ]
+    },
+    {
+      "type": "REORG",
+      "depth": 10,
+      "replayActiveBranch": true
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 34,
+      "actor": "minter-7",
+      "listings": [
+        "listing-20",
+        "listing-28",
+        "listing-30"
+      ]
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 35,
+      "actor": "minter-11",
+      "recipient": "minter-6"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 36,
+      "actor": "minter-12",
+      "listings": [
+        "listing-20",
+        "listing-28",
+        "listing-30"
+      ]
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 37,
+      "actor": "minter-18",
+      "recipient": "minter-15"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 38,
+      "actor": "minter-10",
+      "listingId": "listing-38",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 39,
+      "actor": "minter-4",
+      "listingId": "listing-39",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 40,
+      "actor": "minter-8",
+      "listingId": "listing-40",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 41,
+      "actor": "minter-9",
+      "recipient": "minter-2"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 42,
+      "actor": "minter-17",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 43,
+      "actor": "minter-5",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 44,
+      "actor": "minter-15",
+      "listingId": "listing-44",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 45,
+      "actor": "minter-7",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 46,
+      "actor": "minter-16",
+      "listingId": "listing-46",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 47,
+      "actor": "minter-4",
+      "listings": [
+        "listing-40",
+        "listing-44",
+        "listing-46"
+      ]
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 48,
+      "actor": "minter-6",
+      "listingId": "listing-48",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 49,
+      "actor": "minter-15",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 50,
+      "actor": "minter-3",
+      "recipient": "minter-6"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 51,
+      "actor": "minter-7",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 52,
+      "actor": "minter-3",
+      "listingId": "listing-52",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 53,
+      "actor": "minter-13",
+      "listingId": "listing-53",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 54,
+      "actor": "minter-0",
+      "listings": [
+        "listing-48",
+        "listing-52",
+        "listing-53"
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 55,
+      "actor": "minter-0",
+      "listingId": "listing-55",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 56,
+      "actor": "minter-11",
+      "listings": [
+        "listing-52",
+        "listing-53",
+        "listing-55"
+      ]
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 57,
+      "actor": "minter-4",
+      "listingId": "listing-57",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 58,
+      "actor": "minter-15",
+      "recipient": "minter-7"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 59,
+      "actor": "minter-19",
+      "listingId": "listing-59",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 60,
+      "actor": "minter-13",
+      "listingId": "listing-60",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 61,
+      "actor": "minter-10",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 62,
+      "actor": "minter-12",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 63,
+      "actor": "minter-2",
+      "recipient": "minter-4"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 64,
+      "actor": "minter-6",
+      "listingId": "listing-64",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 65,
+      "actor": "minter-1",
+      "listingId": "listing-65",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 66,
+      "actor": "minter-2",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "REORG",
+      "depth": 9,
+      "replayActiveBranch": true
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 67,
+      "actor": "minter-4",
+      "recipient": "minter-18"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 68,
+      "actor": "minter-11",
+      "listingId": "listing-68",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 69,
+      "actor": "minter-3",
+      "listingId": "listing-69",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "LIST",
+      "operation": 70,
+      "actor": "minter-16",
+      "listingId": "listing-70",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST",
+      "operation": 71,
+      "actor": "minter-19",
+      "listingId": "listing-71",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 72,
+      "actor": "minter-18",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 73,
+      "actor": "minter-1",
+      "listingId": "listing-73",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 74,
+      "actor": "minter-12",
+      "listings": [
+        "listing-70",
+        "listing-71",
+        "listing-73"
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 75,
+      "actor": "minter-10",
+      "listingId": "listing-75",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 76,
+      "actor": "minter-10",
+      "listingId": "listing-76",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 77,
+      "actor": "minter-16",
+      "listings": [
+        "listing-73",
+        "listing-75",
+        "listing-76"
+      ]
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 78,
+      "actor": "minter-6",
+      "listingId": "listing-78",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 79,
+      "actor": "minter-17",
+      "recipient": "minter-15"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 80,
+      "actor": "minter-17",
+      "recipient": "minter-2"
+    },
+    {
+      "type": "LIST_LOW_PRICE_BURN",
+      "operation": 81,
+      "actor": "minter-12",
+      "listingId": "listing-81",
+      "lots": 1,
+      "priceMode": "below-current"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 82,
+      "actor": "minter-14",
+      "recipient": "minter-15"
+    },
+    {
+      "type": "LIST",
+      "operation": 83,
+      "actor": "minter-14",
+      "listingId": "listing-83",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 84,
+      "actor": "minter-10",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 85,
+      "actor": "minter-1",
+      "listings": [
+        "listing-78",
+        "listing-81",
+        "listing-83"
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 86,
+      "actor": "minter-12",
+      "listingId": "listing-86",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 87,
+      "actor": "minter-3",
+      "listingId": "listing-87",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 88,
+      "actor": "minter-14",
+      "listings": [
+        "listing-83",
+        "listing-86",
+        "listing-87"
+      ]
+    },
+    {
+      "type": "CANCEL_BATCH",
+      "operation": 89,
+      "actor": "minter-3",
+      "lotIndexes": [
+        0
+      ]
+    },
+    {
+      "type": "LIST",
+      "operation": 90,
+      "actor": "minter-0",
+      "listingId": "listing-90",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 91,
+      "actor": "minter-4",
+      "recipient": "minter-6"
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 92,
+      "actor": "minter-1",
+      "listingId": "listing-92",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "LIST",
+      "operation": 93,
+      "actor": "minter-12",
+      "listingId": "listing-93",
+      "lots": 1,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 94,
+      "actor": "minter-12",
+      "recipient": "minter-16"
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 95,
+      "actor": "minter-18",
+      "recipient": "minter-17"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 96,
+      "actor": "minter-17",
+      "listings": [
+        "listing-90",
+        "listing-92",
+        "listing-93"
+      ]
+    },
+    {
+      "type": "LIST_SPLIT",
+      "operation": 97,
+      "actor": "minter-9",
+      "listingId": "listing-97",
+      "lots": 3,
+      "priceMode": "current-or-higher"
+    },
+    {
+      "type": "BUY_MULTI_SELLER",
+      "operation": 98,
+      "actor": "minter-11",
+      "listings": [
+        "listing-92",
+        "listing-93",
+        "listing-97"
+      ]
+    },
+    {
+      "type": "TRANSFER_PRIVATE",
+      "operation": 99,
+      "actor": "minter-7",
+      "recipient": "minter-6"
+    }
+  ],
+  "actionCount": 129,
+  "operationCount": 100
+}

@@ -1,0 +1,31 @@
+{
+  "status": "blocked_after_partial_validation",
+  "network": "Bitcoin Core regtest only",
+  "implemented": "Raised protocol LIST cap to 20; implementation tests pass. Stage E regtest generated 20-lot and 10-lot LIST proofs and reached low-burn replay after the preceding E7 scenarios.",
+  "validation": {
+    "npm_test": "passed",
+    "tests": 87,
+    "failures": 0,
+    "single_list_proofs_generated": [
+      20,
+      10
+    ]
+  },
+  "blocker": {
+    "step": "nonzero-burn low-price LIST replay",
+    "exact_error": "low-burn LIST proof input cannot cover listed lot principal plus seller burn (current attempted input is stage-e7-list-payload change note: 44,444,444,444 atomic = 444.44444444 ZSAT). The prior attempted 900/1,500 ZSAT pair exceeds this note. Earlier attempt using the original D4 note was rejected because STAKE #3 had already spent that nullifier.",
+    "missing": "An unspent, correctly indexed Sapling note large enough to cover both tier -1 and tier -6 principal plus burns; no such note was identified among the notes currently wired into the stage fixture."
+  },
+  "completed_before_blocker": [
+    "20-lot and 10-lot LIST proof generation",
+    "preceding multi-listing and 5/10/20/30 BUY Core testmempoolaccept checks were reached without aborting",
+    "full market replay reached low-burn event validation"
+  ],
+  "not_completed": [
+    "persisted vsize report for the new 20/10 single-LIST transactions",
+    "10-package 1,000-ZSAT listing with 3+2+1 partial sales and bulk cancellation",
+    "mixed canceled-anchor BUY rejection case",
+    "reorg/replay after the newly generated 20/10 LIST events",
+    "payload byte analysis update from these latest transactions"
+  ]
+}

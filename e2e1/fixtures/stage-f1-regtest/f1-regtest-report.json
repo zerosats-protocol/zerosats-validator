@@ -1,0 +1,272 @@
+{
+  "status": "passed",
+  "network": "Bitcoin Core regtest only",
+  "core_version": "/Satoshi:31.1.0/",
+  "config": {
+    "minimum_stake_zsat": 1000,
+    "minimum_stake_atomic": "100000000000",
+    "market_node_threshold": 3,
+    "warmup_blocks": 144,
+    "digest_interval_blocks": 144
+  },
+  "stakes": [
+    {
+      "stakeTxid": "e20bcb6fbf5960001a278672d4f983bf5696bcf1cd7d7ba7dbc2b0088292427a",
+      "nodePayoutScriptHex": "00145ed50215217fa6d196168fe723e3bd88a9ab210f",
+      "nodeSignPk": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "stakeAtomic": "100000000000",
+      "stakeProofVerified": true,
+      "inputNoteValueAtomic": "222222222222",
+      "nullifiers": [
+        "17925322361708095935589868667881088474507610132921512791573993983711153618486",
+        "3828619610877054082079878447626937808022107508529003265175940492292482356730"
+      ],
+      "outputCommitments": [
+        "9012864595711373898042021047538570926765652212186271638531872387412489190267",
+        "18564856068421393810273907847662056922450103981539497519648267432667808013022"
+      ],
+      "commitTxid": "895c6d251353acf06bcfa2f0299b8a73fa6016d3e7a9fb9bfc9658402d83636b",
+      "revealHeight": 336,
+      "commitVsize": 154,
+      "revealVsize": 844,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 2837,
+      "carrierOutputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 44760,
+          "scriptHex": "001456d687a192da8ee8921ade39c7a5aeea678b473a"
+        }
+      ]
+    },
+    {
+      "stakeTxid": "8e087d64b6dbc68e8689ff1f51e4505ed7075cae30852027bbfd2e91a011aa6b",
+      "nodePayoutScriptHex": "001486269422bfc082e0b96fa978d4614ea124be0004",
+      "nodeSignPk": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "stakeAtomic": "100000000000",
+      "stakeProofVerified": true,
+      "inputNoteValueAtomic": "444444444444",
+      "nullifiers": [
+        "20954016425366837132676523478779418555554221080085850602800197050757015976176",
+        "9000705079595660324629258616169105873520364587258626281927700950161360476959"
+      ],
+      "outputCommitments": [
+        "11731676231499169240415013233236148892722253301800990810770727766387529233333",
+        "5118038026872181415584255857293980474288848681580448686632485829904902802334"
+      ],
+      "commitTxid": "1fa6ce65640e9cc4089c6936c0a3ae7674f4a53a53e38a248acedb8320098754",
+      "revealHeight": 340,
+      "commitVsize": 154,
+      "revealVsize": 842,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 2828,
+      "carrierOutputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 44760,
+          "scriptHex": "0014b235aa5bfda2b4a65110b92d8a7a54fc9bcef05d"
+        }
+      ]
+    },
+    {
+      "stakeTxid": "50ca55f9a288f853e8caedf66af930b2dd5404cabc6849a8f50ec6130a91e54d",
+      "nodePayoutScriptHex": "0014bbd4f854fe9b523ddf304286d27e87e177a51fe4",
+      "nodeSignPk": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "stakeAtomic": "100000000000",
+      "stakeProofVerified": true,
+      "inputNoteValueAtomic": "444444444444",
+      "nullifiers": [
+        "3025068796569214056639793497995540311898992468295185033124779571297604280865",
+        "3687567846083726324080290208548070766042144188341438225406761696641464669293"
+      ],
+      "outputCommitments": [
+        "17999074023967011432544910461799749088105397628848429440615884678340697976006",
+        "9229751317003090660605219301386127141044887444896252144381522595730138347987"
+      ],
+      "commitTxid": "a5103019792ecf50f899a405183cd37806cd9bf15730cab10f3cf1977de1b544",
+      "revealHeight": 344,
+      "commitVsize": 154,
+      "revealVsize": 843,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 2833,
+      "carrierOutputs": [
+        {
+          "sats": 240,
+          "scriptHex": "51024e73"
+        },
+        {
+          "sats": 44760,
+          "scriptHex": "00143e5cc1317ba4351aef6052207d657e9f083b561a"
+        }
+      ]
+    }
+  ],
+  "digests": [
+    {
+      "stakeTxid": "e20bcb6fbf5960001a278672d4f983bf5696bcf1cd7d7ba7dbc2b0088292427a",
+      "height": 336,
+      "stateRoot": "2912bf3af1e5ae6240777b611c367d205b8d74a9309dfdf20cfb3b55506ef6fc",
+      "sig": "b1442d1b352dc2638e85bf071a74d7c092e3c6b9408945231cf74c7fa66d5dc2b7eb28b2b8452d63632d18e2f9e3d907650c913264f55ad11dbdb8cad2c5c62d",
+      "commitTxid": "8010f50ee3fab2094b1fe477a1ff9cec872d9d80dd90df6e867fc57d835dc091",
+      "revealHeight": 338,
+      "commitVsize": 154,
+      "revealVsize": 263,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 524,
+      "stateRootMatched": true
+    },
+    {
+      "stakeTxid": "8e087d64b6dbc68e8689ff1f51e4505ed7075cae30852027bbfd2e91a011aa6b",
+      "height": 340,
+      "stateRoot": "af3332cd2b954eab44f931383d2cdcf83fc0e567164f3dcfd7dc8ae5caab4e08",
+      "sig": "480bb34d0ed1a92c5d57be136b1cdc0ddeff515205f95ae895157b3c794cdedc05c60b05c1e2b1deb8ff7935f303bfa39317b2a47074333661a54c161000a9c1",
+      "commitTxid": "7ea26bbc98d5454121268bd1d7386edc4176746b71a611ec6ee0e13373d63fa0",
+      "revealHeight": 342,
+      "commitVsize": 154,
+      "revealVsize": 263,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 524,
+      "stateRootMatched": true
+    },
+    {
+      "stakeTxid": "50ca55f9a288f853e8caedf66af930b2dd5404cabc6849a8f50ec6130a91e54d",
+      "height": 344,
+      "stateRoot": "059227ae9513be00a7892f5a4c89151301e2e020cc13c766b219f659376f224e",
+      "sig": "a96023da5589f09450c95847d1d2b54ffb63a0fa86b8a1050f47db146b8233ab43f720d6475af273c6b5505d799796e333b92ab10844d943feb5adad01ffb5b3",
+      "commitTxid": "a99aa2196bb008183cc750dea2e55768b1a8993c3162de5fe5fca95e7454608f",
+      "revealHeight": 346,
+      "commitVsize": 154,
+      "revealVsize": 263,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 523,
+      "stateRootMatched": true
+    },
+    {
+      "stakeTxid": "e20bcb6fbf5960001a278672d4f983bf5696bcf1cd7d7ba7dbc2b0088292427a",
+      "height": 466,
+      "stateRoot": "f15539202a1b122becc2e78202cb5e847249b75334e04c22a0d4feacc1b8b8da",
+      "sig": "aef06a90f12c2382c4e837b8446e16bececdaa67a6dede64d6094b17ad1ec84f84ae27ea376424e0e0da29492886b93a4affbc5ac54aa85c01bce19de4b95751",
+      "commitTxid": "ba6d4c75875438d7b30d9cdb0d6b2bb15a420f7a204365f05bde400e349d88af",
+      "revealHeight": 468,
+      "commitVsize": 154,
+      "revealVsize": 263,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 524,
+      "stateRootMatched": true,
+      "refresh": true
+    },
+    {
+      "stakeTxid": "8e087d64b6dbc68e8689ff1f51e4505ed7075cae30852027bbfd2e91a011aa6b",
+      "height": 468,
+      "stateRoot": "e3b0580fef3e19a4f05b2339c63e9e9b8f2e72ee12da39e5a00a0bb4b118bec4",
+      "sig": "d78a51958b9df21e9af0607560021482d784011b184f1a7be684c357f3a1ff0930338824ee9d8f1658f685460ffcd281b355b7664bada15d131864d0a5c68d5b",
+      "commitTxid": "cfbc2334522449905650914112ffebeb2ceaab52676ca23e6f2c8adca057c572",
+      "revealHeight": 470,
+      "commitVsize": 154,
+      "revealVsize": 263,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 524,
+      "stateRootMatched": true,
+      "refresh": true
+    },
+    {
+      "stakeTxid": "50ca55f9a288f853e8caedf66af930b2dd5404cabc6849a8f50ec6130a91e54d",
+      "height": 470,
+      "stateRoot": "a6bffd34bad9c6dfc85a104d5a7336caa86cca68f7a63108ff535fdf2cbe7501",
+      "sig": "f6643c24f45c9e23dfeea61efe5d7b10ce58192cdb5a123edac80750ac7c5e709f9162d62a9b6f82228b40c9f8ba0cadf6832bf0fcc3b6f5a390ea155fb7a970",
+      "commitTxid": "bb8e9106a2026312cdf0c67f760e1976ec0758a25ba87419806719681b1b2b1d",
+      "revealHeight": 472,
+      "commitVsize": 154,
+      "revealVsize": 263,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 523,
+      "stateRootMatched": true,
+      "refresh": true
+    },
+    {
+      "stakeTxid": "e20bcb6fbf5960001a278672d4f983bf5696bcf1cd7d7ba7dbc2b0088292427a",
+      "height": 610,
+      "stateRoot": "134681f73269c29266332bc7928f5ee19f23df0e44f3ca22515d27e8d1d47d9d",
+      "sig": "8b90adb9680d197320a51c104a2cd2da9a078e6b8ee45b42e1ba4ef828d58cb67f0532f26ed2d0ff264620cffe1301b622893a78b1a6eb979d5b290af2846486",
+      "commitTxid": "cef7b8f663260e0a7a4a30890692c19935d5b40ccec842cbceafd8d2a2df55c9",
+      "revealHeight": 612,
+      "commitVsize": 154,
+      "revealVsize": 263,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 524,
+      "stateRootMatched": true,
+      "keepalive": true
+    },
+    {
+      "stakeTxid": "8e087d64b6dbc68e8689ff1f51e4505ed7075cae30852027bbfd2e91a011aa6b",
+      "height": 612,
+      "stateRoot": "a4b92152a76da3a196bfcf575b512791b55f0c73febeced661357980fc46d20d",
+      "sig": "bb82a041b4284ad3e985964a526b4997612964e787ee264681312b39fd610a89284ded7c0b86cea267fb88af84b0019ce77a61fd4d459158da4f68c963adf2be",
+      "commitTxid": "2595e94c818ee2c68da1418e0db37ed741ff9919004754f05ae05b58db7b2d99",
+      "revealHeight": 614,
+      "commitVsize": 154,
+      "revealVsize": 263,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 524,
+      "stateRootMatched": true,
+      "keepalive": true
+    }
+  ],
+  "height_after_warmup": 490,
+  "raw_list_rejections": [
+    {
+      "case": "f1-list-unknown-node",
+      "txid": "50e0bfa323a8bba44fa2a0d4097cfb12af534a30e84e036291d8f274232dde50",
+      "height": 617,
+      "nodePayoutScriptHex": "0014eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "commitVsize": 154,
+      "revealVsize": 307,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 577
+    },
+    {
+      "case": "f1-list-stale-node",
+      "txid": "0b38202e2617cd3f23273a47b1bbcb87b8e3043fa91dbade981f4b694df57213",
+      "height": 619,
+      "nodePayoutScriptHex": "0014bbd4f854fe9b523ddf304286d27e87e177a51fe4",
+      "commitVsize": 154,
+      "revealVsize": 307,
+      "commitFeeSats": 1000,
+      "revealFeeSats": 1000,
+      "payloadBytes": 577
+    }
+  ],
+  "market_open_latch_survived_drop": true,
+  "height_after_negative_lists": 619,
+  "raw_block_directory": "e2e1/fixtures/stage-c-regtest/raw-chain-e7",
+  "output_commitments": [
+    "9012864595711373898042021047538570926765652212186271638531872387412489190267",
+    "18564856068421393810273907847662056922450103981539497519648267432667808013022",
+    "11731676231499169240415013233236148892722253301800990810770727766387529233333",
+    "5118038026872181415584255857293980474288848681580448686632485829904902802334",
+    "17999074023967011432544910461799749088105397628848429440615884678340697976006",
+    "9229751317003090660605219301386127141044887444896252144381522595730138347987"
+  ],
+  "last_change_note_keys_path": "e2e1/fixtures/stage-f1-regtest/stake-3-payload.json.keys.json",
+  "limitations": [
+    "The two negative LIST carriers intentionally omit Groth16 proofs; membership checks run first and must reject them for the unknown or stale node script."
+  ]
+}

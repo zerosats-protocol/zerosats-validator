@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "network": "isolated Bitcoin Core regtest only",
+  "core": "/Satoshi:31.1.0/",
+  "scenario": "same-block MINT race over share 900/901 followed by a raw Core reorg; replacement branch replays the 900-share stage boundary in the opposite transaction order",
+  "prefill": {
+    "transactions": 45,
+    "shares": 898
+  },
+  "raceBlock": {
+    "height": 213,
+    "txids": [
+      "55be575f88025499b4ecc67a3f2330bfd021063f8f6568f3a80332dba3d13b29",
+      "c1bb4df062c44ae6762660eaf911c7aede5aaa95102e2860a5a5bea44434964c"
+    ],
+    "txIndexes": [
+      1,
+      2
+    ],
+    "results": [
+      {
+        "txid": "55be575f88025499b4ecc67a3f2330bfd021063f8f6568f3a80332dba3d13b29",
+        "txIndex": 1,
+        "requestedShares": 2,
+        "allocatedShares": 2,
+        "overpaymentSats": 0,
+        "paymentSats": "20000"
+      },
+      {
+        "txid": "c1bb4df062c44ae6762660eaf911c7aede5aaa95102e2860a5a5bea44434964c",
+        "txIndex": 2,
+        "requestedShares": 2,
+        "allocatedShares": 1,
+        "overpaymentSats": 9000,
+        "paymentSats": "20000"
+      }
+    ]
+  },
+  "stageBoundaryReorg": {
+    "commonAncestorHeight": 212,
+    "orphanedBlockHash": "01e8e68f5e5c940a7568fa0b639a082898b09742ea540097fcb151a69080d72b",
+    "orphanedBranchStateRoot": "5ef4141ebc53cb7a2af44cb11c8db88b7a59bc7b724c0d253d8d731e7e8748e9",
+    "rollbackStateRoot": "94c8929ab9450116d15821ef5eb90b1b65654c64c288cfc8338879062a1be843",
+    "rollbackMintedShares": 898,
+    "replacementTransactions": [
+      {
+        "txid": "55be575f88025499b4ecc67a3f2330bfd021063f8f6568f3a80332dba3d13b29",
+        "height": 213
+      },
+      {
+        "txid": "c1bb4df062c44ae6762660eaf911c7aede5aaa95102e2860a5a5bea44434964c",
+        "height": 214
+      }
+    ],
+    "replacementAllocations": [
+      {
+        "txid": "55be575f88025499b4ecc67a3f2330bfd021063f8f6568f3a80332dba3d13b29",
+        "shares": 2,
+        "overpaymentSats": 0
+      },
+      {
+        "txid": "c1bb4df062c44ae6762660eaf911c7aede5aaa95102e2860a5a5bea44434964c",
+        "shares": 1,
+        "overpaymentSats": 9000
+      }
+    ],
+    "replacementStateRoot": "0a0ce2bf54dbb8610fe5b0739df612086301030c9771c5084f31fef0fc4056d2",
+    "replacementMintedShares": 901
+  },
+  "replay": {
+    "mintedShares": 901,
+    "stateRoot": "0a0ce2bf54dbb8610fe5b0739df612086301030c9771c5084f31fef0fc4056d2",
+    "rawBlockCount": 215,
+    "independentProcesses": 3,
+    "independentRoots": [
+      "0a0ce2bf54dbb8610fe5b0739df612086301030c9771c5084f31fef0fc4056d2",
+      "0a0ce2bf54dbb8610fe5b0739df612086301030c9771c5084f31fef0fc4056d2",
+      "0a0ce2bf54dbb8610fe5b0739df612086301030c9771c5084f31fef0fc4056d2"
+    ]
+  },
+  "expected": "the reorg restores 898 shares, then the replacement block order assigns 2 shares at 10,000 sats/share to its first reveal and 1 share at 11,000 sats to the second, with 9,000 sats overpayment"
+}

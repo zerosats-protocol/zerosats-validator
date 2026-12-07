@@ -1,0 +1,17 @@
+{
+  "type": "DIGEST",
+  "stakeTxid": "8e087d64b6dbc68e8689ff1f51e4505ed7075cae30852027bbfd2e91a011aa6b",
+  "height": 612,
+  "stateRoot": "a4b92152a76da3a196bfcf575b512791b55f0c73febeced661357980fc46d20d",
+  "nodeSignSecretHex": "0000000000000000000000000000000000000000000000000000000000000002",
+  "outputs": [
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 44760,
+      "scriptHex": "0014ba4fab52616192a710c712d7ba7f5b419580c05e"
+    }
+  ]
+}

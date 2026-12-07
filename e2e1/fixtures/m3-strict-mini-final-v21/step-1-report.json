@@ -1,0 +1,1169 @@
+{
+  "step": 1,
+  "network": "regtest",
+  "datadir": "/private/tmp/zerosats-m3-reset2-v21",
+  "checkpointHeight": 413,
+  "checkpointBlockHash": "2add06a15d5fd24976c7d94378ebed1ce18dc335cedb581305f4f25c56a5b4ff",
+  "acceptedMintCount": 101,
+  "rejectedMintCount": 0,
+  "rejectionReasons": {},
+  "stateRoot": "3a60042b0976aec7b1f415b0166ffea862965099e9ce11408e14cd1d605c64fb",
+  "seed": "见 fixtures/m3-strict-mini-final-v11/test-keys.json",
+  "mintTxids": [
+    {
+      "txid": "7718b0c9b8b062bc2c08ccbb38058eceb9cc2d843194549087f83e4094f0abcf",
+      "height": 210,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "9e986181d79bcca7f41b2108cb3a0542e73e33afbe8c4130fe17df82facd44f4",
+      "height": 212,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "493d34c41f1aeac2609022138a2292ad104c5fbbbca750c01b4346bd347810f8",
+      "height": 214,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "44c0f7779b4e0f273dd6875a7dcc9e34148aefe3310e732e2a08602e71ec3c39",
+      "height": 216,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "d35fac6fed1c671d34ba6456b4918df5f0c8cf2de6a47c87181fe4ae1a518718",
+      "height": 218,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "5e744fbf5a0cc194ca220cda9b6c99c91ef152a76bf7ff5beb01c4130a56d674",
+      "height": 220,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "f05e79e9e7de366b2184fec372b2f107bdd109aae8878d5c84c27a10200e4c89",
+      "height": 222,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "76112e12089b7fedfeaba916c583060d0f81568158a60288768ad901d356619e",
+      "height": 224,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "87d0afbe1a8d25060bb10182c6746d0f0a1b8611364dbd6f82de48fc8b5af587",
+      "height": 226,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "8844e88b2eb5ef27f971914cf6c846e0d572e49f7361a6cff2855f0f176c1998",
+      "height": 228,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "a161935f5dbe3dbc8042a81e8f77c790b765415ebf08bfefea75e531bb8a016c",
+      "height": 230,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "42c8678925e9ec587f4875ae584c6055de97a4ddff1324de5a0428fd2fce34c7",
+      "height": 232,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "47f339fe04527d1a6fff3f6b5035a543f7f4cbb32671838ea1bc8c1cb0511469",
+      "height": 234,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "dd1bb3f2cc295d6a751b279a635fe75f82f2aa16332cfa3fc6dbf5874509de06",
+      "height": 236,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "c19590b397d875924cbece7b83c7f64147a1f76b81ce2d73764707c4ec7f7604",
+      "height": 238,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "1132c7082f98e228f3cad004a22263d4d50eebf9731a0260ffb10a39c95b8ec3",
+      "height": 240,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "716b5775c21912fbae97366d5f28d316b389c4a8e118f43a4e5d2278f26171b3",
+      "height": 242,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "51c2838707939801055270343dd8f13419a08be954a6aafd337b7d5104b68738",
+      "height": 244,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "8fc06251cb17088bdcb11bad6b7780acab6cf642661a742d94931f7a2c3a5e3e",
+      "height": 246,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "989032082d67d57682b3739e5a4035c10c8da4c03db2e9072c77fa5964e687a8",
+      "height": 248,
+      "accepted": true,
+      "shares": 20,
+      "requestedShares": 20,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "2000000000000"
+    },
+    {
+      "txid": "19da4041bd988b6ec652f470f22ac8da45a46bfc70062dc4de9af80c365701c7",
+      "height": 250,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "b92edf201c730397e66d3df05eda3b9aa2130e0d7545337844794372c1728ab3",
+      "height": 252,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "cc83b4509084ee9162c61997e3858046d782ecbc56cbc3d8ff10e3e5ae5bf502",
+      "height": 254,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "c34adefe2b9a4e106a16af10390b0a9da98e48b5354cb194ca0e53cc307f3272",
+      "height": 256,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "c0f2340f8ee1b38590cae8cc60d4f8777261e93c7d8a92fe3d909eb7341fce15",
+      "height": 258,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "5e1d209c5e1c147b55d398b887ab5b4dc7b00ba480b5fbf3f03ae73a16159b4f",
+      "height": 260,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "17d997d0ce61c3f4162774cde944c99ad463eae9e5c915e85933e20b1cfe3368",
+      "height": 262,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "e07e198bcfeebaf77b9ddea99f5495c4335cba0022a1ad319a7359c4b59cbd22",
+      "height": 264,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "33a7d6534018bca5aa16b74eb45313c0928d0ce3a3020efbe89ff9845371816e",
+      "height": 266,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "a8bf64d89ea0220ff3ca68647d3721b51c2499e7323b7a9d7b9473b3824a5f60",
+      "height": 268,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "2d1c5eb7efaedfa086ba971c1ca58f616b5d03430effdfa6b63e883ef71b420a",
+      "height": 270,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "ad5bf6eca3649d3f510599c01f8b94fb16d5e4e8e11e53fc9ef3b8499ce43f95",
+      "height": 272,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "57df39f176d9025c3c79485b4227ebd6f3553ef00d121d917b988fd40c09fdd7",
+      "height": 274,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "7f55d859a13f1a1fc0a6ba926619946eb972a08733e4c182ebd93c3c93d28d28",
+      "height": 276,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "1e6231ba3652ea625f14a34fe85eaaa2c45b6dcd7af0b648c82a00aa97097d52",
+      "height": 278,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "b1e35ec46fd0f564e14a7459611ecb59a924106cb57feb02f7f57cf39b3a42db",
+      "height": 280,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "de6897aabeb4b47a41387a9c904140f55b3dc99c57bb5e153e1846e80ae1b9d8",
+      "height": 282,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "9c3b1021d14c15d2042270c7a7fdf232c367cab8867c6f68f14eae86b7fa24ac",
+      "height": 284,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "363a9e477ff55dcf7b18d4249c28c1318c91833762590a6e9544ef48688947a4",
+      "height": 286,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "390dc9a2dafcedde9ffbd382c52f90325fed167ddca452d50f37a849b35b83c9",
+      "height": 288,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "9e40ec4e4bdf84466fbf74bd1fdf5e1b620a9da39943fd5ef649aa9150c00344",
+      "height": 290,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "3646878826984c404bf1fb45a58d0538cb4ada49ad91bd9c8220e3c2e42f8b24",
+      "height": 292,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "920aa120a7969666ffd55690b81da696e718461f044786415805724a9cd0941c",
+      "height": 294,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "25c144081b8bd8debbe9546ce507aace329c4c1906b354a1a75fe6f23a61cf0a",
+      "height": 296,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "96e57159786e9a46bb71593eb897d2c500af68b090881fcf661781d037406cdc",
+      "height": 298,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "10870589e18a9a14dad2140fed9d001d1a875a249534cb24ee51a68fe6bdfe8c",
+      "height": 300,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "8b0523a9898a31ca94fd92c13d0a06cba7e6ddacbab26795c209ff921e6f8953",
+      "height": 302,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "8b15c0875c8d0a7bb20163f94cf644fe4a3f79bb8b769378ab10cbefe4fbb145",
+      "height": 304,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "d7199b829cd4875a7e95b404bd5bd92e366dfb2937b0d5dd753d2efd2984cdab",
+      "height": 306,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "5ee3f54c623ac71fad67a7f9793be9cff9041a1fee68ea1fbba1ac0c569123c5",
+      "height": 308,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "9d62e249ffcd593e1948c4ebb893fe5b2a1dd69aab5eeb8ea6942ea0eaa54389",
+      "height": 310,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "f1d10b03dd3daeed29b5602e32d265a0f0bd6ff1bf8af60a95d4f2eb97fedd1f",
+      "height": 312,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "766bd538ee4f0abe74202e2f25d0f1b3da33dd04a0b6f269783a9854c670e972",
+      "height": 314,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "f0aefb8b702193be33f60c2af2c26fcb578cf4c8e36694eb1ce1ccb3c73cf7ed",
+      "height": 316,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "13253014ef3b9bdf6362ad4ed51f42412566adb5eb8d9a9d8b42b7e2b61493c8",
+      "height": 318,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "f5228aecdde15fa73a08be5e2560bff0159410980a982c62c9edfa2fcc202a9f",
+      "height": 320,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "b2c2dad0d42e17349fc90316c663925bed6ab74c9145adefdd587768c74c8014",
+      "height": 322,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "8d2ad7c005c58db359459c9e2f92effe1c16c4a4bcb5cd38d853ef8ad4a2940d",
+      "height": 324,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "fee53a26d81bda1ade629fb6dcd89396a2157b260b055a69582bf3594a92b0d0",
+      "height": 326,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "93f5d5b8d8838ffb49f18eaa645df49018ad62e0fa8323081ff91d75072ab906",
+      "height": 328,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "62527bae7f749e3308933489aa2421bded901b6b783ebefddf82e2a678c83e6a",
+      "height": 330,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "91a5225e1cde6d9dadea48da57f87d2ed55fbbba07299e50e3e36b570f5e1c66",
+      "height": 332,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "3651b2bbbb71a949eac18e3b1eb5f8d5d09fd4e76be959391e0b5477aad86067",
+      "height": 334,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "a3592292ad49c5d37670450d13b6de2253e961d8db89944c2e9f35b69c0c131d",
+      "height": 336,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "c7032625ec10336e4974989067da41c0ead64ee11595e3db085635081f489c42",
+      "height": 338,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "7a7ac7958d83fbe6cacdfa4be580d80184aba2506844bf95dac54550b698f2b7",
+      "height": 340,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "3ecc1d88ba232f062eb2101a7d7ce9316ffb49c5539863ee4ff3116da4261c9d",
+      "height": 342,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "8935e168881167759e2eaeeff129663ea37d231098baacfc0ae46742e828fe9a",
+      "height": 344,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "60262e6dc68c5dc9126b006229b8af31558c7209c35d22cf6974a772dd9745c7",
+      "height": 346,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "173ede39b35ad9bf6b59a4f705826d6cc2b212bf25e33418b929f67d842337de",
+      "height": 348,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "b274aa3db3b52dc328217c38e0a889a455228fdc64403633574a82613d2c46e9",
+      "height": 350,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "0fe7bb9df7f3e0315d5c3007c45c8d16e4fe3a9edb53e477a7ae6c48e8907235",
+      "height": 352,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "a19fd5dfcf9bec6ee8a097707c6e0f16bf3ef7b9b93113f890fcb645c566ac6c",
+      "height": 354,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "f404e146fec1b6b134397c3ca0b4154c75b74bc7f2828c7178634113a403a26c",
+      "height": 356,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "0e56bdbdfca6330debe3c13ee84fcf8251be50db83276bb34a0c25d21f174b7b",
+      "height": 358,
+      "accepted": true,
+      "shares": 18,
+      "requestedShares": 18,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "1800000000000"
+    },
+    {
+      "txid": "9a319167c6448085c6e053cc93e4144198eea02bba3ed3271a6c609b9804198d",
+      "height": 360,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "3efd15c843b9eb25ed7a7a9c672084fc63a06c330fd74050d1eb74f9d060bf52",
+      "height": 362,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "90b299ef3148c3f24d552d3111f636db46ef919a33b0c9e56fb40eafcc61b04f",
+      "height": 364,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "d31f060df68fdf86a1f527766a88d370c7bc02c74eebce090f72c1fefd25ab01",
+      "height": 366,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "502addbf13a5b6e4d9960fe8fc07b089aa5ea41cd7eae480d13bb97d49740377",
+      "height": 368,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "5aa7b1b419434b3be207f162490f33d2c9e7f9deff9f131284e6ea5237ef0b5e",
+      "height": 370,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "6f2adf2783261bae7102d63770024e0ca720ccf6a8ac11d0ce9cabd57f49e271",
+      "height": 372,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "a15303d408ea14134529cea900282ba41bbfd45742990e66379074ec12995a75",
+      "height": 374,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "c76828f334d0bd28a5f4a62a0e683f27ab4a734d6ca9feca01399399dbe9cd3e",
+      "height": 376,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "4e3d9abd61a9476a18fc63d29a3749eed07957f5f66498d5f637a123344fcdcc",
+      "height": 378,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "89e2f03d9cf7f27ad08805203a5c02cfcf742a35a05ae531ff4156a5a871c4a5",
+      "height": 380,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "75abe3ecc222c8b83edac05202a3440d4807aade9cc376a95a8b24de234ac145",
+      "height": 382,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "6de00eaef89caf2fc7b2387940d9f98e803cb8220b26e35d368ec1fd1ab97656",
+      "height": 384,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "8e111b41a8fa3f779004d3c1be65f4b4bee9a11f45527dac2689f5c084065771",
+      "height": 386,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "181928449a6928c969781ce84614dd36f9883c2e820daa76b629f5c4e3da7348",
+      "height": 388,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "0dbec498e6b9729fc3d44b64c513734f38fd023ebdb15f0e953a533b3944f818",
+      "height": 390,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "4a4052a8b05bfeba67986a42110d9cf64c971e30bd780b30b0afb1bf2089949d",
+      "height": 392,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "4b5cebee55dabb5dd0dbd924ee320839bd1b86923b029cd5aa1dd6f270c53c6b",
+      "height": 394,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "153eff0434a8e3a42e6e4a06dc46f49f131186b3d0df0f536bd166128ea0790a",
+      "height": 396,
+      "accepted": true,
+      "shares": 5,
+      "requestedShares": 5,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "500000000000"
+    },
+    {
+      "txid": "9498e8c65ef046a0ed740011edd4c3cad1540393e2ddbccee59b821d8ecbcbb2",
+      "height": 398,
+      "accepted": true,
+      "shares": 4,
+      "requestedShares": 4,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "400000000000"
+    },
+    {
+      "txid": "42a8075460a143a2d96482b970ae803e772f87ed907d799880be25fe6bb8103c",
+      "height": 401,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "4d06b699348ad08d9cd092b324a4a7a752cec1c0be0d4d97b5452e4b74ea228e",
+      "height": 404,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "8e83cf43fdb468ef087d8d746aa4abfec5e80e5809e942ed3594df761c8da2a5",
+      "height": 407,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "referral",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "d68a29123fb0955ca96bf2ba2f0abaada5c193625028b6374433afceb1e0443a",
+      "height": 409,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "referral",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "b1984d44b059e808cbab1a113792613acbfd55265c41020991215f6eb889af47",
+      "height": 411,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "referral",
+      "rewardAtomic": "100000000000"
+    },
+    {
+      "txid": "4ace77a17bdea945eb2c7300bd197b6e0a3aeac8be214b34839b9461706bbfe8",
+      "height": 413,
+      "accepted": true,
+      "shares": 1,
+      "requestedShares": 1,
+      "referralIgnoredReason": null,
+      "rewardRole": "no_referrer",
+      "rewardAtomic": "100000000000"
+    }
+  ],
+  "coverage": {
+    "newEvidence": [
+      {
+        "txid": "42a8075460a143a2d96482b970ae803e772f87ed907d799880be25fe6bb8103c",
+        "commitTxid": "b7a33492fc09669cd4963f6b5c8c074fa57373629c51ba6b7bad6d5f7cf1da14",
+        "label": "qualify-p2tr-referrer-58",
+        "accepted": true,
+        "shares": 1,
+        "requestedShares": 1,
+        "payerScriptType": "P2TR",
+        "g4PayerMatched": true,
+        "requestedReferrer": "omitted",
+        "referralIgnoredReason": null,
+        "rewardRole": "no_referrer",
+        "rewardAtomic": "100000000000",
+        "rewardOwnerMatchesExpected": true
+      },
+      {
+        "txid": "4d06b699348ad08d9cd092b324a4a7a752cec1c0be0d4d97b5452e4b74ea228e",
+        "commitTxid": "af776cd61cb03c40eae555eef489c8f23e85d551f20500279b7e2f12d0b78ba2",
+        "label": "qualify-wpkh-referrer-59",
+        "accepted": true,
+        "shares": 1,
+        "requestedShares": 1,
+        "payerScriptType": "P2WPKH",
+        "g4PayerMatched": true,
+        "requestedReferrer": "omitted",
+        "referralIgnoredReason": null,
+        "rewardRole": "no_referrer",
+        "rewardAtomic": "100000000000",
+        "rewardOwnerMatchesExpected": true
+      },
+      {
+        "txid": "8e83cf43fdb468ef087d8d746aa4abfec5e80e5809e942ed3594df761c8da2a5",
+        "commitTxid": "a274ee28e4ad078e3f3f471931a8eb458251ff2c7f1f2ddb621b89a2e24165c3",
+        "label": "third-party-bind-payer-60-to-58",
+        "accepted": true,
+        "shares": 1,
+        "requestedShares": 1,
+        "payerScriptType": "P2WPKH",
+        "g4PayerMatched": true,
+        "requestedReferrer": "test-payer-58",
+        "referralIgnoredReason": null,
+        "rewardRole": "referral",
+        "rewardAtomic": "100000000000",
+        "rewardOwnerMatchesExpected": true
+      },
+      {
+        "txid": "d68a29123fb0955ca96bf2ba2f0abaada5c193625028b6374433afceb1e0443a",
+        "commitTxid": "90ae671fb08b5a1a37d7c8888650fbde8dc08ab77029efa5e6c0bd390398c9d4",
+        "label": "E5-omit-referrer-payer-60",
+        "accepted": true,
+        "shares": 1,
+        "requestedShares": 1,
+        "payerScriptType": "P2WPKH",
+        "g4PayerMatched": true,
+        "requestedReferrer": "omitted",
+        "referralIgnoredReason": null,
+        "rewardRole": "referral",
+        "rewardAtomic": "100000000000",
+        "rewardOwnerMatchesExpected": true
+      },
+      {
+        "txid": "b1984d44b059e808cbab1a113792613acbfd55265c41020991215f6eb889af47",
+        "commitTxid": "050d403b537d83ffe006173cb8066544a272f6ae1b9f8952119766f3a76b4b25",
+        "label": "E5-different-referrer-payer-60",
+        "accepted": true,
+        "shares": 1,
+        "requestedShares": 1,
+        "payerScriptType": "P2WPKH",
+        "g4PayerMatched": true,
+        "requestedReferrer": "test-payer-59",
+        "referralIgnoredReason": null,
+        "rewardRole": "referral",
+        "rewardAtomic": "100000000000",
+        "rewardOwnerMatchesExpected": true
+      },
+      {
+        "txid": "4ace77a17bdea945eb2c7300bd197b6e0a3aeac8be214b34839b9461706bbfe8",
+        "commitTxid": "cca85320b4be12729d94043d5665cc352d843bbc2979878062a6b68484b02f38",
+        "label": "SELF-recommend-payer-59",
+        "accepted": true,
+        "shares": 1,
+        "requestedShares": 1,
+        "payerScriptType": "P2WPKH",
+        "g4PayerMatched": true,
+        "requestedReferrer": "test-payer-59",
+        "referralIgnoredReason": "SELF",
+        "rewardRole": "no_referrer",
+        "rewardAtomic": "100000000000",
+        "rewardOwnerMatchesExpected": true
+      }
+    ],
+    "referralQualification": {
+      "referrer58Txid": "42a8075460a143a2d96482b970ae803e772f87ed907d799880be25fe6bb8103c",
+      "referrer59Txid": "4d06b699348ad08d9cd092b324a4a7a752cec1c0be0d4d97b5452e4b74ea228e",
+      "qualifiedShares": 1
+    },
+    "e5BindingEstablished": true,
+    "e5BothRewardsRemainWithFirstReferrer": true,
+    "selfReferralValidNoReferrerReward": true,
+    "g4PayerTypes": [
+      {
+        "txid": "42a8075460a143a2d96482b970ae803e772f87ed907d799880be25fe6bb8103c",
+        "payerScriptType": "P2TR",
+        "paymentMode": "direct-p2tr-payer-source",
+        "payerMatched": true,
+        "accepted": true,
+        "rewardRole": "no_referrer",
+        "rewardAtomic": "100000000000"
+      },
+      {
+        "txid": "4d06b699348ad08d9cd092b324a4a7a752cec1c0be0d4d97b5452e4b74ea228e",
+        "payerScriptType": "P2WPKH",
+        "paymentMode": "commit-reveal-payer-source",
+        "payerMatched": true,
+        "accepted": true,
+        "rewardRole": "no_referrer",
+        "rewardAtomic": "100000000000"
+      }
+    ],
+    "formalStageShares": 100,
+    "stageCrossings": [
+      {
+        "txid": "d35fac6fed1c671d34ba6456b4918df5f0c8cf2de6a47c87181fe4ae1a518718",
+        "priorMintedShares": 80,
+        "mintedSharesAfter": 100,
+        "formalStageBoundary": 100
+      },
+      {
+        "txid": "8844e88b2eb5ef27f971914cf6c846e0d572e49f7361a6cff2855f0f176c1998",
+        "priorMintedShares": 180,
+        "mintedSharesAfter": 200,
+        "formalStageBoundary": 200
+      }
+    ],
+    "mintedShares": 1410
+  },
+  "expectedAcceptCount": 101,
+  "testParameterFile": "e2e1/scripts/m3-strict-mini-test-parameters.mjs",
+  "testKeyFixture": "e2e1/fixtures/m3-strict-mini-final-v11/test-keys.json",
+  "testParameters": {
+    "lockDurationBlocks": 850
+  },
+  "checkpointRootUpdateReason": "铸造期测试规模改为 520 块，经 createValidatedTestConfiguration 校验；mintCloseHeight 变化使状态根更新。第 1 步 123 笔 MINT 仍全部接受。"
+}

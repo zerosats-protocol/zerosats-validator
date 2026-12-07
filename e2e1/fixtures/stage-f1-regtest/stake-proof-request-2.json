@@ -1,0 +1,32 @@
+{
+  "chainReportPath": "e2e1/fixtures/stage-c-regtest/stage-c-report.json",
+  "fixtureDir": "e2e1/fixtures/stage-c-regtest",
+  "priorTransferPaths": [
+    "e2e1/fixtures/stage-c-regtest/d1_full_privacy_partial_note-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d2_semi_private-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d4_three_credits-transfer.json"
+  ],
+  "configPath": "e2e1/fixtures/stage-f1-regtest/config.json",
+  "sourceMintKeysPath": "e2e1/fixtures/stage-c-regtest/oversell_a-payload.json.keys.json",
+  "spendTransferPath": "e2e1/fixtures/stage-c-regtest/d2_semi_private-transfer.json",
+  "additionalPriorCommitments": [
+    "6129596148725318413470113765044261741611169527750555984483259995519817450967",
+    "7072113687173520732959536702339609487748657102962875384260449205716236718560"
+  ],
+  "stake": {
+    "stakeAtomic": "100000000000",
+    "nodePayoutScriptHex": "00140202020202020202020202020202020202020202",
+    "nodeSignPk": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+    "unstakeRefundPk": "123",
+    "outputs": [
+      {
+        "sats": 240,
+        "scriptHex": "51024e73"
+      },
+      {
+        "sats": 98760,
+        "scriptHex": "00140c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+      }
+    ]
+  }
+}

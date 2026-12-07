@@ -1,0 +1,98 @@
+{
+  "step": 3,
+  "network": "regtest",
+  "datadir": "/tmp/zerosats-m3-strict-mini-final-v10",
+  "acceptedTransactions": [
+    "0dcf8cbe14a1be8a8fab67a0a45a3adb5bedea79f18aff3be58cb67d897710e2",
+    "1fb77fbd113185b92a32c0978888b72d09528581c0e32531d0e0258cd1d2108f",
+    "8607631e7172185fae60617644eb54cb55c5a6faf1d6005a4ed578345de5108c",
+    "4ecddaf3b1939b28b4b14bba7203f19cca725970556e6689981a533420c25c3f",
+    "5d5a31e3534bcf7296f4085f1e2d0306567c1edf844862e37a9861ef8513cc51"
+  ],
+  "proposalFailure": {
+    "txid": "0dcf8cbe14a1be8a8fab67a0a45a3adb5bedea79f18aff3be58cb67d897710e2",
+    "status": "FAILED",
+    "closedHeight": 2013
+  },
+  "cooldown": {
+    "blocks": 1008,
+    "digestTxid": "1fb77fbd113185b92a32c0978888b72d09528581c0e32531d0e0258cd1d2108f",
+    "txAccepted": true,
+    "proposalCreated": false,
+    "resumesAtHeight": 3021
+  },
+  "normalUpgrade": {
+    "digestTxids": [
+      "8607631e7172185fae60617644eb54cb55c5a6faf1d6005a4ed578345de5108c",
+      "4ecddaf3b1939b28b4b14bba7203f19cca725970556e6689981a533420c25c3f",
+      "5d5a31e3534bcf7296f4085f1e2d0306567c1edf844862e37a9861ef8513cc51"
+    ],
+    "status": "LOCKED_IN",
+    "requiredVersion": 3,
+    "activationHeight": 5038
+  },
+  "reorgs": [
+    {
+      "label": "depth-3-tip",
+      "commonAncestorHeight": 1001,
+      "reorgDepthBlocks": 3,
+      "originalBlockHash": "7d79e34294f2acdb0254bc4a60d37f021beb0b0369c7632979e458372469619f",
+      "alternateTipHeight": 1004,
+      "alternateTipHash": "175d41fa1a4b21fe33c55f72c1a056d501d044decb025799ef68fa0405f424c9",
+      "originalRoot": "9dc0ca3ede361d49762e5d61498d0d619c49d1114081f343de48e6e4afc7f826",
+      "alternateRoot": "a6a68991cc9c8fb961cbe251dd6849ddcff5dc1b4b08d1d63267d9a1c1e57df8",
+      "restoredRoot": "9dc0ca3ede361d49762e5d61498d0d619c49d1114081f343de48e6e4afc7f826",
+      "restoredBranchMatchesReplay": true
+    },
+    {
+      "label": "price-decrease-boundary",
+      "commonAncestorHeight": 994,
+      "reorgDepthBlocks": 3,
+      "originalBlockHash": "189391253b56abd0578e89c4cb692e4eddda726ad30149f719c48cc9b1e9740d",
+      "alternateTipHeight": 997,
+      "alternateTipHash": "6da86ec164a6504a412c6099817f7ecba80ab1c3e25dc279aa2f837bfb1b644a",
+      "originalRoot": "9dc0ca3ede361d49762e5d61498d0d619c49d1114081f343de48e6e4afc7f826",
+      "alternateRoot": "6a2fc55734097f623d7151ee9a931feca8eca388ac03ebf0c38de91638b28d2d",
+      "restoredRoot": "9dc0ca3ede361d49762e5d61498d0d619c49d1114081f343de48e6e4afc7f826",
+      "restoredBranchMatchesReplay": true,
+      "priceAdjustment": {
+        "triggerTxid": "4f17ea4266b6776917fd49368f9227d2155039edc5fbfadf848875c7b0a685d3",
+        "adjustmentHeight": 996,
+        "removedWithInvalidatedDescendantBranch": true
+      }
+    }
+  ],
+  "final": {
+    "height": 5042,
+    "blockHash": "5d02c4652e98f8ecf7da13526792ba5180986b4e28a0bd6e60dd7dd9de7c1b6d",
+    "stateRoot": "de8eb416e4976c53e2128fb768033477d781b431ca21413af66a128aab73af39"
+  },
+  "replay": {
+    "acceptedEventCount": 218,
+    "rejectedEventCount": 8,
+    "rejectionReasons": {
+      "TRANSFER uses an unknown note root": 3,
+      "LIST proof root is not in the known note-root window": 1,
+      "lot 0 is below the minimum lot price": 1,
+      "no valid BUY envelope on anchor spend": 2,
+      "TRANSFER reuses a spent note nullifier": 1
+    }
+  },
+  "testWindowParameters": "Upgrade voting and cooldown use formal 1,008-block consensus constants; test config has no override.",
+  "unstakeCoverage": {
+    "txid": "91e8ec3f34a26a3e41a8c35738c97382e35fe6fffde752012a8cb545909a292e",
+    "accepted": true,
+    "height": 4033
+  },
+  "upgradeActivation": {
+    "activationHeight": 5038,
+    "heightReached": 5042,
+    "upgradeStatusAtH": "OUTDATED",
+    "protocolRuleVersion": 1,
+    "requiredUpgradeVersion": 3,
+    "txid": "146b471f6bec869e97e6027049f11a98369859df68f6f083d3053f39cf9add4d",
+    "accepted": true,
+    "behavior": "The validator continues validating supported v1 payloads after an unknown future upgrade; wallet status is OUTDATED.",
+    "ruleReference": "docs/ENCODING.md, 08a2 unknown-version behavior"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "nodePayoutScriptHex": "0014eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "listingHeight": 617,
+  "noteRoot": "5326111827276439904405187528785075529837545363807052583220401178919490819196",
+  "outputs": [
+    {
+      "sats": 330,
+      "scriptHex": "001406b9e8dc894ea20392be7783c11a2a989b18d8d4"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 44430,
+      "scriptHex": "00142a2d3b09f57272c31c1fb34ff71f049c244fa965"
+    }
+  ]
+}

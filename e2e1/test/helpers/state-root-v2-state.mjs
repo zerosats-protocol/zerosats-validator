@@ -1,0 +1,38 @@
+export function createStateRootV2FixtureState() {
+  return {
+    mintedShares: 0,
+    mintSoldAtomic: "0",
+    pendingEntitlements: [],
+    pendingClaimAtomic: "0",
+    mintedAtomic: "0",
+    burnedAtomic: "0",
+    circulatingAtomic: "0",
+    lockedAtomic: "0",
+    mintStartHeight: null,
+    mintCloseHeight: null,
+    listings: [],
+    marketPrice: {
+      currentPrice: null,
+      resetHeight: null,
+      roundSales: [],
+      priceHistory: [],
+      priceEvents: [],
+    },
+    noteCommitments: [],
+    knownNoteRootHistory: [],
+    referralBindings: [],
+    referrers: [],
+    refundLedger: [],
+    invalidSaleLedger: [],
+    spentNullifiers: [],
+    noteTreeRoot: null,
+    nodes: {
+      stakes: [],
+      digests: [],
+      firstDigestDivergence: null,
+      marketOpenedAtHeight: null,
+      marketCandidateSinceHeight: null,
+      stakeRecordCount: 0,
+    },
+  };
+}

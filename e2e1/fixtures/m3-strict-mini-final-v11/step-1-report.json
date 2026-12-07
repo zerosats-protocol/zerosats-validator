@@ -1,0 +1,919 @@
+{
+  "step": 1,
+  "network": "regtest",
+  "datadir": "/tmp/zerosats-m3-strict-mini-final-v11-run5",
+  "checkpointHeight": 398,
+  "checkpointBlockHash": "7f4d07e8a28df6fe619c0e26504124af8cd7378aeacccdcba0391e6510f8ea6d",
+  "acceptedMintCount": 95,
+  "rejectedMintCount": 0,
+  "stateRoot": "24a386b7d590726756637cd0991e2d8db1af9c57fe13fc508268ca57b26cc2a8",
+  "mintTxids": [
+    {
+      "txid": "1adbc8327be155f033f0458b150a4a51420d208a3f7769618bd4fd32b9a1bcc5",
+      "commitTxid": "8b427065bac9b20c051170168c8bfd1453b686ed1aaa27a2a020688fc9007e6e",
+      "requestedShares": "undefined",
+      "buyerPk": "5971301354725078220190806791092070161608204123511769921888510129171124012546",
+      "mintKeyIndex": 0,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "97bdcbce489fb287919baec63509f8b3c5e04b11884e4e277264d72e5f8028b4",
+      "commitTxid": "78f2de98ba3090e9bd24b866521124de357ae5d3b4ec7dd0b5d226e947d48eef",
+      "requestedShares": "undefined",
+      "buyerPk": "9497206481579697051642514156159009380871765653207641790390584711585582097650",
+      "mintKeyIndex": 1,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "263b907e0919163a001b0463d3850ee7edac1e9853c229d02ceae4ce41be3695",
+      "commitTxid": "f9ba63b4370a9e398dfbc5ed97a5bd10615fd4bd1de08d665fa88359f23a2a90",
+      "requestedShares": "undefined",
+      "buyerPk": "20582573355998552579266806173013915825944413201961540565212325087572049627186",
+      "mintKeyIndex": 2,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "5d55380566e2b91e6f7fc8250c2f3cca9b32671cb76ddc838a361c854cb95c7d",
+      "commitTxid": "395d03232b136c4a092070cc68773db916f3cc1cccf8b72bac0ecedaeba4d87f",
+      "requestedShares": "undefined",
+      "buyerPk": "6132446134481312882635811774500056413469937814450822752713345863537483318344",
+      "mintKeyIndex": 3,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "6bb68dd3f93b381141c595494908a1dc765790475ae732c7ce6d17ac04d46e08",
+      "commitTxid": "f14b34991bcc8607d532b1f849422cd0c882688686fca7e2b26f5196690c53dd",
+      "requestedShares": "undefined",
+      "buyerPk": "18836049126276250632146786200710003018612223719850974855709803975889800183844",
+      "mintKeyIndex": 4,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "dfa04780661f3cdcbbea0e1f044eeef07c4f719078934101ad22ece18dd3151e",
+      "commitTxid": "8778a645bc17c8a27888447095f1f20999f426a73e1d2d17dc69fc05d09ad30c",
+      "requestedShares": "undefined",
+      "buyerPk": "20542585388682509256285655799024315933699654565351145861261489572390042887426",
+      "mintKeyIndex": 5,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "7c617bed4282a2f91b1338dc496c5805db7af194aff5f47a885de84e8e6d6cf9",
+      "commitTxid": "437f363975cf50e1920ba72911198b19feedb374a0feac701d3f7e7c12e0b0e6",
+      "requestedShares": "undefined",
+      "buyerPk": "6681263124437275950999687555506250827131488115167983031458005984622713095405",
+      "mintKeyIndex": 6,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "436dfb75e4efb3145d37f8265d9415c9b27787570f9fed8e080d3d65212797ba",
+      "commitTxid": "181a8c476445933f5eed6ae2650f893b9da0686ba8796e0a4840cb45ee85bbd7",
+      "requestedShares": "undefined",
+      "buyerPk": "5584092506247450739510445561944445637989451831769977989648394063993574128775",
+      "mintKeyIndex": 7,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "76da76861d25f54e7677bf8b71b952524c4fc9499c87533a0cabb3e958433d47",
+      "commitTxid": "34464ecaf121741e486617e1f1abd0f196e3ea684bfe08a7cd93eec4143474da",
+      "requestedShares": "undefined",
+      "buyerPk": "3828766219350712829918503597114371485197726796316785609779310416558125831058",
+      "mintKeyIndex": 8,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "322d683512dfd65285dd9187ec0cdc842c18b33a87d1b39078e1b00c2c827a47",
+      "commitTxid": "a58d36f396453238144da1cd58731a3093d9ec02474fdfd475acb741c85886a7",
+      "requestedShares": "undefined",
+      "buyerPk": "20964765058145856612177358044731926744798795759519909794330132188610509784128",
+      "mintKeyIndex": 9,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "300eeec2a33a14523282e52380feac5968dfcbff84e32493424be3158bcb1366",
+      "commitTxid": "e39cf8797bff655913137e0d3e449f858cc89db30d4f6920b68582fac64853d4",
+      "requestedShares": "undefined",
+      "buyerPk": "8114404466369581286281413489916843344486621067613054674734383218249447198346",
+      "mintKeyIndex": 10,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "678973ec9876387911232e70932c5c5af143e3d708a6c2d56760e619bda57801",
+      "commitTxid": "c96ab644e02a9a1897358815bf9be0c526c6701e87bedd2b6f8938a3092649e1",
+      "requestedShares": "undefined",
+      "buyerPk": "731618385818068123498734446894140299053701112717917496130045224352521568140",
+      "mintKeyIndex": 11,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "b4fce16e451980dc627e51acc5a86ebd6047869648f441f36fb12d5704415aaa",
+      "commitTxid": "3a20b3d7af6920747a32dd464393d4c7d6d6be096a5c460758c63da2c199f179",
+      "requestedShares": "undefined",
+      "buyerPk": "14322607398139178751231589308642659669100650319073664922939159004455818699289",
+      "mintKeyIndex": 12,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "5c31d3b0a0dbdb5532888884317b91751ee8f15ee8c04f15d273e20caa8b7a7f",
+      "commitTxid": "e09dbfd27afa2adfaef75cc12da050d41ae33f5e575016323fe5979c32a1895e",
+      "requestedShares": "undefined",
+      "buyerPk": "6907355989029319649202892875948366048256216734454353093967255908683893150994",
+      "mintKeyIndex": 13,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "59fcbfe607c987b7ed24afe3c2d6880a322f67eb2d002478c196c67dab55fb3b",
+      "commitTxid": "79f020d7201559f06b8bcb91788ca4ed8748027f5b3cd69c2c348990f7e002f9",
+      "requestedShares": "undefined",
+      "buyerPk": "16438286098408707945117783572613344679420146764557457907167535432329985722310",
+      "mintKeyIndex": 14,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "100e071bfefd80eb294cf0a8667ac3de75f2c481b867e489e0518123e5eca48f",
+      "commitTxid": "f58e30ee7fcc397e89882a3994403238c5d73ad4af6575518a248d0f29d53a2f",
+      "requestedShares": "undefined",
+      "buyerPk": "12892921992372570672331393938028949174623778699344287384226124817019946616316",
+      "mintKeyIndex": 15,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "2fb5f6646076f1c7347c9347f6e0575b7e8e64ab4fac3e10d643fd6d6fc3690e",
+      "commitTxid": "be9f784db6568bbea46a5fc325b7ef3e95884b665a6e0bc2b9912d2941825bcb",
+      "requestedShares": "undefined",
+      "buyerPk": "21043618315173376726255408254325124625538341656240267487519978148666456112250",
+      "mintKeyIndex": 16,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "aebc97d906c07a72be4b42b5ba909151c1f0fecc6a6e69f2a7825449db022449",
+      "commitTxid": "12ef459b39b8a245a4ee1f4717c3fef0411ac81ced4655b993340556450386c4",
+      "requestedShares": "undefined",
+      "buyerPk": "18554544564480675391991543893145274812878980681709310472875401062189355333342",
+      "mintKeyIndex": 17,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "1d98e98d33c89da9c471c03c3242f30a539f36168e2d8c45c2adf762993925cd",
+      "commitTxid": "9ca3e02545aa6e865d30a1db99aace730d9749f5b5291d73a1495532ac1d6157",
+      "requestedShares": "undefined",
+      "buyerPk": "14075669505853532839348955554523680312454686940601016961307772879061704853910",
+      "mintKeyIndex": 18,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "af3fcabb7bd4b4f8083ed9aedb8369726a32b3b8c2777d651bfac190ef35d70c",
+      "commitTxid": "44288b54bb0dd80961247f1ef79e630cf6416c9165353545cb2a75b56d42b90c",
+      "requestedShares": "undefined",
+      "buyerPk": "17016405314008018538836413738806917053453635608027780095376787531542192848209",
+      "mintKeyIndex": 19,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "1664d2bd28e30eaf5a9396cb7910b8270f9b855aafdddf37c6fab3eb05472273",
+      "commitTxid": "3a065daf6a7dc51233ccdf6ce29d856c2a7b7cfd9207772b5f49332953645144",
+      "requestedShares": "undefined",
+      "buyerPk": "7487233117759256797725260898667165388018297045549308629055977525616508407061",
+      "mintKeyIndex": 20,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "d3cb4a9e971e599335a269c9e930f650f1da515dab25fd09979cfc56432211ea",
+      "commitTxid": "da8d880e401adb5b4582f6e9be2b23620bdc0024d7dc43bcbced27597e108ea0",
+      "requestedShares": "undefined",
+      "buyerPk": "4237595043502719874525833291771500540137787315938541902693696989106949247112",
+      "mintKeyIndex": 21,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "4dc675a702f304a75ec7fa8baae9d13fa7080b75591f77a6fb4aac8c83f0c4ca",
+      "commitTxid": "b11766cdc83940a3bcde9519283201f269ed4ca12394b9493f35f70b7320bbc4",
+      "requestedShares": "undefined",
+      "buyerPk": "6014428666054819218780201587006549301825305732710543181552597083511820176699",
+      "mintKeyIndex": 22,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "1e7ef176c38135cb6c62bbc44e6e991c358eaae15c719256b4211ca30de967f1",
+      "commitTxid": "dcdd16f3d75d2d952ca0c3c09d638045bc1c463739b0c676a247f7ef7af88805",
+      "requestedShares": "undefined",
+      "buyerPk": "14973220248478829277376633850206255123172443376626512276812716855704854506419",
+      "mintKeyIndex": 23,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "6e53a7ba3d08470b9ed3fbd27e11502c9983012cab8a4bb8a49804ded8bb0e0c",
+      "commitTxid": "cc48d31f4a35d7aee10396a6f25a46a2aa236d272b08b410c761c44f177c9a81",
+      "requestedShares": "undefined",
+      "buyerPk": "13316450250210581725881135948665745430476796346258394132672093952130741459826",
+      "mintKeyIndex": 24,
+      "walletSeedKeyId": 57
+    },
+    {
+      "txid": "7ca136dd3f9003972832aa732e8c99eb68974cfea0e407d933dc00a93517fb7c",
+      "commitTxid": "e28f38dd05cb60816d771641550ad39f341a7687fc2ff59a169541b61723e43b",
+      "revealHeight": 260,
+      "commitHeight": 259,
+      "requestedShares": "18",
+      "buyerPk": "13385653689200821381869567933012415421608912032797858935152164624335811545877",
+      "mintKeyIndex": 25,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "f9afa1f4cff6d92764e2daeed1a2666fcc9e594e1a4cb178c4190c7110980682",
+      "commitTxid": "20dc0b2484d694605b784c4cdb29dc7c0cbfc8733b6981b645134b46826df1cd",
+      "revealHeight": 262,
+      "commitHeight": 261,
+      "requestedShares": "18",
+      "buyerPk": "12274472198302238399188853452399666487474142949531730728307095549891099244112",
+      "mintKeyIndex": 26,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "b48ede8763ac1b9808b85bc34ec560898fdc9c8f69af1b744bbd7ee18e18a34d",
+      "commitTxid": "a79c10792a83c1b289c1c58d6607b1067650ee8f94f0b9a8f76dcbb68fe6c7c2",
+      "revealHeight": 264,
+      "commitHeight": 263,
+      "requestedShares": "18",
+      "buyerPk": "16983469112710905932366731879637836005214781731898093275562078994774215084354",
+      "mintKeyIndex": 27,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "55381e1d81a5f97b1642e5bb288fb64d96a275c4a4661cd203f9b4b77be864de",
+      "commitTxid": "decb566affc5bf8c6da2c43b7e5864e869f6cfa6e86e6d01d28617faf61c19ce",
+      "revealHeight": 266,
+      "commitHeight": 265,
+      "requestedShares": "18",
+      "buyerPk": "265970947503301636885273540423271000539349968263990542381326793006694799450",
+      "mintKeyIndex": 28,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "c8b0cbd869d22297d331e4d2faf3907c672f4db317ed9e55d3e3ecfdd14fbd46",
+      "commitTxid": "a2f6e4db815b550d8eeab2ca237d90394f88c3bfc571d76467226b39d88342da",
+      "revealHeight": 268,
+      "commitHeight": 267,
+      "requestedShares": "18",
+      "buyerPk": "11608170328655383348377212094402922814686800310028897186535427558704852397598",
+      "mintKeyIndex": 29,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "41682c6929cffeed8bd1742587a8fcccb0e34f9aee639749ad43c733b0c8b0e7",
+      "commitTxid": "8885288d2e32eabc0435d7fb0ea5a5230ed225dccb1eee5b9112337c0c6a4da1",
+      "revealHeight": 270,
+      "commitHeight": 269,
+      "requestedShares": "18",
+      "buyerPk": "1935561099376151339623440249527177229886410906722889680201060771172877771601",
+      "mintKeyIndex": 30,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "7fd590a67c7a0c6760f03aee2b5b8032e0cb99fc99ed00052147edd669d8f18a",
+      "commitTxid": "8bacf1ea5d94932679720e9aef601e8033cbe461180a58f97f7ff9083c0a868d",
+      "revealHeight": 272,
+      "commitHeight": 271,
+      "requestedShares": "18",
+      "buyerPk": "1627475874552776425334960310193805870739590004819526099315016571357883918848",
+      "mintKeyIndex": 31,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "202c0ec9e98445535d263633f115e4419b1a370c7293db9e557fe86ef3c4122b",
+      "commitTxid": "68b9e45afa57160bfab21f5056c3a3312e31804e227f91162477ac43f629bef8",
+      "revealHeight": 274,
+      "commitHeight": 273,
+      "requestedShares": "18",
+      "buyerPk": "6529313178191763237085529012182964317253869169926916553655558051556675119221",
+      "mintKeyIndex": 32,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "8ec2efa57fb1f7df8f52532cf50d245f2219ea8b6b7d662e70dbc05eb96db12f",
+      "commitTxid": "e727e66260be41483bacead496f1c8f94931d8d30e3caf7258111b34eafc0b04",
+      "revealHeight": 276,
+      "commitHeight": 275,
+      "requestedShares": "18",
+      "buyerPk": "16278928207861749783526469807578569231486378492517856581646974089746265263170",
+      "mintKeyIndex": 33,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "ecfa643a08e36838f9454df6f59a630ba987522a98608fd1c95ca4b6830e24e8",
+      "commitTxid": "28615e60a047f1f7caed751fa9a8c63c6ac1ab325046a412b67b1f488fe06a34",
+      "revealHeight": 278,
+      "commitHeight": 277,
+      "requestedShares": "18",
+      "buyerPk": "2001367462094171744637007906190974605635022161721923398282567347212001340804",
+      "mintKeyIndex": 34,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "8e6f33dbc4e46f037a1f5c3dd87fd03f2ed4df8ac22a1e7a11e1bb51ff061e7d",
+      "commitTxid": "125840728f739c6cfd650552de29a86329c8916bfd25f3e9e1d7a43f50460e2e",
+      "revealHeight": 280,
+      "commitHeight": 279,
+      "requestedShares": "18",
+      "buyerPk": "18753082052393581113030575017471195712049917123384962963935647585673018668521",
+      "mintKeyIndex": 35,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "784883a96c464bb8b9855c6e4c085abd15c32c1746909e5f9151a1abb3db78b0",
+      "commitTxid": "11b4e12002d60d58ba9d601f346fc6aadbb711119b846d001177b6ea3b0024b5",
+      "revealHeight": 282,
+      "commitHeight": 281,
+      "requestedShares": "18",
+      "buyerPk": "14913410125411117610610408554841564187309397110076005754013988121827685322916",
+      "mintKeyIndex": 36,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "2edb20b0f1863893bd962141265061aea6f32a29638dcb992fd099574152938b",
+      "commitTxid": "3c34a83716fe6abcff38dc5a799a4c168f2bb5ec96341cfabd4c2005ebfb906d",
+      "revealHeight": 284,
+      "commitHeight": 283,
+      "requestedShares": "18",
+      "buyerPk": "19849329511919329038629747894048328710926064294901994071343425258113948100270",
+      "mintKeyIndex": 37,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "95fef2e6b1d43760967e853b505287cfb3f35e8865b2a44bc3b1e2a94f23ec68",
+      "commitTxid": "cc0a64d421e2025b8236476e4a86cc771747cb87f7031ca4a6c1db568d13d3d0",
+      "revealHeight": 286,
+      "commitHeight": 285,
+      "requestedShares": "18",
+      "buyerPk": "10899783197667226552028337613904333878081598824969171165932586626583197897968",
+      "mintKeyIndex": 38,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "c75ab7cbd1edb6eaa073359826024de3542167b88256378d5096d65d6d020640",
+      "commitTxid": "fb08a4ea7d1c174b8972fb40eed8d162d22e2630a39e82bd4360d3bc1a42e7c7",
+      "revealHeight": 288,
+      "commitHeight": 287,
+      "requestedShares": "18",
+      "buyerPk": "5840743660063319199819658717409484855688637702919164794741656464022490600225",
+      "mintKeyIndex": 39,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "a345681f3884fdd210d48f368ac153fef004bc72743204006d84f47fcebe18ad",
+      "commitTxid": "6154149809e37d36a8e824a77ae9b07a20d7d2574a008ce9924de52c08d21c4b",
+      "revealHeight": 290,
+      "commitHeight": 289,
+      "requestedShares": "18",
+      "buyerPk": "8872444852504014225478453048701797871026515996023518699920535782079732625320",
+      "mintKeyIndex": 40,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "d6623877bfdbdfba7953095ea20d537fc82a6916840406f31f606c2fc7228b74",
+      "commitTxid": "37d9d031feca968ed5385bb29e13807af58e6dca33fcd4943cacca0a3d772051",
+      "revealHeight": 292,
+      "commitHeight": 291,
+      "requestedShares": "18",
+      "buyerPk": "584865399185708235204836428500126118756065701104737478968552782806424060238",
+      "mintKeyIndex": 41,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "085505244f7b0001db69f0d4fd24060d080f3dd56663f9c4d920b5dffe49946b",
+      "commitTxid": "b5d4c18a87ddbd49c4a9736cdf14e3053f05cb52b5cbf4f386fce7195d2fae77",
+      "revealHeight": 294,
+      "commitHeight": 293,
+      "requestedShares": "18",
+      "buyerPk": "21119590477099542153532957193886314592363689936527632787580520160802205442389",
+      "mintKeyIndex": 42,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "86e0d390dd2fd9b432eda535f05e41f4ceeb3053d5774c1094444e91a584f1c9",
+      "commitTxid": "ae779042c8eb60796d404c875709fea4cc76ec4d068ed2692facff49ca1b9d58",
+      "revealHeight": 296,
+      "commitHeight": 295,
+      "requestedShares": "18",
+      "buyerPk": "9531866466418093126817673336398230289789973253750975884921144110619138876849",
+      "mintKeyIndex": 43,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "befef01582193ae25643140198cd50212d13b908044cd059ba62a1f6aba9f5a4",
+      "commitTxid": "87d159dac4910ccc9372aa3d56e9d5017e965f9c55319e12f1149a0db8be3902",
+      "revealHeight": 298,
+      "commitHeight": 297,
+      "requestedShares": "18",
+      "buyerPk": "5976081351522540596264250344734221216931903489920088397916897543213881406818",
+      "mintKeyIndex": 44,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "b59507fabd013d681a12fd6f41feb24c52ae1771455f7e4c011036adfd9b7b2a",
+      "commitTxid": "2760da5ba139c28e0a23f9d9ac58745733e69d3daedb2ca962bacc313cd9ce4f",
+      "revealHeight": 300,
+      "commitHeight": 299,
+      "requestedShares": "18",
+      "buyerPk": "17008913939317290428748696058128342402267518345247398728137419326699531394691",
+      "mintKeyIndex": 45,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "d687ae62661b61edfe5b75296e2be27bad6ee98d04da66c19d793f082c956526",
+      "commitTxid": "fce2d5064cf9ef3de62a7f80223d5e04d3ca57edf0c4e82cc91dca5426a36a56",
+      "revealHeight": 302,
+      "commitHeight": 301,
+      "requestedShares": "18",
+      "buyerPk": "14338903094264536508853231884385461760467966237044498518929351477230085703598",
+      "mintKeyIndex": 46,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "ff4314587f6ac67b5930ef37753c7f352da29b35f83b898b9878651b20965b67",
+      "commitTxid": "f3e0c725feccc1d136020bf805a3e2ca35daf99e07ced586c22fbb75ebf23c9f",
+      "revealHeight": 304,
+      "commitHeight": 303,
+      "requestedShares": "18",
+      "buyerPk": "8305092024390067931687467334268882486453517891113737284537846529742075159665",
+      "mintKeyIndex": 47,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "212a8d7acd701b9e37f9ac22c53705d518359460c1d4973141b0d3e06be3d6cb",
+      "commitTxid": "d9c52a69521b1d36fb1c7b4a446439896d0d110b14ddba2c55de59344a4f3b35",
+      "revealHeight": 306,
+      "commitHeight": 305,
+      "requestedShares": "18",
+      "buyerPk": "9213952964368661178528592337730649717870512574657513368062564062272098110719",
+      "mintKeyIndex": 48,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "f0246b671bf1c6be40870abd16fd07cc61e81b9e461ae8f635a77c6102d281e4",
+      "commitTxid": "aea632f1b810564de69eb845d6d80683b1c74aa34274ef5d3c0d666372665beb",
+      "revealHeight": 308,
+      "commitHeight": 307,
+      "requestedShares": "18",
+      "buyerPk": "12008309827957945305731347543345118244660066933136253545257016780248611118345",
+      "mintKeyIndex": 49,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "01ed5440790faff8e29f055992a27e1c58feed38d130e7895fe439fd6ac9e825",
+      "commitTxid": "1732617a4e4c6b039aa608575e6ad6a887b9c161c9c2950905838b94f00a4e91",
+      "revealHeight": 310,
+      "commitHeight": 309,
+      "requestedShares": "18",
+      "buyerPk": "2402617257151984696341972102444521549621924660045393121759525548641140500415",
+      "mintKeyIndex": 50,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "20055baf5767211aa8b6664c647df6462d4d7238a055c33df721a1ced03810a9",
+      "commitTxid": "c467ba4c6eb89ca1bc516dc94a325f7f778ff15b2d94ac58d9d5f5811735fa14",
+      "revealHeight": 312,
+      "commitHeight": 311,
+      "requestedShares": "18",
+      "buyerPk": "17748030852937321376759195486595607182069252818930865415509448182467250801634",
+      "mintKeyIndex": 51,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "c1aa68e4403864f3b96d63f013654ace3cfab2228ad121ea0b603cdcee945067",
+      "commitTxid": "349bb139c3bde9aac1a00295aba1be12dc3a8b10d1b6671b978e81ce6c9d6b95",
+      "revealHeight": 314,
+      "commitHeight": 313,
+      "requestedShares": "18",
+      "buyerPk": "11021164937095030774761435535190147813097306416850460143986319322023211222886",
+      "mintKeyIndex": 52,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "8b2b40ee0f2cdffd5a4ef851b891ae0618d4519c96dfa529812aaff228c591a7",
+      "commitTxid": "62d4774b75d620c1466f5b7eeb08b807f0abc0cffabb5fc8473642ad9c26dfb2",
+      "revealHeight": 316,
+      "commitHeight": 315,
+      "requestedShares": "18",
+      "buyerPk": "6774094814446949003215562856449480781662315567078747447884692637264449799530",
+      "mintKeyIndex": 53,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "d5141819a27e881cee83c06d50a47f38108f27036a78e1a4309498a35c13d8a4",
+      "commitTxid": "f4af7fed39d95297c8a0da06e66c7e35dd6545c82ec2008b72e910da0b2663b1",
+      "revealHeight": 318,
+      "commitHeight": 317,
+      "requestedShares": "18",
+      "buyerPk": "431820127916646796682248243707473854433858536608366330510832739831295643212",
+      "mintKeyIndex": 54,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "df7224a58c39893fe5f4ff431260f6e50f15523da76690c126de3f41948a0e4d",
+      "commitTxid": "5bb8bb0343ad002de32e75d4926f7c4faf020d0d7641b9950d8ce24f13cc8435",
+      "revealHeight": 320,
+      "commitHeight": 319,
+      "requestedShares": "18",
+      "buyerPk": "14919927233244660118114773927510242225463084543892033143223752569518857188356",
+      "mintKeyIndex": 55,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "4c4e7916a44b4284767882dd15e2e0fe0beab6a9e7f77b95529e32d1e7123e11",
+      "commitTxid": "4a4fccd0a2861c4693894028fde881b6b7c038d4147fc03a91b7b38e841afcd8",
+      "revealHeight": 322,
+      "commitHeight": 321,
+      "requestedShares": "18",
+      "buyerPk": "7449172108626778927976455135521043594657770672930341474965244116271391239506",
+      "mintKeyIndex": 56,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "928f83740381c293c609ae9dbae39ef5b35ae2942825e1a6994354cca4e54b64",
+      "commitTxid": "4cc0ffc624d93a0b67657cde9e8fd001ab0912f3e5802c3e29c0c5fb71a63a4f",
+      "revealHeight": 324,
+      "commitHeight": 323,
+      "requestedShares": "18",
+      "buyerPk": "10280598177975202144072848734216441445457864375988340725975918598852053698702",
+      "mintKeyIndex": 57,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "e999145ebbf73c8e94e9457f343d035712622551c5eb33b28c481e24b7dbf23c",
+      "commitTxid": "334fb7714eee5642a013d5986dee42af3f0ff9afb62959d6081ec5b3c32e49d4",
+      "revealHeight": 326,
+      "commitHeight": 325,
+      "requestedShares": "18",
+      "buyerPk": "5993869900939864642659333170615174475327817313059209463528021205831652368412",
+      "mintKeyIndex": 58,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "fdab67806c82eebb0acfd6bc76d20d0c6f726121dcb2892698175fdeaa5e5981",
+      "commitTxid": "774fc8edbacae6f7a5e2ebd2f800bddbd174f10ebc4a9c0105a539753e190b69",
+      "revealHeight": 328,
+      "commitHeight": 327,
+      "requestedShares": "18",
+      "buyerPk": "16397716378429530165333249532373773195081883397971581858104157300088011119483",
+      "mintKeyIndex": 59,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "6704f9b666bd7a2db9f6308aec0a776efeb50defa32366753a97e1797a33f649",
+      "commitTxid": "7827ba42a55e1b4e58669f09552c117b27d962b150be9e6454592888f991f9f5",
+      "revealHeight": 330,
+      "commitHeight": 329,
+      "requestedShares": "18",
+      "buyerPk": "14354909483569358977791739861272172429682632234130369470023201503365394669602",
+      "mintKeyIndex": 60,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "77cf11f9a69e6195cdfe26b7da13902976c8acba242e8e80b84687e7d38366c1",
+      "commitTxid": "16b8f42ef28750aff3cbc33ee72c3353535414f0a1473fea7a7539ecd4fff37c",
+      "revealHeight": 332,
+      "commitHeight": 331,
+      "requestedShares": "18",
+      "buyerPk": "9085513316859153253097308005861744986912742214673917089514291279707294904008",
+      "mintKeyIndex": 61,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "66c5e121cae87c23c34def6a45273c6f81ac4a75bb7e4e73090f07e65a46c8ba",
+      "commitTxid": "ce50ea9dcbe14b168b776f70b0efa780b9da31022084fab98abe3b3c633b4bf8",
+      "revealHeight": 334,
+      "commitHeight": 333,
+      "requestedShares": "18",
+      "buyerPk": "14268622843785044326761232503079653945541336873914351998492644585085756408095",
+      "mintKeyIndex": 62,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "97eec044bc5470f492864df8948d3a58294d7e2aa4b75b4101f6ab6c81b6c4e3",
+      "commitTxid": "302e004ad051e005c8423053519406efdd13bd131defe76f747885ccccca8ad7",
+      "revealHeight": 336,
+      "commitHeight": 335,
+      "requestedShares": "18",
+      "buyerPk": "15291228048791395852161965823393989791510615173002655790394765482131863541250",
+      "mintKeyIndex": 63,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "1e73a1277af10dc98a6b0737e9039cb17e213c6b790fbf73f39e733fd8c48a23",
+      "commitTxid": "38a6c542a43ce41c6b7cee05f0b3233048d602ca72c5fd57622f438e4ca36552",
+      "revealHeight": 338,
+      "commitHeight": 337,
+      "requestedShares": "18",
+      "buyerPk": "5016414224853778652801801217419237582011636418000964895239995056200664587951",
+      "mintKeyIndex": 64,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "8c94da1ca1ee2788685ddbc069aafb985361bfe98d0105f35a643f0289db6732",
+      "commitTxid": "706a398c5c736ef197d5216ae4230b2d4d20fd8192de2620efd9440ad6a230ef",
+      "revealHeight": 340,
+      "commitHeight": 339,
+      "requestedShares": "18",
+      "buyerPk": "15069585954535231421390439607652932894160803351947358110452197645775986378682",
+      "mintKeyIndex": 65,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "3bdb79f28c8e245487048f5ac8fe65bd82fd1cdf28c4160f509a5486c9c51262",
+      "commitTxid": "e01c33255f71cf51dc46728b44c5fedb225979d281e90775f65a4a53a186c09f",
+      "revealHeight": 342,
+      "commitHeight": 341,
+      "requestedShares": "18",
+      "buyerPk": "19863675482849616388677103435290945116933128722937724545550212867280033197057",
+      "mintKeyIndex": 66,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "fbdd37800f90f9748e5185ab04575a04bd8ddf34257317f85735e8a04ee21d8c",
+      "commitTxid": "b8a9066a7f27f04069d1990a7191c13577ca452aa7c39aebe90247013460cb47",
+      "revealHeight": 344,
+      "commitHeight": 343,
+      "requestedShares": "18",
+      "buyerPk": "11414924540375878864184202546200366150600632794526168016383683689285088280988",
+      "mintKeyIndex": 67,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "f3f6de1d255128794e36b8ff321745f1d3edb7defd53969cb4d9e6196bad3cbd",
+      "commitTxid": "ea9ac6193b66d61c46687e84794d9d583a2847021d33a4d0a5a126f70de1b123",
+      "revealHeight": 346,
+      "commitHeight": 345,
+      "requestedShares": "18",
+      "buyerPk": "9990997161608187386608227711868778793532064280559827601214526343969120162983",
+      "mintKeyIndex": 68,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "8ad2af81b8411022dfe67c51cee3c9c94ceacc00ed78888a5a7c440cb0073931",
+      "commitTxid": "e2966f725a5dad3b41a6b4e63b18f61f34d585cd86fdaf02b4b8ef981a1c106d",
+      "revealHeight": 348,
+      "commitHeight": 347,
+      "requestedShares": "18",
+      "buyerPk": "14109919770078437870532330791610126295917285927504287096147634717979454554466",
+      "mintKeyIndex": 69,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "5ae8c7303cbaff568ef7c57208df4be5888217b006b040c257d6cb86cd603817",
+      "commitTxid": "50a6354b0152588c10e6ceb6caea99760374483b50d3de468aae5218cff9fc59",
+      "revealHeight": 350,
+      "commitHeight": 349,
+      "requestedShares": "18",
+      "buyerPk": "18981886962995271558317630280095918451750755204970986179206125795290047655108",
+      "mintKeyIndex": 70,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "fef33b4047ac9fec98cb414d81081f6ce370de845d27342e751486d1e928ee3d",
+      "commitTxid": "d448e2f4d8b14763654aab4fc6e99123fe0470110967451384efd09a3245dc0b",
+      "revealHeight": 352,
+      "commitHeight": 351,
+      "requestedShares": "18",
+      "buyerPk": "9742737313810265504147275815187111390134912630762329186140019523294051666930",
+      "mintKeyIndex": 71,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "dbba639a30b5402edc1dbb8eb1cf85c10152aedae2dfa89cf35d0e009205452c",
+      "commitTxid": "029b7d754ef0a171da72eff45431d2be6bf35907f596842c284b9bd2ce026264",
+      "revealHeight": 354,
+      "commitHeight": 353,
+      "requestedShares": "18",
+      "buyerPk": "20492789282185302855283465014385655396272264689779869637033486618023696576111",
+      "mintKeyIndex": 72,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "84d28f1fc9c578813ad286dc7811fda7c31b792e0b79ef97c0445e40fba69b42",
+      "commitTxid": "0b10e9daed496fe80f4044befaf41b64a164e9e6606124ededc56c28a40d46a4",
+      "revealHeight": 356,
+      "commitHeight": 355,
+      "requestedShares": "18",
+      "buyerPk": "8031391699869299775379148479699139447785914018847788265254650084590186054675",
+      "mintKeyIndex": 73,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "78cf0cf3c81fbe891629e1f9096ffc932a158aee3d943e73d1f4dd8c53b9d125",
+      "commitTxid": "734d5a93a69722ca73f1edaaf26f2ad973b6c0dfdad2109a246dacddbd92eefb",
+      "revealHeight": 358,
+      "commitHeight": 357,
+      "requestedShares": "18",
+      "buyerPk": "3278179006020508728955899710326361842045042305613135476481874507038206719722",
+      "mintKeyIndex": 74,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "cec61bccced5a15c172ae81f3df57f583eeb6f16b4a7dabb405a654a99693219",
+      "commitTxid": "1094b650a3fdc8577427ca414e70fa8298b626deec195f8269c440cabcb5b0d8",
+      "revealHeight": 360,
+      "commitHeight": 359,
+      "requestedShares": "5",
+      "buyerPk": "12286660246410706151836754948337507364007659310642512995988908486235064767012",
+      "mintKeyIndex": 75,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "0d97801cefb580910b0a7aece974b245369b006a080ef89ea553d19b180cfe15",
+      "commitTxid": "2fdaeaf314878ad61314478c08acac8163ad9e36a6f32d3f1d8645058d73ad05",
+      "revealHeight": 362,
+      "commitHeight": 361,
+      "requestedShares": "5",
+      "buyerPk": "19506894997358924050154088785009607064396993071614925021649168762588764588097",
+      "mintKeyIndex": 76,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "559f2795f6b75529b0e646e88c9da6c69734d7beca1b3bdc7a0483b249338d3c",
+      "commitTxid": "21fde520b96fbc930f7f1a8ed9519c4335151660c36e1971492bb97ceb0f3748",
+      "revealHeight": 364,
+      "commitHeight": 363,
+      "requestedShares": "5",
+      "buyerPk": "7321155232767153452109173938161231547946836112306401034685934334535348026655",
+      "mintKeyIndex": 77,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "0ceaed4840591c74899a99b7b14c8e70b910c5fe36c3a5c45383c981e00963df",
+      "commitTxid": "788e60b6a05e64d3dc6eec98708bf48fee201ddf3fa5e98d80f17b78ae15264b",
+      "revealHeight": 366,
+      "commitHeight": 365,
+      "requestedShares": "5",
+      "buyerPk": "5220690295559435958472809230811691681678192940642771439239168109431166596148",
+      "mintKeyIndex": 78,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "40751d1e3fc48d997dd1e738d7d7efc5d9ca1e32702aa637dc1e05dc56e1a056",
+      "commitTxid": "cd482e39c6df4425f3f8b81b1629aff5c05281735c1b6e5b7a0dfcde2856c138",
+      "revealHeight": 368,
+      "commitHeight": 367,
+      "requestedShares": "5",
+      "buyerPk": "3075516847335293619008903241143291440070249840989300005228684131136050526290",
+      "mintKeyIndex": 79,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "3328511d5d2c021b32a5847f108ce4e1c58b5d8cbfe9605204ae1fc4eb8154c1",
+      "commitTxid": "a558b0f0979bc8097ff0ad5aa1244dc5656a4d10fd00951982bc56b8d8694a7c",
+      "revealHeight": 370,
+      "commitHeight": 369,
+      "requestedShares": "5",
+      "buyerPk": "9102971663735222442668150168402274008198302846351687164442058600086878362561",
+      "mintKeyIndex": 80,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "78c8353117f48c335584296e76f7433f261468d29d12795e1195ba66b3e23321",
+      "commitTxid": "5e26a518ad1f4d4fb4bf641198253519651e13fa32cc2945d2b9d6777d9aba8c",
+      "revealHeight": 372,
+      "commitHeight": 371,
+      "requestedShares": "5",
+      "buyerPk": "7240097976520796198991531503821555464056368839146073411251313749913042064259",
+      "mintKeyIndex": 81,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "cc095cd7e1829261a770568308190db45c7aaeac060ebdcff96f0da4f3db7f19",
+      "commitTxid": "58bf04bf98977a50a39e79126eba7eb80ded63691165d2914c3f435d544fd7c2",
+      "revealHeight": 374,
+      "commitHeight": 373,
+      "requestedShares": "5",
+      "buyerPk": "12291633680990823452546309593653437298101372737125291585242766745714689175540",
+      "mintKeyIndex": 82,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "fe575787df1dfbaf91e2e8ee1207802bb725d846458333fd950f8401e6d96906",
+      "commitTxid": "e65c8ed4c6d4482f35df81a0605914dcb8da439661ec34396e9195e0e8f0ad41",
+      "revealHeight": 376,
+      "commitHeight": 375,
+      "requestedShares": "5",
+      "buyerPk": "12883528980509877543553695524830605676965068714357099446098873513049928516889",
+      "mintKeyIndex": 83,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "76659005a84540c71cedbc0675efc1a629f23ed790b243d0afd4ae7f52aa28a1",
+      "commitTxid": "18638aeb7679ffeecfa9fc6965be8fc64e251ebab8564da143828dfd286c2850",
+      "revealHeight": 378,
+      "commitHeight": 377,
+      "requestedShares": "5",
+      "buyerPk": "20328659416101236661415592291213340212809605275261963277013212067955770318119",
+      "mintKeyIndex": 84,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "3cf6138cc715d0474a85d533faae0e51db66c72f9d2c8f8fdfb8cded2ce3e659",
+      "commitTxid": "22ce26de137a4ba046a16505bc986e1bb6c3d863acd86e959f8796633c1293b6",
+      "revealHeight": 380,
+      "commitHeight": 379,
+      "requestedShares": "5",
+      "buyerPk": "18823601759522096561973395846082101209551189381195314363447751543571364756285",
+      "mintKeyIndex": 85,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "f9dceae1f37ef3211efa2fb3057b5f3d794ef2aeba6e5927729af225cfbf9e54",
+      "commitTxid": "5bc57248db6cb052d68952e2eaaaec126cd2c1293e941fd0f9c17d99128efe00",
+      "revealHeight": 382,
+      "commitHeight": 381,
+      "requestedShares": "5",
+      "buyerPk": "16451595450014473425968862843461111312021252095127878317756824086042410385425",
+      "mintKeyIndex": 86,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "4d361e02d8817adb0e280a12996f03a725c86b6eaf09d91f4b9b33c5b2577376",
+      "commitTxid": "d81474db0df9116a27464b0f6e20a53ae9f65a7cb4a1b377d6ad38b810cd189d",
+      "revealHeight": 384,
+      "commitHeight": 383,
+      "requestedShares": "5",
+      "buyerPk": "11518569916050876750287199206352497207579745868156150851214544538714923895359",
+      "mintKeyIndex": 87,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "942a05577b7e0fac614e202bc86de29de4f2a2bfa454f3e833c715d171f8b45a",
+      "commitTxid": "7dd5fcc1907cfc0571d4b266313843712a96d2b2c63639f428d1a40115b54052",
+      "revealHeight": 386,
+      "commitHeight": 385,
+      "requestedShares": "5",
+      "buyerPk": "3087197791170740405498619983589729335189165553387514172421857036810854496853",
+      "mintKeyIndex": 88,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "7eb7821d6b25fbaabbbb6e1d8e652a93604a92bddbfe41c3473e518f962cafea",
+      "commitTxid": "a78fb281c4f693cc81fc18ad448d73125cbf5915f47dffabc5fc1722c0bbb3b1",
+      "revealHeight": 388,
+      "commitHeight": 387,
+      "requestedShares": "5",
+      "buyerPk": "16811154700680197040813686660865699512002957541257218338231919223348248838335",
+      "mintKeyIndex": 89,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "ecbe83969807cacbd97d7cd6faa8e1e25c6029ab70ffa07bd67fddf7e22dc091",
+      "commitTxid": "b79f262a0bb3d1ed67b33de387206597b8d14647919083b8f1e9bd1f85a4c85f",
+      "revealHeight": 390,
+      "commitHeight": 389,
+      "requestedShares": "5",
+      "buyerPk": "6775690041528827036348395252697804739591001294880866459054529936122727478536",
+      "mintKeyIndex": 90,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "24f267aa92537d52d323d2de5f879e2df6d18005e4ee2770a9128cf1f7bd37b0",
+      "commitTxid": "4346d478124025f0fa113783e2136714444c290b5994bb80bb3972fc9ea13aeb",
+      "revealHeight": 392,
+      "commitHeight": 391,
+      "requestedShares": "5",
+      "buyerPk": "21813930291785082454847066629981858782507451733436833604576841258643856068650",
+      "mintKeyIndex": 91,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "7aed18cab69c6358901359e537023938bdc0afdb233dd78c7552d54ac0051552",
+      "commitTxid": "11d2cfbba3d79f9d6e5a04875f4ba5e70ff77a75404a1bd85749ecb7076eb2f2",
+      "revealHeight": 394,
+      "commitHeight": 393,
+      "requestedShares": "5",
+      "buyerPk": "9523622624534992089960061630009449015134014020039156901208789500659874575646",
+      "mintKeyIndex": 92,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "e80188e14bc77ad3703a351eaf119575c8e039e5d9351738f46ca9966caeb0ba",
+      "commitTxid": "0116fb5d2ef7d7fe748313fab25b7419d5ebb453c824af84b69a6825f3c6a3e8",
+      "revealHeight": 396,
+      "commitHeight": 395,
+      "requestedShares": "5",
+      "buyerPk": "12680649037231635027307778738711885272873438652954172528727576089004242418939",
+      "mintKeyIndex": 93,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "9d334bc417e036945c7a6637fb031111fa000363e559cf14b2620a2a5af5a245",
+      "commitTxid": "47a9deba6dae8ce432583d9de2dcc5e154ae3c58540b3de9a1205844003ee071",
+      "revealHeight": 398,
+      "commitHeight": 397,
+      "requestedShares": "4",
+      "buyerPk": "17387465893297937007157565055107139875498971970911497995022242344665348019006",
+      "mintKeyIndex": 94,
+      "walletSeedKeyId": 54
+    }
+  ],
+  "testParameterFile": "e2e1/scripts/m3-strict-mini-test-parameters.mjs",
+  "seed": "见 fixtures/m3-strict-mini-final-v11/test-keys.json",
+  "testKeyFixture": "e2e1/fixtures/m3-strict-mini-final-v11/test-keys.json",
+  "testParameters": {
+    "lockDurationBlocks": 520
+  },
+  "checkpointRootUpdateReason": "铸造期测试规模改为 520 块，经 createValidatedTestConfiguration 校验；mintCloseHeight 变化使状态根更新。第 1 步 123 笔 MINT 仍全部接受。"
+}

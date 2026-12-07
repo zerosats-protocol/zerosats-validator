@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "network": "Bitcoin Core regtest only",
+  "core_version": "Bitcoin Core daemon version v31.1.0 bitcoind",
+  "end_height": 12199,
+  "stage_b_mint_txid": "cbf979706881dfbdc0e55c372cffbd40719f7ad7c259bde8e031893531cb9157",
+  "claim_txid": "fd4992fb930e1d219c10106beeee8b4ad545be0ad847617a5557739d94527a69",
+  "claim_height": 12199,
+  "core_mempool_accept": {
+    "txid": "fd4992fb930e1d219c10106beeee8b4ad545be0ad847617a5557739d94527a69",
+    "wtxid": "433301d5b5ea0c5f7c107c877e98c7743be4cf55d55d6fdab7772d2a9609ef99",
+    "allowed": true,
+    "vsize": 511,
+    "fees": {
+      "base": 1e-05,
+      "effective-feerate": 1.956e-05,
+      "effective-includes": [
+        "433301d5b5ea0c5f7c107c877e98c7743be4cf55d55d6fdab7772d2a9609ef99"
+      ]
+    }
+  },
+  "claim_vsize": 511,
+  "claim_payload_bytes": 1074,
+  "payload_carrier": "fixed standard Tapscript drops 18 bounded witness chunks; claim proof binds the txid-derived note commitment",
+  "end_rule": "startHeight 103 + 12,096 = E 12,199",
+  "raw_chain_block_count": 12200,
+  "claim_event": {
+    "txid": "fd4992fb930e1d219c10106beeee8b4ad545be0ad847617a5557739d94527a69",
+    "height": 12199,
+    "txIndex": 1,
+    "type": "CLAIM",
+    "accepted": true,
+    "reason": null,
+    "records": [
+      "b89fc87a59f34c25ade7f7c2b455da9c403c51cf19b93864395d22bf682b5d28"
+    ],
+    "totalValueAtomic": "100000000000",
+    "feeSats": "1000"
+  },
+  "state_root_after_claim": "0dfbe55dca7fbe57ca8339ecf296e320880b796078514406903694f4505f6320",
+  "rollback_to_height": 12198,
+  "rollback_pending_atomic": "2400000000000",
+  "rollback_has_no_claimed_commitment": true,
+  "claim_reorg": {
+    "status": "passed",
+    "method": "Core invalidateblock on the original CLAIM block, then replacement-branch re-inclusion",
+    "invalidated_block_hash": "313d78f7218c183fe0c959b29a870dc08af862fc08d3081eb9ef8657fb2ee57d",
+    "replacement_block_hash": "6837cf3ba1c54bcc9dd47b7cc020ac1f079e3ac32c9196c5ad46edf0a0026756",
+    "replacement_height": 12199,
+    "core_tip_after_invalidation": 12198,
+    "rollback_branch_raw_block_count": 12199,
+    "rollback_branch_pending_atomic": "2400000000000",
+    "rollback_branch_has_no_claimed_commitment": true,
+    "replacement_claim_accepted_by_raw_replay": true,
+    "replacement_branch_state_root": "0dfbe55dca7fbe57ca8339ecf296e320880b796078514406903694f4505f6320",
+    "replacement_raw_block_count": 12200
+  },
+  "claim_owner_circuit_constraints": {
+    "nonlinear": 214,
+    "linear": 0
+  },
+  "fixture_dir": "e2e1/fixtures/stage-b-mint/claim-regtest-raw-chain"
+}

@@ -1,0 +1,1951 @@
+{
+  "format": "m3-strict-mini-mint-checkpoint-v1",
+  "network": "regtest",
+  "height": 453,
+  "blockHash": "05f8a6d4848736c8395f07364bf23c0e9931e75a2077efb82c12c282a936eb4f",
+  "stateRoot": "08f95e22885eaa286cb66832e16affe5edaaf451a43072e3de6d6f53a681cf87",
+  "configPath": "config-mini.json",
+  "blocks": [
+    {
+      "height": 0,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000000.bin"
+    },
+    {
+      "height": 1,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000001.bin"
+    },
+    {
+      "height": 2,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000002.bin"
+    },
+    {
+      "height": 3,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000003.bin"
+    },
+    {
+      "height": 4,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000004.bin"
+    },
+    {
+      "height": 5,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000005.bin"
+    },
+    {
+      "height": 6,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000006.bin"
+    },
+    {
+      "height": 7,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000007.bin"
+    },
+    {
+      "height": 8,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000008.bin"
+    },
+    {
+      "height": 9,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000009.bin"
+    },
+    {
+      "height": 10,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000010.bin"
+    },
+    {
+      "height": 11,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000011.bin"
+    },
+    {
+      "height": 12,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000012.bin"
+    },
+    {
+      "height": 13,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000013.bin"
+    },
+    {
+      "height": 14,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000014.bin"
+    },
+    {
+      "height": 15,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000015.bin"
+    },
+    {
+      "height": 16,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000016.bin"
+    },
+    {
+      "height": 17,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000017.bin"
+    },
+    {
+      "height": 18,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000018.bin"
+    },
+    {
+      "height": 19,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000019.bin"
+    },
+    {
+      "height": 20,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000020.bin"
+    },
+    {
+      "height": 21,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000021.bin"
+    },
+    {
+      "height": 22,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000022.bin"
+    },
+    {
+      "height": 23,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000023.bin"
+    },
+    {
+      "height": 24,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000024.bin"
+    },
+    {
+      "height": 25,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000025.bin"
+    },
+    {
+      "height": 26,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000026.bin"
+    },
+    {
+      "height": 27,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000027.bin"
+    },
+    {
+      "height": 28,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000028.bin"
+    },
+    {
+      "height": 29,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000029.bin"
+    },
+    {
+      "height": 30,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000030.bin"
+    },
+    {
+      "height": 31,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000031.bin"
+    },
+    {
+      "height": 32,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000032.bin"
+    },
+    {
+      "height": 33,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000033.bin"
+    },
+    {
+      "height": 34,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000034.bin"
+    },
+    {
+      "height": 35,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000035.bin"
+    },
+    {
+      "height": 36,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000036.bin"
+    },
+    {
+      "height": 37,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000037.bin"
+    },
+    {
+      "height": 38,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000038.bin"
+    },
+    {
+      "height": 39,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000039.bin"
+    },
+    {
+      "height": 40,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000040.bin"
+    },
+    {
+      "height": 41,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000041.bin"
+    },
+    {
+      "height": 42,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000042.bin"
+    },
+    {
+      "height": 43,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000043.bin"
+    },
+    {
+      "height": 44,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000044.bin"
+    },
+    {
+      "height": 45,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000045.bin"
+    },
+    {
+      "height": 46,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000046.bin"
+    },
+    {
+      "height": 47,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000047.bin"
+    },
+    {
+      "height": 48,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000048.bin"
+    },
+    {
+      "height": 49,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000049.bin"
+    },
+    {
+      "height": 50,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000050.bin"
+    },
+    {
+      "height": 51,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000051.bin"
+    },
+    {
+      "height": 52,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000052.bin"
+    },
+    {
+      "height": 53,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000053.bin"
+    },
+    {
+      "height": 54,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000054.bin"
+    },
+    {
+      "height": 55,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000055.bin"
+    },
+    {
+      "height": 56,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000056.bin"
+    },
+    {
+      "height": 57,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000057.bin"
+    },
+    {
+      "height": 58,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000058.bin"
+    },
+    {
+      "height": 59,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000059.bin"
+    },
+    {
+      "height": 60,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000060.bin"
+    },
+    {
+      "height": 61,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000061.bin"
+    },
+    {
+      "height": 62,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000062.bin"
+    },
+    {
+      "height": 63,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000063.bin"
+    },
+    {
+      "height": 64,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000064.bin"
+    },
+    {
+      "height": 65,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000065.bin"
+    },
+    {
+      "height": 66,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000066.bin"
+    },
+    {
+      "height": 67,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000067.bin"
+    },
+    {
+      "height": 68,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000068.bin"
+    },
+    {
+      "height": 69,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000069.bin"
+    },
+    {
+      "height": 70,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000070.bin"
+    },
+    {
+      "height": 71,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000071.bin"
+    },
+    {
+      "height": 72,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000072.bin"
+    },
+    {
+      "height": 73,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000073.bin"
+    },
+    {
+      "height": 74,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000074.bin"
+    },
+    {
+      "height": 75,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000075.bin"
+    },
+    {
+      "height": 76,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000076.bin"
+    },
+    {
+      "height": 77,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000077.bin"
+    },
+    {
+      "height": 78,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000078.bin"
+    },
+    {
+      "height": 79,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000079.bin"
+    },
+    {
+      "height": 80,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000080.bin"
+    },
+    {
+      "height": 81,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000081.bin"
+    },
+    {
+      "height": 82,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000082.bin"
+    },
+    {
+      "height": 83,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000083.bin"
+    },
+    {
+      "height": 84,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000084.bin"
+    },
+    {
+      "height": 85,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000085.bin"
+    },
+    {
+      "height": 86,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000086.bin"
+    },
+    {
+      "height": 87,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000087.bin"
+    },
+    {
+      "height": 88,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000088.bin"
+    },
+    {
+      "height": 89,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000089.bin"
+    },
+    {
+      "height": 90,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000090.bin"
+    },
+    {
+      "height": 91,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000091.bin"
+    },
+    {
+      "height": 92,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000092.bin"
+    },
+    {
+      "height": 93,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000093.bin"
+    },
+    {
+      "height": 94,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000094.bin"
+    },
+    {
+      "height": 95,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000095.bin"
+    },
+    {
+      "height": 96,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000096.bin"
+    },
+    {
+      "height": 97,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000097.bin"
+    },
+    {
+      "height": 98,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000098.bin"
+    },
+    {
+      "height": 99,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000099.bin"
+    },
+    {
+      "height": 100,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000100.bin"
+    },
+    {
+      "height": 101,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000101.bin"
+    },
+    {
+      "height": 102,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000102.bin"
+    },
+    {
+      "height": 103,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000103.bin"
+    },
+    {
+      "height": 104,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000104.bin"
+    },
+    {
+      "height": 105,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000105.bin"
+    },
+    {
+      "height": 106,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000106.bin"
+    },
+    {
+      "height": 107,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000107.bin"
+    },
+    {
+      "height": 108,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000108.bin"
+    },
+    {
+      "height": 109,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000109.bin"
+    },
+    {
+      "height": 110,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000110.bin"
+    },
+    {
+      "height": 111,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000111.bin"
+    },
+    {
+      "height": 112,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000112.bin"
+    },
+    {
+      "height": 113,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000113.bin"
+    },
+    {
+      "height": 114,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000114.bin"
+    },
+    {
+      "height": 115,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000115.bin"
+    },
+    {
+      "height": 116,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000116.bin"
+    },
+    {
+      "height": 117,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000117.bin"
+    },
+    {
+      "height": 118,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000118.bin"
+    },
+    {
+      "height": 119,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000119.bin"
+    },
+    {
+      "height": 120,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000120.bin"
+    },
+    {
+      "height": 121,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000121.bin"
+    },
+    {
+      "height": 122,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000122.bin"
+    },
+    {
+      "height": 123,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000123.bin"
+    },
+    {
+      "height": 124,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000124.bin"
+    },
+    {
+      "height": 125,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000125.bin"
+    },
+    {
+      "height": 126,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000126.bin"
+    },
+    {
+      "height": 127,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000127.bin"
+    },
+    {
+      "height": 128,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000128.bin"
+    },
+    {
+      "height": 129,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000129.bin"
+    },
+    {
+      "height": 130,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000130.bin"
+    },
+    {
+      "height": 131,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000131.bin"
+    },
+    {
+      "height": 132,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000132.bin"
+    },
+    {
+      "height": 133,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000133.bin"
+    },
+    {
+      "height": 134,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000134.bin"
+    },
+    {
+      "height": 135,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000135.bin"
+    },
+    {
+      "height": 136,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000136.bin"
+    },
+    {
+      "height": 137,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000137.bin"
+    },
+    {
+      "height": 138,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000138.bin"
+    },
+    {
+      "height": 139,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000139.bin"
+    },
+    {
+      "height": 140,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000140.bin"
+    },
+    {
+      "height": 141,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000141.bin"
+    },
+    {
+      "height": 142,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000142.bin"
+    },
+    {
+      "height": 143,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000143.bin"
+    },
+    {
+      "height": 144,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000144.bin"
+    },
+    {
+      "height": 145,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000145.bin"
+    },
+    {
+      "height": 146,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000146.bin"
+    },
+    {
+      "height": 147,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000147.bin"
+    },
+    {
+      "height": 148,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000148.bin"
+    },
+    {
+      "height": 149,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000149.bin"
+    },
+    {
+      "height": 150,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000150.bin"
+    },
+    {
+      "height": 151,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000151.bin"
+    },
+    {
+      "height": 152,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000152.bin"
+    },
+    {
+      "height": 153,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000153.bin"
+    },
+    {
+      "height": 154,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000154.bin"
+    },
+    {
+      "height": 155,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000155.bin"
+    },
+    {
+      "height": 156,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000156.bin"
+    },
+    {
+      "height": 157,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000157.bin"
+    },
+    {
+      "height": 158,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000158.bin"
+    },
+    {
+      "height": 159,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000159.bin"
+    },
+    {
+      "height": 160,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000160.bin"
+    },
+    {
+      "height": 161,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000161.bin"
+    },
+    {
+      "height": 162,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000162.bin"
+    },
+    {
+      "height": 163,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000163.bin"
+    },
+    {
+      "height": 164,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000164.bin"
+    },
+    {
+      "height": 165,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000165.bin"
+    },
+    {
+      "height": 166,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000166.bin"
+    },
+    {
+      "height": 167,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000167.bin"
+    },
+    {
+      "height": 168,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000168.bin"
+    },
+    {
+      "height": 169,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000169.bin"
+    },
+    {
+      "height": 170,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000170.bin"
+    },
+    {
+      "height": 171,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000171.bin"
+    },
+    {
+      "height": 172,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000172.bin"
+    },
+    {
+      "height": 173,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000173.bin"
+    },
+    {
+      "height": 174,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000174.bin"
+    },
+    {
+      "height": 175,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000175.bin"
+    },
+    {
+      "height": 176,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000176.bin"
+    },
+    {
+      "height": 177,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000177.bin"
+    },
+    {
+      "height": 178,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000178.bin"
+    },
+    {
+      "height": 179,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000179.bin"
+    },
+    {
+      "height": 180,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000180.bin"
+    },
+    {
+      "height": 181,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000181.bin"
+    },
+    {
+      "height": 182,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000182.bin"
+    },
+    {
+      "height": 183,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000183.bin"
+    },
+    {
+      "height": 184,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000184.bin"
+    },
+    {
+      "height": 185,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000185.bin"
+    },
+    {
+      "height": 186,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000186.bin"
+    },
+    {
+      "height": 187,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000187.bin"
+    },
+    {
+      "height": 188,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000188.bin"
+    },
+    {
+      "height": 189,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000189.bin"
+    },
+    {
+      "height": 190,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000190.bin"
+    },
+    {
+      "height": 191,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000191.bin"
+    },
+    {
+      "height": 192,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000192.bin"
+    },
+    {
+      "height": 193,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000193.bin"
+    },
+    {
+      "height": 194,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000194.bin"
+    },
+    {
+      "height": 195,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000195.bin"
+    },
+    {
+      "height": 196,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000196.bin"
+    },
+    {
+      "height": 197,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000197.bin"
+    },
+    {
+      "height": 198,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000198.bin"
+    },
+    {
+      "height": 199,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000199.bin"
+    },
+    {
+      "height": 200,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000200.bin"
+    },
+    {
+      "height": 201,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000201.bin"
+    },
+    {
+      "height": 202,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000202.bin"
+    },
+    {
+      "height": 203,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000203.bin"
+    },
+    {
+      "height": 204,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000204.bin"
+    },
+    {
+      "height": 205,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000205.bin"
+    },
+    {
+      "height": 206,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000206.bin"
+    },
+    {
+      "height": 207,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000207.bin"
+    },
+    {
+      "height": 208,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000208.bin"
+    },
+    {
+      "height": 209,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000209.bin"
+    },
+    {
+      "height": 210,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000210.bin"
+    },
+    {
+      "height": 211,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000211.bin"
+    },
+    {
+      "height": 212,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000212.bin"
+    },
+    {
+      "height": 213,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000213.bin"
+    },
+    {
+      "height": 214,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000214.bin"
+    },
+    {
+      "height": 215,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000215.bin"
+    },
+    {
+      "height": 216,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000216.bin"
+    },
+    {
+      "height": 217,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000217.bin"
+    },
+    {
+      "height": 218,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000218.bin"
+    },
+    {
+      "height": 219,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000219.bin"
+    },
+    {
+      "height": 220,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000220.bin"
+    },
+    {
+      "height": 221,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000221.bin"
+    },
+    {
+      "height": 222,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000222.bin"
+    },
+    {
+      "height": 223,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000223.bin"
+    },
+    {
+      "height": 224,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000224.bin"
+    },
+    {
+      "height": 225,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000225.bin"
+    },
+    {
+      "height": 226,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000226.bin"
+    },
+    {
+      "height": 227,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000227.bin"
+    },
+    {
+      "height": 228,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000228.bin"
+    },
+    {
+      "height": 229,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000229.bin"
+    },
+    {
+      "height": 230,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000230.bin"
+    },
+    {
+      "height": 231,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000231.bin"
+    },
+    {
+      "height": 232,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000232.bin"
+    },
+    {
+      "height": 233,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000233.bin"
+    },
+    {
+      "height": 234,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000234.bin"
+    },
+    {
+      "height": 235,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000235.bin"
+    },
+    {
+      "height": 236,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000236.bin"
+    },
+    {
+      "height": 237,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000237.bin"
+    },
+    {
+      "height": 238,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000238.bin"
+    },
+    {
+      "height": 239,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000239.bin"
+    },
+    {
+      "height": 240,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000240.bin"
+    },
+    {
+      "height": 241,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000241.bin"
+    },
+    {
+      "height": 242,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000242.bin"
+    },
+    {
+      "height": 243,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000243.bin"
+    },
+    {
+      "height": 244,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000244.bin"
+    },
+    {
+      "height": 245,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000245.bin"
+    },
+    {
+      "height": 246,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000246.bin"
+    },
+    {
+      "height": 247,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000247.bin"
+    },
+    {
+      "height": 248,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000248.bin"
+    },
+    {
+      "height": 249,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000249.bin"
+    },
+    {
+      "height": 250,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000250.bin"
+    },
+    {
+      "height": 251,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000251.bin"
+    },
+    {
+      "height": 252,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000252.bin"
+    },
+    {
+      "height": 253,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000253.bin"
+    },
+    {
+      "height": 254,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000254.bin"
+    },
+    {
+      "height": 255,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000255.bin"
+    },
+    {
+      "height": 256,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000256.bin"
+    },
+    {
+      "height": 257,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000257.bin"
+    },
+    {
+      "height": 258,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000258.bin"
+    },
+    {
+      "height": 259,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000259.bin"
+    },
+    {
+      "height": 260,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000260.bin"
+    },
+    {
+      "height": 261,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000261.bin"
+    },
+    {
+      "height": 262,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000262.bin"
+    },
+    {
+      "height": 263,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000263.bin"
+    },
+    {
+      "height": 264,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000264.bin"
+    },
+    {
+      "height": 265,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000265.bin"
+    },
+    {
+      "height": 266,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000266.bin"
+    },
+    {
+      "height": 267,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000267.bin"
+    },
+    {
+      "height": 268,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000268.bin"
+    },
+    {
+      "height": 269,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000269.bin"
+    },
+    {
+      "height": 270,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000270.bin"
+    },
+    {
+      "height": 271,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000271.bin"
+    },
+    {
+      "height": 272,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000272.bin"
+    },
+    {
+      "height": 273,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000273.bin"
+    },
+    {
+      "height": 274,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000274.bin"
+    },
+    {
+      "height": 275,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000275.bin"
+    },
+    {
+      "height": 276,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000276.bin"
+    },
+    {
+      "height": 277,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000277.bin"
+    },
+    {
+      "height": 278,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000278.bin"
+    },
+    {
+      "height": 279,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000279.bin"
+    },
+    {
+      "height": 280,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000280.bin"
+    },
+    {
+      "height": 281,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000281.bin"
+    },
+    {
+      "height": 282,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000282.bin"
+    },
+    {
+      "height": 283,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000283.bin"
+    },
+    {
+      "height": 284,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000284.bin"
+    },
+    {
+      "height": 285,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000285.bin"
+    },
+    {
+      "height": 286,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000286.bin"
+    },
+    {
+      "height": 287,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000287.bin"
+    },
+    {
+      "height": 288,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000288.bin"
+    },
+    {
+      "height": 289,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000289.bin"
+    },
+    {
+      "height": 290,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000290.bin"
+    },
+    {
+      "height": 291,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000291.bin"
+    },
+    {
+      "height": 292,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000292.bin"
+    },
+    {
+      "height": 293,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000293.bin"
+    },
+    {
+      "height": 294,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000294.bin"
+    },
+    {
+      "height": 295,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000295.bin"
+    },
+    {
+      "height": 296,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000296.bin"
+    },
+    {
+      "height": 297,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000297.bin"
+    },
+    {
+      "height": 298,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000298.bin"
+    },
+    {
+      "height": 299,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000299.bin"
+    },
+    {
+      "height": 300,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000300.bin"
+    },
+    {
+      "height": 301,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000301.bin"
+    },
+    {
+      "height": 302,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000302.bin"
+    },
+    {
+      "height": 303,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000303.bin"
+    },
+    {
+      "height": 304,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000304.bin"
+    },
+    {
+      "height": 305,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000305.bin"
+    },
+    {
+      "height": 306,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000306.bin"
+    },
+    {
+      "height": 307,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000307.bin"
+    },
+    {
+      "height": 308,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000308.bin"
+    },
+    {
+      "height": 309,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000309.bin"
+    },
+    {
+      "height": 310,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000310.bin"
+    },
+    {
+      "height": 311,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000311.bin"
+    },
+    {
+      "height": 312,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000312.bin"
+    },
+    {
+      "height": 313,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000313.bin"
+    },
+    {
+      "height": 314,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000314.bin"
+    },
+    {
+      "height": 315,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000315.bin"
+    },
+    {
+      "height": 316,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000316.bin"
+    },
+    {
+      "height": 317,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000317.bin"
+    },
+    {
+      "height": 318,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000318.bin"
+    },
+    {
+      "height": 319,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000319.bin"
+    },
+    {
+      "height": 320,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000320.bin"
+    },
+    {
+      "height": 321,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000321.bin"
+    },
+    {
+      "height": 322,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000322.bin"
+    },
+    {
+      "height": 323,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000323.bin"
+    },
+    {
+      "height": 324,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000324.bin"
+    },
+    {
+      "height": 325,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000325.bin"
+    },
+    {
+      "height": 326,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000326.bin"
+    },
+    {
+      "height": 327,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000327.bin"
+    },
+    {
+      "height": 328,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000328.bin"
+    },
+    {
+      "height": 329,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000329.bin"
+    },
+    {
+      "height": 330,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000330.bin"
+    },
+    {
+      "height": 331,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000331.bin"
+    },
+    {
+      "height": 332,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000332.bin"
+    },
+    {
+      "height": 333,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000333.bin"
+    },
+    {
+      "height": 334,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000334.bin"
+    },
+    {
+      "height": 335,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000335.bin"
+    },
+    {
+      "height": 336,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000336.bin"
+    },
+    {
+      "height": 337,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000337.bin"
+    },
+    {
+      "height": 338,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000338.bin"
+    },
+    {
+      "height": 339,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000339.bin"
+    },
+    {
+      "height": 340,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000340.bin"
+    },
+    {
+      "height": 341,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000341.bin"
+    },
+    {
+      "height": 342,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000342.bin"
+    },
+    {
+      "height": 343,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000343.bin"
+    },
+    {
+      "height": 344,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000344.bin"
+    },
+    {
+      "height": 345,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000345.bin"
+    },
+    {
+      "height": 346,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000346.bin"
+    },
+    {
+      "height": 347,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000347.bin"
+    },
+    {
+      "height": 348,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000348.bin"
+    },
+    {
+      "height": 349,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000349.bin"
+    },
+    {
+      "height": 350,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000350.bin"
+    },
+    {
+      "height": 351,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000351.bin"
+    },
+    {
+      "height": 352,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000352.bin"
+    },
+    {
+      "height": 353,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000353.bin"
+    },
+    {
+      "height": 354,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000354.bin"
+    },
+    {
+      "height": 355,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000355.bin"
+    },
+    {
+      "height": 356,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000356.bin"
+    },
+    {
+      "height": 357,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000357.bin"
+    },
+    {
+      "height": 358,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000358.bin"
+    },
+    {
+      "height": 359,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000359.bin"
+    },
+    {
+      "height": 360,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000360.bin"
+    },
+    {
+      "height": 361,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000361.bin"
+    },
+    {
+      "height": 362,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000362.bin"
+    },
+    {
+      "height": 363,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000363.bin"
+    },
+    {
+      "height": 364,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000364.bin"
+    },
+    {
+      "height": 365,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000365.bin"
+    },
+    {
+      "height": 366,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000366.bin"
+    },
+    {
+      "height": 367,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000367.bin"
+    },
+    {
+      "height": 368,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000368.bin"
+    },
+    {
+      "height": 369,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000369.bin"
+    },
+    {
+      "height": 370,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000370.bin"
+    },
+    {
+      "height": 371,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000371.bin"
+    },
+    {
+      "height": 372,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000372.bin"
+    },
+    {
+      "height": 373,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000373.bin"
+    },
+    {
+      "height": 374,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000374.bin"
+    },
+    {
+      "height": 375,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000375.bin"
+    },
+    {
+      "height": 376,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000376.bin"
+    },
+    {
+      "height": 377,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000377.bin"
+    },
+    {
+      "height": 378,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000378.bin"
+    },
+    {
+      "height": 379,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000379.bin"
+    },
+    {
+      "height": 380,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000380.bin"
+    },
+    {
+      "height": 381,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000381.bin"
+    },
+    {
+      "height": 382,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000382.bin"
+    },
+    {
+      "height": 383,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000383.bin"
+    },
+    {
+      "height": 384,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000384.bin"
+    },
+    {
+      "height": 385,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000385.bin"
+    },
+    {
+      "height": 386,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000386.bin"
+    },
+    {
+      "height": 387,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000387.bin"
+    },
+    {
+      "height": 388,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000388.bin"
+    },
+    {
+      "height": 389,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000389.bin"
+    },
+    {
+      "height": 390,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000390.bin"
+    },
+    {
+      "height": 391,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000391.bin"
+    },
+    {
+      "height": 392,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000392.bin"
+    },
+    {
+      "height": 393,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000393.bin"
+    },
+    {
+      "height": 394,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000394.bin"
+    },
+    {
+      "height": 395,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000395.bin"
+    },
+    {
+      "height": 396,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000396.bin"
+    },
+    {
+      "height": 397,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000397.bin"
+    },
+    {
+      "height": 398,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000398.bin"
+    },
+    {
+      "height": 399,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000399.bin"
+    },
+    {
+      "height": 400,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000400.bin"
+    },
+    {
+      "height": 401,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000401.bin"
+    },
+    {
+      "height": 402,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000402.bin"
+    },
+    {
+      "height": 403,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000403.bin"
+    },
+    {
+      "height": 404,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000404.bin"
+    },
+    {
+      "height": 405,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000405.bin"
+    },
+    {
+      "height": 406,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000406.bin"
+    },
+    {
+      "height": 407,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000407.bin"
+    },
+    {
+      "height": 408,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000408.bin"
+    },
+    {
+      "height": 409,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000409.bin"
+    },
+    {
+      "height": 410,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000410.bin"
+    },
+    {
+      "height": 411,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000411.bin"
+    },
+    {
+      "height": 412,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000412.bin"
+    },
+    {
+      "height": 413,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000413.bin"
+    },
+    {
+      "height": 414,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000414.bin"
+    },
+    {
+      "height": 415,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000415.bin"
+    },
+    {
+      "height": 416,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000416.bin"
+    },
+    {
+      "height": 417,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000417.bin"
+    },
+    {
+      "height": 418,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000418.bin"
+    },
+    {
+      "height": 419,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000419.bin"
+    },
+    {
+      "height": 420,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000420.bin"
+    },
+    {
+      "height": 421,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000421.bin"
+    },
+    {
+      "height": 422,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000422.bin"
+    },
+    {
+      "height": 423,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000423.bin"
+    },
+    {
+      "height": 424,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000424.bin"
+    },
+    {
+      "height": 425,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000425.bin"
+    },
+    {
+      "height": 426,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000426.bin"
+    },
+    {
+      "height": 427,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000427.bin"
+    },
+    {
+      "height": 428,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000428.bin"
+    },
+    {
+      "height": 429,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000429.bin"
+    },
+    {
+      "height": 430,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000430.bin"
+    },
+    {
+      "height": 431,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000431.bin"
+    },
+    {
+      "height": 432,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000432.bin"
+    },
+    {
+      "height": 433,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000433.bin"
+    },
+    {
+      "height": 434,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000434.bin"
+    },
+    {
+      "height": 435,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000435.bin"
+    },
+    {
+      "height": 436,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000436.bin"
+    },
+    {
+      "height": 437,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000437.bin"
+    },
+    {
+      "height": 438,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000438.bin"
+    },
+    {
+      "height": 439,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000439.bin"
+    },
+    {
+      "height": 440,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000440.bin"
+    },
+    {
+      "height": 441,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000441.bin"
+    },
+    {
+      "height": 442,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000442.bin"
+    },
+    {
+      "height": 443,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000443.bin"
+    },
+    {
+      "height": 444,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000444.bin"
+    },
+    {
+      "height": 445,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000445.bin"
+    },
+    {
+      "height": 446,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000446.bin"
+    },
+    {
+      "height": 447,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000447.bin"
+    },
+    {
+      "height": 448,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000448.bin"
+    },
+    {
+      "height": 449,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000449.bin"
+    },
+    {
+      "height": 450,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000450.bin"
+    },
+    {
+      "height": 451,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000451.bin"
+    },
+    {
+      "height": 452,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000452.bin"
+    },
+    {
+      "height": 453,
+      "path": "/tmp/m3-v2-regenerated-full/chain-000453.bin"
+    }
+  ],
+  "acceptedMintCount": 121,
+  "rejectedMintCount": 0,
+  "mintTxids": [
+    "08d493fa18397626c7d5308b950d807cdb5809d69ca3d11f9b8eddc3a60b5704",
+    "ba162388fda0d7ca0d4e6ad06f089b802d3fd2f46a4d514dc73de6552d484ee4",
+    "dd5dbe88897d2bcb96306a30847b7fd97c2f7348c3baf53bd9d466b685f1e580",
+    "9c7037c7549810e9e7399a66474def18dfba316d4ef8c74dc69ab9021edf724c",
+    "a3507dfed0f1a3af02c74987a1b58bb84885d2693b68a30c04fbed263d0c3285",
+    "6c8629bc24b15bc9ce941ffe7d418882304f4c42c93f72b790a877e4631acede",
+    "0812151e8b90f46529cb481b28b8ba3b6bfdebe7c8d42c7756793a2f6f253695",
+    "aad8793d14d9c0b34122bb46e05dc55d9a548fd345d2653b70e195568ce909ab",
+    "05b83c9cc5c30435bf6319de551dd4736fe5d58845258de977085814a76fac8e",
+    "6248a9f4a6e10a1c5069c95ac4a99b9015d8a9699ea07d780c1a5cc86865fd1a",
+    "427b9a1f90809444e5f007428b883960664a3535dcebfe51064b9d844657d3c4",
+    "e5676660eefdc4a917c315ac6337191f6dea9976108ea8b56ca8696b12b059eb",
+    "398bf42a0eca6fbc7962981aca27757a41706d2ef67ab80b13744d358a2aa51f",
+    "c2c8d026cd3cb24f9a47fb4bdf8d75efeea091c0b4099b8a6e8d11b36091ee25",
+    "7d64eab27bf05e2ae80b20b39a92d6f5355cb639d1f1ce0aef9a99cbb575eb50",
+    "027478ebf9b168a0538e3b7ca9245424fffae2e57ea41db8ad1c8bca38c596e8",
+    "ca607a8f290f9100f5a616fb525b551355e6b7e6aeedfd1a5376dc5e26e5d135",
+    "ad9bfeef46e7a5f9bd3aeb92f1bf9862ca1bae589b5f5d3f491e546572d3b2f7",
+    "002a87877870ccf773b53acd79585d26f99d0c9459b9e0a449dcdd1efc2aa184",
+    "d6db7a7fd6b2a5835eb9e180ff959909491f5d23435db587ec7340985cfc2f84",
+    "bcb640f0d8774966b7e8aec967978540011e1eb00829d07b6bf9002fa8d296ee",
+    "5c5e63d722eff6d9329bfc28e716ddad419026d67809e7437275b3a56b06f710",
+    "e295ee5acb8b7eab6636accbf6b580bb56c6bf247ac540b092260db88ecafcef",
+    "84671e73c223da7ea617a0726de9e932e14434f89663c613b75db93b7fdd663d",
+    "653b7b7869c681340c5d0cece7b85dc1b19f184a84dcef9d1df2e5be8986506e",
+    "652af1b69f3c0728448fca298e12606a54e0a95dd34c80cca22bfaa62d32ebb0",
+    "b94732fa7bce76d98a93613593fc9b5682d7118a05f713eead472b7101665dd5",
+    "e476e1abd2dcb095e89370fcc5b0a0d23e79663c4157b33e6ab0a214c21136a2",
+    "6721eaaa8aa6c0cd6fbc7c43f9c4382b31886f9516b26e27dc0e7b60fb3bdf76",
+    "209165c57f33a3fa1ad30dfb1ff1e22b7c0b6d6ef3ad1045d34df1ba1f99ef55",
+    "13ff575aa12c31a18201922e4ebb2bc9ce08c2b845366e78d69f52d61e91384c",
+    "8e0586a36abf556a22277bef215edfc10a93058f6f4f235d481a96392a620dbb",
+    "2202886170ec3529d4d3dd43678e2ec0c0605a47fdec1d08a8ed2f1fa7af3689",
+    "5b7be63157a0c1818c4d41620c9b83a42083ea9bd8c83446b980097316a651c1",
+    "24a529ba37f89cd913e89587d219a250e25d47cf2d212062adcdf54c3ecb7a27",
+    "12f62c4d9d757a973efe346bc83b42d1adb76623ef829a2f4f29e02d068da67f",
+    "ec571bb785dfbaca541f313cd957502c179367e71c397b6ac037961f66f96406",
+    "fb08943d967e513d828be6571dac0849c2a6e280185eca659e9a06316ad09f81",
+    "c8551a245687701fcbec1218988af18d580cdf234c265b218151c885bbee661d",
+    "161dbe37a75624f7eb00fbd2401f8560b2b24af71bcd4005d5effac006fcb39f",
+    "e154237d1c944fab3c0dd552783d795ec6aa6382ed208875df30141ea55f4def",
+    "6aca83bfe12f9f6cf25151975e36d73ad674e70cb47f61440c159e3a6d543c8a",
+    "8f0e9e4d5852b2e204f72c05d803b21f64f658f0f0f5f0b5b70b86982be19307",
+    "9829ba22bc8ff7c0ad5dacd882555f26e89c3436b976b4912a36cee00d953c33",
+    "1d11c0aca939ca007be83399c94838233a194b30c9ebd05e9272370bc1173e6d",
+    "2b4e9eb5a439c60e1e5eb6096c3c2b0a8d98b4eacdfe6eb325d968aa37822bd9",
+    "0fc7738729d2a941dec70594478d9bfb243168962a84f99472e1fdceafa2f015",
+    "2bef9bcb43070aa998c08febe65c76f480dd72484632c6bea45e2ae553fa6704",
+    "91976b27928f9cfb8e4e3110d4c7756066210d0da3ec79d64d4ad8238ab38ed0",
+    "5cef12138a5cecf20bacbb840ca59926c7b0f8be6d9c6ed82dc7813728a7319b",
+    "22ff9405445bf9bc78aaa3b692c5de0100e44f85483af791b62958318f1f061c",
+    "b753c5275619832b348bd2db18569d9f8d5b37094a7f8ce1548bfe4bdae92b91",
+    "b886dc4dae074e44a5fba449ac12af88a33809d9b0a6ae522bb80b312f9da189",
+    "adec305dcc2721785a3bf3524b6dc39876f67f5e8cac5815fd7fb274516559e2",
+    "4ce188ea167220decda1b27a2c0d259f22ed09823d5b9a8711b34708be554a3a",
+    "f77abb1991c55eedb593626d5bd144fc20c4cae87a566b1f9d95391d48d9b336",
+    "39d9adbbaa2b913729d5d2d03546710c3ec21148d239ebd1ebb8ebbde15dcc20",
+    "05f0f647b80ad579857615165f20a56ae030a12a7e8c81ed0cef74c13f2edc24",
+    "dda8e4e996c56baf7582f0cec3cb98083de0c0899da0bc98393870e8ee79949b",
+    "535f28837cf365ec57a9ec7ce24aad041e94e567fe53756ae128313eba0f575f",
+    "efed4fc711588ff27915fa7de11d610ca92c1c08d5aaa3760abe19b348b5dc0d",
+    "b954a9a566bb1f7e8698bfb62902006eab6ca944fef61464f270e6553608f7fd",
+    "d422284c1997e0af8cffba3c233693220e525ba2fc8f40af8d80398150617b99",
+    "39722e23d1d6e23f47c254bd72100cb0bf8537813b8c01c12e49142758956f2e",
+    "057599e3d3dc2ad6f1c139d2b809966c0e3f8f89342b1060a5b6f599310a921e",
+    "1e9b807af21c129b38b6bab8e838a48574251debd425f8071c6d4c5df28fd580",
+    "53dcf31bbf754371bd78dc9965bd980c3ec4d83470ce001513914e1153eb3b19",
+    "838c27db6818370c5e1ab470e938f54439b8de7db984c2a89dc0a7ea068cec48",
+    "a41b3574c2a67a4c4da460c60ab52cc232988a29024462e34d30fb9edb73fd1a",
+    "71349e860493c9e8b2f807c0f152e5ac453b8ac6d572a3a67d9b50c98b426e81",
+    "882d37984d9c86afca7ad2cc062ed885362277319e06fe99f5916fc671b1135e",
+    "95d4c9f449f2f7a89ae5e2ffc435ae47cc0b1bdc3a59b44ceed9d1e6a2e879ba",
+    "0800b7e8cff4d90d3d10ed3366ed616ce43b8b30a20a385af8fdb015649229f3",
+    "aef8f1ee1bd46cbe3e60dfbfa8d3ab0023d3224dcb19066a7155831a8b116cb4",
+    "8a54f7d76d9e2b4f3fedb212f8f83c109ee37ffd1947f73d42d28319ac650340",
+    "5edca7ad5eea21eb73f16d3e1c4958e33c8412a93f1b049fa7c51f4824e7df9b",
+    "588b3421840e13646f4b10293a364359cae45345a81cc6d47fd620c78de938ae",
+    "3dafe22886f6ad30a47602ccaeae2e712bbf156d9e23c530360b9f90a20b5e11",
+    "d38d64ee583c213dce31e0a71761d5143171a80ba10c07d43661411388c3f852",
+    "382b8cc8f1e8daded151d8d9e2d456976652ee9565a5c1dfe41b1796ebdc9476",
+    "f1222a7b2c562cb59c35a5403c5d27d2e6b136dbe47065048ef9aa65f45e1abe",
+    "d75db81c07879cbc25382d0e1c5641b6a37397f6c305dccc67b424a4d576d425",
+    "91b2c73a727dbbd28f6a77146cf176ad89c3d18e2a9f1434bb202ff1b47867e5",
+    "658a29d80556c1dc4962b8461f2075cfbe96b7a4735b3ff363d84aedffa4c862",
+    "ba920a3356f4e1152338708412814cddcc1916db0afbbfd53a3ce40328d7ff81",
+    "e7b8bec49fde936bb69a5f8af72a3c5237bd51fef50af7c82d55e9c70ca63050",
+    "2035ecb4a87d1e352098fd52e5c3bc4c0a014c933ebbb989e50b2441f0db319e",
+    "53d9266173bb18dd736a01ea57653d0f7692544cd5381e245fbf035fabaabf4a",
+    "a12e2121f607caab4ac3fe3797bc8744268ba59965246caf7c4df994242256b2",
+    "6f38b14b7f2b9d1be24077a401ee7ddb1bdc78fc87a30305c02b35428fb13906",
+    "53618ba497cf7bbdecc6867b4eddb35a32f4e9e9bdaea65438c52dfac6ae583f",
+    "495bbaf429f1fa584ff3dc17e3922d59a572207b157234332810697334e4141b",
+    "c9fa06947cb3a74d45916f728bab0e47dd203f52c606c1101b91c67fec27bd2c",
+    "2b316b65e756cbc16e32f03ea49732d822459a844a4cead84bea71dd2185af11",
+    "2e3f4808482437cdfa8431e0610946ea2477d38587cf7bfa047413622015fc41",
+    "c35bb2b946262f747923703448bf3d8fbede5eb77c1b4e10f2cfca7db4ee9da8",
+    "f480b5da87375aa74c90a63c715e9813d37f16c027df1419e2411331b7b6e38a",
+    "f2f8b67215a486bc82cb6e4238013631492212c399970016d974d527ff88941b",
+    "ca30e9e985301dafbd3a05cde3ff4ac9487deadac87b5eff0f86da9b3c7f3a3f",
+    "6d142848132fb9dd2142dcc9f8f89390493c6f865e46b8bc21b03cbc4d9b3cba",
+    "86ab553cb27bdcb649364ee925cb613db5e96a2b83c2c64e32c2669f4a1ee14a",
+    "e9fbcbf4efc3459b5edf0e6147bfd3c8cc47c103e52800fe19d42855d5216be4",
+    "185e3ef4f7ff226d78578f6e8343a19100b6e880b345221a69597bf77e6251f2",
+    "19ec85d2c2f5c69b5bf8efc658150ef1d0d3cfbd98e7e965c2f82f68bc804d92",
+    "2f75374343b72350535362f95b2adfc2358d17d8d94ca8d6e652d0f9e6a00296",
+    "89b3e6e262fb037c606f4bedc503c84d8aa597e95090b60637d793e03dc0184d",
+    "e9252cf92f79ebba0983a41cd550d8b3a6724b6bfc00674611e99260d5fce085",
+    "26e51680d1ded14be7435c526ef044d952d9239350caefe75a28ee51c3aca6ac",
+    "d13d7c47eb3509f16be6ca6da15b1ad7a3ae9b0549933a3ea75061ab96e92b68",
+    "013c798e3d80639457f7c22cd8c3379344b72cc052fae1ce35d36c33c8a259f6",
+    "d677500d3d67f0b131e7d6a2fadecd6c4933bd3ae6e4fa58bc73f9911f2aa9ae",
+    "45609c08ce8cd837eb6230b37bae7cae8640133bd7575c56920a41e814ea829e",
+    "61aeac7162e2008df0373b1d74a45c9cdde0b92b7c19c76dd5a9c20f78f75f0c",
+    "36f83dea7eb6d9816160371f1fdb5fcc0921aa89bab34bad7eeef971de9dad27",
+    "b896c66133526ba159765a884f7557f29fb9b72bc3ea8e3a6535f78d7c3afb85",
+    "2f4bebed5cb0e0a9e955ff5dacd6e8e27ebf83e77f7c8a89e3fecacf0db1b873",
+    "e31a562868cffd1d033ab1e732338d29c0cf2a3862e0d9b3f24dda7ec69d411c",
+    "f15602aab187e6bce3826f785302baf8261f6161cf679a7e424ca9531a02aee4",
+    "03624396799ecf3dd1f1e959e2d785fafb6660da4546ad1a981f6824887ea8df",
+    "dc0c5384fc379e4cdbd2a3f63c57420de899dd60b01a7d136e6ce8eb24c523eb",
+    "0b42256b529e542d738deb587b926b5f167f6e3b56b113e8b5d702e64db493cc"
+  ]
+}

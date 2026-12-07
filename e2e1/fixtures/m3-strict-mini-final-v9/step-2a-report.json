@@ -1,0 +1,158 @@
+{
+  "step": "2a",
+  "network": "regtest",
+  "datadir": "/tmp/zerosats-m3-v2-regenerated-full",
+  "baseCheckpoint": {
+    "height": 453,
+    "stateRoot": "08f95e22885eaa286cb66832e16affe5edaaf451a43072e3de6d6f53a681cf87"
+  },
+  "mintCloseHeight": 730,
+  "mintDurationScale": {
+    "formalLockDurationBlocks": 12096,
+    "testLockDurationBlocks": 520,
+    "reason": "第 1 步最后一笔 MINT 位于高度 468；测试铸造期 520 块使其在高度 730 到期，避免正式 12,096 块空区块拖长迷你链。正式经济参数未变。"
+  },
+  "claims": [
+    {
+      "txid": "144e12d022cdd0773bae5471a368739b5ae5af09d135e0e4ec0ce136002550fd",
+      "commitTxid": "0166575dd558a222eceec9cb0046a7d791fcfe15df3b8989ec69909111d84aa4",
+      "height": 732,
+      "accepted": true,
+      "recordCount": 1,
+      "totalValueAtomic": "2000000000000",
+      "credits": 5
+    },
+    {
+      "txid": "d03edf63b4e560cccd6eb196871f20896fe36ec62083e13eb193f82e72fbc651",
+      "commitTxid": "8956aa217db4c30ea17764c0e6477768f52b1314d622146d494875d89f56f1f5",
+      "height": 734,
+      "accepted": true,
+      "recordCount": 5,
+      "totalValueAtomic": "10000000000000",
+      "credits": 25
+    },
+    {
+      "txid": "41f6246ad93f03aece46d2a17e22b0f88462a3b80b5b1bfe7501cebeae125efc",
+      "commitTxid": "0b4385a858a581f8ab4b297cbac635a78dfa413ba41082081aa656d1fa347439",
+      "height": 736,
+      "accepted": true,
+      "recordCount": 6,
+      "totalValueAtomic": "12000000000000",
+      "credits": 30
+    },
+    {
+      "txid": "07dc1fa6e8073b732243a4bb7fc471464206ba2e72374534eb911e3425a887c7",
+      "commitTxid": "d74444bd95685436af8611f7450cb5e5ed3238f207c491f5fc5c62c8e52c020d",
+      "height": 738,
+      "accepted": true,
+      "recordCount": 6,
+      "totalValueAtomic": "12000000000000",
+      "credits": 30
+    }
+  ],
+  "stakes": [
+    {
+      "txid": "2318d574db57587687a2e52b6cbc09bbe510f8e207e2d42f1cfadab26fea0bee",
+      "commitTxid": "a49a9bde72e3f422e9dd1976d49472ad5b023c6d6752ca282d5c62dfb216121c",
+      "height": 740,
+      "accepted": true,
+      "stakeAtomic": "10000000000000"
+    },
+    {
+      "txid": "84f9f96cc6acd5e39b63cb816ca13f9582feb4fd464db0f3d8c5bae398323014",
+      "commitTxid": "d9364c05b7dbdff00d8f297c0f59706bf5bcdd28579b401aeeae7fef8f562fda",
+      "height": 742,
+      "accepted": true,
+      "stakeAtomic": "10000000000000"
+    },
+    {
+      "txid": "1f35a3319bee51d234636c5fd737982fbee2ce01f52120706f1c761d5c5d0ec6",
+      "commitTxid": "5315429979d8f1fbc4da136ebbb364f482543f5597cc0ba48600b4e27a99f7c8",
+      "height": 744,
+      "accepted": true,
+      "stakeAtomic": "10000000000000"
+    }
+  ],
+  "digests": [
+    {
+      "txid": "9fbe368adae8910f7297a23303b44faf7353be9499e618a05b5b2ab890740543",
+      "commitTxid": "41b5993343e211e4d406bd68c188837d682d205983fd81c0f04966e03c72b343",
+      "height": 746,
+      "accepted": true,
+      "amountAtomic": "0",
+      "stakeTxid": "2318d574db57587687a2e52b6cbc09bbe510f8e207e2d42f1cfadab26fea0bee",
+      "digestHeight": 744,
+      "phase": "opening"
+    },
+    {
+      "txid": "18b05d91e65260a0e69a8c2239b739174815498f6a9325a123aecdc5ba9e3de9",
+      "commitTxid": "266b784ca3770138718c5ee91ab9bbf64e89a95f207b41fcd314789385983653",
+      "height": 748,
+      "accepted": true,
+      "amountAtomic": "0",
+      "stakeTxid": "84f9f96cc6acd5e39b63cb816ca13f9582feb4fd464db0f3d8c5bae398323014",
+      "digestHeight": 744,
+      "phase": "opening"
+    },
+    {
+      "txid": "5542e788fe27be39aaeb63a64c75348e4ba4cf881975091a0e9ee1fa055ab75a",
+      "commitTxid": "337ea74fd7fee9aa2f410aefe2cf7c32c9c068fdbded43fbcc98a2a5a50c16f2",
+      "height": 750,
+      "accepted": true,
+      "amountAtomic": "0",
+      "stakeTxid": "1f35a3319bee51d234636c5fd737982fbee2ce01f52120706f1c761d5c5d0ec6",
+      "digestHeight": 744,
+      "phase": "opening"
+    },
+    {
+      "txid": "2b77df41266f216bc1fdf3e2de5f8588b3b397b740e987371248bd4f4291f213",
+      "commitTxid": "e196416cb81b03fe2cc60d023e39aa11f04595b5164edccad18d99e58b922788",
+      "height": 852,
+      "accepted": true,
+      "amountAtomic": "0",
+      "stakeTxid": "2318d574db57587687a2e52b6cbc09bbe510f8e207e2d42f1cfadab26fea0bee",
+      "digestHeight": 850,
+      "phase": "refresh"
+    },
+    {
+      "txid": "4589f6cbfebcf56d072ed6aadbfa92718dadfead34396fc07f2701c180207c3c",
+      "commitTxid": "aebf8455de0a5d4f9e2b8e4d334aa4bcda2001302e4291c527c1f90c637d937b",
+      "height": 854,
+      "accepted": true,
+      "amountAtomic": "0",
+      "stakeTxid": "84f9f96cc6acd5e39b63cb816ca13f9582feb4fd464db0f3d8c5bae398323014",
+      "digestHeight": 850,
+      "phase": "refresh"
+    },
+    {
+      "txid": "fb4789685b7e56f22ce630bec029a04bcb7fed80f17cf6b61eb9b41d6fea8f6e",
+      "commitTxid": "6e17eec120212ae8b623904daf967753290291536640c3a816cc56ca8b1d15c8",
+      "height": 856,
+      "accepted": true,
+      "amountAtomic": "0",
+      "stakeTxid": "1f35a3319bee51d234636c5fd737982fbee2ce01f52120706f1c761d5c5d0ec6",
+      "digestHeight": 850,
+      "phase": "refresh"
+    }
+  ],
+  "replayAcceptedCount": 13,
+  "replayRejectedCount": 0,
+  "replayRejectedReasons": {},
+  "marketOpen": {
+    "openedAtHeight": 894,
+    "validNodeCount": 3,
+    "warmupBlocks": 144,
+    "stateRoot": "5b7e7fab835beb081c758beb820819e6dc44e46fa8491b9f94b5ee6a5f4f6193"
+  },
+  "testGateScale": {
+    "formalMinimumNodes": 20,
+    "testMinimumNodes": 3,
+    "formalWarmupBlocks": 144,
+    "testWarmupBlocks": 144,
+    "totalMintedAtomic": "199999999999800",
+    "formalRequiredStakeAtomic": "200000000000000",
+    "formalStakeShortfallAtomic": "200",
+    "reason": "总铸造额比 20 个正式最低质押额少 200 atomic；保持经济参数时无法达到正式节点门槛。"
+  },
+  "checkpoint": "market-open-checkpoint.json"
+}

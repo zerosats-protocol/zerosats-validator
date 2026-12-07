@@ -1,0 +1,4458 @@
+{
+  "status": "PASS",
+  "network": "isolated Bitcoin Core regtest only",
+  "core": "/Satoshi:31.1.0/",
+  "regtestParameters": {
+    "totalSharesCap": 420,
+    "endBlocks": 2419,
+    "marketOpenNodeGate": 4
+  },
+  "mintedShares": 420,
+  "supply": {
+    "shares": 420,
+    "zsatPerShare": "9000",
+    "totalZsat": "3780000",
+    "atomicPerShare": "900000000000",
+    "resolution": "config atomic/share and decimals encode 1 share = 9,000 ZSAT"
+  },
+  "marketTestConfig": {
+    "minLotPriceSats": "100000",
+    "minBuyTotalSats": "12500",
+    "priceUnit": "sats/ZSAT",
+    "atomicPerZsat": "100000000",
+    "atomicPerShare": "900000000000"
+  },
+  "mintCount": 101,
+  "mintCheckpoints": [
+    {
+      "txid": "1f6d69ce51dd45018a82a6a014a78ede85bb57958ba477950d40f3af80ac37a0",
+      "requestedShares": 7,
+      "buyerPk": "5971301354725078220190806791092070161608204123511769921888510129171124012546",
+      "mintKeyIndex": 0,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "81db0d8585ef1745f8b2f7e8ff6a06072c9675bd226129ba269e2962946093f8",
+      "requestedShares": 7,
+      "buyerPk": "9497206481579697051642514156159009380871765653207641790390584711585582097650",
+      "mintKeyIndex": 1,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "4fa07ee34a6da4600e8ae81bd47cb2fd4aef380f9e10693867366995d36fc4e5",
+      "requestedShares": 7,
+      "buyerPk": "20582573355998552579266806173013915825944413201961540565212325087572049627186",
+      "mintKeyIndex": 2,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "17924e172f19f1e138356820c563f8c047920af7fc505918d212e7562cb456d8",
+      "requestedShares": 7,
+      "buyerPk": "6132446134481312882635811774500056413469937814450822752713345863537483318344",
+      "mintKeyIndex": 3,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "1699026bcbaac6205a61a1f8711b80dea959ca72c6486ab4e977fbdac401c0c8",
+      "requestedShares": 7,
+      "buyerPk": "18836049126276250632146786200710003018612223719850974855709803975889800183844",
+      "mintKeyIndex": 4,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "ae47fefb25772afa77e721916ef92161d29610646efc22a2800abcfdac86d6b8",
+      "requestedShares": 7,
+      "buyerPk": "20542585388682509256285655799024315933699654565351145861261489572390042887426",
+      "mintKeyIndex": 5,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "621f879fa9d6e78f6c248599b6f5f66bd0025cf0548065fa000ebdc346c50434",
+      "requestedShares": 7,
+      "buyerPk": "6681263124437275950999687555506250827131488115167983031458005984622713095405",
+      "mintKeyIndex": 6,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "91b8f9cdaaa779c3cb510c190bc8e1ff4f84822fe24c501a64c5b2a7d2183a50",
+      "requestedShares": 7,
+      "buyerPk": "5584092506247450739510445561944445637989451831769977989648394063993574128775",
+      "mintKeyIndex": 7,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "14400ae6fd6aca46956b3f08a62745ff42917b5a92d927d16c4d61b1ece67b04",
+      "requestedShares": 1,
+      "buyerPk": "6713043150194205408028875146025854232447851397745484085950610692886759485659",
+      "mintKeyIndex": 8,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "76fe24097b454e9f2da74a1b422d47c8e1da721aa4a96b9966ba0d289432311c",
+      "requestedShares": 1,
+      "buyerPk": "17933023813618923092284831039477001038556910738403632239480339695587064210715",
+      "mintKeyIndex": 9,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "90cb2022ca8be7d78ffcc8de1934e86029bb089c02dbe5dba86b4ef95245658e",
+      "requestedShares": 1,
+      "buyerPk": "447895196815617422823816930174990214541856208742377115046129176853951602175",
+      "mintKeyIndex": 10,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "a649be4a6872390b801c86bd3bc40365ee64e722f699a02aa2fe9dde956f574f",
+      "requestedShares": 1,
+      "buyerPk": "1455916887340074049989073105267260487287061041452665714396577715379963135460",
+      "mintKeyIndex": 11,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "3f31dfe0569287483082e7c104f8e3484dc182f198d9ad0f2d2a0eec78828fc5",
+      "requestedShares": 1,
+      "buyerPk": "8878972147507605040128443492254195038992409242818384810068100374587490577252",
+      "mintKeyIndex": 12,
+      "walletSeedKeyId": 55
+    },
+    {
+      "txid": "f939610feea634e20ef65b8cd6b9b450a7f706f7e362fd38d03378a78ec5673c",
+      "requestedShares": 1,
+      "buyerPk": "1978020855396354022187910425225660243955135741718737639377823670252352301045",
+      "mintKeyIndex": 13,
+      "walletSeedKeyId": 56
+    },
+    {
+      "txid": "4afd262e762a51b59c463082175d490ffa2afb8e3f0a8eb5cb846313751353b3",
+      "requestedShares": 1,
+      "buyerPk": "15315195171656431035278480314904802205594742706945653286897593904918699401795",
+      "mintKeyIndex": 14,
+      "walletSeedKeyId": 57
+    },
+    {
+      "txid": "d5936b2f16521ab2b43ff57a3984287526748a4150ec2ff688984bf5d01fbc2e",
+      "requestedShares": 1,
+      "buyerPk": "2382721854342656164514309741594361716716405895847970430140725968911715914096",
+      "mintKeyIndex": 15,
+      "walletSeedKeyId": 58
+    },
+    {
+      "txid": "8cbad4319dac444bb23c65e27adb6280b1264519e3496b983fac7c2469efc1e5",
+      "requestedShares": 1,
+      "buyerPk": "1656922134808944221776644402487906795677846187931969891922878315208785097330",
+      "mintKeyIndex": 16,
+      "walletSeedKeyId": 59
+    },
+    {
+      "txid": "11ae4e01f100d3228a3b4dde67ca24c21b9c8e33bf54aa4541d0fa7d3fe593b3",
+      "requestedShares": 1,
+      "buyerPk": "97088103812886953811316791248760623932488019377281622107242018044288636380",
+      "mintKeyIndex": 17,
+      "walletSeedKeyId": 60
+    },
+    {
+      "txid": "2f5d2224a0405543569cf5aeae7cc52d61389bb9c6f885659e818328b8d6b0a5",
+      "requestedShares": 1,
+      "buyerPk": "15041795888523520712219164153030812664511255722194269289469567720541063772623",
+      "mintKeyIndex": 18,
+      "walletSeedKeyId": 61
+    },
+    {
+      "txid": "aa4c813f2ef8810d008f68c0255c3d2452b61d05f07706f823c1cabe57218739",
+      "requestedShares": 1,
+      "buyerPk": "17467517477622745723911510549718120695296405636958897673823864103623661222518",
+      "mintKeyIndex": 19,
+      "walletSeedKeyId": 62
+    },
+    {
+      "txid": "063288960d28aa9cda5e2734c6e3fb95d4fb137cd7da1a6c820eb96e4ec65178",
+      "requestedShares": 1,
+      "buyerPk": "13272762426272694785666459994572254411974971152137288109807030767394707583298",
+      "mintKeyIndex": 20,
+      "walletSeedKeyId": 63
+    },
+    {
+      "txid": "09962c0980968f9a5ed5f7c75b1a1c60cd3013536050317bc1aa088e52b72c09",
+      "requestedShares": 1,
+      "buyerPk": "19165552816905462072106102873991821585268341786996165388017230221475023763041",
+      "mintKeyIndex": 21,
+      "walletSeedKeyId": 64
+    },
+    {
+      "txid": "eb7445890ce27d877b966e388013db0e29ea8f36a6ab95b27b53889be3aa8b80",
+      "requestedShares": 1,
+      "buyerPk": "7977860826071796028006341817694697125787250618359877810185465112949705089770",
+      "mintKeyIndex": 22,
+      "walletSeedKeyId": 65
+    },
+    {
+      "txid": "151a8c75499a93e2bc9065b81775e42c170753f88f7e27434fe0f3ee93a288a0",
+      "requestedShares": 1,
+      "buyerPk": "6544392627943216505414359841894940466112475382936501091899778632680936426570",
+      "mintKeyIndex": 23,
+      "walletSeedKeyId": 66
+    },
+    {
+      "txid": "dc68f5f31c14889f9f490806cd9131734688f8d0b9c59ef12141fc7b03a638d1",
+      "requestedShares": 1,
+      "buyerPk": "17635090881356396900330680749512349523296085670579156765674917690473824605839",
+      "mintKeyIndex": 24,
+      "walletSeedKeyId": 67
+    },
+    {
+      "txid": "bb0edb619d76c74d4dfe2e0b50f50131e2ecef1009ffd8142a08efb1f7a11410",
+      "requestedShares": 1,
+      "buyerPk": "16243865376950576489101920767852518220571180999181785971193142027748733879257",
+      "mintKeyIndex": 25,
+      "walletSeedKeyId": 68
+    },
+    {
+      "txid": "25994e2b1c9e680e1ed238665757d0177e8d80b1146af74803b4c6d3a06c58bc",
+      "requestedShares": 1,
+      "buyerPk": "10625175494095415794485890606245587013335791069308161719288507836210961258264",
+      "mintKeyIndex": 26,
+      "walletSeedKeyId": 69
+    },
+    {
+      "txid": "99c6d844b0931444635b64672623670f0340d391d54a14f8e2e89dc3a4f9957a",
+      "requestedShares": 1,
+      "buyerPk": "11780783049256128763218968983282849191079403034710814752566503568812246951986",
+      "mintKeyIndex": 27,
+      "walletSeedKeyId": 70
+    },
+    {
+      "txid": "355718f04a29678b1058ab5ccbcdd6bbdcc7a3ffcc468f7201ac34bb377ca34a",
+      "height": 281,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "265970947503301636885273540423271000539349968263990542381326793006694799450",
+      "mintKeyIndex": 28,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "7d30706852eefbc825915eec56527ff75a0e9f1c12df0053cd3c4c7093b655bb",
+      "height": 283,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "11608170328655383348377212094402922814686800310028897186535427558704852397598",
+      "mintKeyIndex": 29,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "25e3241aa08c8882a001d0f12cab7dba9ca53e24da741b38552d0e0b5114bc37",
+      "height": 285,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "1935561099376151339623440249527177229886410906722889680201060771172877771601",
+      "mintKeyIndex": 30,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "3976a05a06f169814380836dbff665ad5d7b8fbdded4d24c8e211bbf81cfee3a",
+      "height": 287,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "1627475874552776425334960310193805870739590004819526099315016571357883918848",
+      "mintKeyIndex": 31,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "2c3e66d862d1c29ee3d3f79e62cbe5b1f86cc756bae9bb3fe257e9e1b28ae97d",
+      "height": 289,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "6529313178191763237085529012182964317253869169926916553655558051556675119221",
+      "mintKeyIndex": 32,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "4800183d446cfdb758a002a36ce1430551e5e872cd924f67d38d774e639a2b8a",
+      "height": 291,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "16278928207861749783526469807578569231486378492517856581646974089746265263170",
+      "mintKeyIndex": 33,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "1825c62ac66c19ef627a93cfe5066ffb7f10916b0fe21e6570e2e81a7686cd1e",
+      "height": 293,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "2001367462094171744637007906190974605635022161721923398282567347212001340804",
+      "mintKeyIndex": 34,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "db6e8e811b27d838342e07db93f2914c490949c47d4f8d3e8198e31d98361d9b",
+      "height": 295,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "18753082052393581113030575017471195712049917123384962963935647585673018668521",
+      "mintKeyIndex": 35,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "1ad7c7699d2639e153daf66a286f05915343ee50d49331721022023f52c35076",
+      "height": 297,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "14913410125411117610610408554841564187309397110076005754013988121827685322916",
+      "mintKeyIndex": 36,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "738ff14b3ec90ea6a380dc73a9a691c7ae644962e4cbe80298406cdbf9500ef5",
+      "height": 299,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "19849329511919329038629747894048328710926064294901994071343425258113948100270",
+      "mintKeyIndex": 37,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "c9a2543cb179b2e116e29e8a8091c207d07a7d3fb11abecf25bf440568aa5549",
+      "height": 301,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "10899783197667226552028337613904333878081598824969171165932586626583197897968",
+      "mintKeyIndex": 38,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "c756714471a8c0f10fe38890d47f58edba2c231e9d05b77d93109402afdd0d5d",
+      "height": 303,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "5840743660063319199819658717409484855688637702919164794741656464022490600225",
+      "mintKeyIndex": 39,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "56f1fb563fac84bfa7c246646cc3728f660d94bab294dfd5aefe1ff831d0eb0c",
+      "height": 305,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "8872444852504014225478453048701797871026515996023518699920535782079732625320",
+      "mintKeyIndex": 40,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "342a97fc2925b4ec458109bfa93c2fda107405d142f1b5d7df4e401714a122e7",
+      "height": 307,
+      "requestedShares": 4,
+      "vsize": 408,
+      "buyerPk": "584865399185708235204836428500126118756065701104737478968552782806424060238",
+      "mintKeyIndex": 41,
+      "walletSeedKeyId": 50
+    },
+    {
+      "txid": "6f9f8111ed74353de513b94ee0337fc2d8b0342d1db0d022e1c1cc2411a963b6",
+      "height": 309,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "2316106335945204837984499499145214434274963287976068585727374173286124210439",
+      "mintKeyIndex": 42,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "7216881109da2fbc70ba63d815376b6ac2f0f33253cb57e0349173ce4089464c",
+      "height": 311,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "15248718494810810027691250026239429738309102744739053573803042857731617929928",
+      "mintKeyIndex": 43,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "8ca378415331cd6b1acebd228daf4b4ffd2aa1b107710a2ac92c2d7b801bd452",
+      "height": 313,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "152546459494817263421234815348313719560274893704123625626501596585914694015",
+      "mintKeyIndex": 44,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "ce7fdb16e48382520e8a9eb341e8e0eace8a24593edfc614656ac32e4d54bc3d",
+      "height": 315,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "14243937708685775595264908591103546460925899350766573315742645527565785296922",
+      "mintKeyIndex": 45,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "c7fa6a8a4cc1e8bc89ed5b19da38f666056f43a5fcb07ed62910edbb8bce439b",
+      "height": 317,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "21198119349658135136284612857570218834274392143801757916252915313285279929790",
+      "mintKeyIndex": 46,
+      "walletSeedKeyId": 55
+    },
+    {
+      "txid": "3008bff761fd5fab3eee500688963ce6c5613cf7c73bea9c653eb54c7277d660",
+      "height": 319,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "4269752822434987179189036909797564124729789741450220382880095977434840336005",
+      "mintKeyIndex": 47,
+      "walletSeedKeyId": 56
+    },
+    {
+      "txid": "b25adbb7df4fc56186d489de914677ef5a939420a6bfc5464f0cfa3e307d9b6e",
+      "height": 321,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "9990170804428797827989638955273498215310774240559885154825622270136676771487",
+      "mintKeyIndex": 48,
+      "walletSeedKeyId": 57
+    },
+    {
+      "txid": "3e0a23bea7d89e932a54adc8b54b570303de009ba17fa4b430f2affbb8388edc",
+      "height": 323,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "9895447219440851653641402367009431562036537825477580715977622605730191796087",
+      "mintKeyIndex": 49,
+      "walletSeedKeyId": 58
+    },
+    {
+      "txid": "b97f6569cd9ebb5098f36d9e349ae059f2b81284000e99fd900b0077e725beb7",
+      "height": 325,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "16845528812441514721782704667567734382580629693842373277372880087330968572265",
+      "mintKeyIndex": 50,
+      "walletSeedKeyId": 59
+    },
+    {
+      "txid": "ed4ab996eaf4222785bbf77d61bd5f9187122199c5694362a10c47e8bfc3d739",
+      "height": 327,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "19342153155448630818345294978519247547787483471296881074575095630868200610985",
+      "mintKeyIndex": 51,
+      "walletSeedKeyId": 60
+    },
+    {
+      "txid": "4f72325090f66e38580e7dcc786fcf33cbf0738a9450e174b74418e19de67d05",
+      "height": 329,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "2789548599043543130479274807098875650095145759508735339923258224517512594600",
+      "mintKeyIndex": 52,
+      "walletSeedKeyId": 61
+    },
+    {
+      "txid": "b85022ec97cd8aaf13a8d42e3129eab92dcb4534ec24aeba354d046d7425f422",
+      "height": 331,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "4976222254163441948866118995029861331672979056141198148117187548443232829350",
+      "mintKeyIndex": 53,
+      "walletSeedKeyId": 62
+    },
+    {
+      "txid": "340c19b464805e8e907b4b8ac5072ccf0412568b23306df00a4f69bdc5308e3c",
+      "height": 333,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "12745029258967854024376265048508483409152387665008018810925325588048581102404",
+      "mintKeyIndex": 54,
+      "walletSeedKeyId": 63
+    },
+    {
+      "txid": "8b208fe9fb84b9b291a60b5446f5a8150040a61024e7f49fbe2bdab63ac7bc90",
+      "height": 335,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "10007035688366352948224949598165075646653281355048393421163663344088790858054",
+      "mintKeyIndex": 55,
+      "walletSeedKeyId": 64
+    },
+    {
+      "txid": "65e30d83a4e638fab514f6bc57547c5755dab55c5d7800ff30f42eea69ab5fa2",
+      "height": 337,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "8701213325861653680802995569888310198915438385339931329486541027799075557467",
+      "mintKeyIndex": 56,
+      "walletSeedKeyId": 65
+    },
+    {
+      "txid": "8cf810fce70d379247160fa73bdd03aed5c05e3f3a1433e7483ae0b5bddb3b07",
+      "height": 339,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "10758757170019498631341400200749863726355992703783719370308085121674431389396",
+      "mintKeyIndex": 57,
+      "walletSeedKeyId": 66
+    },
+    {
+      "txid": "6b95d92979aff13834279ce25797583586566cfd0a9252a95e8e68dfa3a404f9",
+      "height": 341,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "9473774144229166875980168471433279260616886959635948369375899671502078096875",
+      "mintKeyIndex": 58,
+      "walletSeedKeyId": 67
+    },
+    {
+      "txid": "d54904ad42e3b2ba8a1848b59dda2552935472903e328fca726421e9deace1d0",
+      "height": 343,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "15872719969905430406681348492867536367990085219630223023416258697021181733571",
+      "mintKeyIndex": 59,
+      "walletSeedKeyId": 68
+    },
+    {
+      "txid": "c4a2c369e2d822073bb519e5c57fb0a506edeb1e11a13ca3c36d525de06b090a",
+      "height": 345,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "14182233967551378501673650403835835890438356622673942703401978376531249828548",
+      "mintKeyIndex": 60,
+      "walletSeedKeyId": 69
+    },
+    {
+      "txid": "cd573676a8ec5448e9522f0dbd276e095237e5f782f6029907bbf16bccb38d79",
+      "height": 347,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "18358383102193319664393541024433168149063389670224231746279323511581018021699",
+      "mintKeyIndex": 61,
+      "walletSeedKeyId": 70
+    },
+    {
+      "txid": "fda2dc402299455103a6ebb9c35fcfe4b7e9e55b149a77ecb0f2d8866f9144c9",
+      "height": 349,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "3199692873828360878401325976450770129580807892219205705902263999219777811370",
+      "mintKeyIndex": 62,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "6079b2d55ebf122e46aa0b0586b1b2ba1305d0bc3a7a85c91084af826a884f47",
+      "height": 351,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "16817188817459035566772951842663031240781605077264963753793535335860158649246",
+      "mintKeyIndex": 63,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "289122a2341004a927d589175b9375fb8aeb7057bd3faa429239aed2a03035f3",
+      "height": 353,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "4522053498816265485445931166171842671687751104589570654070183081745562620621",
+      "mintKeyIndex": 64,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "74b2d62151f08dccba29d1d067c84ca8474fabe2770f3963d64a9a18fe9fcd25",
+      "height": 355,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "16584298390732459097534510845911274819767527557717439616995135634809397608735",
+      "mintKeyIndex": 65,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "ecc0ac4589cf1dd1a7c464e6e6b6b94d36f0b92153f44d9e39475a400de45e3e",
+      "height": 357,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "18091825384933261950284007615557129405402420233047644110088558704918568285753",
+      "mintKeyIndex": 66,
+      "walletSeedKeyId": 55
+    },
+    {
+      "txid": "94b90448bea1fdceb6149fb2c3cdc26c181d335bcb98cf235e5e0d02b6be7fef",
+      "height": 359,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "1878786190825297351681345427778005088176687481745742026520971111682797917259",
+      "mintKeyIndex": 67,
+      "walletSeedKeyId": 56
+    },
+    {
+      "txid": "9a17acaca748529aef61c3516e7b1a98d5efaa228d4855b1a574bab74d2d5b37",
+      "height": 361,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "12181290568462078027614219408138153013612472145372758186641610132222323604180",
+      "mintKeyIndex": 68,
+      "walletSeedKeyId": 57
+    },
+    {
+      "txid": "7e5ff908134936b56a0efd5a79a62cba117d9769f0d78e1f9c2d35c84cd83d39",
+      "height": 363,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "2131639507130136240630678532143004301045973808909045043870803474974215084660",
+      "mintKeyIndex": 69,
+      "walletSeedKeyId": 58
+    },
+    {
+      "txid": "4fe120982a2e29c06d97969d9efac4d557db70ea790e74d31dfa585f4d2286e3",
+      "height": 365,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "20102912984737689338369694063986886269897157630724963620318810522736964696228",
+      "mintKeyIndex": 70,
+      "walletSeedKeyId": 59
+    },
+    {
+      "txid": "438c9cb1b91c9ee68c6084bee7521d6db499e92ba5dabe8a324304f17d261b01",
+      "height": 367,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "12234662643181911430946166981120083635852167098398276999131389289859439374753",
+      "mintKeyIndex": 71,
+      "walletSeedKeyId": 60
+    },
+    {
+      "txid": "a332fb55b7af7e74bed9cac7d1de8620c068c72ffd73a5af10fda4e4c68c68f6",
+      "height": 369,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "18786818453755910951750081436577946681561295379571718530119686871561611091358",
+      "mintKeyIndex": 72,
+      "walletSeedKeyId": 61
+    },
+    {
+      "txid": "b14f6e36ac2efcbbfb40d6c62e87a08c7a928eaa7edb7d37cd0fe4784162f280",
+      "height": 371,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "11189195317868414946320439506193555273070472128082353122143808027600108803863",
+      "mintKeyIndex": 73,
+      "walletSeedKeyId": 62
+    },
+    {
+      "txid": "2bd215779e4a674a5ae2127d66b5655c66d7b5b85d7d219c0cdbccf873dd9ddc",
+      "height": 373,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "1792866623015486530523958165398395100465597971772510076291347173780668891947",
+      "mintKeyIndex": 74,
+      "walletSeedKeyId": 63
+    },
+    {
+      "txid": "7c74a7ad148f132d6271b472305b9de39655c7cf3fdf393a75b23572d2c2e40e",
+      "height": 375,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "13429473531682011558288397851159893682581350274780895116252221133416534698266",
+      "mintKeyIndex": 75,
+      "walletSeedKeyId": 64
+    },
+    {
+      "txid": "86069740c282d5ece51d08490981c52e17214c6ba26c06b029b60682cac10710",
+      "height": 377,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "1467207011489689675332757522730626044881044265413200529752472300095058596647",
+      "mintKeyIndex": 76,
+      "walletSeedKeyId": 65
+    },
+    {
+      "txid": "73d693d53e3d128bddf40848958143f7977e7b2bdafa50f433cf836d53be59de",
+      "height": 379,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "18780508340215271752068003419514307513463764144246717631424258266254201991881",
+      "mintKeyIndex": 77,
+      "walletSeedKeyId": 66
+    },
+    {
+      "txid": "729e9060eb1795d4e7d9005db725ff8c6bf22ebfd4fbad3f946a87b651cfe624",
+      "height": 381,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "1029465019913564153520947489355799012598033723393944063008800222771551697243",
+      "mintKeyIndex": 78,
+      "walletSeedKeyId": 67
+    },
+    {
+      "txid": "abaf3edc1c80403003ba0c9cce85c61b9f57aec9eb6be43f60326bffb5a85735",
+      "height": 383,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "1828955968722504107652207173290602725067927976332760278382818566929193122874",
+      "mintKeyIndex": 79,
+      "walletSeedKeyId": 68
+    },
+    {
+      "txid": "cdc4bd426c877a48525ea9ae53eabd454474ba2a3e979e5df7db18f8f4ffa0a5",
+      "height": 385,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "1494486640784600459081479866103855851497347596763836888764601281619867180061",
+      "mintKeyIndex": 80,
+      "walletSeedKeyId": 69
+    },
+    {
+      "txid": "8d7ec0259c753dad60ebaa87d8981babf883736c39ea5eabe77c78ec80ecba82",
+      "height": 387,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "20979950715077628537257574889345446143511787682271508116789448672803267189408",
+      "mintKeyIndex": 81,
+      "walletSeedKeyId": 70
+    },
+    {
+      "txid": "ea6ae6c904122f87ff9af5b6442bf4275be52a7742fe05f1ef1b399d7a4cad23",
+      "height": 389,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "16172267776669827145943049103190700349628241592402336738071406686120590557644",
+      "mintKeyIndex": 82,
+      "walletSeedKeyId": 51
+    },
+    {
+      "txid": "33c25aa431e0cfa84075ac397862a2f45134b377c38a7bdf6cabcd864f6de0f0",
+      "height": 391,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "19791068720060480595995114300758528750788595047021506724822836506192002109395",
+      "mintKeyIndex": 83,
+      "walletSeedKeyId": 52
+    },
+    {
+      "txid": "0afb6691caaf8034aa3f6fad4050e65c424086943934c05a94436aa2b2394fdd",
+      "height": 393,
+      "requestedShares": 1,
+      "vsize": 407,
+      "buyerPk": "15898989015471096078262407521900907796927043788329408317663555003162706851541",
+      "mintKeyIndex": 84,
+      "walletSeedKeyId": 53
+    },
+    {
+      "txid": "877d4df0e89c3c0327ac64ebabbe8dd66ca850d6b8f2cd3b56d5f52dc531092e",
+      "height": 395,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "9845962202334669461508742552934342347943262128349649549209106123631536441754",
+      "mintKeyIndex": 85,
+      "walletSeedKeyId": 54
+    },
+    {
+      "txid": "e80a55154fb8f9ae7179a988a3d4a797f6236293670b94589ae7e87e2ffd0a0a",
+      "height": 397,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "4595101392067234507179623688466482689063628417415335906916501412884329138271",
+      "mintKeyIndex": 86,
+      "walletSeedKeyId": 55
+    },
+    {
+      "txid": "79b8d46e58a2f74c0f399c2b7e29a6fb1d63978b48d0d6e53c59411fcbed2523",
+      "height": 399,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "15677451435272579110087340566241721682603291718740146418735150936488717042479",
+      "mintKeyIndex": 87,
+      "walletSeedKeyId": 56
+    },
+    {
+      "txid": "5d2e63dc07c0d74b544f82f475579abb32cae31df57a7750149cf56f1ec951e8",
+      "height": 401,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "19777666256181894295015254242035688824745846056147741286040549455300482214459",
+      "mintKeyIndex": 88,
+      "walletSeedKeyId": 57
+    },
+    {
+      "txid": "ee2c8d03f2febb8fe0c1c77c52f11c17fd963263fbae48ae953a32366814e1bc",
+      "height": 403,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "12863450560825122474299181662262585364695061639302129973612413701999433566387",
+      "mintKeyIndex": 89,
+      "walletSeedKeyId": 58
+    },
+    {
+      "txid": "fa9347046a919952774d9c67b7b2988369ca29967f1963d6f5bba40cca253836",
+      "height": 405,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "18770562267281152489684792105081894937297687421220186645447094389439048877214",
+      "mintKeyIndex": 90,
+      "walletSeedKeyId": 59
+    },
+    {
+      "txid": "c1e318aad4b5fb3f69b79bafc489ce06a75d8a7762d6b18af29b3da8dea80dcd",
+      "height": 407,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "13409462042918514353513895026815250744103639124043604188683208740570094285585",
+      "mintKeyIndex": 91,
+      "walletSeedKeyId": 60
+    },
+    {
+      "txid": "ca821566153a8ad387ef823a2496794a89f9652800f0c91a7e0e1f5cd13550be",
+      "height": 409,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "12182361673793181931893994922463947326200421106153133866837013367806191554431",
+      "mintKeyIndex": 92,
+      "walletSeedKeyId": 61
+    },
+    {
+      "txid": "e53681bfff69ed5a73baeb9b874a7aab0a4f0783865a9193564d9ba9a4e69800",
+      "height": 411,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "9757082198149291549674029815179779187435483283169786439092879972419104855150",
+      "mintKeyIndex": 93,
+      "walletSeedKeyId": 62
+    },
+    {
+      "txid": "41fc7cf11f92a813eed2baa354c0dfe6544c6b647ae5215125166881bd32db73",
+      "height": 413,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "3646165432591976697738698874801806340514839590918803145362536613741264953101",
+      "mintKeyIndex": 94,
+      "walletSeedKeyId": 63
+    },
+    {
+      "txid": "0b9babb1f52e65adb80b2adfbef2a86e3957ddcc0941a6c6bcbe76a0faa223d8",
+      "height": 415,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "8443754622415617519018168834210442320966572670328945244151633743670563204128",
+      "mintKeyIndex": 95,
+      "walletSeedKeyId": 64
+    },
+    {
+      "txid": "b3d9a069ad8a62dabbc71e76a10e5069f9af64a8a7c51027c39aa635038685fe",
+      "height": 417,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "7093227803180811171412080026509908768274838034888005497224705902701991221002",
+      "mintKeyIndex": 96,
+      "walletSeedKeyId": 65
+    },
+    {
+      "txid": "94df65f5160347ae8fbff2a3f962f743063f5dafafad846337fde31d6ab76366",
+      "height": 419,
+      "requestedShares": 1,
+      "vsize": 408,
+      "buyerPk": "6205862422914281873852390999027095480583104526071228594903799084081179337321",
+      "mintKeyIndex": 97,
+      "walletSeedKeyId": 66
+    },
+    {
+      "txid": "e44728e62f3054c3f39781ddfa3fc82652e2a59065e1d9fbfbdb3d3cc795dd5d",
+      "height": 421,
+      "requestedShares": 20,
+      "vsize": 408,
+      "buyerPk": "10361267431454186385306667768116226462572764268457123279092648160266063073519",
+      "mintKeyIndex": 98,
+      "walletSeedKeyId": 67
+    },
+    {
+      "txid": "519c89cd51399cf4e1b3e7f08cd5f598c569c59f125b8e3076027dd490c69121",
+      "height": 423,
+      "requestedShares": 4,
+      "vsize": 408,
+      "buyerPk": "12223371593758215991077039895464986865724503034137560266616780813367926585850",
+      "mintKeyIndex": 99,
+      "walletSeedKeyId": 68
+    }
+  ],
+  "postSelloutOverpay": {
+    "txid": "c58d910cff4096576fd79f20351dfce102177528532d797dd44d1107793009e8",
+    "buyerPk": "15707092643891151102968118909302835297877991138058430786729543035327093306079",
+    "mintKeyIndex": 100,
+    "walletSeedKeyId": 54,
+    "coreMempoolAcceptance": true,
+    "validatorAccepted": false,
+    "reason": "mint cutoff reached"
+  },
+  "claimBatches": [
+    {
+      "recordCount": 4,
+      "owners": [
+        "265970947503301636885273540423271000539349968263990542381326793006694799450",
+        "11608170328655383348377212094402922814686800310028897186535427558704852397598",
+        "1935561099376151339623440249527177229886410906722889680201060771172877771601",
+        "1627475874552776425334960310193805870739590004819526099315016571357883918848"
+      ],
+      "valueAtomic": "72000000000000",
+      "credits": 20,
+      "rho": "3552199444888178252165322275441175787554466284503492974943748025240466729064",
+      "ownerPk": "21716343121374801894900844862386431335827487188979186935787320963232555847535",
+      "spendSecret": "13542624516692856273395462043899826179426064420925658814746836522232618884049",
+      "commitment": "7066429802893021329382829945297427159709851125046071394422062599615377231867",
+      "commitTxid": "a323722a2bb4944ff6109b245102d915d3b058e8c09e142333a2127a83c30630",
+      "revealTxid": "50866b77cb310ae69e43d536d194bcc830b42b440c288f2e458be57ca27c4b98",
+      "commitHeight": 426,
+      "revealHeight": 427,
+      "commitVsize": 153,
+      "revealVsize": 529,
+      "commitFeeSats": "153",
+      "revealFeeSats": "530"
+    },
+    {
+      "recordCount": 4,
+      "owners": [
+        "6529313178191763237085529012182964317253869169926916553655558051556675119221",
+        "16278928207861749783526469807578569231486378492517856581646974089746265263170",
+        "2001367462094171744637007906190974605635022161721923398282567347212001340804",
+        "18753082052393581113030575017471195712049917123384962963935647585673018668521"
+      ],
+      "valueAtomic": "72000000000000",
+      "credits": 20,
+      "rho": "8920518852104052772584243999194981770441490703027646626045227170256744367893",
+      "ownerPk": "7194860945694130855619487537381909242012942213479528233192645595281410726185",
+      "spendSecret": "19357876889416143376260103006816054282545819063336806693398122346053450741437",
+      "commitment": "5939376589544608073305370803590837435086293418107679968260433506858284487123",
+      "commitTxid": "e54feba6c24df7bcc23b305ccf6ba1122ab2e85de80a723b18108b25d6e9aa59",
+      "revealTxid": "a8f53d960576f9a6be0835ee5e337e259980c2eadb3f4e1bc2405e0420491f62",
+      "commitHeight": 428,
+      "revealHeight": 429,
+      "commitVsize": 153,
+      "revealVsize": 529,
+      "commitFeeSats": "153",
+      "revealFeeSats": "530"
+    },
+    {
+      "recordCount": 4,
+      "owners": [
+        "14913410125411117610610408554841564187309397110076005754013988121827685322916",
+        "19849329511919329038629747894048328710926064294901994071343425258113948100270",
+        "10899783197667226552028337613904333878081598824969171165932586626583197897968",
+        "5840743660063319199819658717409484855688637702919164794741656464022490600225"
+      ],
+      "valueAtomic": "72000000000000",
+      "credits": 20,
+      "rho": "1331738780739494993597495622309502862419836607019359164301321284926427012785",
+      "ownerPk": "19264098205860698422693641606856404825466415376313495702332281155925798134641",
+      "spendSecret": "10230274757316437559171392684306140347375663280909170944639263568234204154101",
+      "commitment": "13228130315673708763191434477956533718057248840359761323581533982725077148892",
+      "commitTxid": "b7247d5e8f07bfc909daf432300dcbab7ccf7f8a8858270ba66977828c121388",
+      "revealTxid": "332ae10228a59154be8a450c17b81e7b8e2208f4e89af5f1ca5ce88fc2c042a1",
+      "commitHeight": 430,
+      "revealHeight": 431,
+      "commitVsize": 153,
+      "revealVsize": 529,
+      "commitFeeSats": "153",
+      "revealFeeSats": "530"
+    },
+    {
+      "recordCount": 2,
+      "owners": [
+        "8872444852504014225478453048701797871026515996023518699920535782079732625320",
+        "584865399185708235204836428500126118756065701104737478968552782806424060238"
+      ],
+      "valueAtomic": "21600000000000",
+      "credits": 10,
+      "rho": "12321067197460010004618031753662347783868812613427685837277978252070077723941",
+      "ownerPk": "9851007815937466943064301952303860708817610093264096103433795899890115990330",
+      "spendSecret": "20458570174130595557003482274929351640518308805742496507945859244719162947177",
+      "commitment": "15685355426965844372011632779227546802961329905298611719042676573374038935459",
+      "commitTxid": "718492465806a64a638a81f8944d50a857c886afdfb1c2a8ed7d04ea560dfa3e",
+      "revealTxid": "22d2403db3e9ca8ddaa85812ff3bae5f4e1f44a294196b5b2ce346172fa8c6bb",
+      "commitHeight": 432,
+      "revealHeight": 433,
+      "commitVsize": 153,
+      "revealVsize": 344,
+      "commitFeeSats": "153",
+      "revealFeeSats": "344"
+    },
+    {
+      "role": "stake_seed_owner",
+      "stakeIndex": 0,
+      "recordCount": 1,
+      "valueAtomic": "6300000000000",
+      "credits": 5,
+      "rho": "1715019448030437133863776810063394728388604384845638437481595110999629577783",
+      "ownerPk": "2376539720779213761008689206118173275169936358007152995343093253441882837279",
+      "spendSecret": "14538931383994186473852747839284023307028447830217523461310258152512202214156",
+      "commitment": "10684895235372764742213212608971497550301501014103048489679916523007450643670",
+      "txid": "963f4ab7c80f11e69b648e21393246b9fef1228ba1e20acddb8757287d125010"
+    },
+    {
+      "role": "stake_seed_owner",
+      "stakeIndex": 0,
+      "recordCount": 1,
+      "valueAtomic": "6300000000000",
+      "credits": 5,
+      "rho": "15800618243431135117418141275461304140389935964244447869359623777357391341501",
+      "ownerPk": "16979615481431240562884591559640783659022877672031375082906373402601959666598",
+      "spendSecret": "15304939965909065712891753696999025241945860320804879638687158425880918127144",
+      "commitment": "17474743722397106837456987766864009671200512016649961419249768629424104939554",
+      "txid": "d463d6b209171d52a9dc29a2d142dc64925568d107c25168eeec6a244cad46fb"
+    },
+    {
+      "role": "stake_seed_owner",
+      "stakeIndex": 1,
+      "recordCount": 1,
+      "valueAtomic": "6300000000000",
+      "credits": 5,
+      "rho": "18721627152396232971231870612793079919245052595963169749735726622161397199994",
+      "ownerPk": "5702714504518277951915612386892407413559694395732479936877467574582781177588",
+      "spendSecret": "6083511553456278959805659859714360927102758789564709788853430862624611872288",
+      "commitment": "15118080747249961299724615526605307836217575596809969285924602065553540341682",
+      "txid": "599b3448eaed423fc6f8b996303aa0b2cc8a3277aa5b744d66df27b80241ca80"
+    },
+    {
+      "role": "stake_seed_owner",
+      "stakeIndex": 1,
+      "recordCount": 1,
+      "valueAtomic": "6300000000000",
+      "credits": 5,
+      "rho": "4164469499666257565221086676414559188866865114261122534440073852916062353710",
+      "ownerPk": "17903786999355056354932870419280459672779240374065352463429166257709345206406",
+      "spendSecret": "15733003131929149330305857967295390609902167872166316207332775654154807374736",
+      "commitment": "16574213354526557028623703502662425251977841863051345254278632327987057854788",
+      "txid": "c5d99ae854ccc175785b56f8676efa962c9efa49819e221d7e01546c29ad76e8"
+    },
+    {
+      "role": "stake_seed_owner",
+      "stakeIndex": 2,
+      "recordCount": 1,
+      "valueAtomic": "6300000000000",
+      "credits": 5,
+      "rho": "19652712492020281768872190035644784417926874854788604740991335754502247415696",
+      "ownerPk": "21481513279164900031142237970148074645361772450083035893417516508253083028592",
+      "spendSecret": "15116630411819630089186751087799696277289806088657401559602769018555471929063",
+      "commitment": "1791606507786073540109471771836741376045632203856179069857032254256726280439",
+      "txid": "59103eedc6ff772b75a48775f532d5c13c66fe3d24b846a6039aacfd987f3e24"
+    },
+    {
+      "role": "stake_seed_owner",
+      "stakeIndex": 2,
+      "recordCount": 1,
+      "valueAtomic": "6300000000000",
+      "credits": 5,
+      "rho": "2656569350532978986230099875329159941872080292187844449283250866588429546483",
+      "ownerPk": "17659556293415834506674172713206946430716449263898782911404239267181932103482",
+      "spendSecret": "5439985313921393483407959645445386196072768939393497798010840200857936828998",
+      "commitment": "7521464471085140430283691208467692373833639109465142055871213370312687510266",
+      "txid": "223757214419587a6402e49411153b3d2fe8832af28ec8ba0a5084a28dd69eca"
+    },
+    {
+      "role": "stake_seed_owner",
+      "stakeIndex": 3,
+      "recordCount": 1,
+      "valueAtomic": "6300000000000",
+      "credits": 5,
+      "rho": "13310717056229944206211768777251801800648683272369642898747441393073018193501",
+      "ownerPk": "15791930039904741452217923133560367872349252648439160253127964838694872289470",
+      "spendSecret": "3050437541596714433557852769698114382672238262463652069387126957947366421536",
+      "commitment": "12005235186457859651440724832785091574742085992113354669855109037948843917449",
+      "txid": "ac18a2a0ef730095f86288e596c4306e6955cc8736a1b56dfa00583da0ba6f6b"
+    },
+    {
+      "role": "stake_seed_owner",
+      "stakeIndex": 3,
+      "recordCount": 1,
+      "valueAtomic": "6300000000000",
+      "credits": 5,
+      "rho": "10851476571908090259795497890427574592709478949384582418342206146708153853344",
+      "ownerPk": "3255729822613815459176533813258269242227628607429127701701532809899135372749",
+      "spendSecret": "6159836814398934779935289251739725213142292512474030649277624639472325497686",
+      "commitment": "14515728187685220123363094501438762165050755592005557441665227871603943874462",
+      "txid": "379df97b3e6490796e07c2001a3ceae8274aa6dfd05ca82e4ee27cb9076c0797"
+    },
+    {
+      "role": "no_referrer_reward",
+      "recordCount": 28,
+      "txid": "7b72c2d03d6dc73a203404f6a4b597a514293a60a96e81f4c83f3c107e9d7ce5",
+      "stateRoot": "3d227b7614dba7fff3bb271aa424912a6c43278ce742c3e037bf4c6f27287bfb"
+    },
+    {
+      "role": "referral_reward",
+      "recordCount": 14,
+      "txid": "06d73cda95c441e46b73a2ec4c23d85fb44e760e88fd4f747017cfabd36ac13f",
+      "stateRoot": "3dceeb7e98941e99c37e5a0846151d813cbec8338b950d0076360a75c5a15f36"
+    },
+    {
+      "role": "trade_reserve",
+      "recordCount": 4,
+      "owners": [
+        "2316106335945204837984499499145214434274963287976068585727374173286124210439",
+        "15248718494810810027691250026239429738309102744739053573803042857731617929928",
+        "152546459494817263421234815348313719560274893704123625626501596585914694015",
+        "14243937708685775595264908591103546460925899350766573315742645527565785296922"
+      ],
+      "valueAtomic": "3600000000000",
+      "credits": 20,
+      "rho": "5283041512623044628943551338402817228894085266693053609043237433215959594763",
+      "ownerPk": "4157896995518274256965582664652429610165251737390265262104130034820671588249",
+      "spendSecret": "21116491733512671582469425372735115765563514208194277482780370967334848971862",
+      "commitment": "2377212886589615597181088143097558416795684951383365311823862293277652092896",
+      "txid": "be5b75b6f6ce5f59370997993f7809ec1e3d3dec12a6c137460c20f9f0e3adf6",
+      "revealVsize": 529
+    }
+  ],
+  "rawBlockCount": 3412,
+  "fixtureDir": "e2e1/fixtures/m4-one-fifth-v28",
+  "mintChainStateRoot": "538f2c4cb620bd7f55ab29459e6ad57c3f8a64fba8503de97b001d8fd8e83c7b",
+  "unclaimedEntitlements": 80,
+  "stakes": [
+    {
+      "index": 0,
+      "txid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 457,
+      "nodePayoutScriptHex": "5120c00be8830995d1e44f1420dd3b90d3441fb66f6861c84a35f959c495a3be5440",
+      "unstakeRefundPk": "5166321570876613984447132362867483675187689244782949331698307846691779670420",
+      "stakeAtomic": "10000000000000",
+      "vsize": 456,
+      "feeSats": "612",
+      "nullifiers": [
+        "17274866563242802097888078630675872264482253619856041677660205288668522596144",
+        "12221634648765243994382464763744418103919145513278268658439429137365734884027"
+      ],
+      "changeCommitment": "8500232968563818552427948747177515724051501087785028527002894797960056073589",
+      "changeNote": {
+        "assetId": 0,
+        "value": "2600000000000",
+        "credits": "10",
+        "rho": "5698475138207623375208740936437236305381409116238929678406560325593632854127",
+        "s": "1057697136943693038057749015835604798375493320976192374374445467829555531",
+        "memoHash": {
+          "0": 156,
+          "1": 127,
+          "2": 152,
+          "3": 144,
+          "4": 60,
+          "5": 47,
+          "6": 65,
+          "7": 183,
+          "8": 89,
+          "9": 59,
+          "10": 220,
+          "11": 161,
+          "12": 252,
+          "13": 100,
+          "14": 42,
+          "15": 244,
+          "16": 5,
+          "17": 187,
+          "18": 104,
+          "19": 137,
+          "20": 114,
+          "21": 47,
+          "22": 99,
+          "23": 210,
+          "24": 212,
+          "25": 103,
+          "26": 250,
+          "27": 37,
+          "28": 6,
+          "29": 25,
+          "30": 109,
+          "31": 61
+        }
+      },
+      "stateRoot": "13da2ba783ff89dc0d82988d4a87b532deeba1803b0ad00834ccfd6a27cea4a2"
+    },
+    {
+      "index": 1,
+      "txid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 459,
+      "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+      "unstakeRefundPk": "10061677525259132466396731434141994966312234914520207095697473373404271802443",
+      "stakeAtomic": "10000000000000",
+      "vsize": 456,
+      "feeSats": "612",
+      "nullifiers": [
+        "6295767946434725313934055116702392098393741465261904221874116222715453248369",
+        "3249195888048698332685775324794547695820903876901824217469842591341303364446"
+      ],
+      "changeCommitment": "12770376675059135401356699026756411335390093496394058335696599156983214219128",
+      "changeNote": {
+        "assetId": 0,
+        "value": "2600000000000",
+        "credits": "10",
+        "rho": "16038511832293525130614451616139638063893380723456748623926915938661359853775",
+        "s": "921431930858064142600016278767973994223888573496298730946667350397015981",
+        "memoHash": {
+          "0": 254,
+          "1": 88,
+          "2": 92,
+          "3": 52,
+          "4": 23,
+          "5": 10,
+          "6": 244,
+          "7": 0,
+          "8": 54,
+          "9": 113,
+          "10": 165,
+          "11": 219,
+          "12": 158,
+          "13": 109,
+          "14": 121,
+          "15": 111,
+          "16": 30,
+          "17": 126,
+          "18": 170,
+          "19": 24,
+          "20": 67,
+          "21": 29,
+          "22": 155,
+          "23": 181,
+          "24": 129,
+          "25": 42,
+          "26": 81,
+          "27": 96,
+          "28": 52,
+          "29": 184,
+          "30": 20,
+          "31": 183
+        }
+      },
+      "stateRoot": "769a7450d74fad3979569a4257688a09ed465bb8cec62e84e9d58d0b2a4d8beb"
+    },
+    {
+      "index": 2,
+      "txid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 461,
+      "nodePayoutScriptHex": "5120a8f2c94e19d9d829ecb4b17f84f42d8c1e988d693df4a1fb659032865ff5154c",
+      "unstakeRefundPk": "19163073668504720572578610152564694837087965844229414429024163053861560242744",
+      "stakeAtomic": "10000000000000",
+      "vsize": 456,
+      "feeSats": "612",
+      "nullifiers": [
+        "12811272621058399246268355330554694862538691597920418354770483635280398341012",
+        "7699450949105948307691718870521301994349139053087706199697139651096869345382"
+      ],
+      "changeCommitment": "49942145679777680759045801417933384624842070803379377924653051733456057622",
+      "changeNote": {
+        "assetId": 0,
+        "value": "2600000000000",
+        "credits": "10",
+        "rho": "8829118448481449588823858954339599980577989797315361607834005371069602658525",
+        "s": "1339025880256659688378871222384256341221948766082058262247745820102924265",
+        "memoHash": {
+          "0": 62,
+          "1": 101,
+          "2": 141,
+          "3": 249,
+          "4": 201,
+          "5": 5,
+          "6": 153,
+          "7": 93,
+          "8": 160,
+          "9": 194,
+          "10": 203,
+          "11": 227,
+          "12": 220,
+          "13": 234,
+          "14": 222,
+          "15": 239,
+          "16": 127,
+          "17": 124,
+          "18": 86,
+          "19": 217,
+          "20": 2,
+          "21": 117,
+          "22": 144,
+          "23": 188,
+          "24": 196,
+          "25": 121,
+          "26": 53,
+          "27": 21,
+          "28": 141,
+          "29": 31,
+          "30": 238,
+          "31": 80
+        }
+      },
+      "stateRoot": "121f4cdcdaba2f50ae6abc90f71304c71277d0366148440e2a91edff767b9700"
+    },
+    {
+      "index": 3,
+      "txid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 463,
+      "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+      "unstakeRefundPk": "14804900596608574754683711094257679117145903415744403778555338570927390097139",
+      "stakeAtomic": "10000000000000",
+      "vsize": 456,
+      "feeSats": "612",
+      "nullifiers": [
+        "20323487989234703905297810234672111411603022429833038135932808677467483686440",
+        "15958983900969032256730350473356879587219909019280100661079205036839228492633"
+      ],
+      "changeCommitment": "20327250326330153053741894233408231475039687208417902042999022280703149881217",
+      "changeNote": {
+        "assetId": 0,
+        "value": "2600000000000",
+        "credits": "10",
+        "rho": "7631431242311374890105930136363471324343290857162795547278641851029777127385",
+        "s": "538482991496164594499894397766946608692197880371277781433100834941300983",
+        "memoHash": {
+          "0": 173,
+          "1": 143,
+          "2": 124,
+          "3": 49,
+          "4": 176,
+          "5": 77,
+          "6": 189,
+          "7": 91,
+          "8": 57,
+          "9": 12,
+          "10": 28,
+          "11": 137,
+          "12": 207,
+          "13": 77,
+          "14": 77,
+          "15": 189,
+          "16": 134,
+          "17": 0,
+          "18": 223,
+          "19": 111,
+          "20": 221,
+          "21": 180,
+          "22": 139,
+          "23": 229,
+          "24": 222,
+          "25": 220,
+          "26": 135,
+          "27": 121,
+          "28": 62,
+          "29": 94,
+          "30": 124,
+          "31": 231
+        }
+      },
+      "stateRoot": "359d14e8f3ca8ee8cfe12d6ede417a4cf20c66272325befbd74cc1d914696fd4"
+    }
+  ],
+  "digests": [
+    {
+      "index": 0,
+      "txid": "495f9e6928bfdc3c186f83f7f27577460639773e69ed9a4c6f20c5d04d688366",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 463,
+      "reportedStateRoot": "359d14e8f3ca8ee8cfe12d6ede417a4cf20c66272325befbd74cc1d914696fd4",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "3c04d728abfe3f56d67f63c0d92a6ac406439923513c12df3092e8390b34ad1d"
+    },
+    {
+      "index": 1,
+      "txid": "20e3537ba51807487ff6dbbc5604ac28f2db2baed6d4ffd100110afae1166784",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 465,
+      "reportedStateRoot": "3c04d728abfe3f56d67f63c0d92a6ac406439923513c12df3092e8390b34ad1d",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "1f971765320b6968498e3cc4a80d19e5e68b3bd1f9d0706660cdda6e2fad179b"
+    },
+    {
+      "index": 2,
+      "txid": "c8867a810a4aeb423647fa22e19005040f9a89a926c3e748ff8f9ba5909b8c6b",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 467,
+      "reportedStateRoot": "1f971765320b6968498e3cc4a80d19e5e68b3bd1f9d0706660cdda6e2fad179b",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "45ce6ed43d0d0eb2556e691842f325b3dced1ea230dbe41993d38476ef93d89f"
+    },
+    {
+      "index": 3,
+      "txid": "d168c95e7846b7b0c26e35a06492294a62ebe7f48f706c6dfec74d35983c5779",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 469,
+      "reportedStateRoot": "45ce6ed43d0d0eb2556e691842f325b3dced1ea230dbe41993d38476ef93d89f",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "fa4cc1c8d1c387254d99595f8cc6fd7334b2371b4d1154e199e3b011bd0894ef"
+    },
+    {
+      "index": 0,
+      "txid": "29a67a36fcb122eea372e0baf2da35a8029c62ac1c12e4ec563cd06f94717707",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 484,
+      "reportedStateRoot": "fa4cc1c8d1c387254d99595f8cc6fd7334b2371b4d1154e199e3b011bd0894ef",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "a6ce7ec2046f32e7a38f75851167ae45fe6cd2b4451ff8ccfdabafa342641214"
+    },
+    {
+      "index": 1,
+      "txid": "be10637b840f716faa930875af55ae74e9a343df6ce74d1b5005b8e982719956",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 486,
+      "reportedStateRoot": "a6ce7ec2046f32e7a38f75851167ae45fe6cd2b4451ff8ccfdabafa342641214",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "85979ba7892633fe0e7682a345c97bff175facbb364ca6dc12822805b213f790"
+    },
+    {
+      "index": 2,
+      "txid": "e3f39ad1bc6b95f3e3cf0e743cb5db78312c724d0b05cca1fd4d317bceda0b7c",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 488,
+      "reportedStateRoot": "85979ba7892633fe0e7682a345c97bff175facbb364ca6dc12822805b213f790",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "302ecd77b6cebaa48a9c18b3509614ab4896f889527278a6dfa599b62ba0dccf"
+    },
+    {
+      "index": 3,
+      "txid": "b94e6b3f0bab555178c3ce167321d45f7ff5a5c5f8bd43263ffdc2070d918fdf",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 490,
+      "reportedStateRoot": "302ecd77b6cebaa48a9c18b3509614ab4896f889527278a6dfa599b62ba0dccf",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "787fd4ff642368b838789df7e66db371256e7f3fba5ded75edd1061a00fca7e8"
+    },
+    {
+      "index": 0,
+      "txid": "4146947e51a74ac55dd6753c4c9aa2d819e1b1dd5fb11679003572702ca6356a",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 690,
+      "reportedStateRoot": "cc6f62287f043283ceeb60b16933a228d585c4353536c6de99117df4c5a8c4a1",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "12381ff596b8e62c47c557dacf3de1c69334e2002da45bb367d5947cad22b2ed"
+    },
+    {
+      "index": 1,
+      "txid": "412bb0652585217b43c4e4256e034473907f81f193eed6c19377c1d2ca75fbeb",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 692,
+      "reportedStateRoot": "12381ff596b8e62c47c557dacf3de1c69334e2002da45bb367d5947cad22b2ed",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "57074b98829afd5518b23667f3eb2a42ddeef33c28b830db86a3e1fe57ec2c21"
+    },
+    {
+      "index": 2,
+      "txid": "6bd933c48cd6dacdb19d39698b38638f757bfd14168000d3801cc6b94174fb14",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 694,
+      "reportedStateRoot": "57074b98829afd5518b23667f3eb2a42ddeef33c28b830db86a3e1fe57ec2c21",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "1f89c2aed9db41934db99ed76602fe25bacf5874e775bf8284da3c10cc1efba6"
+    },
+    {
+      "index": 3,
+      "txid": "bc5c7d599cbeb7daccd4cd82bc105e3cccd97bf8ce09995eac3f8672c9cae3ba",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 696,
+      "reportedStateRoot": "1f89c2aed9db41934db99ed76602fe25bacf5874e775bf8284da3c10cc1efba6",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "0f0fb0cfbe11df71013bd3a019b0b2da0d5f791f4fcce0ce8b28806d6e204cf6"
+    },
+    {
+      "index": 0,
+      "txid": "277e6add567663f8a2b206bcc449b17fbfdb6da05e1c9179ac23c9247c7b68c6",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 801,
+      "reportedStateRoot": "a65f8554517509a2cd3fd214a065629b9244088f32786b0aa81ccc010b01f923",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "f62938f3fe17b7054310a303e91a3ca125a1c4591596e284ff126bf64c4f06c2"
+    },
+    {
+      "index": 1,
+      "txid": "f0ede5bf06012a4f7f2a0ea3b324e612bc957d1033a5271777aed85d3daeb348",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 803,
+      "reportedStateRoot": "f62938f3fe17b7054310a303e91a3ca125a1c4591596e284ff126bf64c4f06c2",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "197d7bafee41abf918f5aa0690f471aa94f54ca1b93c671463fb707664e3d2ee"
+    },
+    {
+      "index": 2,
+      "txid": "531453f5eb899a7199d118677b5e1abbc6a0f1287cb14229a318e5ae5ee341e9",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 805,
+      "reportedStateRoot": "197d7bafee41abf918f5aa0690f471aa94f54ca1b93c671463fb707664e3d2ee",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "4688d1300b7b2a7f3b48f4f4fd87f6da6e796160af87fb5704c403178386d12f"
+    },
+    {
+      "index": 3,
+      "txid": "ae8f928deea12f9159b6e1df7d3847a09e305951050b9473f0ccbaa8ec84ae1f",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 807,
+      "reportedStateRoot": "4688d1300b7b2a7f3b48f4f4fd87f6da6e796160af87fb5704c403178386d12f",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "0ea4b309a5d61eb20dd87c20d88758ad034e93c4419205cfd7a74d9cb8b97bde"
+    },
+    {
+      "index": 0,
+      "txid": "513459e8594b3619b16df614989ace9fec0691d33b20ee5736f53e745c7b97ba",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 945,
+      "reportedStateRoot": "d27f13d7e43b4d2ba7ecb597a8c3e1e4ad154842f869f64358f627b1fa34ae03",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "5eaa70f5f27115bd04626156eefb3f8e00a69a006e4627cd38ecdf9fe6b7f472"
+    },
+    {
+      "index": 1,
+      "txid": "4edb53477047de407bee7202dbe1d287ed4cc2d6a83a8fa9ae051025b5dfc316",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 947,
+      "reportedStateRoot": "5eaa70f5f27115bd04626156eefb3f8e00a69a006e4627cd38ecdf9fe6b7f472",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "ddeb856b65424b61cd65b6e6f5899a3916ba0591cd2e160c66095f716df72205"
+    },
+    {
+      "index": 2,
+      "txid": "bf1caaf3ecb91e1bcfd971c9ecc00170abe25bbccb735a431b4c2c203ce05106",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 949,
+      "reportedStateRoot": "ddeb856b65424b61cd65b6e6f5899a3916ba0591cd2e160c66095f716df72205",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "6e4937c952241c1086ec8c7c1d52fa31339be15e32e423a5987937521377678a"
+    },
+    {
+      "index": 3,
+      "txid": "ad14917feac1c8edd067c237ca8502cef7c5786da06000edf3b58b2b8f37dbfc",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 951,
+      "reportedStateRoot": "6e4937c952241c1086ec8c7c1d52fa31339be15e32e423a5987937521377678a",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "ca897d8b6b33c596cf934cff3c2de81644d71c2c9442e7b0dfb03b8670431a2b"
+    },
+    {
+      "index": 0,
+      "txid": "f092828df61258843dc442cbb91a339fee8cd9790d5cb211cc215f5b5b335fbf",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 966,
+      "reportedStateRoot": "a0752a875e3ab1d5170af388808531c7373befa6d9d0f69237bb48b8b420a143",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "6a146cccf3ad5f986668fadf6cb2acecf183d45efbf3addd17de13e322c5df21"
+    },
+    {
+      "index": 1,
+      "txid": "054b6db23e1e2cba2c48cfc95832b10baa3a9a4fc20d77f344352300e5aedd1f",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 968,
+      "reportedStateRoot": "6a146cccf3ad5f986668fadf6cb2acecf183d45efbf3addd17de13e322c5df21",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "ce95c577162a7a2084fc54877f5ca1d4827ca8ee33a4a916e60bb7926aca8061"
+    },
+    {
+      "index": 2,
+      "txid": "1b76eb97ef29986e84d7d8bee158658e1719d84bc7a7a8354a0432abd195ccb4",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 970,
+      "reportedStateRoot": "ce95c577162a7a2084fc54877f5ca1d4827ca8ee33a4a916e60bb7926aca8061",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "ba9a965f91839b94042950cc44918295a149086e30db99cd11f1716391b9b3ed"
+    },
+    {
+      "index": 3,
+      "txid": "19c1bccdeefddc143050ca816a7f0c30c8c1585e615652d0ff9e4ea8a434bde7",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 972,
+      "reportedStateRoot": "ba9a965f91839b94042950cc44918295a149086e30db99cd11f1716391b9b3ed",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "3d598e9af44ff7c1aa38c5ff2d33660b77dc9f470f41576cd190c9305d2150db"
+    },
+    {
+      "index": 0,
+      "txid": "660fdd3ea91ef34316d4aae943995e7b589fb4ecd96df596f07275c750196f51",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 1229,
+      "reportedStateRoot": "932f616f7f418bdd068e9cb578f0f5bebb7bbe1fb3b8cd93e80852c552f7f0c2",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "a5da3634adf3bea1389308fba5e3d684e95e6ce6f7fc2765d7a8c5895b4d6e4f"
+    },
+    {
+      "index": 1,
+      "txid": "519d22ce2d2a9bbbae3e53ebf061d9befe7df25593fc2f30c63b5b6236fc620d",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 1231,
+      "reportedStateRoot": "a5da3634adf3bea1389308fba5e3d684e95e6ce6f7fc2765d7a8c5895b4d6e4f",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "4cce08809c86651d3cd2e9fbfad769a4ad51a25bf5bb72c1986f498ef772b286"
+    },
+    {
+      "index": 2,
+      "txid": "e98d54c87c90e8c129abb0d3ca086f3863eacda652228fb8297ec1c8cc795ba6",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 1233,
+      "reportedStateRoot": "4cce08809c86651d3cd2e9fbfad769a4ad51a25bf5bb72c1986f498ef772b286",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "098f46ed19ca0a7647741e9aac6f5db43e38b04e2a0dfb517b15bf6915d1e631"
+    },
+    {
+      "index": 3,
+      "txid": "c699185d0bcdfe180b78bd5f0ac8a078b25e65f27a6f7ab02f4d546d64224aba",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 1235,
+      "reportedStateRoot": "098f46ed19ca0a7647741e9aac6f5db43e38b04e2a0dfb517b15bf6915d1e631",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "a04bbc8421304430e0d9567ee3d83b47ad040176c888118b4e97a2a64833f5d4"
+    },
+    {
+      "index": 0,
+      "txid": "af18600523fad9324ddd7f30b4b781c644f48b1e379b18ad6f6b47f91062ee8b",
+      "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+      "height": 1373,
+      "reportedStateRoot": "dbf56d07e6714140f7fae339d2406acd6b021e1c89f725ebbd0e0e115f1fa77c",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "f76374875d43359c6b767a0bf6e57925b152988a66d0b79de71d047e421a01b9"
+    },
+    {
+      "index": 1,
+      "txid": "d6a2bc2c75d1112916e9d4872f0cd5e6ec0ce8dfd0622649907003d98cfd507d",
+      "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+      "height": 1375,
+      "reportedStateRoot": "f76374875d43359c6b767a0bf6e57925b152988a66d0b79de71d047e421a01b9",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "d8c5eccbbcc208751cbbe66f764f5981813ff0636a580bd36c829880f16062e6"
+    },
+    {
+      "index": 2,
+      "txid": "12d91c4233289b3567249eb5b0845aee81caa366db67e2753820f26a47907162",
+      "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+      "height": 1377,
+      "reportedStateRoot": "d8c5eccbbcc208751cbbe66f764f5981813ff0636a580bd36c829880f16062e6",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "42d7684d85db63a79c23288f6628a337a87ff14c09630290dd377bf9ccbf2546"
+    },
+    {
+      "index": 3,
+      "txid": "3a2c03e88ea19999b858a85daa1ac3c5b29354a5d27487342d07c0cdae127688",
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "height": 1379,
+      "reportedStateRoot": "42d7684d85db63a79c23288f6628a337a87ff14c09630290dd377bf9ccbf2546",
+      "vsize": 267,
+      "feeSats": "270",
+      "stateRootAfter": "ad216f1673cdd4ddab2fc16ec0923d33cdfdf20e937607e50c7033c7f7ad4001"
+    }
+  ],
+  "transfers": [
+    {
+      "index": 0,
+      "txid": "e0cb227a247fb4d11f13718a5f3f9fdb014f32a84e3f24d88764e29376370c3e",
+      "height": 510,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "605d8098dfd14c331e9b95bea84b3605a3f43d45014592fa0886340af027f34d"
+    },
+    {
+      "index": 1,
+      "txid": "f5dcfc7c1c7ef04fbe6632b508f691921fe8667a1918d9fd84c14da5d06aef32",
+      "height": 512,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "2ae820d8fb24effa05d894f33dd03359510fd18da3a2d44c8be2d5d99d7046a4"
+    },
+    {
+      "index": 2,
+      "txid": "2906d4e28e5004e14e339fccd27761626b0f38286da773c1a7ca9bb80e61e0de",
+      "height": 514,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "4e7b3655609bed7d0600d31d471c3bdf7612304a91ac9c2de7120b871023f15a"
+    },
+    {
+      "index": 3,
+      "txid": "0eec2b0e42043a18657919c4a3d1f5c56b94d5f290c055174c83e67a9dbff9dc",
+      "height": 516,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "c186c61dba6bb65672e3e3dd497fbe6856f808480acb2caa683ea8039ac2c816"
+    },
+    {
+      "index": 4,
+      "txid": "6a89d45d557b9e40c6fa9e4381c8dabc7ad5ef2fd68702bab28ab0c716eab5e5",
+      "height": 518,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "b2875f00a73e1115d191f027248299bc17e9e3fc601840e196cb45adb6c724e8"
+    },
+    {
+      "index": 5,
+      "txid": "4f8f84d197b6ffe49ee5fb2abd0268a9159b352392ccb108bf9d70d0b54072d4",
+      "height": 520,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "bd9f4894416c24f48f207723b92759794b66f335d09191c955722c53da666260"
+    },
+    {
+      "index": 6,
+      "txid": "22f12ace574550894e9a38943e49b08d1a865641322100511d124203a818203c",
+      "height": 522,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "5c1cae4acdfce1b343071038112bb8d0423e4a2a710bd569d1708b42a8feb0c0"
+    },
+    {
+      "index": 7,
+      "txid": "c06f669b5ac0c2f5cba2f8e09b3a6b96f90be7d1009303d854e90fc9e7e53dfa",
+      "height": 524,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "36aff06148073afb64b23dec01f32c8bb13765814a08b2bf5c3a3f3ae9f479e2"
+    },
+    {
+      "index": 8,
+      "txid": "290ace04df42d6213f64d48989b40c3d5ba0582a9f0b33a1d4a292f88f9bd5c1",
+      "height": 526,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "619c36b282c23e92c15462d3d43fbdbfb8e3e51123c91563cf798b9bc46dc0ea"
+    },
+    {
+      "index": 9,
+      "txid": "0006a7328860e2ceb54e3db03b807292f2dc0b11f9dc3009d2dd617987814aae",
+      "height": 528,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "745cbe73f1c32961555287828d6925d5392e32351d51c3db12d381c69f6c8fec"
+    },
+    {
+      "index": 10,
+      "txid": "b6796fc07b6742758342e54d9453d527d64f3558d37830da22141e594200bac3",
+      "height": 530,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "737ba08ac4c1700ba0c5f4e895720253380749ed7efaf32ad8b21bcc801c19b0"
+    },
+    {
+      "index": 11,
+      "txid": "1aaced0597e3f5438022756c3218b8d6546972040dfe072eb35bf9dee68893b7",
+      "height": 532,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "2a411d9fc93ce43b3b4408e69f2eb5333d58526b3d3e1a78937a9d8b43678e1b"
+    },
+    {
+      "index": 12,
+      "txid": "75fb4657318d8e22b96f8f7b68de7fed5dc69ac74cea1d3199fe7be04b889bcc",
+      "height": 534,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "66eb08beba05a2920256b19317849629271b95c96a3e3f3228bb13228d4a5eed"
+    },
+    {
+      "index": 13,
+      "txid": "ed6f5b691ee2a335aef6757fecb9fd53237f3b0f11b3722f04706715f04235c9",
+      "height": 536,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "db9e71a53c19a7991685fe37211ba8107cb57a4bb4271a290b81d4b4f2187017"
+    },
+    {
+      "index": 14,
+      "txid": "b6a938d04bad00bf108a69484918cdb6cfeec0b86a084aed42185862ba575033",
+      "height": 538,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "3b244a00111509165e48590d807967ec09ff6ff88a65a7ddf6d756858cb8cc2b"
+    },
+    {
+      "index": 15,
+      "txid": "1d9ad5e8bc52a363619003286d3b904f90240755e53d838293d593572d69bca5",
+      "height": 540,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "66c08646193c10889e36976f0f64fed3fabc1d46ad18a5276cb9648a45bc3f5c"
+    },
+    {
+      "index": 16,
+      "txid": "c5d15e007c6eec5491949c15151667fb899c25041a40587f94abce77a03a0a86",
+      "height": 542,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "baaf000498a7f73c5d25210b2c9e82c078f1b92418b99bdb814d13840ed99a82"
+    },
+    {
+      "index": 17,
+      "txid": "5c111fe822ff8608780778203152e9b23b9fdb462813a7ffdc1505910c12792c",
+      "height": 544,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "5be4722210569b0092a885b1ef79b2e848b29ed1967a9a7c9abd26286d87681d"
+    },
+    {
+      "index": 18,
+      "txid": "5710966835ba90c1fc8f6f215dbad04adef9eb6b40695f5de6fde1314e9db755",
+      "height": 546,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "8536c06e93ae89f4ddff01dbf7b85c3027c72af820679242f01952979674c024"
+    },
+    {
+      "index": 19,
+      "txid": "eef3091758ef23e9d3ec132500894771e584ae2ae6ae18dd13e1a462b281fa9d",
+      "height": 548,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "f2d8ed7deef26e3109073a5bc137c17bd7880cd9f2bd9eb920c791b1bd3de861"
+    },
+    {
+      "index": 20,
+      "txid": "7cd23f131fea0b174e56a8095f48c29173994e47ce3e6d4b597b94e5d16fae25",
+      "height": 550,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "20decde9c6f91ef52d9601463d6c2ee65c43b73e266fadbb83c606952a47ed58"
+    },
+    {
+      "index": 21,
+      "txid": "c5825662a70bf4076693862ccabfa94b6a4263733e5064c57dad5c700ad866e7",
+      "height": 552,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "20fe61d9c7ff4ba715005ab85dace205b79a4fed31f0d520a3d9afb3e809d4e2"
+    },
+    {
+      "index": 22,
+      "txid": "e2d7075c656f2d4e48766bcb54d6dac8b87b022b9db589deb4e199361bbc3570",
+      "height": 554,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "8e73be5773a45443e712508b052a1b2b15f2eaba5cb34d4921795d1ad5f24aa1"
+    },
+    {
+      "index": 23,
+      "txid": "337169395b171818028446b3e81ee7e978ff136b2d766312a86ce8781c89efaa",
+      "height": 556,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "5aeba0db3aca6f9737da6540751b248aea4d0b59c23437ac3efe82af7c60e3f1"
+    },
+    {
+      "index": 24,
+      "txid": "9c1e66cee4ddc318914005f2f4f3350e56ebb4ed53cc6504fe0b54c539239f50",
+      "height": 558,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "08f373387d0299e32de3c038fcc32839ff93447141433bff8d4a867411354f10"
+    },
+    {
+      "index": 25,
+      "txid": "6f534d5b15a755c1e5469fe24a95c4a2e87b6788a3884e5b23f882ae0a0f230c",
+      "height": 560,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "823a0842230e65cc33d4831ed10f9cd7108c03dfb18ecb5d92f838ebcf1cd3de"
+    },
+    {
+      "index": 26,
+      "txid": "f99da6dc5747acea7efbe2af4e6b6d20ad443022e7f00448516508c8e09250eb",
+      "height": 562,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "9bfedfe00a1295d589366ed52d18b14066218289b637ec3eb3530113c4107c53"
+    },
+    {
+      "index": 27,
+      "txid": "beac0cbf6f6c9f458f5b0860c2054184bf2cab6bd5c59955640067273e595ff9",
+      "height": 564,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "0478590fb6d43c7b61029ca2a1f291540ca676d8600c938b3249a2a95919240c"
+    },
+    {
+      "index": 28,
+      "txid": "9174f8a97e81f8c5cd1d08f65c1f0dd7a07cfe1e301a72f83db77b307a934e3b",
+      "height": 566,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "8f295e38e4dc6dd48028966d9aded9c4c1c0691996aa9e79d3b825487699d9a3"
+    },
+    {
+      "index": 29,
+      "txid": "a21cae464cbfb58ea3fa9c5610a17dc4ab93b27b94659b7e3ad083109b2e09f6",
+      "height": 568,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "51ef0cb57326d09f23d16515bb11a53b269fff009a44b6919bb6ac34bc04d348"
+    },
+    {
+      "index": 30,
+      "txid": "f1d8a7eaf016caa5bbf77423d98d9fa21ca03f7ef6b73a25184344f08a2f9918",
+      "height": 570,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "5ea7275dbeb1ad556a5234dc3592fb5b817c8622746aad579fefae3439d5aa47"
+    },
+    {
+      "index": 31,
+      "txid": "e9ca1a39d4d351138c4a8b790301edaf794fe3137fb11e780d27ae408f05ed69",
+      "height": 572,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "227e7777f1c6478f6d9b448a725e452b1133a4e75d7f01fc70947723c8117be1"
+    },
+    {
+      "index": 32,
+      "txid": "14963a692c1931e8e0ef1d6a94fa713fd8b9d1f11ad8d8ec9a1c83c92c16b5b6",
+      "height": 574,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "d54da6063b8b9896cf7cb3c51571da663d798b7b31080d5496d82a41638afcdd"
+    },
+    {
+      "index": 33,
+      "txid": "715084d994ed69c22bff7444b849421c0f41ae7442430e54c972ccc6a08894d0",
+      "height": 576,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "d96472c8479f661ceeec1710c742d2fd1c88a0b6938fa04f282e993ae700e126"
+    },
+    {
+      "index": 34,
+      "txid": "542950bd27f84c9b4ddbd5289173ee53f24428d0a36ad783da110a4793f41bc7",
+      "height": 578,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "e17d19997b75c6079dbbc7248ec15f45f3602c05e1485ea0d9d794b855242250"
+    },
+    {
+      "index": 35,
+      "txid": "4228897dc33018505fe998c07744365821b89d8da1c42f71d8f1c10542ae542e",
+      "height": 580,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "4ebd5a6087295909fb5803b8230950cd13453b0c2fbcd5a36cf16a40f8706d8d"
+    },
+    {
+      "index": 36,
+      "txid": "5a5dacd591dd4b6310044f113c1c7bc3da7e61a174b62564ad874b658f9e41f0",
+      "height": 582,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "92f20c5a222b917f7cf995dbc61dc3da5e46d3e415161abf419e703c54299af5"
+    },
+    {
+      "index": 37,
+      "txid": "cb747227db37effae9ca49a4fc7f56882e9e3429eee5d3c97b3ece294bc73732",
+      "height": 584,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "eafb9dbb70c4a77c677a2322bde6862ff566c713cf694968e77b372253bc2ce0"
+    },
+    {
+      "index": 38,
+      "txid": "7bcc9ba17c9b8eddb50b767abea50655101166addb78a34a93538500a8f2e745",
+      "height": 586,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "0197eaf7695ea1c548064dcef55638293542fae1d7d74785e72bfe6e1cbd6408"
+    },
+    {
+      "index": 39,
+      "txid": "21d5cadf92976d3735f61f5da20172948604f390de20dd79bc25f61232f403b7",
+      "height": 588,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "bd7dc798f81ecc2fd5a6218778467756ec2f8c6af2d72806f77edf7c94fd0c3b"
+    },
+    {
+      "index": 40,
+      "txid": "983f92fd9545ca57956b75b25463ed57b3af30f01e64c0c322d9c3b6467b6250",
+      "height": 590,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "b1dfb5e88e622796617a5ff804882f6df2fd6d1cd9254c4de6ccdc7ba27901c3"
+    },
+    {
+      "index": 41,
+      "txid": "8eab3f4d7f08e5b26aa587059c153f3cbae1ae37201beabfcebe12ce168cee45",
+      "height": 592,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "3f5d705fb5759c36e5db4ccb2069c2110ca4e28afa3b00d2d656ad4d1b8dc256"
+    },
+    {
+      "index": 42,
+      "txid": "defb9bbef058214c265879b3a6a1f9b6c1cfb9c2e13747853ecd989575263e42",
+      "height": 594,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "734937439b8b792e7df35e5443f763c020138c9385aad9120f6a6b98a6911d61"
+    },
+    {
+      "index": 43,
+      "txid": "ff7106caba0b09d2ca81e42848c43bc8084b68d7d4a0645609deed4b86337e06",
+      "height": 596,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "22ce1e5976b2f7b19621084c0754a5adccbd4b509db411e530e9bd92d84a505f"
+    },
+    {
+      "index": 44,
+      "txid": "15dc1614a35e0afb81db28a2a8d382ea38b88fa0cc772f4bea3f2633f8a91498",
+      "height": 598,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "d6a277605dc78ccf4b1c573727969742dc69665ac9dba2fe917b302dccd89224"
+    },
+    {
+      "index": 45,
+      "txid": "dc71c23134a9a66fea3fb84171ac5cdb3297c92c9f7adb3a2bdf2a46879d9db6",
+      "height": 600,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "50f8764c565b7a2a20c32985fbb4bfd08da258c413fadc2d58d539b44706ae3f"
+    },
+    {
+      "index": 46,
+      "txid": "0afafade911e3949b9901b967c64a6b3e60af788cb24b5aa75feedcd906769dc",
+      "height": 602,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "9ca0b7fcb89214ec8a0d888793ac7afd6378427754efdbeb1d057217538e3ed7"
+    },
+    {
+      "index": 47,
+      "txid": "5ea52a9b2fdb35eeb38ece695923b11496f3789b4ae69c37f2df2d0d260f3fcd",
+      "height": 604,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "97f50dbd7f3116e4f5168cc6822dd6fdd227c7306b25b8187af78904b25d7140"
+    },
+    {
+      "index": 48,
+      "txid": "6640d29be28cf01d53ebaad877d3aeed280eb6174a8ecdbbfab978a44074e551",
+      "height": 606,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "44acc9c8784f8b183643823d1b3226fb8159ceaed24d463e8d64d9b1e6ed95d5"
+    },
+    {
+      "index": 49,
+      "txid": "666c5a0d8630b51df78865c9af2fbe13adecf546cb26f9c9a3c3605b0ca089ef",
+      "height": 608,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "b5e6fbc20d72e07b5fecdd6fc536975c1b2270d39ee1736648abdaaa69bf533e"
+    },
+    {
+      "index": 50,
+      "txid": "a99446d347bd5fad3dab7a8c3da50a361526202dc61258d2749b21ef88f2e51e",
+      "height": 610,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "d5a2c8114e223da24e98f41e6eb979ac32239391464aef1b2307c2d00ead70c8"
+    },
+    {
+      "index": 51,
+      "txid": "7d783343064ae74edc8ec328485752e716b9cdf43a0121f573b674e029fa3f90",
+      "height": 612,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "39d290782c73b7df284c0d29120702b7e0868219e45e27d5fdcaea4584084b4a"
+    },
+    {
+      "index": 52,
+      "txid": "c83c7d0725fba5d857229dedd0880e10262849addac9fa06a785166929101461",
+      "height": 614,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "250f72d66ba6cd5a4028299662135d8094c2392659ad5b483c55ee50d1b3ea9a"
+    },
+    {
+      "index": 53,
+      "txid": "d3035f6a6de4aa0c3031dfb7ced1296a37bebc8fe9f70278f1b292c90f2516c5",
+      "height": 616,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "7b49df6c1008d97496a4a805104c29b4c974d6f4e975c28a5493ad242907d6c2"
+    },
+    {
+      "index": 54,
+      "txid": "d2da11104142793788ada7ef7c8e19fbaab53e36fac2acf1fae1185146bef53b",
+      "height": 618,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "abdf61a70afeb81eecad16e60b48ea892f9087f38fbfb1f2ff10190beb9c1813"
+    },
+    {
+      "index": 55,
+      "txid": "e26a27727a173a748de5232a7be7df191be9e988e58363b35d7439aed4126e90",
+      "height": 620,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "e92611f78c06037a6cce2be6946eead999f2804ee9501623afd43f2352df9f90"
+    },
+    {
+      "index": 56,
+      "txid": "9c6ef6b0061994aa1680f2d641f8daf910693e9fe1c5fb7bf95d25c348186c83",
+      "height": 622,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "6d9c7bb76d623534fea3cac84ec0dde9821692fa2c5a1556483212e64f2c7c4f"
+    },
+    {
+      "index": 57,
+      "txid": "d5f8f99a60337955ab10ff1ce6dd0102871479a1d40a31cb54457737a89ded8d",
+      "height": 624,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "393eb57ebd8ee3b8a5bae1766199fc498d346496237211732add958329a011f5"
+    },
+    {
+      "index": 58,
+      "txid": "822c43b64013ae9c9898da519cb5e94786946808d02252ff3eb03408f3817425",
+      "height": 626,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "ef51fccc6b0e720d2e5bbb5354999b7729573dddc06314be12d21bb5937a1b10"
+    },
+    {
+      "index": 59,
+      "txid": "3dae3a6a90f40e44d611c68f6051ed78e0d4dd7bfcae162f86d8299726253989",
+      "height": 628,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "06504f621d7aef0d7a3a6b2ef6cd2f9a91db4b3030fce5a7da9b2ed5235be82f"
+    },
+    {
+      "index": 60,
+      "txid": "6ec87688b023f5ab7ef7bd607958b17d849d57d5e744ccdadd14828ad91438a3",
+      "height": 630,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "d6e6f51e1ea6e2b262d37495021d2469c325a07a0799c4474ce60ee8579547e7"
+    },
+    {
+      "index": 61,
+      "txid": "2c0e6bea44481a26d93860ff2ee457ce70743b3e4ff5b99282a1bab9a379a694",
+      "height": 632,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "05208270f4a59d7f660eb061ed49f67c066a4965b8db68d45de315e779990cc4"
+    },
+    {
+      "index": 62,
+      "txid": "a2f5baf262d5bff23cbdbe5bf125f8d28718583f1ef1f329e4b55137f194a8d5",
+      "height": 634,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "a76d12b08ac70014b3cf5c99a3bdaec01fbf604c9db4f8eebb4a94e91f3d2238"
+    },
+    {
+      "index": 63,
+      "txid": "ed45b75304caa148106a344ce4705383b18a774cc9c8029511ba32593657fa81",
+      "height": 636,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "fd76b8f9e49aa4ddd7c9c6dcbefd2ed7a00223c3529049b2101957a4bfe40721"
+    },
+    {
+      "index": 64,
+      "txid": "d4ef237c5fef9d272b615ce2a92f9ba57b83bb2f02b64b83e8dcb2856877691d",
+      "height": 638,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "45331984414b80ed632d9fcce88afe688d350a14e1fb4a813d84f8cc087acc12"
+    },
+    {
+      "index": 65,
+      "txid": "2162b3a498772a936830d70096b84d6c1b8efe012328972d9c51f02052cd5e15",
+      "height": 640,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "06a83ae9bbb79125578a99bb113e86c2cf15cbe8e6b1955b9c75d0dcd8e7f2e4"
+    },
+    {
+      "index": 66,
+      "txid": "25b40204087259c59575ad4908c8e062ebbf37e243cea3d89d8821411e6b657d",
+      "height": 642,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "73e53b02be8ac6f147f38349dd4e9efa5fa5bde454ca88e1bf6f05749e57856f"
+    },
+    {
+      "index": 67,
+      "txid": "8443040b10d45169486351ba57fce8e70d02c68faeef91a41c9d4df1b273cb99",
+      "height": 644,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "9399f516231b3a9a766e49e12b38313d23a3f5941b23734364c76d45de90d1b3"
+    },
+    {
+      "index": 68,
+      "txid": "5279bf3d53d4442184fa2855a065a0e604eeafc789c06469f0f88aa156630ed3",
+      "height": 646,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "29d96404f9540940a1b8d30bd3dc1a88459011e43d9ae245370ccd8df10bec72"
+    },
+    {
+      "index": 69,
+      "txid": "21dd6b52fe7288c182ace5abd062c09f57688d51203cbfeebca5a1a1d6881c5b",
+      "height": 648,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "f7cebd922dc535590a5b3171c97a0c0bd83d0849b783ddcf3c754569d55191fe"
+    },
+    {
+      "index": 70,
+      "txid": "b752c56f893c3bd4794acf2a48c671089bd74871fcda6dfa56554fd80862ffe2",
+      "height": 650,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "1138c2234ef98c4b04d7aeed468a4085e4c1c93a842ae9e03b680a10e94b82e1"
+    },
+    {
+      "index": 71,
+      "txid": "7094f2b6e09c6f0630a0dcdb2d2bb63f955637c245fd265cff2da685dbd9937b",
+      "height": 652,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "c754502af4b0c8b89bc10c87a380dd48018a62698685157cb33b9aa424b85e3f"
+    },
+    {
+      "index": 72,
+      "txid": "f398a1251542bedc4d01d2a2b754a18da4d00a5a34b33b04ebcb74d55161b3fc",
+      "height": 654,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "aa0e810a22dec4602f97d5081a3fe3d33f215ce8801f0dbce470d5e64ae929c8"
+    },
+    {
+      "index": 73,
+      "txid": "c9ab03c52aef09dd12de7184dfc8436aac2dcdd7e4dac7b6d86d9a0c53e4bcbe",
+      "height": 656,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "53516d7c092cc903fb4f77803d85f419577ed70cc723d2019e2a8b82c47ce991"
+    },
+    {
+      "index": 74,
+      "txid": "eaae3cff577f0ea0ec5623932899d8698012eb7c0434d6e8fd9f3faca080239d",
+      "height": 658,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "95f536863d38848520798b8a970f6cbcd1e95e103b4ca82ff0f7606f041aac1f"
+    },
+    {
+      "index": 75,
+      "txid": "6b2bcb59d44468ca3b4faf98292f93c4d9b84c4d94f5f90a43036ac61217a90f",
+      "height": 660,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "b92e2572bec9e3c2d247c6fee813a3d61d346630ee75b0a1367ade4e6f59c544"
+    },
+    {
+      "index": 76,
+      "txid": "57c0db80a7b2e4656d0bedb9b01aac42e98ec59a0b5a2e54c88810b26559e5cd",
+      "height": 662,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "1214b99fae0be46d7c1227421d515fe7bb27dac2c6a73c75df6d1870fea9882b"
+    },
+    {
+      "index": 77,
+      "txid": "b0a3674c365ce721828e93ae7dfee32fb47af0217978d64eb34399d879e4876d",
+      "height": 664,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "2451e62c91925f493f69d25df1a58f83d2223d935c0b796ffc131232f15bdb69"
+    },
+    {
+      "index": 78,
+      "txid": "426aa1b66bcb533b6ef147ea21c2c63bbeb8a5a7f16f448a7f672df452882abc",
+      "height": 666,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "8361eb2a6b9ac22baf1af1738e4439f2cc302c1ef26c7b68913cf427a64dd0de"
+    },
+    {
+      "index": 79,
+      "txid": "57dd369d75e1f790b84f35d0f55c61c362b68730031def9af8c0ad8e390eb166",
+      "height": 668,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "6fec779a74e0a32a55d4867bbf4321642e08b6430a67dcffe09c2426498f5883"
+    },
+    {
+      "index": 80,
+      "txid": "a350be1cfdd7ea51884a00cf47b3709c10cc8b3954ba02929f383840cfc178b2",
+      "height": 670,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "4cdd20514a8b89d80bb07a1866c7d791bdb129b19c1eca33b3426e6e32347301"
+    },
+    {
+      "index": 81,
+      "txid": "74b64ffb657d2e5018f602861fc0de5fb285b71637009c501857f538b04e0ab3",
+      "height": 672,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "c5c0c6b890207d4219d1b12aed776cfa0f9e84a8a93d63bd5030b477c8058aaa"
+    },
+    {
+      "index": 82,
+      "txid": "185553f25c9ee34e8545d4233912f3e4d884aec0f3d368f421857eea36d046f1",
+      "height": 674,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "6752432d9a0c04d2d943c6a061538ce988bb6dc0013336cd0dde4768f7cdaba3"
+    },
+    {
+      "index": 83,
+      "txid": "d4852841ff05ff5f19803671cad9627589c48975861789ebb1b6af4788273aae",
+      "height": 676,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "3da43c1f4710f2012ee048eb800a78ceb3fb712793b8214cfb791c14c3aab207"
+    },
+    {
+      "index": 84,
+      "txid": "cb31ca67758760e09cef2dd8d1c5a946fb19094bdcef518f8511e67b07adfb03",
+      "height": 678,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "85d9f48a19b0127333bb2e1b3d68e77b8c2061c6dd2250d15a69d46a16a2c2f8"
+    },
+    {
+      "index": 85,
+      "txid": "f1f8225b378d06cc38a6a0a119c483edd5545821e2dd3c69af2060552832f376",
+      "height": 680,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "a63457141d48ad58dc2c8b86a064b42e20403b1d0621d2ab03a10411968056c0"
+    },
+    {
+      "index": 86,
+      "txid": "4096d06b1360928d6d206bc53075ff53ba128e45a59aa228cb6a43561d332c77",
+      "height": 682,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "81dc872b2ce29f0fb173ceab9e8e9b99208432ef205bca57fed473e9da690de1"
+    },
+    {
+      "index": 87,
+      "txid": "7b648dc639d897daca971384626080a9ab88553f44d2327b8c1f4124204377bd",
+      "height": 684,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "b8469c241cd78b1225289ec8480797d4099217c659e2ac18a7bb6a4124cd48d2"
+    },
+    {
+      "index": 88,
+      "txid": "889d21ca368bafac142eb234fdd7d0a9ce9461dd2ea6f3ff85da9b72677f703e",
+      "height": 686,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "1d94a6fd2562207602ba12bd1ea730c6b0f2911a6915e42488b202fc89104b74"
+    },
+    {
+      "index": 89,
+      "txid": "bc258f402041a2eb27373f38faee9bca681ce40f62dcfd6b08d2f3bc38419957",
+      "height": 688,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "899d512f0089f8c93a6af76ae3ec0197dc06ef0b770aba626a442f81c89ae912"
+    },
+    {
+      "index": 90,
+      "txid": "ab37d2053eef5f2e803f0b7de5c3d12cc57f4d7fda044d79f947b23be1a650d0",
+      "height": 690,
+      "vsize": 436,
+      "feeSats": "439",
+      "stateRoot": "cc6f62287f043283ceeb60b16933a228d585c4353536c6de99117df4c5a8c4a1"
+    }
+  ],
+  "marketOperations": {
+    "listings": [
+      {
+        "label": "higher-price-bootstrap",
+        "txid": "f22fd45b9c33b52c9ede1d5589ef0681e44da5f63c8bbb9d2e95ff98bd0555b2",
+        "height": 700,
+        "valueAtomic": "3600000000000",
+        "lotValues": [
+          "2266666666666",
+          "666666666667",
+          "666666666667"
+        ],
+        "unitPriceSats": 15,
+        "assignedStakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+        "nodePayoutScriptHex": "5120a8f2c94e19d9d829ecb4b17f84f42d8c1e988d693df4a1fb659032865ff5154c",
+        "grossSats": "340000",
+        "sellerBurnAtomic": "0",
+        "vsize": 572,
+        "feeSats": "833",
+        "stateRoot": "6c7943ce497e93d593e4ccb305f7cf3073dc799e0e6583ee20e54b1e4f540845",
+        "nullifiers": [
+          "5264012385959706020236542406044827550960598874689385898295111979360795359941",
+          "6323078882434306927631105487631780993542666469232244349022327655466313292334"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "20",
+          "rho": "4770869182778852188537885067549831316491627950033349045612821116291415312394",
+          "s": "1130096433289033289782197954456151838136032642878772040388397659247768544",
+          "memoHash": "791123aee89e6275c26734d23f11afcde14bacd27a1137e7e737e0c9e65874ae"
+        },
+        "changeCommitment": "238185246113021686941318244709394111522683569733269363011408924691319278228",
+        "sellerRefundSpendSecret": "4725724615701346351140874848593742776652776941100483871773328926419813785038",
+        "sellerRefundPk": "5642329608377230117700933084930212319542329619806869079821341212160160853719"
+      },
+      {
+        "label": "low-price-burn",
+        "txid": "12b3d39837447e0c7b8116f045183426099286e4fc2b900c1b66b622f3b54e3b",
+        "height": 710,
+        "valueAtomic": "2039999999999",
+        "lotValues": [
+          "2039999999999"
+        ],
+        "unitPriceSats": 14,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "285600",
+        "sellerBurnAtomic": "135863999999",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "4eef23a9dcaf3d0f6b047f037d6d81cc03d8b253b1410b4cf554f90eaebb20c8",
+        "nullifiers": [
+          "14007738356109534737199437454538996186539993298249361975842877993738746565999",
+          "5994216420865953093751333084843882427885577115573114575179272732612503492889"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "90802666668",
+          "credits": "0",
+          "rho": "9238037889556602050866405739392314803068994697267076176297447441559646077199",
+          "s": "1045297867429095789000836294411691967921029655253714154316964295524338371",
+          "memoHash": "2adcab2eef5a3752a2390975011379a177eb43286aad49eb8b51323d12367aa5"
+        },
+        "changeCommitment": "14376714926439151862630056717455997131305657875929242756081949246793886959296",
+        "sellerRefundSpendSecret": "7145186989072856556847968501175859038855051425268508752306395575323423286670",
+        "sellerRefundPk": "14660981727566030841327407291963038500414378501630864039835815989845397732316"
+      },
+      {
+        "label": "seller-51",
+        "txid": "f4585c2b5a3454c4cded910770f16202bc48968528f8ea3b51fea783fabdfcde",
+        "height": 716,
+        "valueAtomic": "2039999999999",
+        "lotValues": [
+          "2039999999999"
+        ],
+        "unitPriceSats": 15,
+        "assignedStakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+        "nodePayoutScriptHex": "5120a8f2c94e19d9d829ecb4b17f84f42d8c1e988d693df4a1fb659032865ff5154c",
+        "grossSats": "306000",
+        "sellerBurnAtomic": "0",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "f14c56a57498e15f1465208259bbd16a715851c636417d4a74c32dfbe32b8d91",
+        "nullifiers": [
+          "16653370160809670752185252556489083482997443454835814538083080249658178811492",
+          "10355470513558367868319200129282146320200940401451718942868743283744575769349"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "0",
+          "rho": "15624905939358707500808538069920367583027214970409650242161281295900912815523",
+          "s": "1523194630792941002025724934162962664787707272057859145001937787362901384",
+          "memoHash": "5ff324098b327ad7a60dfa0ac0ff0636e58818ccc422348d527718c3b780d8ee"
+        },
+        "changeCommitment": "14983711111595091060027785616518179202421793805249460786653015458602997979548",
+        "sellerRefundSpendSecret": "5099397718234791768114780578071237647771321821675206156642874500913486277793",
+        "sellerRefundPk": "3809347805454676235868884534320213791468285698540124923165529321468581385142"
+      },
+      {
+        "label": "seller-50-two-lot",
+        "txid": "5e2203c84b54e03f50af99c4a789d0730a6ce252d0b14e6f7d8bfc0b0e378714",
+        "height": 718,
+        "valueAtomic": "72000000000000",
+        "lotValues": [
+          "36000000000000",
+          "36000000000000"
+        ],
+        "unitPriceSats": 15,
+        "assignedStakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+        "nodePayoutScriptHex": "5120a8f2c94e19d9d829ecb4b17f84f42d8c1e988d693df4a1fb659032865ff5154c",
+        "grossSats": "5400000",
+        "sellerBurnAtomic": "0",
+        "vsize": 512,
+        "feeSats": "758",
+        "stateRoot": "5a870812bd85c84e979de1c70bff422be4e823dbc4b8c1e984d068743178fcce",
+        "nullifiers": [
+          "20256378696796088256040774220372424289683254059104896436974768280179560413701",
+          "8115580910217975045085198152242617429280355061675143867055660124345229851596"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "20",
+          "rho": "21372871665446994940787211704659499567059368583398453664319081800245586275310",
+          "s": "946185162342527758872115250809719088697998096464254102733796340032318336",
+          "memoHash": "b8be943136a5d2c08ac6331be7122b917042a10b186b3dd5709bf1944c7b042e"
+        },
+        "changeCommitment": "12900157277640363097312400248950936058400195445963295647246421003417038871744",
+        "sellerRefundSpendSecret": "14103082734639956814881440588797067323795725266416855406876895611037610937092",
+        "sellerRefundPk": "10782482327673533888108955342271477874414798427924056824532381653240699622522"
+      },
+      {
+        "label": "seller-50-relisted",
+        "txid": "136de68f3d52a4d96b19a22e0568fa2fa8e107cb635837f74a35a8c9e2554f29",
+        "height": 722,
+        "valueAtomic": "36000000000000",
+        "lotValues": [
+          "36000000000000"
+        ],
+        "unitPriceSats": 15,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "5400000",
+        "sellerBurnAtomic": "0",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "690dff8246ac6ea4ad2bff53ee8adf7c227cf7f7a8fd4e0972bab872d63cc8fd",
+        "nullifiers": [
+          "17475428396348772522610638340802636839378436242327283008140475037547646293649",
+          "5009723345231215318474993572340514102873233493712765896454412070008490961822"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "0",
+          "rho": "9692953974214932018654538600762480283481150614856420168160940282583324007397",
+          "s": "720909443721830031124151339880686499004069892367517406585368775283695393",
+          "memoHash": "fc1f8241d07f861f1edd224ec768202e513dae919b7300fb0e8dfc6afdfe06b9"
+        },
+        "changeCommitment": "18672221532888080361060864415529923823980836998772392242693775274073764089115",
+        "sellerRefundSpendSecret": "15097365701971304666490804842682821618054997312093707824699610495178027053130",
+        "sellerRefundPk": "4130005929147223141469376213304341164696549320219780060364901168934982487977"
+      },
+      {
+        "label": "no-referrer-buyer-listing",
+        "txid": "1619055b6651aa4f0c6bfd6c7a4b74503d59131db17a03ac427082773b1a8301",
+        "height": 726,
+        "valueAtomic": "2039999999999",
+        "lotValues": [
+          "2039999999999"
+        ],
+        "unitPriceSats": 15,
+        "assignedStakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+        "nodePayoutScriptHex": "5120c00be8830995d1e44f1420dd3b90d3441fb66f6861c84a35f959c495a3be5440",
+        "grossSats": "306000",
+        "sellerBurnAtomic": "0",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "94ad6204ba0b9957d456ff92fef8ef3d0b317708fbd26aba1b26e8793f5fbe7d",
+        "nullifiers": [
+          "1827345436710300516936470221600065811227989252577942839522738337537174757299",
+          "7545550846873309827872593016959229743786525329967687738425641050469972736827"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "0",
+          "rho": "2818690789568458590970116749946839285148391372512912262235322801963154448115",
+          "s": "1304505140659725783811344335981760178492516299322365457893946352793609176",
+          "memoHash": "f0f649899e5e49aaecae46f4fa7841215edf2a56b36f7f913cd86e299fe66087"
+        },
+        "changeCommitment": "11828345996995645505487289264811621765221086077804869854219783026520495459444",
+        "sellerRefundSpendSecret": "366896975804704284708004574429681875907624697823486060039128178472595579234",
+        "sellerRefundPk": "13782531639773362458061416407011617290760060635568629331584735290890591393441"
+      },
+      {
+        "label": "E1 round 1 LIST 0",
+        "txid": "e0d47a1dfb5fe70764e6608521957999f5fff19c7f3b440e7c02b13a07990b51",
+        "height": 811,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 14,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "210000",
+        "sellerBurnAtomic": "99900000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "b9e21378f8d15cb72f7ae3e0d46b2080f2de47684f88b1733b3075c6853ac7b5",
+        "nullifiers": [
+          "13880986158405382483781809877465038770081535723334450407197724343356328545529",
+          "19229847750168810313415894444374932226977917769297105495017058325548866362342"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "200100000000",
+          "credits": "10",
+          "rho": "8511928540460641978948446974654677636011117261594781565874328700089675185167",
+          "s": "1361581143194860654091595642385450530266481269083702020456307860074770906",
+          "memoHash": "1af31459d13fec4c22bf256b761dca8c2c1dae3e6fdfb453d0857c1989293bf1"
+        },
+        "changeCommitment": "18802174652496693789096077177183550499091854333971543227478739855144061948664",
+        "sellerRefundSpendSecret": "13634514748215642602360359597324411276625781585119670624951324639001108300186",
+        "sellerRefundPk": "16874039929604898004807387569253740860378868847822982575129569591282834975494"
+      },
+      {
+        "label": "E1 round 1 LIST 1",
+        "txid": "32759ce543327854633d3935b1b4436fafd968bc30975c874eaf5b3b0b9a4fcf",
+        "height": 813,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 14,
+        "assignedStakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+        "nodePayoutScriptHex": "5120a8f2c94e19d9d829ecb4b17f84f42d8c1e988d693df4a1fb659032865ff5154c",
+        "grossSats": "210000",
+        "sellerBurnAtomic": "99900000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "994f5a1423c74400ec3f84affc628fd0f30ec088df996f905174f4c3e963dc6c",
+        "nullifiers": [
+          "15586626169961178478982987345164629277780066803086180405947827534875485532138",
+          "5100665990323784438461538732919202535376821592984917436958545914749138629798"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "200100000000",
+          "credits": "10",
+          "rho": "20985401969525140469286972769496066119864817519108874272334775936060377586975",
+          "s": "1123802066326572793345714446395203791463243268837177089233070083586766239",
+          "memoHash": "a4191571c7563d95b8582b9ef26e10040bcdd2051deba66b9670b53b5bb2a842"
+        },
+        "changeCommitment": "4991688628289729078585797554685245093621700291867263253510613619207112413740",
+        "sellerRefundSpendSecret": "18248395823058171400311366062233136402112760494034772295990713684857114809127",
+        "sellerRefundPk": "11517760395049598785821660995548875864667571180938107893256906443752172476969"
+      },
+      {
+        "label": "E1 round 1 LIST 2",
+        "txid": "f24fc6dba7c7bf69c784e714c55f2b4d924379458330ddb0f8f44d79d8730890",
+        "height": 815,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 14,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "210000",
+        "sellerBurnAtomic": "99900000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "81566f5d1bfba23fb2abd248918f59c01a3c7980c2d18ff21bafcde5c29df3bf",
+        "nullifiers": [
+          "9428212675560885991622275697492817989821311843743514581250894524177294019689",
+          "3955888731380397961609123352126990128022433188137920576801069611921482954769"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "200100000000",
+          "credits": "10",
+          "rho": "7530032241640650923833432754637734102941214786200089586184448227959527173090",
+          "s": "1201943373574631496275196739116993195479462081960712734475879802357351490",
+          "memoHash": "d8adfff207e5358e82015515b5bf00d58dad39b681c10eb44144623fc83dccf1"
+        },
+        "changeCommitment": "8404414008846624851417167231335550647293272259188310759490063078141543534616",
+        "sellerRefundSpendSecret": "3009796797833738912587195133098038630223692654980750049043742606020367309077",
+        "sellerRefundPk": "20356821720329109211350407536792247994567215495880322872813380951177627983644"
+      },
+      {
+        "label": "E1 round 2 LIST 0",
+        "txid": "7a6255958a1b03db1a28d13d002ed7b95fd1530669c6d394353471defbaac6bd",
+        "height": 824,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 13,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "195000",
+        "sellerBurnAtomic": "107100000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "79c8f072f2e0cc72abdc227d82066403320347d4a63e441ed0df1883fd2fe674",
+        "nullifiers": [
+          "3049024692861464500565566956092488136990730125778434671273260110540060179449",
+          "11215823528596445908723268284452869270192577466392129596619987761147223713173"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "192900000000",
+          "credits": "10",
+          "rho": "10883854803863499256567585651006155282333421053015534723035741596359959322144",
+          "s": "1427659193742927709597983770909713619214938422497823529524508061742078083",
+          "memoHash": "f54687dfb9ef2c28c68b7790de4e839bfd5f8b504d739834fd1aa98c13bb2bb9"
+        },
+        "changeCommitment": "17864898250757632212106697057435180814683057167300684995660254176355290529331",
+        "sellerRefundSpendSecret": "20003011341049243916914380656882686547889102408291146108367481488844543956926",
+        "sellerRefundPk": "19562298724426016285559200508402198767448493763093680661097266128071071252949"
+      },
+      {
+        "label": "E1 round 2 LIST 1",
+        "txid": "8163e0911b7749db29b80d7b7d03b5ab0424df5e8987fbb8cebe6a45eb8cea43",
+        "height": 826,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 13,
+        "assignedStakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+        "nodePayoutScriptHex": "5120c00be8830995d1e44f1420dd3b90d3441fb66f6861c84a35f959c495a3be5440",
+        "grossSats": "195000",
+        "sellerBurnAtomic": "107100000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "677d0c6dd6c8a0b584aed89c1553f018fefbfbb5461f618343d03ea2bc814733",
+        "nullifiers": [
+          "14602076136636088587124301224044953511777926445251411647550711060986914539858",
+          "9428380344918353126368726737524080021619977634045079563655614604086523065952"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "192900000000",
+          "credits": "10",
+          "rho": "18667916885837458127479767954284029536438372953728571526570430175896928490641",
+          "s": "911843222813998065719985959953949369465843333589814608801425568600732977",
+          "memoHash": "ea6609d988969dc32d69e50888b1fae24e306c07131b1f4f18f48aaec96b8906"
+        },
+        "changeCommitment": "12651003380466044302241059935532031918936533204496317132463454249291188109235",
+        "sellerRefundSpendSecret": "21391571144092971416010005513008182772562607284143458157094440751855042175598",
+        "sellerRefundPk": "12948016815941324285800724817890522326971220054175954991035629097705831441546"
+      },
+      {
+        "label": "E1 round 2 LIST 2",
+        "txid": "94028d0c4fbab3091401b9c77ea4e36ffac60ef560cbe04cbee0179cbd98cd34",
+        "height": 828,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 13,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "195000",
+        "sellerBurnAtomic": "107100000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "290b07e48bdc54d12b0af500936d53a443dcc1ceea2d7ac48e617b53cfacf427",
+        "nullifiers": [
+          "19765011389553599125202432623489990737105808559729535036714394681797006468225",
+          "12146414403830562466716914639088347705074108100877783398254612567440590972390"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "192900000000",
+          "credits": "10",
+          "rho": "15849166299503370215931396901062369973637914241309287601282949888763168543697",
+          "s": "1638468718319395243623978376612339623422962332056469091224791743070071515",
+          "memoHash": "9c5ef876c464f5c85a05d9e5130e740025c75fc1f8ebdaa8d375e6357c631c50"
+        },
+        "changeCommitment": "13476976263016170223384101260468935171293972768248308519404928323332890274069",
+        "sellerRefundSpendSecret": "12569045782841817438789961123034265767326450321428415869838065371335738565138",
+        "sellerRefundPk": "465803309353186869827608323502569891044289975621666074187087166074501054737"
+      },
+      {
+        "label": "E1 round 3 LIST 0",
+        "txid": "da5729b47e3ae31283025a17b8ffede2e9e71c1779948ef9ae43004961f9f23d",
+        "height": 842,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 12,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "180000",
+        "sellerBurnAtomic": "115350000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "a88210e07925903dd6f60f3325a486dac8299f82953029ec30f567c2eb6e92fe",
+        "nullifiers": [
+          "19870355859635976519320716155996729988869278305476320774907362205943140705130",
+          "1741071867365260857485036928520810599578880373483399581215712737993241862800"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "184650000000",
+          "credits": "10",
+          "rho": "3101885989772726257856453757681133352155138867014979308208424990275303962454",
+          "s": "1680850836920445066241880953012549800353324795319253178453464423461362257",
+          "memoHash": "5117d90ec45c4a0d0e40303161673e97a47d8c67b93920bec14831e84e3e076d"
+        },
+        "changeCommitment": "21182645683833471114789130852794806068948665752569883769705519116415053055080",
+        "sellerRefundSpendSecret": "1021734846943360443960043145367591022868825360360240628587973855022060204345",
+        "sellerRefundPk": "3707686342241229453516708802785129326611130146389626142147816697529160229286"
+      },
+      {
+        "label": "E1 round 3 LIST 1",
+        "txid": "38cdc506002b62c314279e416fcfbfc1da4159e7c818530d0430ae12704a689e",
+        "height": 844,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 12,
+        "assignedStakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+        "nodePayoutScriptHex": "5120c00be8830995d1e44f1420dd3b90d3441fb66f6861c84a35f959c495a3be5440",
+        "grossSats": "180000",
+        "sellerBurnAtomic": "115350000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "ba9d2e0b7089f110063a433afe5692318d8719c98db061dcd63a00d988ce7e33",
+        "nullifiers": [
+          "8875192571954486473538819628009809407762093308764331911641232347792635295482",
+          "7423238864542043179066862847744140235711391062601465061950212610954151652463"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "184650000000",
+          "credits": "10",
+          "rho": "13438726921341149403759568479042342880405997808997783980946527930247115473427",
+          "s": "905233026277341589285031350523311159528597778426742347228161791729231207",
+          "memoHash": "1f49d57370507e58c81947492552efcf2c9342ecd6fc4370a7e54aeedb95ef67"
+        },
+        "changeCommitment": "5176460804993638265102216884305663149800011140885396964829521210215721763896",
+        "sellerRefundSpendSecret": "18802543541165156444182755347557291458174512310520676829424047360987560083320",
+        "sellerRefundPk": "8366974943266334733384588141968060975576481091953121021484375347742877887779"
+      },
+      {
+        "label": "E1 round 3 LIST 2",
+        "txid": "7df33c5baaf9e7e78da05071db5ef3a1eb0a585aff39c5ece5c59c9d4c2f94d6",
+        "height": 846,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 12,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "180000",
+        "sellerBurnAtomic": "115350000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "d427eeb9be1a6e3e4edd360880d095a3e8495ed539cf71d6c0cb64879c4555c0",
+        "nullifiers": [
+          "3690409705761212725984766806564107948529950240093236377204019238979724660830",
+          "16004481076113025978722217432090854485354193499202886020855541701517454093904"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "184650000000",
+          "credits": "10",
+          "rho": "4510737665187248914606752992649919808962378439285477016066000111392116485607",
+          "s": "679680163134717043732391717842992126653535899415736580266246695050189124",
+          "memoHash": "6939a80c2d4b08a8c064b251819bcf8ce18fd4f29c2d4c26552fdd862338d7d2"
+        },
+        "changeCommitment": "4436133027719291473466195083610962257110282357314744826802614703536537752905",
+        "sellerRefundSpendSecret": "16795852388889544736098780704852086547030703080548597161928486561554911070667",
+        "sellerRefundPk": "8187011567574061520662572553055566002603058231158786201538448163825163614360"
+      },
+      {
+        "label": "E1 round 4 LIST 0",
+        "txid": "68fa2341f0367cb46c89537324545e404fd9f3def7f676a3c707e920c4233d9c",
+        "height": 860,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 11,
+        "assignedStakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+        "nodePayoutScriptHex": "5120a8f2c94e19d9d829ecb4b17f84f42d8c1e988d693df4a1fb659032865ff5154c",
+        "grossSats": "165000",
+        "sellerBurnAtomic": "124950000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "09b4a73b550647e4f4b522087f508f9736bf654158479f0c70502b9319dca463",
+        "nullifiers": [
+          "11361668820230610343905772320488225276246404578293787279996556866167909302217",
+          "8455130164972842765781626602304660616615142980612320361344314644560297721024"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "175050000000",
+          "credits": "10",
+          "rho": "19200047235325518307900378444379725040246215513425359708407927470375477951515",
+          "s": "1286780141862285111060481100439926995916037584698703098372351797180933746",
+          "memoHash": "2289284154b43f89595e414cf6c9e6d8012846a0407080a5842cf9483f7162f8"
+        },
+        "changeCommitment": "13437174530987702445221997003147192512909189971150578691621805340509764947880",
+        "sellerRefundSpendSecret": "3231479269337650344137079992020874821537269295082199198605390601750245030315",
+        "sellerRefundPk": "6122171918133378304013165909026443449229330385352293445957520043043586476795"
+      },
+      {
+        "label": "E1 round 4 LIST 1",
+        "txid": "80e18eb84dc504580bef845efbace354c756ad14bb5d20fa33740f02aeadfb9f",
+        "height": 862,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 11,
+        "assignedStakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+        "nodePayoutScriptHex": "5120c00be8830995d1e44f1420dd3b90d3441fb66f6861c84a35f959c495a3be5440",
+        "grossSats": "165000",
+        "sellerBurnAtomic": "124950000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "6eb81885eb7651076665e0fc6e53304e003ba0a4ab1e03cdcc36389bbc363f49",
+        "nullifiers": [
+          "12682269659537593299707106242340146135026495223984607949811026217144388965162",
+          "1965092907269879923051630935599397437247812041166089289988917478856203545944"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "175050000000",
+          "credits": "10",
+          "rho": "19924159200195183111786127283726928269468117445566526532530536105371250260694",
+          "s": "1273883942323083651337024978432574027979718672572104809834867069023995299",
+          "memoHash": "8e2476747eca39d4b53d86c6364fe53d3df1931e0ef0ede14a8f94e1670a489a"
+        },
+        "changeCommitment": "14845249926195733812179983970163582023776892621329263842933711253401915461710",
+        "sellerRefundSpendSecret": "14016067614687689109013541623758759491233843375077043579241773237883371756808",
+        "sellerRefundPk": "18188216497384733104133127162555735812412090385116009010749029022598071111138"
+      },
+      {
+        "label": "E1 round 4 LIST 2",
+        "txid": "95a0605f538c58ad2b76a686b5b3ba9acd8cc01cc62af2e9a702f7b71b1510e8",
+        "height": 864,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 11,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "165000",
+        "sellerBurnAtomic": "124950000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "4679627c32c9589ffd0a311d8c9c64f0ffef35b5d60ead41557bcae7c721cbfa",
+        "nullifiers": [
+          "5199173164989905190303457963419477247840323721636206897598088966820004265369",
+          "4145609879705913542885220700641252674415872172535482440347807012011713931164"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "175050000000",
+          "credits": "10",
+          "rho": "20282939182875513327652757334505700041270494197445651515774453091038960232960",
+          "s": "45559436335527953471496407852165980656207827565672374827119114963422096",
+          "memoHash": "a2ef67f0a50c7e547af7303bf00f94fb50b90c2f2a625fb7b8b38d494c2968f5"
+        },
+        "changeCommitment": "9563236030150441572083847672568227651638006683407398638222025527038423615956",
+        "sellerRefundSpendSecret": "5888183056644635218498146448465434046147722417108222658083563534456863901647",
+        "sellerRefundPk": "12547851226200634385873334413264023749318715918699926023671773505034977445774"
+      },
+      {
+        "label": "E1 round 5 LIST 0",
+        "txid": "656abab1f972900d3ead005dfa70ad6a921cae384b345f5096c46f6fda16cc2a",
+        "height": 878,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 10,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "150000",
+        "sellerBurnAtomic": "136350000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "279fed58eb449289eedf0490c5c20e3aeceb244d1885490272e514d357edbb89",
+        "nullifiers": [
+          "21004634470053149484787444923946771113295326120522817353532697598915508833998",
+          "14070660891141919324617015699370857855676782202972169519115796383139057388824"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "163650000000",
+          "credits": "10",
+          "rho": "3292625689934446554285531694050259618388786770194605838715179100778960837465",
+          "s": "1576681661308031528804820872750671416767545464457645835643890118115766119",
+          "memoHash": "d63310acda22d1c8fdd4e1e7351156950065b9afd145d012c9a2ac32520244ed"
+        },
+        "changeCommitment": "20815095038262203245541884561894639550458939531020383078182767416827784756567",
+        "sellerRefundSpendSecret": "14622340911360883685029747739347409714526192924444752290605351286049057195395",
+        "sellerRefundPk": "17384753035224000501023604803284331849428114329425281885067656709403504673163"
+      },
+      {
+        "label": "E1 round 5 LIST 1",
+        "txid": "e726f3dce0731fb38fc0f44a5bfda2424e789bef756a60b2d377215625e26bbe",
+        "height": 880,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 10,
+        "assignedStakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+        "nodePayoutScriptHex": "5120c00be8830995d1e44f1420dd3b90d3441fb66f6861c84a35f959c495a3be5440",
+        "grossSats": "150000",
+        "sellerBurnAtomic": "136350000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "829c4556a09bc8e5f8f1b6148c2efba3ff751f09da57acf72f72d2b1ccef07fd",
+        "nullifiers": [
+          "12833907472701173546506468074347485748423072697114282109805581319839263919914",
+          "4855864216867740238005066711616064324325221758399316779686238418644312311494"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "163650000000",
+          "credits": "10",
+          "rho": "20094889628860148010867927583822770913363242939885775701816861125312859459326",
+          "s": "719086503003352371214769696777561755493299395619239328350071901185671597",
+          "memoHash": "916942996c5b75e4dce9f1c803f928a3e52e2085c4459c380fffc5d7385a42e7"
+        },
+        "changeCommitment": "21349210243148808999471484782203268782761401525690701618344979560627789914766",
+        "sellerRefundSpendSecret": "3698058780103508411362184455374257310325938315778259178250984137571474700019",
+        "sellerRefundPk": "833523967497600431753402959326104868068020315408143777999584519871391026254"
+      },
+      {
+        "label": "E1 round 5 LIST 2",
+        "txid": "3291556a25170d2f4653f98772403d0003f8b80dbf3776f46095a6460594460a",
+        "height": 882,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 10,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "150000",
+        "sellerBurnAtomic": "136350000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "2e746e17b8657e4bc57c5f4e7423ef181481389aa66534ced8813729fba20265",
+        "nullifiers": [
+          "3876287197045716325641922626149988167495250691314345159067734020559699468830",
+          "21161722941793974471812336852797722090212363241076737576335311910068079177147"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "163650000000",
+          "credits": "10",
+          "rho": "736035693026768088964884356147676350407947651744866581650469901428956322606",
+          "s": "271851283108769568527112906346121620828719218047654473018940017220573324",
+          "memoHash": "331d46c8d56ca520ad0676921494aac556a993c4250dd0833677e827cf54fcff"
+        },
+        "changeCommitment": "13181707969904463234120520729337885121575217744935343302018337259699928417781",
+        "sellerRefundSpendSecret": "21382206324599091567835200356078539266141251007917318887224962332949255641224",
+        "sellerRefundPk": "4948950550327104413336971169368533218268134103810766144063437665569688260314"
+      },
+      {
+        "label": "E1 round 6 LIST 0",
+        "txid": "733b89a9943159aafd0090f0c672f4ce24f675f76cb3247eda08e9c6161c9ec0",
+        "height": 896,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 9,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "135000",
+        "sellerBurnAtomic": "150000000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "cf7e6995c5cd953f30e380e54a84dd9773db603c9e1822545d85772a1e7de8e2",
+        "nullifiers": [
+          "15948831187566040165434863768259500710985707691422388736679011141859344038052",
+          "1060635762608774618094075774008968631690059176315394587171859036841133334871"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "150000000000",
+          "credits": "10",
+          "rho": "17520719344864669496888004724999693201192508015667191880492814180348289587292",
+          "s": "227090322619271496310923959594838933982730700264910385294567245432645160",
+          "memoHash": "f5953c79495ba2491f231d96a9986c346f25fad64fd5fd70fc83a1b1ea33cdbc"
+        },
+        "changeCommitment": "18351419673671225021134070844008640460013587023358187715623174408096323308177",
+        "sellerRefundSpendSecret": "9627193250529813199160231165350420815489008972962359845845474633350053261024",
+        "sellerRefundPk": "16199279435376818487754261792502558692604228851701285086952036213761815226371"
+      },
+      {
+        "label": "E1 round 6 LIST 1",
+        "txid": "236ec14a118c9b80c99c927f16701c5b0ab89f72b0f3326d0698c1035033c46c",
+        "height": 898,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 9,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "135000",
+        "sellerBurnAtomic": "150000000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "85acb56968aa4283faffdfa4336695128ed27efe0359be3f48134d6adb2f7f53",
+        "nullifiers": [
+          "13419032927911395580736854783163160674651918925362615487108727631567381246172",
+          "4121360037426506587504650821340391253008908095559036212760466928903241031573"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "150000000000",
+          "credits": "10",
+          "rho": "10971797027448040613013718926106415844532093421662902726561701254704499335902",
+          "s": "616125577482227332593287802260727162658993459212431774822393926618356311",
+          "memoHash": "7135b2adac24ee43b633c1935c6e051a259230beeeb8cad34fcb470692948591"
+        },
+        "changeCommitment": "17818301901916619045277444041427188317232679371877181915823670354326868253324",
+        "sellerRefundSpendSecret": "17226459934502883510963969115485490556543945368364079687834587367347808774859",
+        "sellerRefundPk": "515603480514797554309735549463526837343679427247424564518881939813358361538"
+      },
+      {
+        "label": "E1 round 6 LIST 2",
+        "txid": "260d605f448f9ab39c3123c462df27bb5004a314a9771b4ac0f84a372cddc46e",
+        "height": 900,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 9,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "135000",
+        "sellerBurnAtomic": "150000000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "7ef36e7584fc9556e57b6aef3374d7e55256f79cd9633ee7af2ccee3c5b0c64e",
+        "nullifiers": [
+          "19325483915938582467618081632008353872440252830571477710523380722479566638968",
+          "12843577103055332238470172629949005801286010935063010725994161592584837816729"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "150000000000",
+          "credits": "10",
+          "rho": "4570162564013297951788400382322389253617291316793179300833706906758513522191",
+          "s": "144888479920256092154394495648690035614693243715615081776086620221128407",
+          "memoHash": "ec4e3b7f9c8f3c368e03039aff5db320978ec0621af4fbd340f84648aca62432"
+        },
+        "changeCommitment": "18851109405079284269637742929942064201486041820962969127791614686637272179498",
+        "sellerRefundSpendSecret": "19760248696886841460148241566035778375800220245106466651391029821863286275418",
+        "sellerRefundPk": "8624380352378167197120449256853246427391304276509972640894895125240086810245"
+      },
+      {
+        "label": "E1 round 7 LIST 0",
+        "txid": "1afab411d544f45c868831ad13aa269142f7429998811a807d572b84f858a2a9",
+        "height": 914,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "166650000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "0be12885ba2761023ffd24269451e4080002580b9e4ca4d1887dabc987be04da",
+        "nullifiers": [
+          "19939743799890582462448694982887536514094138402107498590027540882558559177159",
+          "15174073944252695742857021860610611139018390723112158963650786340507046110107"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "133350000000",
+          "credits": "10",
+          "rho": "11136150963283512298893940952881119381375679845266334260439127293785138098806",
+          "s": "750723071744394288635126077721659204698680582985383440128467953744633411",
+          "memoHash": "38d5227fe52b75da4bf9a1b15555b5ccaf91c8f40d4939d6deffc8125c5a722b"
+        },
+        "changeCommitment": "7853516796371867058300750115630087636401841690907585332651539230366503521301",
+        "sellerRefundSpendSecret": "14555837997474572450305377261887992622445733553384773716506965478484949293297",
+        "sellerRefundPk": "19568076069887255455814541516801183565670109609042048357016890692327624153070"
+      },
+      {
+        "label": "E1 round 7 LIST 1",
+        "txid": "2c430ad001622e35fb19ef5a991713174b13d06222666b5d7879ad4223840400",
+        "height": 916,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "166650000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "bf6b916fd5176034d109c4c19ff5ce79b6f4a23e5d48c3199de05044e1bf76bf",
+        "nullifiers": [
+          "21855730883492299035483578019226830032631091247644994454829334666766721122177",
+          "110626357857370897927212982053027573662942874338395017804190955219959476143"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "133350000000",
+          "credits": "10",
+          "rho": "18145046002730263661877376914693889137333235402721569690321422664767761074680",
+          "s": "791055930557298524820910514262795020065997998126543411033505659736143101",
+          "memoHash": "b408a0d1a7cc7f2e4a611d1e67f5efc60f7f5b7e4bb28b6d7a811e52b007440d"
+        },
+        "changeCommitment": "15051281946840019942712812009290098420136423252331850824699914210497154112031",
+        "sellerRefundSpendSecret": "18107368033115389503938263425369800053575868070498357911910922281272380521720",
+        "sellerRefundPk": "9039699580912866798356384606109778834620566943366602219075303724884392499368"
+      },
+      {
+        "label": "E1 round 7 LIST 2",
+        "txid": "3e68a5e46d08e4d1414cf5f8be1033e92ac327227db4eaa387c826745752d241",
+        "height": 918,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "166650000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "dd5faeabffb480d4895f6e372c60a020f19742af560d0dff1f54b7b5de70067b",
+        "nullifiers": [
+          "15971212829811729127493166371668603472993179077194337053818124092871468840566",
+          "11563313475617161228989311722549839616176235875861617245095275726562183961786"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "133350000000",
+          "credits": "10",
+          "rho": "21674569209298785941548882340085046885344516402802877393594111485730799045783",
+          "s": "1315589284562357218961874641600391116654149949901957471219843318404712421",
+          "memoHash": "64b8cb3bed71e1e2783b4158a38d40b97fcb29d06c69c0956d8a8b7d3dc78c9e"
+        },
+        "changeCommitment": "20649806173312549309697235028082192818101265013164068280378958389697646157776",
+        "sellerRefundSpendSecret": "14123303009748380403287249610663824977600423905064328107298220282784773151851",
+        "sellerRefundPk": "17932327498813688971153790109943829572363079452191192785762678808362461298030"
+      },
+      {
+        "label": "E1 round 8 LIST 0",
+        "txid": "c25546931c4109cf2718b815a9ec0d7c56cd58233394177eff2557d9d94effbc",
+        "height": 955,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+        "nodePayoutScriptHex": "5120c00be8830995d1e44f1420dd3b90d3441fb66f6861c84a35f959c495a3be5440",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "166650000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "25a332e3404d9a7ce30875a6aedf0671e7b0fb870edd825d0e847915958aa9db",
+        "nullifiers": [
+          "16067175310294624905320545852920078580276166945377785031281379605251465593088",
+          "20520783793104977717146569853836943076929483590446326713226133570626898319875"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "133350000000",
+          "credits": "10",
+          "rho": "4973287505331041507294789732412502792748300879200870317753655091104104324958",
+          "s": "29709216538260727505019915543788644660959791905853636212715968674982775",
+          "memoHash": "597eaccd93eba04d24097ece4aef5bc537df3398b8a3de68526c8ef0c7c52e70"
+        },
+        "changeCommitment": "21456707208298321620228739300717629368019573673957313714455319775179239220557",
+        "sellerRefundSpendSecret": "14990486438425014933558107402900832502493837784151576244495154496862624994049",
+        "sellerRefundPk": "13844635249639202079644435811308642249342800467940079451373997218292633345627"
+      },
+      {
+        "label": "E1 round 8 LIST 1",
+        "txid": "129b07fc7c4e8f158417e52169c32eeae429a5b7f0d7fab9c0d3fe7b3c04f43c",
+        "height": 957,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "166650000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "a5b4ea39ff9216c9e49f955a1ca6f9a4f9b70637391db7554fef183e49dfb605",
+        "nullifiers": [
+          "10139028859106822733166159842389310405653303464456980798130380759160491752710",
+          "15299181419695454682947690567178520826929766463964489503197350653521516215844"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "133350000000",
+          "credits": "10",
+          "rho": "10289268514478307766696347485420611250263054945151365109541395421651288857211",
+          "s": "197997118578490783525300687906062647589819830370280527831340780152125511",
+          "memoHash": "4d17b322aaa754d1c221399faedd6c8ca7e8ef8e68216b472b4cf16eac8bec2d"
+        },
+        "changeCommitment": "6404392940453783264776916416007164898752529210536586742659665293176966197723",
+        "sellerRefundSpendSecret": "12757643063697420348523646836350899871279328989825819447238374655709724042138",
+        "sellerRefundPk": "10177216374929571998776648550266204658449134830873556332103902625123418311497"
+      },
+      {
+        "label": "E1 round 8 LIST 2",
+        "txid": "be11963f5d7d4af12520fa8ece025c47e93e5ecbc45479a39df4c9e6f70e8869",
+        "height": 959,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "166650000000",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "8908c9eb44109cb51cc6763c9235415a381a0b376c57631939604a6367f41945",
+        "nullifiers": [
+          "12577401218149384463524766944881807376511199451327921636575070744223240267603",
+          "6684499746907994565065621614609030636855162178721373874761637372713267439382"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "133350000000",
+          "credits": "10",
+          "rho": "19439576999535987215845140609431817239185460496938776499860777165159146935001",
+          "s": "640091722816006925205071504920881315609521938641045466002811958793476724",
+          "memoHash": "2298d855d2cab53a636308718b799c3abf0086da0c2734a6b75f2c0d0d3ca8ce"
+        },
+        "changeCommitment": "5218228498573682863263714691031514475024890893196803128119760674969421880194",
+        "sellerRefundSpendSecret": "20126286123793104624770959388683205404192248560910956800460705473719306918632",
+        "sellerRefundPk": "3929146319424948740060745302513249110158566913631643745991431484069290478677"
+      },
+      {
+        "label": "BUY during referrer payout grace listing",
+        "txid": "ef084852f7e2aab86f007df08fb5f22d65f53c9c618c33ce8f5c237ae9d82c6d",
+        "height": 1239,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+        "nodePayoutScriptHex": "5120af3c423a95d9f5b3054754efa150ac39cd29552fe360257362dfdecef4053b45",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "0",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "92f05b5f609a9b9f9c776c33efe97ada9550ece4c002f6c053b0f4c5d7c81dd9",
+        "nullifiers": [
+          "12203806667665465378862197045825895378148931575833373779490397450864918568374",
+          "16165076878168540832496729004586181564870221977318581835921705413359453106351"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "300000000000",
+          "credits": "10",
+          "rho": "4678691386758467130582178520056476685706201139947108350401137428894975776586",
+          "s": "1605626613059482873322824845847510184970665406829334617382068033397277374",
+          "memoHash": "98a93fccb98eb8393e8b3e92b9166e613cf03ce8a61b6b1b455e1bbce885e00f"
+        },
+        "changeCommitment": "312600369584310645730938980819765728365552150533283913556144360421909725156",
+        "sellerRefundSpendSecret": "9604916336793230518129234694774079347272361217046044635068514455866978219738",
+        "sellerRefundPk": "9587801643255851349420366016711487345673177606650368045888027030633020803365"
+      },
+      {
+        "label": "BUY after referrer payout grace listing",
+        "txid": "8a825b9c8d0a08a9e5bf10785ef6db9de2aafe183e5f63cf1959ad591bc0b989",
+        "height": 1383,
+        "valueAtomic": "1800000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "0",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "89094a142bbffda13253363994cc65f9bcd6a01cf79e112259af617e78b7ab13",
+        "nullifiers": [
+          "2435873310235600555770455714947900613023507818841283658402413129727677195823",
+          "6416454397270732511409745337216768307087861245265755629618879703692079899303"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "300000000000",
+          "credits": "10",
+          "rho": "18697965628741813864954930666354451774928228987064201137690949667101891842834",
+          "s": "951268969848623615005687661947095031804130518794680300331966021759545197",
+          "memoHash": "9e0fe0342580af2a787e023520f6779bfd42d29865b5dd52330f13b03f4b9e4d"
+        },
+        "changeCommitment": "14923222316485278252999510418643870454138497870421760620791248765502699888551",
+        "sellerRefundSpendSecret": "10779302363133361514500610670805788573997220500647956447640677074179759236011",
+        "sellerRefundPk": "11574939529615608096340391775134669520280785422387535615001043438048791744216"
+      },
+      {
+        "label": "cross-node seller A",
+        "txid": "44ec1383faf2296e347392dcbf420c07dec16da00059b50f8b17895dc3bb1a94",
+        "height": 1387,
+        "valueAtomic": "1500000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+        "nodePayoutScriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "0",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "c1b3ac66352b218f130285d0fe0ea1e2d2668b1a723a304e2ad7995982df39a2",
+        "nullifiers": [
+          "20368843142120780203625936279018222415717286362271616173536148570478507104958",
+          "10621899014097783847750135474192837346235586713856942102956702276313553892902"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "0",
+          "rho": "12592176817193428388126307353071200457533234267445458924030000442605770714286",
+          "s": "1266592696544690841315541810653033970962790782624533800373377320952124068",
+          "memoHash": "846b956515035e4d4bde99bcc089d6c630c8a657ec1b4c478334391b9d2f8d68"
+        },
+        "changeCommitment": "8497437516916536180333576815483204053312467106214107848197393308639130409311",
+        "sellerRefundSpendSecret": "17362640935757053557052307822947195745806686466964226959934097505746183244800",
+        "sellerRefundPk": "20455189571338218242155916805237857837443165678859747265894711796891273202981"
+      },
+      {
+        "label": "cross-node seller B",
+        "txid": "6e2b8c06d24bb4bae5cf433e1f920f0e6c5fc7b932bcc78748abfa1ee18bce47",
+        "height": 1389,
+        "valueAtomic": "1500000000000",
+        "lotValues": [
+          "1500000000000"
+        ],
+        "unitPriceSats": 8,
+        "assignedStakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+        "nodePayoutScriptHex": "5120a8f2c94e19d9d829ecb4b17f84f42d8c1e988d693df4a1fb659032865ff5154c",
+        "grossSats": "120000",
+        "sellerBurnAtomic": "0",
+        "vsize": 453,
+        "feeSats": "683",
+        "stateRoot": "183010db33e3710702f53f8a64c130488c51ac67a2141dd42ced691250a6b0fd",
+        "nullifiers": [
+          "3313960434253389874124000542586700335714681242202094102291812244611519488009",
+          "17510430539198769489425129516140941424820137192747983316771528307214010378855"
+        ],
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "0",
+          "rho": "14999522892110956619963465016999080153161222453927081136601680281612684323491",
+          "s": "209535366987201330912140560932411357961603877658619521280237759118778009",
+          "memoHash": "7f2223f12ababd2bd3f3acaead992b7a080c93be52fa5aca133c3905fa229372"
+        },
+        "changeCommitment": "9388695876021501501330534897495788905687116230037073292502648898493625979731",
+        "sellerRefundSpendSecret": "2260275098916138370754413363752351442727412771914916938284027633816970856738",
+        "sellerRefundPk": "21231010709527615450917838444746503641729340595127815850568112415932632543327"
+      }
+    ],
+    "cancels": [
+      {
+        "label": "low-price-burn",
+        "txid": "c1580bf82b941056f5c81ad7b2e1cd5ec7c458b29bff4fc5e6153aa8622cf0f3",
+        "height": 712,
+        "refundedNote": {
+          "assetId": 0,
+          "valueAtomic": "2039999999999",
+          "credits": "0",
+          "ownerPk": "14660981727566030841327407291963038500414378501630864039835815989845397732316",
+          "rho": "11402229630686134452814397239116993552089004906324699539126360697155913834180",
+          "commitment": "16084187989273156923571797524051719715000311141172270144495046403184146063711",
+          "s": "0"
+        },
+        "vsize": 255,
+        "feeSats": "297",
+        "stateRoot": "d8029486ffadb161d6c1350a2acbe3a123470c0df53f77f9a9d1a51bcf3863c2"
+      },
+      {
+        "label": "bulk-two-lot-CANCEL",
+        "txid": "c18e5e5df79b030f5fe45d1f7279fd619dac946857a38c51bf355a7a83573415",
+        "height": 720,
+        "vsize": 357,
+        "listings": [
+          "5e2203c84b54e03f50af99c4a789d0730a6ce252d0b14e6f7d8bfc0b0e378714"
+        ],
+        "lotCount": 2,
+        "stateRoot": "8a71977387d60d913bf49041d7a9bb893c47bc1cc52ac7600d5179721e74c53f"
+      }
+    ],
+    "buys": [
+      {
+        "txid": "af7df6954abd322169911d7f7fdf648e8b3c4dc6ee19dba5291ff49eca365036",
+        "height": 703,
+        "listingTxid": "f22fd45b9c33b52c9ede1d5589ef0681e44da5f63c8bbb9d2e95ff98bd0555b2",
+        "lotIndex": 0,
+        "grossSats": "340000",
+        "vsize": 496,
+        "feeSats": "622",
+        "priceBefore": 14,
+        "priceAfter": 15,
+        "priceEvent": {
+          "height": 708,
+          "from": 14,
+          "to": 15,
+          "trigger": "current_price_lots_bought_out_with_higher_sale"
+        },
+        "stateRoot": "4523780180f191085a6527327fc9d7577ce6d509988d5ff91429bb4dfdc1d1a4"
+      },
+      {
+        "txid": "d999c73089ec2000ae8c457f61444f32333088d63f2de10ae3a669aefc595388",
+        "height": 705,
+        "listingTxid": "f22fd45b9c33b52c9ede1d5589ef0681e44da5f63c8bbb9d2e95ff98bd0555b2",
+        "lotIndex": 1,
+        "grossSats": "100001",
+        "vsize": 496,
+        "feeSats": "622",
+        "priceBefore": 14,
+        "priceAfter": 15,
+        "priceEvent": {
+          "height": 708,
+          "from": 14,
+          "to": 15,
+          "trigger": "current_price_lots_bought_out_with_higher_sale"
+        },
+        "stateRoot": "4523780180f191085a6527327fc9d7577ce6d509988d5ff91429bb4dfdc1d1a4"
+      },
+      {
+        "txid": "3355a0ff35b14b046c8bb6df090e11f0a357e01452b59dff707ceed9d5e34c6b",
+        "height": 707,
+        "listingTxid": "f22fd45b9c33b52c9ede1d5589ef0681e44da5f63c8bbb9d2e95ff98bd0555b2",
+        "lotIndex": 2,
+        "grossSats": "100001",
+        "vsize": 496,
+        "feeSats": "622",
+        "priceBefore": 14,
+        "priceAfter": 15,
+        "priceEvent": {
+          "height": 708,
+          "from": 14,
+          "to": 15,
+          "trigger": "current_price_lots_bought_out_with_higher_sale"
+        },
+        "stateRoot": "4523780180f191085a6527327fc9d7577ce6d509988d5ff91429bb4dfdc1d1a4"
+      },
+      {
+        "txid": "6d952df485d5f489be14e61cce0cf3e01bf928f2830c8fd572400fe500df9e42",
+        "height": 724,
+        "listings": [
+          "f4585c2b5a3454c4cded910770f16202bc48968528f8ea3b51fea783fabdfcde",
+          "136de68f3d52a4d96b19a22e0568fa2fa8e107cb635837f74a35a8c9e2554f29"
+        ],
+        "grossSats": "5706000",
+        "vsize": 705,
+        "feeSats": "809",
+        "verifiedPayment": true,
+        "sellerPayments": [
+          {
+            "listingTxid": "f4585c2b5a3454c4cded910770f16202bc48968528f8ea3b51fea783fabdfcde",
+            "scriptHex": "512041875f72337897dd718e8e5eac042013681b5f7b01b796f227b00e7e21cfa3dd",
+            "amountSats": "281520",
+            "expected92PercentSats": "281520"
+          },
+          {
+            "listingTxid": "136de68f3d52a4d96b19a22e0568fa2fa8e107cb635837f74a35a8c9e2554f29",
+            "scriptHex": "51200c24da1a7591f1290e29baad755e8eed1e0e6eb18401035ee9765271e5da678b",
+            "amountSats": "4968000",
+            "expected92PercentSats": "4968000"
+          }
+        ],
+        "outputNotes": [
+          {
+            "assetId": 0,
+            "valueAtomic": "2039999999999",
+            "credits": "0",
+            "ownerPk": "6303193655069582043471920537667704698498351261615170957456994304613670360349",
+            "rho": "6853690840314814578337392325838999293343885256922205303163031860076925236911",
+            "commitment": "1643398811287419626855797565830374678312407036291636483933375324482410513965"
+          },
+          {
+            "assetId": 0,
+            "valueAtomic": "36000000000000",
+            "credits": "0",
+            "ownerPk": "6303193655069582043471920537667704698498351261615170957456994304613670360349",
+            "rho": "3807660484144287317217677411454180419861968969530116721217474368873040521411",
+            "commitment": "17933853769224107251818394519308947652186335356718700013128082225451315202760"
+          }
+        ],
+        "stateRoot": "856ea762eb0352746a3965138bef6c139596136865e41efaa3aa756f806362a5"
+      },
+      {
+        "txid": "16423fe9630e3124cb20c11a96577afc14d57f7cd14b376d49b867057557121d",
+        "height": 728,
+        "grossSats": "306000",
+        "noReferrerSats": "15300",
+        "nodeFeeSats": [
+          {
+            "scriptHex": "5120c00be8830995d1e44f1420dd3b90d3441fb66f6861c84a35f959c495a3be5440",
+            "outputIndex": 3,
+            "sats": "11680"
+          }
+        ],
+        "vsize": 496,
+        "stateRoot": "5bcc6cd7ac044ce034106c10173c36540e7135424b6b4b69a176b17141f472f6",
+        "verifiedPayment": true
+      }
+    ],
+    "setupTransfers": [
+      {
+        "txid": "14149f8686704a716ac544aa32baf3e13d8f9932373be41026ffc517bbfcc63c",
+        "height": 714,
+        "valueAtomic": "2039999999999",
+        "vsize": 436,
+        "feeSats": "439",
+        "stateRoot": "c036fa78671f5a982f62948107fc2dd4d525545ea04f42605d26dcefda49a7a0",
+        "outputNote": {
+          "assetId": "0",
+          "valueAtomic": "2039999999999",
+          "credits": "0",
+          "ownerPk": "3772398180650206149121463454751847939512599706509454496587501254314925307012",
+          "rho": "15068534572699930545390639328321019089212167081344849280101828224658767763603",
+          "s": "171463912743438487704181803525249748390406478469526259696450853963900848",
+          "commitment": "4786638909578094299213289077098186583259525866969208443426517957435143620375"
+        },
+        "recipientSpendSecret": "51"
+      },
+      {
+        "txid": "d34577be87c7649f35e27a2942e5fdea0acb7eeec5bddb17de97af1cece7326d",
+        "height": 3411,
+        "valueAtomic": "10000000000000",
+        "vsize": 436,
+        "feeSats": "439",
+        "stateRoot": "1d9a3be63d89d216531dd13008e640fab2201c3573b681b699c9b0050fcd27f4",
+        "outputNote": {
+          "assetId": "0",
+          "valueAtomic": "10000000000000",
+          "credits": "0",
+          "ownerPk": "15161028697618273705383512673798148057499998349607634733187705466312543528248",
+          "rho": "10344185060518270410500648732717246066724533415491408088357619405282889534990",
+          "s": "1490612735043403626827408583491642273868892468875955865664510626183145401",
+          "commitment": "5380152120243618881115028816517458404180452237661872832998740286565196628937"
+        },
+        "recipientSpendSecret": "21748744826163690144506038126126514952784868683587416141927741033183242960229"
+      }
+    ]
+  },
+  "scheduleSeed": "z1-h2-v1",
+  "scheduleActionCount": 129,
+  "scheduleOperationCount": 100,
+  "operationCount": 132,
+  "fixtureSetupTransferCount": 2,
+  "reorgs": [
+    {
+      "depth": 9,
+      "commonAncestorHeight": 728,
+      "invalidatedCommitHash": "470c32a98020c96efdcfbea9c4e78fcdc79f9718400e7285266ebea0b93f0920",
+      "branchATxid": "4eba58f2470e1d744202411bae10d6c665306b0cffe01d0d65fef8977ffeb64f",
+      "branchAHeight": 730,
+      "branchATipHash": "55e6305d3295da23d845dddd412a8aa994a659063daf0989324a0579abaf3c69",
+      "branchATipHeight": 737,
+      "branchBTxid": "fe7db704bfad7026472e03e83fc47799c44992e0be514339ec9d565a8146c5ad",
+      "branchBHeight": 730,
+      "branchBTipHeight": 738,
+      "branchAReplayed": false,
+      "branchBAccepted": true,
+      "rollbackRoot": "5bcc6cd7ac044ce034106c10173c36540e7135424b6b4b69a176b17141f472f6",
+      "stateRoot": "758ea4a44476861c6d44cfb96b3b90020048dcdbd042795be58a3458a1cf9c0e",
+      "independentReplayRoot": "758ea4a44476861c6d44cfb96b3b90020048dcdbd042795be58a3458a1cf9c0e",
+      "rollbackLossAtomic": "0",
+      "vsizeA": 436,
+      "feeSatsA": "439",
+      "vsizeB": 436,
+      "feeSatsB": "439",
+      "outputNote": {
+        "assetId": "0",
+        "valueAtomic": "72000000000000",
+        "credits": "0",
+        "ownerPk": "15019017829464136898712001196201811044780002613291719624999286471061899513066",
+        "rho": "14259433885125907948131426131620937638047938274582141278139439087040556576893",
+        "s": "91486282490947472220833849028993534258350690158365306831826030319618998",
+        "commitment": "3136440819791713802366140648685048787080331250912938956273342005718379949074"
+      }
+    },
+    {
+      "depth": 10,
+      "commonAncestorHeight": 738,
+      "invalidatedCommitHash": "66fcba41fc60e7f3adfa881f5ff904e60aac639e56e60a2d36cd9574d36a10db",
+      "branchATxid": "be70a8d803bc2ea2b64d7b19cec010b12ba9ada8a8573e52557ced530854a273",
+      "branchAHeight": 740,
+      "branchATipHash": "02f19887364d044cc163d302332a93ec31c5d8812b57489ee737cf03c6770fc3",
+      "branchATipHeight": 748,
+      "branchBTxid": "f04053f384e53d70dd1451674557411c206b5171df197e330e79c85fa9483119",
+      "branchBHeight": 740,
+      "branchBTipHeight": 749,
+      "branchAReplayed": false,
+      "branchBAccepted": true,
+      "rollbackRoot": "758ea4a44476861c6d44cfb96b3b90020048dcdbd042795be58a3458a1cf9c0e",
+      "stateRoot": "807b123368d50c471e42758940c217a93658dd7db6a41ca945f04254307107c6",
+      "independentReplayRoot": "807b123368d50c471e42758940c217a93658dd7db6a41ca945f04254307107c6",
+      "rollbackLossAtomic": "0",
+      "vsizeA": 436,
+      "feeSatsA": "439",
+      "vsizeB": 436,
+      "feeSatsB": "439",
+      "outputNote": {
+        "assetId": "0",
+        "valueAtomic": "72000000000000",
+        "credits": "0",
+        "ownerPk": "15019017829464136898712001196201811044780002613291719624999286471061899513066",
+        "rho": "6862515903902186386620154841907599285338060176718905444508318941972358731494",
+        "s": "987088404583825933153147021866198201010222283269553989476448248740360165",
+        "commitment": "16582207595654545945388657268220104544509865039756719060367629873223811792077"
+      }
+    }
+  ],
+  "coverage": {
+    "startHeight": 749,
+    "endHeight": 3411,
+    "startStateRoot": "807b123368d50c471e42758940c217a93658dd7db6a41ca945f04254307107c6",
+    "endStateRoot": "1d9a3be63d89d216531dd13008e640fab2201c3573b681b699c9b0050fcd27f4",
+    "stateRootChanged": true,
+    "smoke": null,
+    "e1PriceDownshift": {
+      "reserveClaims": [
+        {
+          "txid": "20be3cf690f480113d252549f35d1259a9a159ef19527f2166bcd87006ebd9f9",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "6a2cb6e1741be8d68bd0f647af46eecb510f5c157a618c44d97be89d51cee5b7"
+        },
+        {
+          "txid": "b38b8b815217e461f43b05153cfb3df6df415a76f1f1c3ec32f4f33068be252d",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "299d52e40f55b8e3002920efee3e6913169d8d07cc3691b01393007e83b7806a"
+        },
+        {
+          "txid": "7a823fa44456d5b91f3e16b893ad35a871a6168fec341d741f4b21e8b14bdcd9",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "5377030f974a02190fb9f653e8e7a815db3d8ad5c1c3d36100af1b3e4676ce06"
+        },
+        {
+          "txid": "0ab09d1f1083dc3f710f84dfb8442a25fc5a3058895f472c9bb318b2f73df8ef",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "c1091d5ba238aeb1ea85b3485ee4203c0042142e7461f8cdf919a1a2d08548fd"
+        },
+        {
+          "txid": "34c3dda203e5def9aa09de6fe6448ce882944332ad1319ec741d2645bedb128a",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "8bc05113646ec62d1ec0d2e804f50aa0a6c237e3f859e9b38c27fb49d69b6360"
+        },
+        {
+          "txid": "2b98861d7656ca798e7baae98f58ae99fa8009e821d120b2e41862dd017829a7",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "e7d0e7dc9346e90d19a13329c16b6b9d7c51b598fe8212a36da227eee389c4cb"
+        },
+        {
+          "txid": "41045246cda34f9dadee25f4feeadc0d891fe268ce2fa28176ae1cce102cc4f5",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "cfaf261d7c722465801ac603a448f8060079eb09005ed0e18509e1753b0146dd"
+        },
+        {
+          "txid": "f8e74001c78a94f2c4dbc95e02db5ea586187a46364aa859b15c099070613872",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "e33d633441bd1d3fa4c0f07cc98179b0c4d71fac5d0e700e64fe4ba35b0177d8"
+        },
+        {
+          "txid": "7706c3a33c331868043479d8ea5f82874410c67d4ff37cbe27cfcc6c03bdfdd1",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "e4a7fdf82712da418df59273c45c1795cc094a55c39eb276fdba2b888ef70307"
+        },
+        {
+          "txid": "2da30836bb9023ff55c0ca704be051ffc05f36b4fc4b9a5d4d7130a2df519c1e",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "0835b7bc8f9b7d1bca39da5486995b69ee7d7461b8f47d4cec013c9d4ac13cde"
+        },
+        {
+          "txid": "4086d3cfd71b1c5d314549ae4f3acbecd5122355c0aa3fd91d30dceef4e90873",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "dcecd2f08e3969c136a1f9c68b260346b617f83db2db6cfdad28ef2d7ad146b6"
+        },
+        {
+          "txid": "a0b88ea17e578065c17a2a8a0a4ae8a7d8254942833da37ee76519fc2c113ff2",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "3ac391e651fe9a5f9049345a6093d8035ca5ccb0507771cd652552efa1ece642"
+        },
+        {
+          "txid": "239c55270cbf8c31ce51bc673d26b0ef793d999102675be32325d57daeb544a9",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "da86051d0d28780faa014c3f1c8aafcbb8ce95fbebb3f0da6b81ea4f4ce0c80b"
+        },
+        {
+          "txid": "f6af596e7187f6b47029d370c107e41a127c07b88c33be19a3e4ba94fcba0e27",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "957347294e5f0612f98438e86e487e6af52c4599e0280655a61a0438f7014dc4"
+        },
+        {
+          "txid": "d9c0da3a137259046c52bb4d6cffa523fb7c128524f9b96822019821b5ac7928",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "47a8362c18953f7577f979087eb0a5616d7596829ec85a5df8d931171316aa76"
+        },
+        {
+          "txid": "167050d7fbd58d91d03e66d3d8c4393e2acde3206d97b31733d502aefa95eb38",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "6c61c91d581d9f2d1f696f2548ee32e8ee8cae1ffd0f2f0c32ae989c8618841f"
+        },
+        {
+          "txid": "04c10c54f47ed155bfa809c77ee79a057e5a177ce09050ef2444079be600fee6",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "62cb612cb621bb23be519ed3a3f87f39050e345f962e469df8466b90e7b8af33"
+        },
+        {
+          "txid": "164182c0f176ad0cf4d72766690b25c34de95a12b27bb2edf0b1cd31f3221cb6",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "08d5b588cea9da2bb2cc9dc9fe9f44578daf78d0d7d3c6a3b974de12b6a76966"
+        },
+        {
+          "txid": "01775c948edf2fe28b1378bfd76e9dc42ba25174acc41c9d2dfc8922facd791a",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "c96099071fc20b63c26a67ff40066a6a72768d879def03f7810ffcb1b7d53d6b"
+        },
+        {
+          "txid": "11cfbeac399bcee3e7834a8f94b26fd1ae21b222118de5b5d066b333bed3b346",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "30d07f3c35233e08e9a58c806406d16f60bb474953085ca10934fdd784c8a81b"
+        },
+        {
+          "txid": "728eb5206ec03a19a2de43382cf08c4862812d12aa6482f658aceb0bef39b058",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "9947fdc2840a86b0cbc63712d4bfeb64234bc66eb7d7e792f5c0ec8e40359565"
+        },
+        {
+          "txid": "1be0bf25945bdb3854a2c66f356863e21c0db02c008337df4a0ce0ec6ac11fd1",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "b1efe8fd280e9d4bf4299db293afc789eb41495842af34380b59dd839a1f42ef"
+        },
+        {
+          "txid": "dd63c6b9416503012715cf6121450300a6bcf092cf86f2d3ecc4944bbbca8848",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "b46728775785f21c2acbac161d507bc4738befd0934f972872a3f3dc62ed43c4"
+        },
+        {
+          "txid": "4c68d093c5503b75928cdbcd54a8449d025fbd85dbd83c9367ff9468a2b8750b",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "fe6393ea93f62b0f9646443cef5f6dfc84ace537e6f5726adcf70a553678fe32"
+        },
+        {
+          "txid": "878d4efbf565411d41b351f28ab94ed6d2d2b565f14fbd0c429999185caea837",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "9d305b0d9861d5a693471d42dfaf9dcfce04853b45e6f51f0d35e869cfbd63c5"
+        },
+        {
+          "txid": "48e9b0a7616b680094918f4a6e0a9c65c8867ea6449f4af1538d679c69ffa105",
+          "acceptedByCore": true,
+          "replayAccepted": true,
+          "records": 2,
+          "valueAtomic": "1800000000000",
+          "stateRoot": "538f2c4cb620bd7f55ab29459e6ad57c3f8a64fba8503de97b001d8fd8e83c7b"
+        }
+      ],
+      "reserveClaimSummary": {
+        "selectedRecords": 52,
+        "requiredAtomic": "39000000000000",
+        "claimedAtomic": "46800000000000"
+      },
+      "startingPrice": 15,
+      "floorPrice": 9,
+      "maximumTicksWithinWindow": 6,
+      "digestRefresh": {
+        "startingHeight": 930,
+        "firstDigestHeight": 945,
+        "digests": [
+          {
+            "txid": "513459e8594b3619b16df614989ace9fec0691d33b20ee5736f53e745c7b97ba",
+            "stakeTxid": "5ae143d0795522b79b0368ba50f02e28e4b0c7d208562461d91c6f3269340e72",
+            "height": 945,
+            "stateRootAfter": "5eaa70f5f27115bd04626156eefb3f8e00a69a006e4627cd38ecdf9fe6b7f472"
+          },
+          {
+            "txid": "4edb53477047de407bee7202dbe1d287ed4cc2d6a83a8fa9ae051025b5dfc316",
+            "stakeTxid": "04bf76343b5f19e464424ee20aacc8cfee70ed266a78787f1a2f66593a48ca44",
+            "height": 947,
+            "stateRootAfter": "ddeb856b65424b61cd65b6e6f5899a3916ba0591cd2e160c66095f716df72205"
+          },
+          {
+            "txid": "bf1caaf3ecb91e1bcfd971c9ecc00170abe25bbccb735a431b4c2c203ce05106",
+            "stakeTxid": "b6570e0b471a663ca9286b3951ee91dbdb17ff72766094350442ab2ac6f44e3c",
+            "height": 949,
+            "stateRootAfter": "6e4937c952241c1086ec8c7c1d52fa31339be15e32e423a5987937521377678a"
+          },
+          {
+            "txid": "ad14917feac1c8edd067c237ca8502cef7c5786da06000edf3b58b2b8f37dbfc",
+            "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+            "height": 951,
+            "stateRootAfter": "ca897d8b6b33c596cf934cff3c2de81644d71c2c9442e7b0dfb03b8670431a2b"
+          }
+        ],
+        "nextEvaluationHeight": 966
+      },
+      "rounds": [
+        {
+          "roundIndex": 1,
+          "priceBefore": 15,
+          "requestedPrice": 14,
+          "priceAfter": 14,
+          "evaluationHeight": 822,
+          "rateLimited": false,
+          "buys": [
+            {
+              "txid": "bdb02a2013aeba9396cca5379728257ed45a48cef35b4af9425f524e8ddcaca3",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "210000",
+              "stateRoot": "2ae8df0b94b275ec712e9ec309f606afb70533930348654ef248f08e15ab044f"
+            },
+            {
+              "txid": "a7061d86bc9f3af129fbe2ab71914d8815c69c1a1b2464671d60e556e59f5e63",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "210000",
+              "stateRoot": "f559a4f188d46067176b341fd1265211974c65d17f78f2096651dcd2bdab4daa"
+            },
+            {
+              "txid": "6e0f4f8563262eeb692899a6b460edf08221d76cc168e7d4a0f60a6117b7501d",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "210000",
+              "stateRoot": "2994cf42c442c4a00b50b8ce19838f2aaf438ef9d57346d67fa5bb4ae575fe34"
+            }
+          ],
+          "stateRoot": "3e27c3ef3b78c9136f522dec47433d425e6f39635e73bcb828b215c974d25e53"
+        },
+        {
+          "roundIndex": 2,
+          "priceBefore": 14,
+          "requestedPrice": 13,
+          "priceAfter": 13,
+          "evaluationHeight": 840,
+          "rateLimited": false,
+          "buys": [
+            {
+              "txid": "015079ac644d42c1f425b41e5e7e4f71d4db763c2958bf7a35558ff862dd7f2a",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "195000",
+              "stateRoot": "4d0a0652dba54b3d3cb6ecf9dc24757efc14edd8ba24279d48eb46184061bdcd"
+            },
+            {
+              "txid": "308823a790de3ae6638e6e2afbf302ac565aae88f43aa6d0cfd8c26a508fd179",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "195000",
+              "stateRoot": "93a59beefcd78fd5c27860fc77e1db9d052f9494d0d3d64bbfe14acb9b4d365f"
+            },
+            {
+              "txid": "a0d6b7b6ebe0284fb3ddf6275217d1394e8a4ec3a33cafb7dbd75ba2597b6517",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "195000",
+              "stateRoot": "4d61eb3f8509128cc0021d88275fdeb8dfbc1d5cef6e430b1f86e0698670dfc7"
+            }
+          ],
+          "stateRoot": "1024ec183b3ee88f7988867a319212bc9255526785a55503bb9c189ebb6269db"
+        },
+        {
+          "roundIndex": 3,
+          "priceBefore": 13,
+          "requestedPrice": 12,
+          "priceAfter": 12,
+          "evaluationHeight": 858,
+          "rateLimited": false,
+          "buys": [
+            {
+              "txid": "acae6d0ad34d5c73f6dc9dceb0bd3ea64250575c78b1cb6d60c35e8668ed422d",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "180000",
+              "stateRoot": "2f4502b2a0bfb44dd38866cb60ceee71acd5e1bd9b63e4e264586843ff5aa0c3"
+            },
+            {
+              "txid": "92dfacad04731f94e18d962c4a1fbba24632ce7db1ac23880a7a15af5a956a72",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "180000",
+              "stateRoot": "292ed1aa746d1efa6cc09bca69427e5e8e26501ef87cec8e1e72c0fd8ee4dad6"
+            },
+            {
+              "txid": "eae3c221211729671c83705015ec16c0ab0712cd71bbf02e3e67337de4e58d0e",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "180000",
+              "stateRoot": "cc5fb425034950e7981a0573b08f24956cf7c88b085c9126298c32885719c957"
+            }
+          ],
+          "stateRoot": "5d64396c8a501e99cdf33157ff718984e68052ea2a9bd09b009815705bef4823"
+        },
+        {
+          "roundIndex": 4,
+          "priceBefore": 12,
+          "requestedPrice": 11,
+          "priceAfter": 11,
+          "evaluationHeight": 876,
+          "rateLimited": false,
+          "buys": [
+            {
+              "txid": "74301ee6f761322fd561a8abc0f554bc88a93934367afb716df75c14a422b164",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "165000",
+              "stateRoot": "c1538d0d921659e6cba3fa747eb31ac5b3e3e1c4190e9e55d36e18ae504a08b8"
+            },
+            {
+              "txid": "b3b38d42d3103e51c898a4ffb3024e7db5068ea4c079552014ab890833db1a5c",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "165000",
+              "stateRoot": "16f8311c4e4cb0f63ec94727cb6ad984e6942dbfacde18c4940668987d20d032"
+            },
+            {
+              "txid": "f0bdf00b041b77e29f04e96daca677c66772fb3c9e50ccfaa9b4210222b124ac",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "165000",
+              "stateRoot": "28ad77b5000b9cb0c85941cedc25476fe08d52a38404b2558e5bccc8d0bdd763"
+            }
+          ],
+          "stateRoot": "657df5d1af9c6c4046ce697d6bf7a62f7c167eaac28d030e0e2a5f86abe128db"
+        },
+        {
+          "roundIndex": 5,
+          "priceBefore": 11,
+          "requestedPrice": 10,
+          "priceAfter": 10,
+          "evaluationHeight": 894,
+          "rateLimited": false,
+          "buys": [
+            {
+              "txid": "2ff8582271a495255f612fbd696bac293fb3e0d8c6bae94187596b9f4bc34cdb",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "150000",
+              "stateRoot": "cfeeb89ab21da84ffb204b8bb1e5be9d35467e9937654037668b66cd2ecb2d35"
+            },
+            {
+              "txid": "9f05305244d0e4591df528e0c3f414611d432f7fa92c866e7e0c2a6443fc6f01",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "150000",
+              "stateRoot": "20d3701dbc338ae283a7f37951bdc36872e4f61b481d73a5a57b1ae2c549e2f2"
+            },
+            {
+              "txid": "0f4708b4364bd18e99c68fb52fead97b85d7b4c2253e043ae4e1d0a77328639c",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "150000",
+              "stateRoot": "e5d07ef3ea5c95bab438a4d1cc157bf90fc080ce58bc9db3d1762934b6c047d7"
+            }
+          ],
+          "stateRoot": "a1f44cfe0ddf2639c8e7c5b8273ae54778b962ba6bd62ec48a67d63ec29434e8"
+        },
+        {
+          "roundIndex": 6,
+          "priceBefore": 10,
+          "requestedPrice": 9,
+          "priceAfter": 9,
+          "evaluationHeight": 912,
+          "rateLimited": false,
+          "buys": [
+            {
+              "txid": "a69c65b7ebfb4d6066b308b08ca0b07f709858038d904f537036e49c52d78811",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "135000",
+              "stateRoot": "75c8f9f0a4ec31545bfdb4dfc29cfda9c9fb777970ec1f62e707db18a06a3fd3"
+            },
+            {
+              "txid": "d96bdbdd40cb30995d9e46b430f7066dcdd7844b6c324b174e74543ba2808283",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "135000",
+              "stateRoot": "89dce17db0da1d832917c3708cd5569965ab1d2468faf246fc2072119dea0928"
+            },
+            {
+              "txid": "3a71a3ee5384fa434cc800d5c5820a987e7ddeb6bb1a03d1a638899fb663cd83",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "135000",
+              "stateRoot": "57597ba9e8de5dc18ca148ad81bf6ad7534a9b3d3fcd7ea551ce44e79647e979"
+            }
+          ],
+          "stateRoot": "1ded34ead10fdd05fb3383427ffab2070f633cfba60943e80a154e71bf8b0257"
+        },
+        {
+          "roundIndex": 7,
+          "priceBefore": 9,
+          "requestedPrice": 8,
+          "priceAfter": 9,
+          "evaluationHeight": 930,
+          "rateLimited": true,
+          "buys": [
+            {
+              "txid": "a475ae3d3acd2aa2e22f39d725c1c410f9a65da69030dc3d1d1c522b460a085c",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "120000",
+              "stateRoot": "570dbac694732cd4bc3cc3c246006a4444c3081ef1236785a2970a74d1cb3852"
+            },
+            {
+              "txid": "138798d026fec7f41fc2d2f215e02ff615c0f3588e88ad07df2980c72cd0b1ed",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "120000",
+              "stateRoot": "ddcdc9d043d2d427c6d37d735dd9532a6ee8c0e2d1cd56e7a2de1a6aefd8e383"
+            },
+            {
+              "txid": "6c9d11c82e896686fc0bbeccaa86d7dc93262000e7354ab0cc13e423097bcaec",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "120000",
+              "stateRoot": "8ac64fee179ad65521bad538cc0843aad31101a92791049b84c673a8fb8ccda1"
+            }
+          ],
+          "stateRoot": "358943d0998f0b930af01da188c8b701ad281e1174c37c27cf215a58810a190a"
+        },
+        {
+          "roundIndex": 8,
+          "priceBefore": 9,
+          "requestedPrice": 8,
+          "priceAfter": 8,
+          "evaluationHeight": 966,
+          "rateLimited": false,
+          "buys": [
+            {
+              "txid": "dc2f18343bd26f7e82efec5debe6cd87d708114816e3dca4061eda14d1fc2cd3",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "120000",
+              "stateRoot": "03b10e5664db99a9954187f254e27137fea69f01894b61b410afd5797581d213"
+            },
+            {
+              "txid": "c7451c25b30d6983c1cc35f782155edae92ce083137e952af4276cf68fce067f",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "120000",
+              "stateRoot": "592830a5fcf33065d2961fec1072528c6f3aaff355c0bd4a5bd02bd99e307480"
+            },
+            {
+              "txid": "8f5100b79d40c69aa2ba0f71c1a475538e1d8b7168d04bae915cb2bd3e54447c",
+              "acceptedByCore": true,
+              "replayAccepted": true,
+              "grossSats": "120000",
+              "stateRoot": "639877a12a5abaac6f1f84e9e90fa7ce4054207c2a73fdcc566809cbe8ef3539"
+            }
+          ],
+          "stateRoot": "a0752a875e3ab1d5170af388808531c7373befa6d9d0f69237bb48b8b420a143"
+        }
+      ],
+      "postWindowPrice": 8
+    },
+    "voucherBuys": [
+      {
+        "payout": "cold",
+        "count": 1,
+        "txid": "89524b8aff0f198304ea544633f294b22b1c66b3d11317e4a5c1fc9df2d7954f",
+        "acceptedByCore": true,
+        "replayAccepted": true,
+        "payoutScriptMatchesExpected": true,
+        "paidSats": "5000",
+        "stateRoot": "66174cce9c1c332ca1bbc064b407f43d6a33ca7a213c7731b5208a174f6caed1"
+      },
+      {
+        "payout": "hot",
+        "count": 2,
+        "txid": "a924c310227170ba3232d0323d99b619722ebe398a4f6276e2aa53f400c7415a",
+        "acceptedByCore": true,
+        "replayAccepted": true,
+        "payoutScriptMatchesExpected": true,
+        "paidSats": "10000",
+        "stateRoot": "0548e64182417dd8aaaa7fc76c6c8f33afc4ce613d8aafb109bb6cddedf7ff3c"
+      }
+    ],
+    "referrerPayoutChange": {
+      "registrationOnly": {
+        "txid": "0be4823aba2b6ea511eff02080119a4b2ebb99db0dcee958b05fa76b2c5a84a8",
+        "acceptedByCore": true,
+        "replayAccepted": true,
+        "payoutSeq": "0→1"
+      },
+      "stalePayoutSeqProof": {
+        "txid": "2c67d3f095e971a9c247fb23bba6420480e08c3750057e67285804249b968d30",
+        "acceptedByCore": true,
+        "replayAccepted": false,
+        "reason": "CLAIM payoutSeq does not match the current referrer sequence"
+      },
+      "earlyChange": {
+        "txid": "71ae6e7d530f880b9034fb32a91e6c146112c9637ae86856a89cfb6a49dca85a",
+        "acceptedByCore": true,
+        "replayAccepted": false,
+        "reason": "CLAIM changes the referrer payout script within 144 blocks of the last change",
+        "expectedReason": "CLAIM changes the referrer payout script within 144 blocks of the last change"
+      },
+      "allowedChange": {
+        "txid": "266ebe63d52088353969a87cd106d341fa18db50688e4051475fd553d801d158",
+        "acceptedByCore": true,
+        "replayAccepted": true,
+        "payoutSeq": "1→2"
+      },
+      "finalPayoutSeq": "2"
+    },
+    "referrerGraceBuys": {
+      "insideGrace": {
+        "listingTxid": "ef084852f7e2aab86f007df08fb5f22d65f53c9c618c33ce8f5c237ae9d82c6d",
+        "txid": "7ea8bbbe4e60120d925ae3ceda7e9e25a4e73a6c19f9d1b3af5edd028959774b",
+        "acceptedByCore": true,
+        "replayAccepted": true,
+        "height": 1241,
+        "payoutScriptHex": "512045562f033698faca1540cbc9bf962cf4764c1ef4094ee4b6742b761c49b46d3b",
+        "payoutScriptMatchesExpected": true,
+        "amountSats": "6000",
+        "onchainAmountSats": "6000",
+        "expectedReferralSats": "6000",
+        "grossSats": "120000",
+        "acceptedPayoutScripts": [
+          "51207635ca72d7e8432c338ec53cd12220bc01c48685e24f7dc8c602a7746998e435",
+          "512045562f033698faca1540cbc9bf962cf4764c1ef4094ee4b6742b761c49b46d3b"
+        ],
+        "stateRoot": "741845d12097429f68dd2c24cfae8010c04520b56313d2ca2067f6029d2c00ad",
+        "buyerNote": {
+          "assetId": "0",
+          "valueAtomic": "1500000000000",
+          "credits": "0",
+          "ownerPk": "14790210329039425528876155488722849326846673254023453060156009542167532875286",
+          "rho": "11056731285419253665180681514497704262076440495598261725731531393750692117062",
+          "commitment": "21640344789302092074858987104336625826035819927738248146366119992590996897142",
+          "spendSecret": "12308353153595038541234738434372967718411164730316797771697221125929759322122"
+        }
+      },
+      "outsideGrace": {
+        "listingTxid": "8a825b9c8d0a08a9e5bf10785ef6db9de2aafe183e5f63cf1959ad591bc0b989",
+        "txid": "7215ea5e7c6b677c98d2f90979cd4de206d99c6a66bfad80c38cce3ee2c62dad",
+        "acceptedByCore": true,
+        "replayAccepted": true,
+        "height": 1385,
+        "payoutScriptHex": "51207635ca72d7e8432c338ec53cd12220bc01c48685e24f7dc8c602a7746998e435",
+        "payoutScriptMatchesExpected": true,
+        "amountSats": "6000",
+        "onchainAmountSats": "6000",
+        "expectedReferralSats": "6000",
+        "grossSats": "120000",
+        "acceptedPayoutScripts": [
+          "51207635ca72d7e8432c338ec53cd12220bc01c48685e24f7dc8c602a7746998e435"
+        ],
+        "stateRoot": "8c3dfc9a520aeef0a8707048e43b34702266ec8228d9adcf812f2bf5667ca65c",
+        "buyerNote": {
+          "assetId": "0",
+          "valueAtomic": "1500000000000",
+          "credits": "0",
+          "ownerPk": "17225478395389278754958379352403442130650237884219274123679184911478638846018",
+          "rho": "11105033376846586775361246611727383554422583693274467583987428425453475370443",
+          "commitment": "17645060812056782675935323722341600494184632323065243276485459203461470064031",
+          "spendSecret": "5664443906935228389078853886661216419419216421688731117206001332130133267775"
+        }
+      }
+    },
+    "referrerMint": {
+      "txid": "4afd262e762a51b59c463082175d490ffa2afb8e3f0a8eb5cb846313751353b3",
+      "height": 253
+    },
+    "referralPayoutBuy": {
+      "txid": "7215ea5e7c6b677c98d2f90979cd4de206d99c6a66bfad80c38cce3ee2c62dad",
+      "height": 1385,
+      "acceptedByCore": true,
+      "replayAccepted": true,
+      "payoutScriptHex": "51207635ca72d7e8432c338ec53cd12220bc01c48685e24f7dc8c602a7746998e435",
+      "amountSats": "6000",
+      "expectedReferralSats": "6000",
+      "grossSats": "120000",
+      "stateRoot": "8c3dfc9a520aeef0a8707048e43b34702266ec8228d9adcf812f2bf5667ca65c"
+    },
+    "unstake": {
+      "stakeTxid": "c8dbbe48e497d02b1a737d95415f5b6a313ff1e34dbe603b69c37f2f963c058f",
+      "request": {
+        "txid": "7f5e98e553281c7fc60be04ca405f37370000abf2c16bb933e474449d9effb17",
+        "acceptedByCore": true,
+        "replayAccepted": true,
+        "unlockHeight": 3409,
+        "refundNoteAbsentAt": 3408,
+        "delayBlocks": 2016
+      },
+      "duplicateRequest": {
+        "txid": "23fbddcb4ca98aeeffe047c5a14441f79af5c975398e91f2cdb97c225a3dc56f",
+        "coreAccepted": true,
+        "replayAccepted": false,
+        "reason": "stake already has an UNSTAKE request",
+        "stakeAndNotesUnchanged": true,
+        "bitcoinOutputsUnchangedExceptFee": true,
+        "inputValues": [
+          {
+            "txid": "7f5e98e553281c7fc60be04ca405f37370000abf2c16bb933e474449d9effb17",
+            "vout": 1,
+            "amountSats": "5000299986"
+          },
+          {
+            "txid": "82b76273a173e2f5a9dabd5a4ad10c128d79f3e7b24b5284cc4f3069485f13cf",
+            "vout": 0,
+            "amountSats": "50000"
+          }
+        ],
+        "outputValues": [
+          {
+            "vout": 0,
+            "scriptHex": "51024e73",
+            "amountSats": "240"
+          },
+          {
+            "vout": 1,
+            "scriptHex": "00146b3aaefc2a4c3f37ddc733d1868ddc6f0d2c0e98",
+            "amountSats": "5000349506"
+          }
+        ],
+        "inputTotalSats": "5000349986",
+        "outputTotalSats": "5000349746",
+        "networkFeeSats": "240"
+      },
+      "refundTransfer": {
+        "txid": "d34577be87c7649f35e27a2942e5fdea0acb7eeec5bddb17de97af1cece7326d",
+        "replayAccepted": true,
+        "stateRoot": "1d9a3be63d89d216531dd13008e640fab2201c3573b681b699c9b0050fcd27f4"
+      },
+      "refundNotePresentAt": 3409
+    },
+    "crossNodeMultiLotBuy": {
+      "distinctAssignedNodes": true,
+      "txid": "fa1325f24de368e75aa5329f29faf1da43f85e7850efa340c7be09a03b04c46a",
+      "height": 1391,
+      "acceptedByCore": true,
+      "replayAccepted": true,
+      "nodeFeePayments": [
+        {
+          "scriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+          "amountSats": "6100",
+          "expectedAmountSats": "6100",
+          "nodeShareSats": "3600",
+          "buyerFixedFeeSats": "2500"
+        },
+        {
+          "scriptHex": "5120a8f2c94e19d9d829ecb4b17f84f42d8c1e988d693df4a1fb659032865ff5154c",
+          "amountSats": "3600",
+          "expectedAmountSats": "3600",
+          "nodeShareSats": "3600",
+          "buyerFixedFeeSats": "0"
+        }
+      ],
+      "totalBuyerFixedFeeSats": "2500",
+      "stateRoot": "2c8858b241a5ac7afba8a2ac2fd8fd216d8b1059900aa5404e6f83a0bd2e62f4"
+    }
+  },
+  "marketOpenedAtHeight": 500,
+  "marketReplayStateRoot": "1d9a3be63d89d216531dd13008e640fab2201c3573b681b699c9b0050fcd27f4",
+  "finalStateRoot": "1d9a3be63d89d216531dd13008e640fab2201c3573b681b699c9b0050fcd27f4",
+  "operationReplayRootsMatch": true,
+  "next": "H2"
+}

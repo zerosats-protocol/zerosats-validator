@@ -1,0 +1,797 @@
+{
+  "status": "passed",
+  "core_version": "Bitcoin Core daemon version v31.1.0 bitcoind",
+  "network": "Bitcoin Core regtest only",
+  "height_range": [
+    0,
+    124
+  ],
+  "raw_block_count": 125,
+  "cases": [
+    {
+      "label": "oversell_a",
+      "wallet": "zsat-c",
+      "txid": "f5a8905459a8a42d7d4cc5c9c8fe7d0383f68db84f758e6ddae69cd724de9e77",
+      "commit_value": 526240,
+      "commit_vout": 0,
+      "parity": 0,
+      "payload_bytes": 584,
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_extra_input": false,
+      "shares": 4,
+      "proof_ms": 0,
+      "payload_meta": "e2e1/fixtures/stage-c-regtest/oversell_a-payload.json",
+      "referral": {
+        "referrerPk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+        "hasReferrer": true
+      },
+      "reveal_txid": "b2a968b9e41d8c3d26669369e7569dd1f778627cb4af42473c5040bf1f9f7826",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "reveal_input_count": 1,
+      "commit_height": 111,
+      "reveal_height": 112,
+      "reveal_block_hash": "757efeb54fabe62d87943fadd91f3bba3e3ebf2a40445d08b21ffbe3179fe481",
+      "actual_tx_index": 1
+    },
+    {
+      "label": "oversell_b",
+      "wallet": "zsat-c",
+      "txid": "3f8b4b5eb530bcf6f3154206f5e38dd02e551df97dc241317843631befd2f89e",
+      "commit_value": 526240,
+      "commit_vout": 0,
+      "parity": 0,
+      "payload_bytes": 584,
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_extra_input": false,
+      "shares": 4,
+      "proof_ms": 0,
+      "payload_meta": "e2e1/fixtures/stage-c-regtest/oversell_b-payload.json",
+      "referral": {
+        "referrerPk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+        "hasReferrer": true
+      },
+      "reveal_txid": "9e18ac9bab9a7e70fca2cb65f4ceefd221100567eff460a45788542dc5eec155",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "reveal_input_count": 1,
+      "commit_height": 111,
+      "reveal_height": 112,
+      "reveal_block_hash": "757efeb54fabe62d87943fadd91f3bba3e3ebf2a40445d08b21ffbe3179fe481",
+      "actual_tx_index": 2
+    },
+    {
+      "label": "oversell_c",
+      "wallet": "zsat-c",
+      "txid": "835de31b85241918160972eced0ee001a03d85bb9158a35f954c4bac024b3a88",
+      "commit_value": 526240,
+      "commit_vout": 0,
+      "parity": 0,
+      "payload_bytes": 584,
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_extra_input": false,
+      "shares": 4,
+      "proof_ms": 0,
+      "payload_meta": "e2e1/fixtures/stage-c-regtest/oversell_c-payload.json",
+      "referral": {
+        "referrerPk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+        "hasReferrer": true
+      },
+      "reveal_txid": "d6090d103ae947154572ac0ef3aa9046be534ef9111c4b469c383d54ce8db6cf",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "reveal_input_count": 1,
+      "commit_height": 111,
+      "reveal_height": 112,
+      "reveal_block_hash": "757efeb54fabe62d87943fadd91f3bba3e3ebf2a40445d08b21ffbe3179fe481",
+      "actual_tx_index": 3
+    },
+    {
+      "label": "after_cap_1",
+      "wallet": "zsat-c",
+      "txid": "794a249da1bdfd5e72f2ad42df4808767a770646147529df13aacf20788e7244",
+      "commit_value": 151240,
+      "commit_vout": 0,
+      "parity": 0,
+      "payload_bytes": 584,
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_extra_input": false,
+      "shares": 1,
+      "proof_ms": 0,
+      "payload_meta": "e2e1/fixtures/stage-c-regtest/after_cap_1-payload.json",
+      "referral": {
+        "referrerPk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+        "hasReferrer": true
+      },
+      "reveal_txid": "4fce324e35d1d3b760b8a5336c7b2be616ea3d0a448fe83fdcdc0fe2cb887bb9",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "reveal_input_count": 1,
+      "commit_height": 113,
+      "reveal_height": 114,
+      "reveal_block_hash": "7b9ed99b062f04b5b883e48c881b1930f2a8c22b4f31d9803f159602dffdf3d6",
+      "actual_tx_index": 1
+    },
+    {
+      "label": "binding_mismatch",
+      "wallet": "zsat-c",
+      "txid": "5f39ce37e0c916c15264c1f428ea290f7504aaf958325b83de454e75b317b2bc",
+      "commit_value": 151240,
+      "commit_vout": 0,
+      "parity": 1,
+      "payload_bytes": 584,
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_extra_input": false,
+      "shares": 1,
+      "proof_ms": 0,
+      "payload_meta": "e2e1/fixtures/stage-c-regtest/binding_mismatch-payload.json",
+      "referral": {
+        "referrerPk": "6331476628894838222461742444465097331017819046356841420021902835714470348128",
+        "hasReferrer": true
+      },
+      "reveal_txid": "9b5e0c2d730e483e6e4442735d6766484517ebcdcb21799cd7cb59821cf6fcd9",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "reveal_input_count": 1,
+      "commit_height": 115,
+      "reveal_height": 116,
+      "reveal_block_hash": "6bac6c618de58e912d19d8d3b68e34069f0940028592f212ced73159bed92721",
+      "actual_tx_index": 1
+    },
+    {
+      "label": "unreferred_reward",
+      "wallet": "zsat-c",
+      "txid": "cabb470c8982cdac427c24632eb066bab1ed68c2fd9434080f35da106417c014",
+      "commit_value": 151240,
+      "commit_vout": 0,
+      "parity": 1,
+      "payload_bytes": 584,
+      "commit_vsize": 153,
+      "commit_fee_sats": 1000,
+      "reveal_extra_input": false,
+      "shares": 1,
+      "proof_ms": 0,
+      "payload_meta": "e2e1/fixtures/stage-c-regtest/unreferred_reward-payload.json",
+      "referral": {
+        "referrerPk": "0",
+        "hasReferrer": false
+      },
+      "reveal_txid": "96ab302a29aba0fd0d7e5c6eab8a6e6ebc1edc2354ba1a7a5ed0920117acf074",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "reveal_input_count": 1,
+      "commit_height": 118,
+      "reveal_height": 119,
+      "reveal_block_hash": "480ec1b6d162e61238184af96d61034110cd85b1c02c277ae1a9a8571c2e1471",
+      "actual_tx_index": 1
+    },
+    {
+      "label": "bind_after_unreferred",
+      "wallet": "zsat-c",
+      "txid": "f61b8a9f2496a8d098ff5e2071ca7c0c96305c5ab021637b646ec2f455b03792",
+      "commit_value": 151240,
+      "commit_vout": 0,
+      "parity": 0,
+      "payload_bytes": 584,
+      "commit_vsize": 153,
+      "commit_fee_sats": 1000,
+      "reveal_extra_input": false,
+      "shares": 1,
+      "proof_ms": 0,
+      "payload_meta": "e2e1/fixtures/stage-c-regtest/bind_after_unreferred-payload.json",
+      "referral": {
+        "referrerPk": "17311684828380014425530553795450231632402982318820972688652275336823399292496",
+        "hasReferrer": true
+      },
+      "reveal_txid": "7f7dd1cd350e2f2839b68364e76cb6d47d7f41118c017378d2bf91e5e31a62f7",
+      "reveal_vsize": 309,
+      "reveal_fee_sats": 1000,
+      "reveal_input_count": 1,
+      "commit_height": 120,
+      "reveal_height": 121,
+      "reveal_block_hash": "2d761c162c28ab76f5791bd94b79ef2dfb4b6bfab166e84f259fba930bbe0d46",
+      "actual_tx_index": 1
+    },
+    {
+      "label": "direct_reveal_funding",
+      "wallet": "zsat-c",
+      "txid": "cf952909fc8b117d68c566381f9a18ca129998186693b7f8cd9c6b3a363dbc39",
+      "commit_value": 149240,
+      "commit_vout": 0,
+      "parity": 0,
+      "payload_bytes": 584,
+      "commit_vsize": 154,
+      "commit_fee_sats": 1000,
+      "reveal_extra_input": true,
+      "shares": 1,
+      "proof_ms": 0,
+      "payload_meta": "e2e1/fixtures/stage-c-regtest/direct_reveal_funding-payload.json",
+      "referral": {
+        "referrerPk": "3388144698831738491969610366863893652963293217501246447219556989443315843532",
+        "hasReferrer": true
+      },
+      "reveal_txid": "17a6739153c7c28b335293c0f8b672e4aae916a9bace59275d7158a84e1f8b01",
+      "reveal_vsize": 377,
+      "reveal_fee_sats": 1000,
+      "reveal_input_count": 2,
+      "commit_height": 123,
+      "reveal_height": 124,
+      "reveal_block_hash": "340375a576e33c0f0cd0e13f830d7cea1c3ccaa1ca5b869c37c0361377a66636",
+      "actual_tx_index": 1
+    }
+  ],
+  "recipient_scans": [
+    {
+      "ok": true,
+      "txid": "b2a968b9e41d8c3d26669369e7569dd1f778627cb4af42473c5040bf1f9f7826",
+      "allocatedShares": 4,
+      "buyerRecognized": true,
+      "referrerRecognized": true,
+      "buyer": {
+        "assetId": 0,
+        "value": "400000000000",
+        "credits": 5,
+        "ownerPk": "19662926316851954239102685175504450870027146965091013484269614504749839661435",
+        "rho": "8947660456050969237242171825877641223276459824258687002441503321422851664362",
+        "commitment": "20563354989419569914998952154441220344873824008658056768569998168114708673383"
+      },
+      "referral": {
+        "assetId": 0,
+        "value": "44444444444",
+        "credits": 0,
+        "ownerPk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+        "rho": "2840683280119608849213944134290581654265109559149645806238917165081569090537",
+        "commitment": "19386212272012442708840459576235128608655443535948795888579815554504456843110"
+      }
+    },
+    {
+      "ok": true,
+      "txid": "9e18ac9bab9a7e70fca2cb65f4ceefd221100567eff460a45788542dc5eec155",
+      "allocatedShares": 4,
+      "buyerRecognized": true,
+      "referrerRecognized": true,
+      "buyer": {
+        "assetId": 0,
+        "value": "400000000000",
+        "credits": 5,
+        "ownerPk": "6178114101101285296247489506338822703560016811922281000921167554908314870306",
+        "rho": "16306034562201691732979698091158467561203044533658754943610037691815832417574",
+        "commitment": "10958291551815440352425930021621193716253845086125862272337295047751928132406"
+      },
+      "referral": {
+        "assetId": 0,
+        "value": "44444444444",
+        "credits": 0,
+        "ownerPk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+        "rho": "256442556999606169222357083585831650408466440698756555990751722647492070736",
+        "commitment": "5133895715047501501046917137600568401008319021053674107465750281470271215239"
+      }
+    },
+    {
+      "ok": true,
+      "txid": "d6090d103ae947154572ac0ef3aa9046be534ef9111c4b469c383d54ce8db6cf",
+      "allocatedShares": 2,
+      "buyerRecognized": true,
+      "referrerRecognized": true,
+      "buyer": {
+        "assetId": 0,
+        "value": "200000000000",
+        "credits": 5,
+        "ownerPk": "11340058492764455812142438610017644140659063673108832998342014355148860070593",
+        "rho": "9522183123887075938539556259766183776515507892928016658249120520780713236592",
+        "commitment": "8726117304699751681624261843864880030692040333221663775080920103517538478396"
+      },
+      "referral": {
+        "assetId": 0,
+        "value": "22222222222",
+        "credits": 0,
+        "ownerPk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+        "rho": "9913725884512129957939592902259017444561947450100035847335608967431160509253",
+        "commitment": "11234231322501209398937316646894412158909910174699770381253845356241232637476"
+      }
+    },
+    {
+      "ok": true,
+      "txid": "4fce324e35d1d3b760b8a5336c7b2be616ea3d0a448fe83fdcdc0fe2cb887bb9",
+      "allocatedShares": 0,
+      "buyerRecognized": true,
+      "referrerRecognized": true,
+      "buyer": null,
+      "referral": null
+    },
+    {
+      "ok": true,
+      "txid": "9b5e0c2d730e483e6e4442735d6766484517ebcdcb21799cd7cb59821cf6fcd9",
+      "allocatedShares": 0,
+      "buyerRecognized": true,
+      "referrerRecognized": true,
+      "buyer": null,
+      "referral": null
+    },
+    {
+      "ok": true,
+      "txid": "96ab302a29aba0fd0d7e5c6eab8a6e6ebc1edc2354ba1a7a5ed0920117acf074",
+      "allocatedShares": 0,
+      "buyerRecognized": true,
+      "referrerRecognized": false,
+      "buyer": null,
+      "referral": null
+    },
+    {
+      "ok": true,
+      "txid": "7f7dd1cd350e2f2839b68364e76cb6d47d7f41118c017378d2bf91e5e31a62f7",
+      "allocatedShares": 0,
+      "buyerRecognized": true,
+      "referrerRecognized": true,
+      "buyer": null,
+      "referral": null
+    },
+    {
+      "ok": true,
+      "txid": "17a6739153c7c28b335293c0f8b672e4aae916a9bace59275d7158a84e1f8b01",
+      "allocatedShares": 0,
+      "buyerRecognized": true,
+      "referrerRecognized": true,
+      "buyer": null,
+      "referral": null
+    }
+  ],
+  "c4_full_cap_replay": {
+    "state_root": "32b19634b15c6b3a5f3671a15c5431c2595f38e7a7fdd71b0e1c09ee1f9d9262",
+    "minted_shares": 16,
+    "bindings": [
+      [
+        "955a37c4271013e71df3d1521de6f0610339be7720f018a27ff1137104f451bf",
+        "17311684828380014425530553795450231632402982318820972688652275336823399292496"
+      ],
+      [
+        "c698c1b88f88e958ff23fd4dfb2ef914c925d046a4fa04a596eefef9fd6fd1a5",
+        "3388144698831738491969610366863893652963293217501246447219556989443315843532"
+      ],
+      [
+        "eb518d3648e6a911e87e67ca2095fcea98bb77e6850524fd8899662751c6a2c3",
+        "17011426064055321507081378374475898781394433411039151478953732909859697156882"
+      ]
+    ],
+    "direct_funding_transaction": {
+      "txid": "17a6739153c7c28b335293c0f8b672e4aae916a9bace59275d7158a84e1f8b01",
+      "height": 124,
+      "txIndex": 1,
+      "accepted": true,
+      "reason": null,
+      "shares": 1,
+      "requested_shares": 1,
+      "has_referrer": true,
+      "referrer_pk": "3388144698831738491969610366863893652963293217501246447219556989443315843532",
+      "payer_script_pubkey": "0014b6eb9f022b446cea48e9ecc1138e1d7825d41fc2",
+      "payer_script_hash": "c698c1b88f88e958ff23fd4dfb2ef914c925d046a4fa04a596eefef9fd6fd1a5",
+      "reward_commitment": "8045565108046593881170457408866627431994932786743467688679303610924028337109",
+      "reward_value_atomic": "11111111111",
+      "public_burn_atomic": "0",
+      "overpayment_sats": 0
+    }
+  },
+  "oversell_replays": {
+    "partial_fill_no_refund_record_overpayment": {
+      "state_root": "edaf39d18b1371d6d4465041a7803a81a4745641b32dba7607373687a27b26ba",
+      "minted_shares": 10,
+      "minted_atomic": "1111111111110",
+      "burned_atomic": "0",
+      "circulating_atomic": "1111111111110",
+      "supply_invariant": true,
+      "overpayment_sats": 1000000,
+      "overpayment_ledger": [
+        {
+          "txid": "d6090d103ae947154572ac0ef3aa9046be534ef9111c4b469c383d54ce8db6cf",
+          "height": 112,
+          "tx_index": 3,
+          "overpaid_sats": 250000,
+          "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117"
+        },
+        {
+          "txid": "4fce324e35d1d3b760b8a5336c7b2be616ea3d0a448fe83fdcdc0fe2cb887bb9",
+          "height": 114,
+          "tx_index": 1,
+          "overpaid_sats": 150000,
+          "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117"
+        },
+        {
+          "txid": "9b5e0c2d730e483e6e4442735d6766484517ebcdcb21799cd7cb59821cf6fcd9",
+          "height": 116,
+          "tx_index": 1,
+          "overpaid_sats": 150000,
+          "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117"
+        },
+        {
+          "txid": "96ab302a29aba0fd0d7e5c6eab8a6e6ebc1edc2354ba1a7a5ed0920117acf074",
+          "height": 119,
+          "tx_index": 1,
+          "overpaid_sats": 150000,
+          "payer_script_pubkey": "00149c5857bcde837c0a66c949cabadc3698d7e27217"
+        },
+        {
+          "txid": "7f7dd1cd350e2f2839b68364e76cb6d47d7f41118c017378d2bf91e5e31a62f7",
+          "height": 121,
+          "tx_index": 1,
+          "overpaid_sats": 150000,
+          "payer_script_pubkey": "00149c5857bcde837c0a66c949cabadc3698d7e27217"
+        },
+        {
+          "txid": "17a6739153c7c28b335293c0f8b672e4aae916a9bace59275d7158a84e1f8b01",
+          "height": 124,
+          "tx_index": 1,
+          "overpaid_sats": 150000,
+          "payer_script_pubkey": "0014b6eb9f022b446cea48e9ecc1138e1d7825d41fc2"
+        }
+      ],
+      "pending_refund_shares": 0,
+      "transactions": [
+        {
+          "txid": "b2a968b9e41d8c3d26669369e7569dd1f778627cb4af42473c5040bf1f9f7826",
+          "height": 112,
+          "txIndex": 1,
+          "accepted": true,
+          "reason": null,
+          "shares": 4,
+          "requested_shares": 4,
+          "has_referrer": true,
+          "referrer_pk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+          "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117",
+          "payer_script_hash": "eb518d3648e6a911e87e67ca2095fcea98bb77e6850524fd8899662751c6a2c3",
+          "reward_commitment": "19386212272012442708840459576235128608655443535948795888579815554504456843110",
+          "reward_value_atomic": "44444444444",
+          "public_burn_atomic": "0",
+          "overpayment_sats": 0
+        },
+        {
+          "txid": "9e18ac9bab9a7e70fca2cb65f4ceefd221100567eff460a45788542dc5eec155",
+          "height": 112,
+          "txIndex": 2,
+          "accepted": true,
+          "reason": null,
+          "shares": 4,
+          "requested_shares": 4,
+          "has_referrer": true,
+          "referrer_pk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+          "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117",
+          "payer_script_hash": "eb518d3648e6a911e87e67ca2095fcea98bb77e6850524fd8899662751c6a2c3",
+          "reward_commitment": "5133895715047501501046917137600568401008319021053674107465750281470271215239",
+          "reward_value_atomic": "44444444444",
+          "public_burn_atomic": "0",
+          "overpayment_sats": 0
+        },
+        {
+          "txid": "d6090d103ae947154572ac0ef3aa9046be534ef9111c4b469c383d54ce8db6cf",
+          "height": 112,
+          "txIndex": 3,
+          "accepted": true,
+          "reason": null,
+          "shares": 2,
+          "requested_shares": 4,
+          "has_referrer": true,
+          "referrer_pk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+          "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117",
+          "payer_script_hash": "eb518d3648e6a911e87e67ca2095fcea98bb77e6850524fd8899662751c6a2c3",
+          "reward_commitment": "11234231322501209398937316646894412158909910174699770381253845356241232637476",
+          "reward_value_atomic": "22222222222",
+          "public_burn_atomic": "0",
+          "overpayment_sats": 250000
+        },
+        {
+          "txid": "4fce324e35d1d3b760b8a5336c7b2be616ea3d0a448fe83fdcdc0fe2cb887bb9",
+          "height": 114,
+          "txIndex": 1,
+          "accepted": false,
+          "reason": "mint exceeds remaining supply",
+          "shares": 0,
+          "requested_shares": 1,
+          "has_referrer": true,
+          "referrer_pk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+          "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117",
+          "payer_script_hash": "eb518d3648e6a911e87e67ca2095fcea98bb77e6850524fd8899662751c6a2c3",
+          "reward_commitment": null,
+          "reward_value_atomic": null,
+          "public_burn_atomic": null,
+          "overpayment_sats": 150000
+        },
+        {
+          "txid": "9b5e0c2d730e483e6e4442735d6766484517ebcdcb21799cd7cb59821cf6fcd9",
+          "height": 116,
+          "txIndex": 1,
+          "accepted": false,
+          "reason": "mint exceeds remaining supply",
+          "shares": 0,
+          "requested_shares": 1,
+          "has_referrer": true,
+          "referrer_pk": "6331476628894838222461742444465097331017819046356841420021902835714470348128",
+          "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117",
+          "payer_script_hash": "eb518d3648e6a911e87e67ca2095fcea98bb77e6850524fd8899662751c6a2c3",
+          "reward_commitment": null,
+          "reward_value_atomic": null,
+          "public_burn_atomic": null,
+          "overpayment_sats": 150000
+        },
+        {
+          "txid": "96ab302a29aba0fd0d7e5c6eab8a6e6ebc1edc2354ba1a7a5ed0920117acf074",
+          "height": 119,
+          "txIndex": 1,
+          "accepted": false,
+          "reason": "mint exceeds remaining supply",
+          "shares": 0,
+          "requested_shares": 1,
+          "has_referrer": false,
+          "referrer_pk": null,
+          "payer_script_pubkey": "00149c5857bcde837c0a66c949cabadc3698d7e27217",
+          "payer_script_hash": "955a37c4271013e71df3d1521de6f0610339be7720f018a27ff1137104f451bf",
+          "reward_commitment": null,
+          "reward_value_atomic": null,
+          "public_burn_atomic": null,
+          "overpayment_sats": 150000
+        },
+        {
+          "txid": "7f7dd1cd350e2f2839b68364e76cb6d47d7f41118c017378d2bf91e5e31a62f7",
+          "height": 121,
+          "txIndex": 1,
+          "accepted": false,
+          "reason": "mint exceeds remaining supply",
+          "shares": 0,
+          "requested_shares": 1,
+          "has_referrer": true,
+          "referrer_pk": "17311684828380014425530553795450231632402982318820972688652275336823399292496",
+          "payer_script_pubkey": "00149c5857bcde837c0a66c949cabadc3698d7e27217",
+          "payer_script_hash": "955a37c4271013e71df3d1521de6f0610339be7720f018a27ff1137104f451bf",
+          "reward_commitment": null,
+          "reward_value_atomic": null,
+          "public_burn_atomic": null,
+          "overpayment_sats": 150000
+        },
+        {
+          "txid": "17a6739153c7c28b335293c0f8b672e4aae916a9bace59275d7158a84e1f8b01",
+          "height": 124,
+          "txIndex": 1,
+          "accepted": false,
+          "reason": "mint exceeds remaining supply",
+          "shares": 0,
+          "requested_shares": 1,
+          "has_referrer": true,
+          "referrer_pk": "3388144698831738491969610366863893652963293217501246447219556989443315843532",
+          "payer_script_pubkey": "0014b6eb9f022b446cea48e9ecc1138e1d7825d41fc2",
+          "payer_script_hash": "c698c1b88f88e958ff23fd4dfb2ef914c925d046a4fa04a596eefef9fd6fd1a5",
+          "reward_commitment": null,
+          "reward_value_atomic": null,
+          "public_burn_atomic": null,
+          "overpayment_sats": 150000
+        }
+      ]
+    }
+  },
+  "c3_partial_fill_assertions": {
+    "same_block_allocations": [
+      4,
+      4,
+      2
+    ],
+    "partial_txid": "d6090d103ae947154572ac0ef3aa9046be534ef9111c4b469c383d54ce8db6cf",
+    "partial_overpayment_sats": 250000,
+    "after_cap_overpayment_sats": 150000,
+    "partial_referrer_reward_atomic": "22222222222",
+    "replay_state_roots": {
+      "canonical_full_replay": "edaf39d18b1371d6d4465041a7803a81a4745641b32dba7607373687a27b26ba",
+      "reverse_file_order_replay": "edaf39d18b1371d6d4465041a7803a81a4745641b32dba7607373687a27b26ba",
+      "fresh_process_replay": "edaf39d18b1371d6d4465041a7803a81a4745641b32dba7607373687a27b26ba"
+    },
+    "replay_roots_equal": true
+  },
+  "cutoff": {
+    "height": 114,
+    "equal_height_case": {
+      "txid": "4fce324e35d1d3b760b8a5336c7b2be616ea3d0a448fe83fdcdc0fe2cb887bb9",
+      "height": 114,
+      "txIndex": 1,
+      "accepted": false,
+      "reason": "mint exceeds remaining supply",
+      "shares": 0,
+      "requested_shares": 1,
+      "has_referrer": true,
+      "referrer_pk": "17011426064055321507081378374475898781394433411039151478953732909859697156882",
+      "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117",
+      "payer_script_hash": "eb518d3648e6a911e87e67ca2095fcea98bb77e6850524fd8899662751c6a2c3",
+      "reward_commitment": null,
+      "reward_value_atomic": null,
+      "public_burn_atomic": null,
+      "overpayment_sats": 150000
+    },
+    "later_transactions": [
+      {
+        "txid": "9b5e0c2d730e483e6e4442735d6766484517ebcdcb21799cd7cb59821cf6fcd9",
+        "height": 116,
+        "txIndex": 1,
+        "accepted": false,
+        "reason": "mint cutoff reached",
+        "shares": 0,
+        "requested_shares": 1,
+        "has_referrer": true,
+        "referrer_pk": "6331476628894838222461742444465097331017819046356841420021902835714470348128",
+        "payer_script_pubkey": "51204058c0386abfcd4dd1f297cf16983425445fa0f5bf72b6d7b8d2259884a0a117",
+        "payer_script_hash": "eb518d3648e6a911e87e67ca2095fcea98bb77e6850524fd8899662751c6a2c3",
+        "reward_commitment": null,
+        "reward_value_atomic": null,
+        "public_burn_atomic": null,
+        "overpayment_sats": 0
+      },
+      {
+        "txid": "96ab302a29aba0fd0d7e5c6eab8a6e6ebc1edc2354ba1a7a5ed0920117acf074",
+        "height": 119,
+        "txIndex": 1,
+        "accepted": false,
+        "reason": "mint cutoff reached",
+        "shares": 0,
+        "requested_shares": 1,
+        "has_referrer": false,
+        "referrer_pk": null,
+        "payer_script_pubkey": "00149c5857bcde837c0a66c949cabadc3698d7e27217",
+        "payer_script_hash": "955a37c4271013e71df3d1521de6f0610339be7720f018a27ff1137104f451bf",
+        "reward_commitment": null,
+        "reward_value_atomic": null,
+        "public_burn_atomic": null,
+        "overpayment_sats": 0
+      },
+      {
+        "txid": "7f7dd1cd350e2f2839b68364e76cb6d47d7f41118c017378d2bf91e5e31a62f7",
+        "height": 121,
+        "txIndex": 1,
+        "accepted": false,
+        "reason": "mint cutoff reached",
+        "shares": 0,
+        "requested_shares": 1,
+        "has_referrer": true,
+        "referrer_pk": "17311684828380014425530553795450231632402982318820972688652275336823399292496",
+        "payer_script_pubkey": "00149c5857bcde837c0a66c949cabadc3698d7e27217",
+        "payer_script_hash": "955a37c4271013e71df3d1521de6f0610339be7720f018a27ff1137104f451bf",
+        "reward_commitment": null,
+        "reward_value_atomic": null,
+        "public_burn_atomic": null,
+        "overpayment_sats": 0
+      },
+      {
+        "txid": "17a6739153c7c28b335293c0f8b672e4aae916a9bace59275d7158a84e1f8b01",
+        "height": 124,
+        "txIndex": 1,
+        "accepted": false,
+        "reason": "mint cutoff reached",
+        "shares": 0,
+        "requested_shares": 1,
+        "has_referrer": true,
+        "referrer_pk": "3388144698831738491969610366863893652963293217501246447219556989443315843532",
+        "payer_script_pubkey": "0014b6eb9f022b446cea48e9ecc1138e1d7825d41fc2",
+        "payer_script_hash": "c698c1b88f88e958ff23fd4dfb2ef914c925d046a4fa04a596eefef9fd6fd1a5",
+        "reward_commitment": null,
+        "reward_value_atomic": null,
+        "public_burn_atomic": null,
+        "overpayment_sats": 0
+      }
+    ]
+  },
+  "reorg": {
+    "invalidated_block_hash": "757efeb54fabe62d87943fadd91f3bba3e3ebf2a40445d08b21ffbe3179fe481",
+    "replacement_block_hash": "453c606e9929151d898e6428edfa892e718d644dcb6539d34f46313efc1cea3b",
+    "common_ancestor_height": 111,
+    "undo_log_state_root": "9db713c9ce2a174f89ca870b8623dea50597914e18611443575d8279d809deef",
+    "fresh_replay_state_root": "9db713c9ce2a174f89ca870b8623dea50597914e18611443575d8279d809deef",
+    "roots_equal": true,
+    "binding_after_rollback": []
+  },
+  "cost_summary": {
+    "fee_rates_sat_vb": [
+      2,
+      10
+    ],
+    "transactions": [
+      {
+        "case": "oversell_a",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630,
+        "payload_bytes": 584,
+        "proof_ms": null
+      },
+      {
+        "case": "oversell_b",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630,
+        "payload_bytes": 584,
+        "proof_ms": null
+      },
+      {
+        "case": "oversell_c",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630,
+        "payload_bytes": 584,
+        "proof_ms": null
+      },
+      {
+        "case": "after_cap_1",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630,
+        "payload_bytes": 584,
+        "proof_ms": null
+      },
+      {
+        "case": "binding_mismatch",
+        "commit_vsize": 154,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 463,
+        "estimated_fee_at_2_sat_vb": 926,
+        "estimated_fee_at_10_sat_vb": 4630,
+        "payload_bytes": 584,
+        "proof_ms": null
+      },
+      {
+        "case": "unreferred_reward",
+        "commit_vsize": 153,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 462,
+        "estimated_fee_at_2_sat_vb": 924,
+        "estimated_fee_at_10_sat_vb": 4620,
+        "payload_bytes": 584,
+        "proof_ms": null
+      },
+      {
+        "case": "bind_after_unreferred",
+        "commit_vsize": 153,
+        "reveal_vsize": 309,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 462,
+        "estimated_fee_at_2_sat_vb": 924,
+        "estimated_fee_at_10_sat_vb": 4620,
+        "payload_bytes": 584,
+        "proof_ms": null
+      },
+      {
+        "case": "direct_reveal_funding",
+        "commit_vsize": 154,
+        "reveal_vsize": 377,
+        "commit_fee_sats": 1000,
+        "reveal_fee_sats": 1000,
+        "total_vsize": 531,
+        "estimated_fee_at_2_sat_vb": 1062,
+        "estimated_fee_at_10_sat_vb": 5310,
+        "payload_bytes": 584,
+        "proof_ms": null
+      }
+    ]
+  },
+  "oversell_policy": "partial_fill_no_refund_record_overpayment",
+  "notes": [
+    "Proofless MINT derives notes from the confirmed txid and allocated shares. Referred rewards become notes; unreferred rewards are public burns. Total minted minus burned equals circulating value; recognition fields remain hbody-bound in v3 payloads."
+  ]
+}

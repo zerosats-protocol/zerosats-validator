@@ -1,0 +1,217 @@
+{
+  "title": "H2 1/5 closeout",
+  "status": "SUPERSEDED_BY_CLOSEOUT_E",
+  "date": "2026-10-28",
+  "network": "isolated Bitcoin Core regtest only; no push",
+  "fixtureDir": "fixtures/h2/closeout-d",
+  "datadir": "/tmp/zerosats-h2-closeout-d",
+  "schedule": {
+    "seed": "z1-h2-v1",
+    "minters": 20,
+    "nodes": 4,
+    "scheduledOperations": 100,
+    "actions": 129
+  },
+  "operationCounts": {
+    "mintTransactions": 230,
+    "stakes": 4,
+    "digests": 12,
+    "transfers": 91,
+    "listings": 6,
+    "cancels": 2,
+    "buys": 3,
+    "recordedTotal": 102
+  },
+  "parameters": {
+    "minLotPriceSats": 100000,
+    "minBuyTotalSats": 12500,
+    "anchorRefundSats": 330,
+    "formalValuesUsed": true,
+    "testOnlyLotMinimumOverride": null
+  },
+  "supply": {
+    "shares": 3780,
+    "zsatPerShare": 1000,
+    "totalZsat": 3780000,
+    "atomicPerZsat": "100000000",
+    "atomicPerShare": "100000000000"
+  },
+  "unitHandChecks": {
+    "mint": "1 share = 1,000 ZSAT; 1,000 × 10 sats/ZSAT = 10,000 sats.",
+    "list": "closeout-d LIST: 900,000 ZSAT × 14 sats/ZSAT = 12,600,000 sats.",
+    "buy": "multi-seller BUY: (900,000 + 450,000) ZSAT × 15 sats/ZSAT = 20,250,000 sats.",
+    "lowPriceBurn": "900,000 ZSAT × 10% = 90,000 ZSAT burned; atomic amount 9,000,000,000,000."
+  },
+  "tickTable": {
+    "validLevelsUnder40": "10–19 at 1-sat steps; 20–40 at 2-sat steps.",
+    "observedOnChain": [
+      14,
+      15,
+      26
+    ]
+  },
+  "scenarios": {
+    "splitAndLowPriceBurn": {
+      "status": "PASS",
+      "txid": "3855e68ef8a75bc502020af42dbe4aa3bfa36941c2ae7a27e4edad96e1a847bc",
+      "height": 950,
+      "unitPriceSats": 14,
+      "valueAtomic": "90000000000000",
+      "grossSats": "12600000",
+      "burnedAtomic": "9000000000000"
+    },
+    "multiSellerBuy": {
+      "status": "PASS",
+      "txid": "c342ff18f25945685cc1929ec36e58bb3f96266c34cfaa3e0beec171a65be34f",
+      "height": 964,
+      "grossSats": "20250000",
+      "verifiedPayment": true
+    },
+    "batchCancel": {
+      "status": "PASS",
+      "txid": "de1ad9d0bdb75e40a3283cfbea92c27ced4f59634a421d4adef8f6d4e1ac9ec1",
+      "height": 960,
+      "lotCount": 2
+    },
+    "priceUpshift": {
+      "status": "PASS",
+      "event": {
+        "height": 948,
+        "from": 14,
+        "to": 15,
+        "trigger": "current_price_lots_bought_out_with_higher_sale"
+      }
+    },
+    "priceDownshift": {
+      "status": "PASS",
+      "event": {
+        "height": 1032,
+        "from": 15,
+        "to": 14,
+        "trigger": "36_block_no_buyer_timeout"
+      }
+    },
+    "sameAnchorRace": {
+      "status": "PASS",
+      "winnerTxid": "538b1dcc0f4386a1f919f2a7f3f31162c9035555a3e2acf23af821900d84c3a4",
+      "loserAllowed": false,
+      "loserRejectReason": "missing-inputs",
+      "loserBuyerCoinStillUnspent": true
+    },
+    "reorgAcrossPriceAdjustment": {
+      "status": "PASS",
+      "scenario": {
+        "commonAncestorHeight": 1037,
+        "orphanedBuyTxid": "538b1dcc0f4386a1f919f2a7f3f31162c9035555a3e2acf23af821900d84c3a4",
+        "orphanedPriceEvent": {
+          "height": 1038,
+          "from": 14,
+          "to": 15,
+          "trigger": "current_price_lots_bought_out_with_higher_sale"
+        },
+        "orphanedBranchTip": 1039,
+        "orphanedBranchStateRoot": "8955bf8eb340f85676803a2dac4b9ab3f0848408dd0e4149ba8b115d66213b08",
+        "replacementTip": 1040,
+        "replacementPrice": 14,
+        "replacementStateRoot": "a191c2e5a45362d48a1ea6f0e6ec2b639cae748bf0bb66330735e44746fb4690",
+        "loserRejectReason": "missing-inputs",
+        "loserBuyerCoinStillUnspent": true,
+        "loserCarrierCommitTxid": "60e323a12d6f97a402d5eb5eebeb79ce411908c636bd3e9644640a69b845d400",
+        "loserCarrierCommitHeight": 1039
+      }
+    }
+  },
+  "payoutTotalsSats": {
+    "mintTransactions": 230,
+    "treasury": 43934000,
+    "voucherWallet": 5750000,
+    "referrerByPayoutScript": {
+      "00142a1e08f332c9f0fb37ed3bcbdc146f816491c075": 2312500
+    },
+    "nodeByPayoutScript": {
+      "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba": 1800000
+    },
+    "designatedNoReferrer": 675000,
+    "calculation": "Summed only role-bound outputs from raw MINT/BUY transactions; the rejected post-sellout MINT still paid its on-chain treasury/voucher outputs."
+  },
+  "mainChain": {
+    "rawBlocks": 990,
+    "stateRoot": "aa7ce46fc52f369d68c6c63d214cfd9eaec31f2f0d16235602338c46d5a39d81",
+    "marketOpenedAtHeight": 742
+  },
+  "completeChain": {
+    "rawBlocks": 1043,
+    "finalStateRoot": "2bbbf02acbb951a9f19ba5f87cbe7363b9f951d672404c0869d24d9d08fe9511",
+    "independentReplayProcesses": 3,
+    "independentReplayRoots": [
+      "2bbbf02acbb951a9f19ba5f87cbe7363b9f951d672404c0869d24d9d08fe9511",
+      "2bbbf02acbb951a9f19ba5f87cbe7363b9f951d672404c0869d24d9d08fe9511",
+      "2bbbf02acbb951a9f19ba5f87cbe7363b9f951d672404c0869d24d9d08fe9511"
+    ],
+    "allEqual": true
+  },
+  "tests": {
+    "npm test": "172/172 passed",
+    "npm run check:production-secrets": "PASS"
+  },
+  "dust": {
+    "publicFunctionsAlwaysCheck": true,
+    "zeroOrdinaryOutputRejected": true,
+    "estimatorOutput": "vsize only",
+    "thresholdSats": {
+      "P2TR": 330,
+      "P2WSH": 330,
+      "P2WPKH": 294,
+      "P2PKH": 546,
+      "unknown": 546
+    },
+    "anchor": {
+      "sats": 330,
+      "type": "P2TR"
+    },
+    "belowThresholdOutputs": []
+  },
+  "historicalExcluded": {
+    "closeoutB": "void: pre-unit-fix market evidence; retained",
+    "closeoutC": "void: pre-unit-fix market evidence; retained",
+    "closeoutCFinal": "void: pre-unit-fix market evidence; retained",
+    "full204100Market": "void: pre-unit-fix market evidence; MINT portion remains historically valid",
+    "legacyMiniMarket": "void: pre-unit-fix market evidence",
+    "priorHarnessAttempts": [
+      "closeout-d-attempt1",
+      "closeout-d-attempt2",
+      "closeout-d-attempt3",
+      "closeout-d-attempt4",
+      "closeout-d-supplement-attempt1"
+    ]
+  },
+  "sourceReports": [
+    "mini-chain-report.json",
+    "market-supplement-report.json"
+  ],
+  "readOnlyWebPriceReferences": [
+    {
+      "file": "../zerosats_web/src/pages/Pages.tsx",
+      "references": "current-price and ladder labels display sats/ZSAT; lot rows display total sats; minimum-per-lot UI derives from minimumLotMilliZsat."
+    },
+    {
+      "file": "../zerosats_web/src/market/quotes.ts",
+      "references": "re-exports validator tick and lotAmountSats helpers; converts minimum lot sats to milli-ZSAT for display/input validation."
+    },
+    {
+      "file": "../zerosats_web/src/market/ladder.ts",
+      "references": "builds UI price ladder using shared validator tick functions."
+    },
+    {
+      "file": "../zerosats_web/src/server/regtest-plugin.ts",
+      "references": "passes replay currentPrice and unitPriceSats into market snapshot; no market conversion change."
+    },
+    {
+      "file": "../zerosats_web/src/wallet/regtest-client.ts",
+      "references": "types currentPrice and unitPriceSats fields; no market conversion."
+    }
+  ],
+  "previousStatus": "H2_1_5_PASS",
+  "supersededBy": "fixtures/h2/closeout-e/closeout-e-report.json",
+  "supersededReason": "复核返工：closeout-e 修正现价精确一档断言、卖家锚点密钥/不同收款脚本并重新从创世生成证据；closeout-d 文件保留。"
+}

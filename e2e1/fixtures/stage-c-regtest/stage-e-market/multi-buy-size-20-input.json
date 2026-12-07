@@ -1,0 +1,359 @@
+{
+  "anchors": [
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 0,
+      "sellerOutputIndex": 0,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 23
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 1,
+      "sellerOutputIndex": 1,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 24
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 2,
+      "sellerOutputIndex": 2,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 25
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 3,
+      "sellerOutputIndex": 3,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 26
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 4,
+      "sellerOutputIndex": 4,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 27
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 5,
+      "sellerOutputIndex": 5,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 28
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 6,
+      "sellerOutputIndex": 6,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 29
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 7,
+      "sellerOutputIndex": 7,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 30
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 8,
+      "sellerOutputIndex": 8,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 31
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 9,
+      "sellerOutputIndex": 9,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 32
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 10,
+      "sellerOutputIndex": 10,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 33
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 11,
+      "sellerOutputIndex": 11,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 34
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 12,
+      "sellerOutputIndex": 12,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 35
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 13,
+      "sellerOutputIndex": 13,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 36
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 14,
+      "sellerOutputIndex": 14,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 37
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 15,
+      "sellerOutputIndex": 15,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 38
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 16,
+      "sellerOutputIndex": 16,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 39
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 17,
+      "sellerOutputIndex": 17,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 40
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 18,
+      "sellerOutputIndex": 18,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 41
+    },
+    {
+      "listingTxid": "5ee838c294d80de4a966ae2933f17ae8ec92eb7915b4c3bff8ff0e08a9c8c5b5",
+      "lotIndex": 19,
+      "sellerOutputIndex": 19,
+      "nodeFeeOutputIndex": 21,
+      "anchorRefundOutputIndex": 42
+    }
+  ],
+  "outputs": [
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 102716,
+      "scriptHex": "001445e85fa00fa36af78f589ad2a8d76c18f08754e3"
+    },
+    {
+      "sats": 61629,
+      "scriptHex": "0014aff5a744edebe7a228c0cf460e4133012247a5b4"
+    },
+    {
+      "sats": 2500,
+      "scriptHex": "0014aff5a744edebe7a228c0cf460e4133012247a5b4"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205cba09351181ac5e104dc209988812c0a28082e0b93824816231db76a208d094"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 2497987955,
+      "scriptHex": "0014f488a5808974caf9bb0658257be052006b147b6c"
+    }
+  ],
+  "referrerPk": "987",
+  "referrerScriptHex": "001445e85fa00fa36af78f589ad2a8d76c18f08754e3",
+  "rulesVersion": 1,
+  "buyerPaidOutputIndexes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "referrerOutputIndex": 20,
+  "nodeFeeOutputIndexes": [
+    21
+  ],
+  "fixedNodeFeeOutputIndex": 22
+}

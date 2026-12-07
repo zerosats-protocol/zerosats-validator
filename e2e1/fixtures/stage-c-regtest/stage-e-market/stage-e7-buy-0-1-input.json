@@ -1,0 +1,68 @@
+{
+  "type": "BUY",
+  "anchors": [
+    {
+      "listingTxid": "7652b96b6cea453c157298e8e8382c9ef9a6fa4f6882fb94a9a926dea25cb0a1",
+      "lotIndex": 0,
+      "sellerOutputIndex": 0,
+      "nodeFeeOutputIndex": 3,
+      "anchorRefundOutputIndex": 4
+    },
+    {
+      "listingTxid": "7652b96b6cea453c157298e8e8382c9ef9a6fa4f6882fb94a9a926dea25cb0a1",
+      "lotIndex": 1,
+      "sellerOutputIndex": 1,
+      "nodeFeeOutputIndex": 3,
+      "anchorRefundOutputIndex": 5
+    }
+  ],
+  "outputs": [
+    {
+      "sats": 115000,
+      "scriptHex": "5120c28a95cb120291d68952d5a5a0f551a7c2e76d1f2693462b06621f7b698982de"
+    },
+    {
+      "sats": 115000,
+      "scriptHex": "5120c28a95cb120291d68952d5a5a0f551a7c2e76d1f2693462b06621f7b698982de"
+    },
+    {
+      "sats": 12500,
+      "scriptHex": "5120c2ecab7ce86c0ee3dfa8096f84dcf1e52a69ecd932566974a88c375131924426"
+    },
+    {
+      "sats": 10000,
+      "scriptHex": "00145ed50215217fa6d196168fe723e3bd88a9ab210f"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "5120c28a95cb120291d68952d5a5a0f551a7c2e76d1f2693462b06621f7b698982de"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "5120c28a95cb120291d68952d5a5a0f551a7c2e76d1f2693462b06621f7b698982de"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 2499792260,
+      "scriptHex": "51203c2239b5052f32aec8b642a120d2dd37c61c3e6712309ea00919b2e25c4e3301"
+    }
+  ],
+  "referrerPk": "123",
+  "referrerScriptHex": "5120c2ecab7ce86c0ee3dfa8096f84dcf1e52a69ecd932566974a88c375131924426",
+  "rulesVersion": 1,
+  "buyerPaidOutputIndexes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "referrerOutputIndex": 2,
+  "nodeFeeOutputIndexes": [
+    3
+  ],
+  "fixedNodeFeeOutputIndex": 3,
+  "slimVariant": "S1+S3"
+}

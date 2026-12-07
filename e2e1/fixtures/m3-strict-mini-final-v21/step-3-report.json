@@ -1,0 +1,98 @@
+{
+  "step": 3,
+  "network": "regtest",
+  "datadir": "/private/tmp/zerosats-m3-reset2-v21",
+  "acceptedTransactions": [
+    "3aca77902f51917f65e1d38e30ea58ff3eac394e38bb01f0790130f6a60241a2",
+    "22632449dedb0851c5fc9262950669d86502f2dc0265ae278d4967a2b56b0440",
+    "e48d25fb6161fbafe7a160bb14f8362537f2de41f7ee93b47fc6dfc109edc9f0",
+    "faf3f815a8bb42efa5bc491c7cb27fb5b91cb905449498c0d6ee1a4471b411b5",
+    "ff00359344b03a8032e680361620eb88bc91327f7ce30f00cc36296b30aaacb1"
+  ],
+  "proposalFailure": {
+    "txid": "3aca77902f51917f65e1d38e30ea58ff3eac394e38bb01f0790130f6a60241a2",
+    "status": "FAILED",
+    "closedHeight": 3111
+  },
+  "cooldown": {
+    "blocks": 1008,
+    "digestTxid": "22632449dedb0851c5fc9262950669d86502f2dc0265ae278d4967a2b56b0440",
+    "txAccepted": true,
+    "proposalCreated": false,
+    "resumesAtHeight": 4119
+  },
+  "normalUpgrade": {
+    "digestTxids": [
+      "e48d25fb6161fbafe7a160bb14f8362537f2de41f7ee93b47fc6dfc109edc9f0",
+      "faf3f815a8bb42efa5bc491c7cb27fb5b91cb905449498c0d6ee1a4471b411b5",
+      "ff00359344b03a8032e680361620eb88bc91327f7ce30f00cc36296b30aaacb1"
+    ],
+    "status": "LOCKED_IN",
+    "requiredVersion": 3,
+    "activationHeight": 6136
+  },
+  "reorgs": [
+    {
+      "label": "depth-3-tip",
+      "commonAncestorHeight": 2099,
+      "reorgDepthBlocks": 3,
+      "originalBlockHash": "361e15601b8bf7e52d05739e48a58419ee5a80703831a67c5276bf811c1a7c59",
+      "alternateTipHeight": 2102,
+      "alternateTipHash": "2b6bbd9b249be1e9c47df27e39974ec96100efce9de565b126eaa13fc3057d96",
+      "originalRoot": "cc402bc98eb54eaf930a99af83f38b4607022a040546156ceafa08b8d2ea89a8",
+      "alternateRoot": "a306d9fea5e9e5501542c66838f324653771be8fbaeabc95d634ef3e913dc079",
+      "restoredRoot": "cc402bc98eb54eaf930a99af83f38b4607022a040546156ceafa08b8d2ea89a8",
+      "restoredBranchMatchesReplay": true
+    },
+    {
+      "label": "price-decrease-boundary",
+      "commonAncestorHeight": 2092,
+      "reorgDepthBlocks": 3,
+      "originalBlockHash": "258635cb444e1962dd5271ff8c311440d33587014bb8b8370baa4e97729848d3",
+      "alternateTipHeight": 2095,
+      "alternateTipHash": "70b6330b763d50d66f66da488ac05e1f24b63240cded4a6ea9ac13c18ee5cab4",
+      "originalRoot": "cc402bc98eb54eaf930a99af83f38b4607022a040546156ceafa08b8d2ea89a8",
+      "alternateRoot": "fd3faea68e7d317c063905196325ca922475f98c5fe89ddb8f4de9720065041d",
+      "restoredRoot": "cc402bc98eb54eaf930a99af83f38b4607022a040546156ceafa08b8d2ea89a8",
+      "restoredBranchMatchesReplay": true,
+      "priceAdjustment": {
+        "triggerTxid": "963cf587a4db5d0f92abdd5391a445a6018f7876d7c412a362081cd1419841b1",
+        "adjustmentHeight": 2094,
+        "removedWithInvalidatedDescendantBranch": true
+      }
+    }
+  ],
+  "final": {
+    "height": 6140,
+    "blockHash": "34735bc815dc5977d52e387e78193f31efffc4df94c200935523ffdc55f6e42e",
+    "stateRoot": "b8c6f8364a621baff658f91fc921c69577d18bc25c1aee9444545a04a28c538f"
+  },
+  "replay": {
+    "acceptedEventCount": 197,
+    "rejectedEventCount": 4,
+    "rejectionReasons": {
+      "lot 0 is below the minimum lot price": 1,
+      "no valid BUY envelope on anchor spend": 2,
+      "TRANSFER reuses a spent note nullifier": 1
+    }
+  },
+  "testWindowParameters": "Upgrade voting and cooldown use formal 1,008-block consensus constants; test config has no override.",
+  "unstakeCoverage": {
+    "txid": "6fb719fa4dbfd3ef147d28268b74e1c208bf0e6026029ec34fa4b3e2abaf0cf4",
+    "stakeTxid": "9d0dc5083fae52aad21958bf308621ab03a11f3a6d3434c82efb2b2abded1701",
+    "accepted": true,
+    "height": 5131,
+    "noteUnlockHeight": 7147
+  },
+  "upgradeActivation": {
+    "activationHeight": 6136,
+    "heightReached": 6138,
+    "upgradeStatusAtH": "OUTDATED",
+    "protocolRuleVersion": 1,
+    "requiredUpgradeVersion": 3,
+    "txid": "1afc7d1a3c020cdd2b5289e060d34e1d12a913f9f0fe87f7ddf448d21518b64c",
+    "accepted": true,
+    "behavior": "Supported v1 payloads remain valid after an unknown upgrade; wallet status is OUTDATED.",
+    "ruleReference": "docs/ENCODING.md, 08a2 unknown-version behavior"
+  }
+}

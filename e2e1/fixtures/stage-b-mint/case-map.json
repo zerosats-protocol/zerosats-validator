@@ -1,0 +1,30 @@
+{
+  "cbf979706881dfbdc0e55c372cffbd40719f7ad7c259bde8e031893531cb9157": {
+    "case": "mint_k1",
+    "accepted": true
+  },
+  "f4b2d38b1514eda9775941678e87baaf67ba458b1ae61d6ae702869d8e75ce55": {
+    "case": "mint_k3",
+    "accepted": true
+  },
+  "3506f5b7900bbf51cc18143ad056068b3aa7fe2c0e9d6fcfe09d48acc356af40": {
+    "case": "mint_k20",
+    "accepted": true
+  },
+  "c4dc3e7f5ae3a405ebe28c09afade9126797d85981a126ad125b082c8e43c901": {
+    "case": "reject_treasury_minus_one_sat",
+    "accepted": false
+  },
+  "86cc9baa56a778065dc769d7a1619115dadb2ecdf01582ea3c241fc1f8f31bf6": {
+    "case": "reject_share_payment_mismatch",
+    "accepted": false
+  },
+  "63a44c3fefc4bd4ed94236600a8b4f96055fe6f2d9c0623e554edb111dbe3692": {
+    "case": "reject_missing_voucher",
+    "accepted": false
+  },
+  "5881d181c4e24615a5d0ed48350ed96620444e90b87007cc38884f369c6f4f1b": {
+    "case": "reject_voucher_minus_one_sat",
+    "accepted": false
+  }
+}

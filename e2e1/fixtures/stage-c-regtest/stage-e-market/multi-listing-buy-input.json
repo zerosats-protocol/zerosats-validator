@@ -1,0 +1,82 @@
+{
+  "anchors": [
+    {
+      "listingTxid": "f44b9dc45f2406c1e1571cbadb8de42d62d846c5fc5647fb9759325a9105837e",
+      "lotIndex": 0,
+      "sellerOutputIndex": 0,
+      "nodeFeeOutputIndex": 4,
+      "anchorRefundOutputIndex": 5
+    },
+    {
+      "listingTxid": "a185226b3b936f8450623dff2a5a194d41e268f6c3c9d4918ec29bc73be79d9a",
+      "lotIndex": 0,
+      "sellerOutputIndex": 1,
+      "nodeFeeOutputIndex": 4,
+      "anchorRefundOutputIndex": 6
+    },
+    {
+      "listingTxid": "0df3d0abec614f7b02e041130142c7fb23a1ec1a90f22b424c30cfd1ad29736a",
+      "lotIndex": 0,
+      "sellerOutputIndex": 2,
+      "nodeFeeOutputIndex": 4,
+      "anchorRefundOutputIndex": 7
+    }
+  ],
+  "outputs": [
+    {
+      "sats": 115000,
+      "scriptHex": "5120bde16d1b0c5ba046d2ef05785e29ddc07d47bb3db6937471b2072abcd38e8ee9"
+    },
+    {
+      "sats": 115000,
+      "scriptHex": "51204614f90d3cee2a565257a0ec080bc0ebc7ec27b47a8dd1a702e3bae32cf1068c"
+    },
+    {
+      "sats": 115000,
+      "scriptHex": "5120ee7809c0fca9bddbba6bf5f421ae4ea6f193fb42ff88f9b0ab2687a8c0178776"
+    },
+    {
+      "sats": 18750,
+      "scriptHex": "5120e08c559bf651bc1a21bfa483366430af6087663abe4182272aea416e193ead7d"
+    },
+    {
+      "sats": 13750,
+      "scriptHex": "00145ed50215217fa6d196168fe723e3bd88a9ab210f"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "5120bde16d1b0c5ba046d2ef05785e29ddc07d47bb3db6937471b2072abcd38e8ee9"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51204614f90d3cee2a565257a0ec080bc0ebc7ec27b47a8dd1a702e3bae32cf1068c"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "5120ee7809c0fca9bddbba6bf5f421ae4ea6f193fb42ff88f9b0ab2687a8c0178776"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 2499667260,
+      "scriptHex": "51205da9e667b2bdd75265845b13059b1adb9837183fbbe9384f6f321108134a5446"
+    }
+  ],
+  "referrerPk": "987",
+  "referrerScriptHex": "5120e08c559bf651bc1a21bfa483366430af6087663abe4182272aea416e193ead7d",
+  "rulesVersion": 1,
+  "buyerPaidOutputIndexes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "referrerOutputIndex": 3,
+  "nodeFeeOutputIndexes": [
+    4
+  ],
+  "fixedNodeFeeOutputIndex": 4
+}

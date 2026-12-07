@@ -1,0 +1,21 @@
+[Unit]
+Description=Zerosats node data API (signet internal test)
+After=bitcoind-signet.service
+Requires=bitcoind-signet.service
+
+[Service]
+User=zsat
+Group=zsat
+Type=simple
+WorkingDirectory=/opt/zsat/e2e1
+EnvironmentFile=/etc/zsat/node.env
+ExecStart=/usr/bin/node node-api/main.mjs
+Restart=on-failure
+RestartSec=30
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+MemoryMax=1500M
+
+[Install]
+WantedBy=multi-user.target

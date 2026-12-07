@@ -1,0 +1,20 @@
+[Unit]
+Description=Bitcoin Core (signet) for the Zerosats internal test
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bitcoind
+Group=bitcoind
+Type=simple
+ExecStart=/usr/local/bin/bitcoind -datadir=/var/lib/bitcoind-signet -conf=/var/lib/bitcoind-signet/bitcoin.conf -printtoconsole=0
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=600
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1444 @@
+{
+  "status": "PASS",
+  "network": "isolated Bitcoin Core regtest only",
+  "core": "/Satoshi:31.1.0/",
+  "regtestParameters": {
+    "totalSharesCap": 1404,
+    "endBlocks": 12096,
+    "marketOpenNodeGate": 3
+  },
+  "mintedShares": 1404,
+  "mintCount": 96,
+  "mintCheckpoints": [
+    {
+      "txid": "dfda7a351a0cd0091830c2c12a56ad5718b0d4cc139747f4393a5c95f0782e94"
+    },
+    {
+      "txid": "c67454daab4d8158ffb456b41ff997d0fddd27b8ae76b3fdaf92cf8cd82e1d03"
+    },
+    {
+      "txid": "235427ba9080104fdcd9c68d34a398895d9eacf1c8c6012304e3cf248c660efa"
+    },
+    {
+      "txid": "8551cf7ba3ad7ef5d6ce969fe2caa3e63164713063af52a84e3e03e7a55fa392"
+    },
+    {
+      "txid": "172a51df3054856c768572865544f7e94b7a0d6a6c505f188ae6793eed113fd7"
+    },
+    {
+      "txid": "9c619ffa22a7a6221d87e82ae3f5851f321b174abbb34ffccc9c2b667344cd80"
+    },
+    {
+      "txid": "9787f6087d3c7debbc9c60f92614069891d294ad92f525fb11e24ca8adc710c6"
+    },
+    {
+      "txid": "fe5a5cf2ce8048a4d97c593f2520643f69424868e201fe52217c73fe578c99e4"
+    },
+    {
+      "txid": "706ad483c6dd68f6b0223f35820321d25dcd3da69dd4d5ea6d27ffa0bf030683"
+    },
+    {
+      "txid": "dafa7361295e1733ec169e59029bdc8771dfe0b7effa94a3ee3d4a1b5277562a"
+    },
+    {
+      "txid": "d514035ca6a9b50f9b4f82f4b6b80c7bb041f6dd8c4ac33aff8644cf06ea3059"
+    },
+    {
+      "txid": "35f6578af35f6ba05e216614dda795c055c36ca7f82268ad12b567df4d7327bb"
+    },
+    {
+      "txid": "a9af0f64649037a65cf5ea0f61c4934e5e5e5f95f7f22f18b4240c3c0bb5d2ae"
+    },
+    {
+      "txid": "0b570d21c1eddf4d3886c7158970c017cb9ed923e467b210db6c0c3b558f3371"
+    },
+    {
+      "txid": "e6648a06fc609fa5a836a097300038b3eb8a2b542012508222b8cd1eb30b628b"
+    },
+    {
+      "txid": "9400042a3f05b0c8e3e80e978a23c03654b22d831e14ea8cc8cd4e363c00e0cd"
+    },
+    {
+      "txid": "045d71b9f4b9747c1f378c0b4e03e6f34385198d0a9b4e2a041d253efe6b6157"
+    },
+    {
+      "txid": "bd0373c739d93c770769404529bd191726b60c3290c87bfcf255410f55143e65"
+    },
+    {
+      "txid": "e7b65d5971d594e399dff43d10269cfe6f1c324f4b3ec96ae73c29a27556c077"
+    },
+    {
+      "txid": "b969402e9be5d3063939a3670c8cbd08f022f24127d066136173391d3c9cfd54"
+    },
+    {
+      "txid": "ea5b969cba208027846733b249948916913f38d5d7af967209ee9635278a98b5"
+    },
+    {
+      "txid": "83d04f4083e67c5a03e30f65594210e0879e18b9144e8b9ccbc9b7ec3a4c845f"
+    },
+    {
+      "txid": "748c3fda5377c979460b5cf4b917161fe88bfe6dcc9017ab2c0dee02c15c76b0"
+    },
+    {
+      "txid": "dac668d9e430d4dda324eb9079d7b92ef14077bc255b920269f65181ec22ead6"
+    },
+    {
+      "txid": "af7865fc35b8153569b90459ec3e4b52ec64bc19d2b63f3307530a3ab7aa8fd8"
+    },
+    {
+      "txid": "e74343c77fa253fe070ce12efe5979acda04c2de37b05ae98ab58e9f91783f93",
+      "height": 260,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "5cc2d53aa88b50337261f2f6cb3b714b9e758832110d9f34972d61beab345cdf",
+      "height": 262,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "1d4d9c63354e23867aece16f9c2d0aa440abc7678f1f9dad3705958b9094eb19",
+      "height": 264,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "56361812b0fe10564beb9e3f246b206868efb6260339ecfd0a11ccc01b088c40",
+      "height": 266,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "ffbf865822bd1f3600fa781f21244c20601b2d177dbebab415baf0e322a55350",
+      "height": 268,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "1a645eb7596dd50edb63e7c1dcf9b7705c1383d3165b92aa1cada5f2b31170a6",
+      "height": 270,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "395e53cdf8ba926d865211c8b5ec7612992c76b8cbafdddebfd7c6c98cd2e948",
+      "height": 272,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "e53953627452bbaa27c37d861a793b404769f346488cc86676f6c524b5b6f6ab",
+      "height": 274,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "122eb9c96e2ed5e06954774dcdb147bbf74a09870380fe3558a899b4e3b2bf59",
+      "height": 276,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "4fffb9d94b1e231c0009c31469e30a7c29f1c17061a19b5f935ef079caff62a5",
+      "height": 278,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "a3c1ceb182a461bfa0eb04349303cb34a5e91f37cf674862032eee8773ce9acc",
+      "height": 280,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "9a0eea764343d106304ac9a6b55ad4ba637aa25b22e21237314c5120af7c117f",
+      "height": 282,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "204eaf884ed3aff47e3f615abc4d48131a0cded5defb2845b9054e5f75d90a83",
+      "height": 284,
+      "requestedShares": 18,
+      "vsize": 407
+    },
+    {
+      "txid": "e199c9504c80e01d30ecfd0dda4d0c127a7ffb148782162ea6615df89a138be1",
+      "height": 286,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "18d593639c03f35096c54109bb8aa2fc7142e9a27a7d16e33710606a3992545e",
+      "height": 288,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "57905576e79fa3bee7c0c1444bbb5071dc566f986a82e3a36dc4ff86efe58804",
+      "height": 290,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "8cb16fce20cb6ba1edda12e404a224b7ffafd4cdf73dd63986a9538b9a1d86fa",
+      "height": 292,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "46ad862e60eb421d889d93e18331593be9cda5c11017d37b70109fcaf4ef1b7d",
+      "height": 294,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "adfa8d40b9c44220938d7aa404bbb7ed29f527f862c4e21e28e2496b3fd00c6f",
+      "height": 296,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "4d1cde2ba2d850f9a55d0fcd9f96dd778f45f567b67635f94139a4febf9c58fd",
+      "height": 298,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "f05ae1b8f350c4f343168cc84e61ef2992fd0497f7449c47306dd34289a987b2",
+      "height": 300,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "ea64966e8480bde7da5bc5ba12e17e8074323474fb6083385d5a1a032692e4fd",
+      "height": 302,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "25cf19aa6426b4b5b44204f7e7d4dcc4f8c69bf783369db619627c33a1d4efbc",
+      "height": 304,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "30ebbb2d4fb9d5b689d99bda7f70f7c18418bee0fa0dca18461b8019d8aeb2d0",
+      "height": 306,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "52ff0b64b53d1f755369f18222dda64e0923ce5192a00d6a2b9aea087716b78e",
+      "height": 308,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "094ffb7632e73be3a0eefd967d92c1a7aea0e429ed38a61794ba0a4db3e3e509",
+      "height": 310,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "bc67b35a3ff526e020bdfaf0618fda1c6919495b66bc298aea25f4bd00c9705d",
+      "height": 312,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "ec64e4444b9a132623b424bfa96dc6af6f6ef04a8db177c3916f496faff10fe5",
+      "height": 314,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "12a390cd12c6c9e5ce6c7178043354fcbeace23a1e3869039def63c90b2c435d",
+      "height": 316,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "bd9f1a5a935f9640b718c916e673db7da9d46d4a3b0a3e9de6ee3b397cbfae89",
+      "height": 318,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "f0f6908e9a4649b3a18a897ed1128df1d25f2c5837f7de431010125a28d29ee6",
+      "height": 320,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "042279aced2d824734b40c0c76b1f6a10cd368689dbd2dea4e25873ab110bc60",
+      "height": 322,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "0825f2dd80c7cd08b19acf046872926445e125df91e93ab3c132b569d662c5c3",
+      "height": 324,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "84e889cdd63b3652b03a64f8e84e1facf303ff4da075c4dfa9259457f0adec76",
+      "height": 326,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "21a0f6b9cf34854c320ab8dcd0fb9e14a12c29299bcb6492a104ef59b03cf5a7",
+      "height": 328,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "7c68350ecda9374b24c6a8cf08c6d9d5b3d2be1e1ed8be143804873d21279baa",
+      "height": 330,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "1a75057a03a102bfbcddbab70955d43a9a674b3ea6387e4e30fab605f62eb94b",
+      "height": 332,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "68a2a44c49d3ca159edcbca35d698fb52e50e9dfc5dda224a6aa9d8b97a719d8",
+      "height": 334,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "c59e51d78973d559978fc7c52f9bcf18bde7d1d0ae504b574de689d60c51ba78",
+      "height": 336,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "99eeb6a379868476d0f3dfc9fa1fb49989febdce25875d70f49f15a852e4ad5d",
+      "height": 338,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "41a4e63421829fd166f0e5b38531dd6027daf5dc1ae73f62107677080efa1691",
+      "height": 340,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "f6b056f30b43e60a27661d43e16884d22d872846c2eb7c74ca6d7dedefd491a6",
+      "height": 342,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "2b57a61821807a9853f67d13c1f16ce54e5d643b80b1db3ac79ecdf598794923",
+      "height": 344,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "a8e142a933f266525cbbc56733588a26b06796ac675e9a4f926b6989bd3c0580",
+      "height": 346,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "f7b5119ca1dda02cc382d4c139f22fecaf6ba5e1c0ebd32dc748855d839d8755",
+      "height": 348,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "1bd7f6e10233f889a89860a3ac1d146e790242ebfd9b62f39396befd8ffb46de",
+      "height": 350,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "4cef5a253f104f9484ee2e4992fa627c955ab60df9b1a67bdd66f727c497f768",
+      "height": 352,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "d11197d4d05f45c287c6f57fb16afb8807c4324ed9a7006a7bb2213a1a76aec5",
+      "height": 354,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "8d7763381482e582bcf5623962cc5f1992674979fc5bc94984ad3aad7e248827",
+      "height": 356,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "9aed8ff2549b64e4d74837e12272de87cb67fcc1438c7e2a24acdce99caa00e9",
+      "height": 358,
+      "requestedShares": 18,
+      "vsize": 408
+    },
+    {
+      "txid": "df022220b22107713d4858fbaf2a9761b0ccf0996ff2a8bbbc8bd3aaa73c3300",
+      "height": 360,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "fa929214338b610391edf8afad37e61d419630328fee1efa2a480943a09e804a",
+      "height": 362,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "6f7ecf75950501c7e0a42439ea40267a8a09714b268f514511382f345faabeb7",
+      "height": 364,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "efb307255a386664deaa0f929d340ad9d762930422a4997c99a158fbf1dc2c3d",
+      "height": 366,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "3f92879b6cf4320c2809ea4b29709b4f61bafed1cf1adf01579c726137cddae8",
+      "height": 368,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "342920a326654f362db750ef7cb76b55651596875dc7930252ad292765bc4ebb",
+      "height": 370,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "59dfe30df7021498a5c70f21df171cf871c1fca417872070c4b4ebcef17efc06",
+      "height": 372,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "79208f2723255065202d30e592312379c57a6984451cfd5b1e218b283660e1f9",
+      "height": 374,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "efe7c3af26c93a16dbf4f7248d4fa4fd3e82f4fccc7adb6f6e7033cd03a9137f",
+      "height": 376,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "f72202dbe6a28fbec5338537f737eec2964525d98dfbf0c4c87932a1ea34aef4",
+      "height": 378,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "d7fe08d275d5417af8c3482ae81c6aa6d4841055606259ce090954bb86d19254",
+      "height": 380,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "5ad7f7fe86fb127b1490b8985f9a5a8055a6db111b25f4fa4e0d3edfb5d635da",
+      "height": 382,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "750807428004f6c83c789c7011f13dc28df4d799a7539b38443835bb8a339e2c",
+      "height": 384,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "be9e37a49e46ed08cbeb3576e5fac181758d9576ace9fa07b766b026bedd3d23",
+      "height": 386,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "5ae252636103751ad98d3558523f5865e33225517c89cba1890814bb56060c1a",
+      "height": 388,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "424c4c0bd29ac93b2755c3c726fa666244fa241d6014c162baca652b6159572e",
+      "height": 390,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "d0cc764cd28e80e8eb570f61e49c136fb03ce11c20f85de83d839cc4e3e000a6",
+      "height": 392,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "dc0f8a20d032779602d9ce641c2206a8b844cd99832c1cf691ba9a7dc760edeb",
+      "height": 394,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "c22595b0280a90d848b03a04ca019b13723d71a5e21c57a0351046bd93f6524e",
+      "height": 396,
+      "requestedShares": 5,
+      "vsize": 408
+    },
+    {
+      "txid": "914562cafe49a13699487bce68f082d6bc551da431eafce095f9b95942655952",
+      "height": 398,
+      "requestedShares": 4,
+      "vsize": 408
+    }
+  ],
+  "postSelloutOverpay": {
+    "txid": "cf78f0ac0f66bf4bd0c11b6f7482bdae8ff466ec20e0c7975f3b66a8129b82ba",
+    "coreMempoolAcceptance": true,
+    "validatorAccepted": false,
+    "reason": "mint cutoff reached"
+  },
+  "claimBatches": [
+    {
+      "recordCount": 50,
+      "owners": [
+        "15019017829464136898712001196201811044780002613291719624999286471061899513066"
+      ],
+      "valueAtomic": "90000000000000",
+      "credits": 250,
+      "rho": "15079448027766747489056723814219599040851782941673927404954530294989060877027",
+      "ownerPk": "15019017829464136898712001196201811044780002613291719624999286471061899513066",
+      "commitment": "20389480405092326278894752183012726767020850980450093281999221152256111873733",
+      "commitTxid": "066215768452c1910112053764fae0847d9cd2b49fa657e9afbd548c6b79b5c1",
+      "revealTxid": "1d73ca0f45027231f370fdfcd547e673dda681eeeb09d128c33948fc9c446f85",
+      "commitHeight": 401,
+      "revealHeight": 402,
+      "commitVsize": 153,
+      "revealVsize": 1934,
+      "commitFeeSats": "153",
+      "revealFeeSats": "1935"
+    },
+    {
+      "recordCount": 20,
+      "owners": [
+        "3772398180650206149121463454751847939512599706509454496587501254314925307012",
+        "266797315506772886558312655353383172199986721286019514714842021155539327031",
+        "14973381063873850128175502180895593213062888226564976465850554186502392689638",
+        "15867111533348605501726259556762977049583206699827059255580407939687980137389"
+      ],
+      "valueAtomic": "9900000000000",
+      "credits": 100,
+      "rho": "6918765298163501882269595833220640590115012269926704918393611445290269471070",
+      "ownerPk": "15019017829464136898712001196201811044780002613291719624999286471061899513066",
+      "commitment": "6025648657129384621598293898251092774295058959397632918894805399288055668715",
+      "commitTxid": "15f7ef91395aec6edd1cd3f2c14178f529d430743a17ed26bd83e59e0de29a75",
+      "revealTxid": "0b25178b21ae5f582516660548234839f13e9c5d770ecd3564f3b49c45700a0f",
+      "commitHeight": 403,
+      "revealHeight": 404,
+      "commitVsize": 153,
+      "revealVsize": 1934,
+      "commitFeeSats": "153",
+      "revealFeeSats": "1935"
+    },
+    {
+      "role": "stake_seed_owner",
+      "recordCount": 1,
+      "valueAtomic": "40000000000000",
+      "credits": 100,
+      "rho": "9307082812511181999703763885855099886291379555225498172490804579605363951257",
+      "ownerPk": "15019017829464136898712001196201811044780002613291719624999286471061899513066",
+      "commitment": "10256463218062788426113042177902953006249568698159257891130532828210561952042",
+      "txid": "26d840d80656a3f79f0e0d19534de6f2bfd50a90c140942195ad2869a402a24a"
+    },
+    {
+      "role": "no_referrer_reward",
+      "recordCount": 25,
+      "txid": "e86f7d7c8cb0e2fcf55e460bb17582fc5d3d45b3ce4d94a9c286d841f4b29c26",
+      "stateRoot": "bc83b267ad6c52b0aeee3e04ef54cc3ad5f4cf21158d944b25d2faeb32733385"
+    },
+    {
+      "role": "referral_reward",
+      "recordCount": 50,
+      "txid": "680793cbe9cf09623ae5f91d0f69231d2fdd861598e9c635353a1f302efc6084",
+      "stateRoot": "5381a2ac797d517f4b30eb1423bdc1d5c5b723fc1b6733c9f96f306f09e503cf"
+    },
+    {
+      "role": "referral_reward",
+      "recordCount": 20,
+      "txid": "06db0173a7b1ebfa5ba4b945739f3a5758bbe90f15b8fe8a693767e5a68c377e",
+      "stateRoot": "af946040d82a932a5fc123ee688f7ba0e6378028b02b00307e9502ee13ef98ad"
+    }
+  ],
+  "rawBlockCount": 700,
+  "fixtureDir": "e2e1/fixtures/fresh-chain-mini/full-run",
+  "mintChainStateRoot": "af946040d82a932a5fc123ee688f7ba0e6378028b02b00307e9502ee13ef98ad",
+  "unclaimedEntitlements": 5,
+  "stakes": [
+    {
+      "index": 0,
+      "txid": "86b1e03eff8af30358d4f25ed9baa45d4e6ee2326dfff698b59f178f0fdb26a3",
+      "height": 414,
+      "stakeAtomic": "10000000000000",
+      "vsize": 919,
+      "feeSats": "2078",
+      "nullifiers": [
+        "9622844358593450464225398569184328036170149724380808214175312970030001013083",
+        "2801862515055929637932971625983895552187069876763344017010926944780161315760"
+      ],
+      "changeCommitment": "13621815725531080262015500618577670287122825269367647828829008956976754234805",
+      "changeNote": {
+        "assetId": 0,
+        "value": "30000000000000",
+        "credits": "100",
+        "rho": "693352411579518142931401192317539819225990341504136750252646917510911659",
+        "s": "166419555827765892716711290076065019030283127720610838006781648039573380",
+        "memoHash": {
+          "type": "Buffer",
+          "data": [
+            7,
+            163,
+            244,
+            168,
+            150,
+            224,
+            38,
+            183,
+            151,
+            108,
+            214,
+            21,
+            128,
+            138,
+            91,
+            190,
+            229,
+            157,
+            71,
+            32,
+            75,
+            217,
+            117,
+            153,
+            251,
+            157,
+            219,
+            166,
+            219,
+            96,
+            132,
+            0
+          ]
+        }
+      },
+      "stateRoot": "daab88a1fd76b2faae418de7dca327ff13b5497d9796b00a8a60094e97c7497b"
+    },
+    {
+      "index": 1,
+      "txid": "1996bf82007e076bd3e48dcd9af86db98fdfa15a6bae34ed083aca5bc83da4b5",
+      "height": 416,
+      "stakeAtomic": "10000000000000",
+      "vsize": 920,
+      "feeSats": "2078",
+      "nullifiers": [
+        "21261190573835551072559972332928607996440781954829508549345922578766979144239",
+        "20204465512290177842160202353132723644108414279705958670535159635727812000016"
+      ],
+      "changeCommitment": "13585404103893590957758019021931339499785057695859488382934477556109892352179",
+      "changeNote": {
+        "assetId": 0,
+        "value": "20000000000000",
+        "credits": "100",
+        "rho": "992890505395830083724595688238464463458572946673818874594190790799527782",
+        "s": "156443751397580197026815075246717808826030328717211715081615308849501484",
+        "memoHash": {
+          "type": "Buffer",
+          "data": [
+            190,
+            85,
+            157,
+            18,
+            30,
+            137,
+            231,
+            76,
+            71,
+            30,
+            27,
+            52,
+            84,
+            118,
+            211,
+            22,
+            98,
+            75,
+            224,
+            6,
+            151,
+            236,
+            225,
+            187,
+            124,
+            131,
+            229,
+            205,
+            168,
+            183,
+            10,
+            189
+          ]
+        }
+      },
+      "stateRoot": "05f8a5f0c509206e2aa4d11195805b75f7e5342cdfad44264d3dc3c0daa02b91"
+    },
+    {
+      "index": 2,
+      "txid": "ae461b7297a0dafeb7439721f9ee75ded6b47a128dd9c5cfcbfd388598dd4eb1",
+      "height": 418,
+      "stakeAtomic": "10000000000000",
+      "vsize": 920,
+      "feeSats": "2079",
+      "nullifiers": [
+        "8237618758901445317243175521825028393303639202534025880987688541555609078925",
+        "3894411827435625131733946274628112781128419477288735086407047665396465604072"
+      ],
+      "changeCommitment": "20454108517305459426661990752993705193670999233519187880104863041851942765878",
+      "changeNote": {
+        "assetId": 0,
+        "value": "10000000000000",
+        "credits": "100",
+        "rho": "458668201449191672437586090677635174485477506992185923673031710865875308",
+        "s": "1398779145468794017736276460205555750595535252556703207469180598258691360",
+        "memoHash": {
+          "type": "Buffer",
+          "data": [
+            9,
+            223,
+            62,
+            155,
+            144,
+            3,
+            78,
+            179,
+            111,
+            150,
+            184,
+            211,
+            127,
+            198,
+            195,
+            54,
+            237,
+            103,
+            94,
+            134,
+            120,
+            201,
+            229,
+            100,
+            9,
+            98,
+            148,
+            184,
+            161,
+            179,
+            251,
+            160
+          ]
+        }
+      },
+      "stateRoot": "0b6120ebbeab819d110b9e7447f66d058bc4ca046eed715402a88402754801f9"
+    }
+  ],
+  "digests": [
+    {
+      "index": 0,
+      "txid": "3ee13c4741f825e8728d24d536f3eae6c8299869201f18f200ef75cdc2e15e3d",
+      "stakeTxid": "86b1e03eff8af30358d4f25ed9baa45d4e6ee2326dfff698b59f178f0fdb26a3",
+      "height": 418,
+      "reportedStateRoot": "0b6120ebbeab819d110b9e7447f66d058bc4ca046eed715402a88402754801f9",
+      "vsize": 330,
+      "feeSats": "1334",
+      "stateRootAfter": "570893ebc40402b8a6a508a4fb5fa9ff4e5f34acb030a643c2ec34afda0ecd5b"
+    },
+    {
+      "index": 1,
+      "txid": "73f8111d3a51a9a0c257b70ca19c59551fc732cba3560938f9352d9518d52b65",
+      "stakeTxid": "1996bf82007e076bd3e48dcd9af86db98fdfa15a6bae34ed083aca5bc83da4b5",
+      "height": 420,
+      "reportedStateRoot": "570893ebc40402b8a6a508a4fb5fa9ff4e5f34acb030a643c2ec34afda0ecd5b",
+      "vsize": 331,
+      "feeSats": "1334",
+      "stateRootAfter": "231a5438a25e9979f5175a934d6d17a4adcee1475db33702118d3da543cee9e6"
+    },
+    {
+      "index": 2,
+      "txid": "7a265b7d05d90472345795fca43918edc78da403f035dd8589ec4ecea0476c28",
+      "stakeTxid": "ae461b7297a0dafeb7439721f9ee75ded6b47a128dd9c5cfcbfd388598dd4eb1",
+      "height": 422,
+      "reportedStateRoot": "231a5438a25e9979f5175a934d6d17a4adcee1475db33702118d3da543cee9e6",
+      "vsize": 331,
+      "feeSats": "1334",
+      "stateRootAfter": "5c4653d76f55fc1879aefc13c65c081f4170f4c1902b6a0a7c5f23611fbecd6c"
+    },
+    {
+      "index": 0,
+      "txid": "0f91bd8f410be2cfeffb1ca6a4efa54ff976577f0dd6014714145e80fb12edf6",
+      "stakeTxid": "86b1e03eff8af30358d4f25ed9baa45d4e6ee2326dfff698b59f178f0fdb26a3",
+      "height": 552,
+      "reportedStateRoot": "5c4653d76f55fc1879aefc13c65c081f4170f4c1902b6a0a7c5f23611fbecd6c",
+      "vsize": 331,
+      "feeSats": "1334",
+      "stateRootAfter": "9891f71bf2ff7fdbcb71e1874feab00b7862f6e46d18e60d4ed87b3bbbd36587"
+    },
+    {
+      "index": 1,
+      "txid": "3d8432a0c599862ac580b329116759d555534f940fab437526655c11196ae852",
+      "stakeTxid": "1996bf82007e076bd3e48dcd9af86db98fdfa15a6bae34ed083aca5bc83da4b5",
+      "height": 554,
+      "reportedStateRoot": "9891f71bf2ff7fdbcb71e1874feab00b7862f6e46d18e60d4ed87b3bbbd36587",
+      "vsize": 331,
+      "feeSats": "1334",
+      "stateRootAfter": "800a6d231453fb8e3d583b8e0162d172285aaa47bce4753f2a0209670b4df1df"
+    },
+    {
+      "index": 2,
+      "txid": "34236099073ee5b886166df74b027815697e0addd4885783318e6241a440f513",
+      "stakeTxid": "ae461b7297a0dafeb7439721f9ee75ded6b47a128dd9c5cfcbfd388598dd4eb1",
+      "height": 556,
+      "reportedStateRoot": "800a6d231453fb8e3d583b8e0162d172285aaa47bce4753f2a0209670b4df1df",
+      "vsize": 331,
+      "feeSats": "1334",
+      "stateRootAfter": "2f0e1bb1e2c7ba3462037b210b2ae982ce217e37671659d562eab303eee7a97a"
+    }
+  ],
+  "transfers": [
+    {
+      "index": 0,
+      "txid": "dabd3635641fe2990681e107e321c482fcb1dd7a764d6f0c21be686722da7090",
+      "height": 576,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "294079de6f92762e6440318d97f3acf2741dd400803027f8bfe694bb41471fd6"
+    },
+    {
+      "index": 1,
+      "txid": "3312cec35b3d372e283e2999a1ea8fe2961c1b6321f161abd6c7156901a82c86",
+      "height": 578,
+      "vsize": 795,
+      "feeSats": "1799",
+      "stateRoot": "cd51415c3d440ac5de9f879c0d6d37015d70d35266d827958aa9247d631791c3"
+    },
+    {
+      "index": 2,
+      "txid": "b62c709c7773cbfec9813d378b7076431852cc14c43c9e26f4601863997f7fd2",
+      "height": 580,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "13c3b635104711f0560ac6a49b505be2d25b64d04d02ceb5bba517f9faa3fe9a"
+    },
+    {
+      "index": 3,
+      "txid": "ceb641aec44d8930884dd64ab0fca7756ada7992a772705897d7a5d938900f06",
+      "height": 582,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "2f11a6a773bd9569113df2bff4a5c6fdc035bc4417ac2cc750086ba71db1a332"
+    },
+    {
+      "index": 4,
+      "txid": "b4eabc799a8c9dd31128d2171db034cf3e953faf44fe06ca984ae1efb4efa691",
+      "height": 584,
+      "vsize": 793,
+      "feeSats": "1800",
+      "stateRoot": "407a4bcf4cac3aba3f264384f3a1992b9ee73605afc23346850b3876cdeecbd1"
+    },
+    {
+      "index": 5,
+      "txid": "e1e8b567ca13408d2d4dfd4040ecb0a587a51732cae7772ff37f2b11758a02c9",
+      "height": 586,
+      "vsize": 794,
+      "feeSats": "1800",
+      "stateRoot": "56cd4826fc744dcbdf7c7aca1e6c6d0350f3753fd82fdb3cd985e698a3192f78"
+    },
+    {
+      "index": 6,
+      "txid": "22cbee8ebe8ff86bbd5b786ab00e8512e18d47efd724a3518ec6177a4f8bea23",
+      "height": 588,
+      "vsize": 793,
+      "feeSats": "1800",
+      "stateRoot": "e9d1833365b99ed8f6a56bda7a253547d4d57836598cec7f26bfbac258b565e5"
+    },
+    {
+      "index": 7,
+      "txid": "3b0a8a35fab613d6effb665260baa6bf6361e03fa9607179df506981d09edf20",
+      "height": 590,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "9ac10447ff085493d91a4d56637a1020e6a32ebb4eafbae099248ccbabd72aff"
+    },
+    {
+      "index": 8,
+      "txid": "50c7396eef4b38bc6ee6149f2c7f28fd10d28dd79e4994e22675c4156c9a0682",
+      "height": 592,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "409bb0132f4ebb851fda9e3faffd081b4fe2f2a2eaf546eb42135984908ded27"
+    },
+    {
+      "index": 9,
+      "txid": "370622fc32d0e784d4b444ef9b2f6684ef0ed94760963f081a9e3911e7330ab9",
+      "height": 594,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "bcced8b614872e4b0b481791bdc50b096e8eed0b3aa110b20b48528cab9586a2"
+    },
+    {
+      "index": 10,
+      "txid": "fb9035d3d29e0f5512dde74af04641465f5ecd5fa268487fc10bfad7ba5c58b3",
+      "height": 596,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "078d55510339675aad4f87009f715478c2f30a55805cd5b559e5490cb5db7582"
+    },
+    {
+      "index": 11,
+      "txid": "3e0a249e1dbc6c7c281592c0b71c6b63bf064d009b63bb7ad47f209759e17176",
+      "height": 598,
+      "vsize": 794,
+      "feeSats": "1801",
+      "stateRoot": "1d3b2fb60764ac4c7b7478300224ccf2074249bacfff51bfbe3402dfef26a3e5"
+    },
+    {
+      "index": 12,
+      "txid": "8b7c2eb3599d91d59463616ccb30371503004adce5c04cac5aa120aafc513bc3",
+      "height": 600,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "31fc51e9b53736c6be95a807a85140014372e2b47c40f9b12aadabde60cb658c"
+    },
+    {
+      "index": 13,
+      "txid": "c8ca562159cc93a82ce836c6d63fd5f8052dff2726b155a896a7546217fc269d",
+      "height": 602,
+      "vsize": 796,
+      "feeSats": "1800",
+      "stateRoot": "375aed3ac48af17fc5c29c1261572ff24b193584006df1dc1b984153e3b4992a"
+    },
+    {
+      "index": 14,
+      "txid": "5257daaa97737009876c0ffa86036f434fc91e69c57213d749bcb3c7c4e28687",
+      "height": 604,
+      "vsize": 794,
+      "feeSats": "1802",
+      "stateRoot": "f2d7abe0db522dc4c2d19f1a2796f4aa130319a442afc74187cd28f3cae17f80"
+    },
+    {
+      "index": 15,
+      "txid": "a73129295ae3f8e086585f523cec33ad02465581baba33ccac75d29549f7f78f",
+      "height": 606,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "d33dd9fd0555362d1f077a76a3db21bf6eeac3629c53eae7534afbfc4f5a4c63"
+    },
+    {
+      "index": 16,
+      "txid": "38bcdeed5fad9526940053ac764f3e79d168c3e93e191b186a6ace3dd14bc908",
+      "height": 608,
+      "vsize": 794,
+      "feeSats": "1800",
+      "stateRoot": "9b76d2c808c3101679211907097e3836b83bcb87af22ff85c28eb9c8185753e2"
+    },
+    {
+      "index": 17,
+      "txid": "df9cf24f8d12900ce56c9e60b85f681711e3ec9294eca349ebc4bcc8c4f44be1",
+      "height": 610,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "a8c00ed2266f64fc50f2e2b6b32ff7eab3ab3643734df7da33b020dabc7a3336"
+    },
+    {
+      "index": 18,
+      "txid": "ef92842e6b61b8e29892e79d5bb429a220b139a78dc1ca6825f918e392609a3a",
+      "height": 612,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "250466aaf39fd1454911a882f5d89726312c476b326e835818d0e16584960aad"
+    },
+    {
+      "index": 19,
+      "txid": "3dca7bfb461348549e2f6aa1329ec1a7ec1768197c42c45df0df8314cc4960bd",
+      "height": 614,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "ac6ba5a0dbe279a408bd31657264793731ecd74c93469f3c88ec220297ccae05"
+    },
+    {
+      "index": 20,
+      "txid": "69301f28fcaaa671db7c1cf38a296524a15788af879318c83ad04c1eeec49cbc",
+      "height": 616,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "0be51b8a7d968ce7819cc952fbd2605c984bfca98c7c0cefd482f4c0c07b4902"
+    },
+    {
+      "index": 21,
+      "txid": "99722ebc676c20a5199a12f9d5d342b69c330befa98b209fe917737a32f4d066",
+      "height": 618,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "4fa35eed08a523951198600b10eabaf343d235f0778d4bd87d1e3823554a86ac"
+    },
+    {
+      "index": 22,
+      "txid": "55b00185defc2ad901b35ce4ce15cd8b934d5a92b4723f26896774254fb5f0b1",
+      "height": 620,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "cce24cf48f8d3cc814ac3d08ccfe6a7d581ab999cf770aa14eb80ca0c0c3b818"
+    },
+    {
+      "index": 23,
+      "txid": "96425c1a4affd71773bd4185af8f2f75c3fd76b121fa9088335375d016b7d7d1",
+      "height": 622,
+      "vsize": 795,
+      "feeSats": "1802",
+      "stateRoot": "98694cef96b324f20440835c7855be1122606f8f289f8d6dd6d7c8491fe045c0"
+    },
+    {
+      "index": 24,
+      "txid": "cb86029e4957b314778a3e8b1643f53434c89c67512e672cd59e782ac35241f4",
+      "height": 624,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "9b0faa7b30ae1fb70600d6155abea692073031c9aa98a4bd31f1c55ce4a86663"
+    },
+    {
+      "index": 25,
+      "txid": "56731bde4e29f5abb88c09d597b055baad67422b89494f985a43d78c688f0fbc",
+      "height": 626,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "a1c1714ca60b7eda17ee33a7583af08339f4ecc58d651099b23acaceca9462cb"
+    },
+    {
+      "index": 26,
+      "txid": "78f501cba4ff3b472a784623e102a91a7c98b2f7f4abd89e6af39917c7373cf7",
+      "height": 628,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "e063f5739e32241717805aff7189269c3ba6853272ad55dd580e102f1a5efdc5"
+    },
+    {
+      "index": 27,
+      "txid": "4eda5c81f98c5c12793fc6ea70d48c589b364edf08b5836363cdd5788f79d9c7",
+      "height": 630,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "07f844defb865df47152887272025b889900e1a60a366a304eb37ed4aa1cf994"
+    },
+    {
+      "index": 28,
+      "txid": "4b7d47c830de851988ef33c56f43002521122c079494393ca520ea9b09ae8697",
+      "height": 632,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "1eff206f128c6eee94779177a91317c424bb6a5abecf549a45b1d7de2d84943b"
+    },
+    {
+      "index": 29,
+      "txid": "3bc0731686cd70a3f03ce42bdbd966f8da5d045e0b6b5c1663912d768b5b66b3",
+      "height": 634,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "1ef89202995fb7cdaa65cc772f17aeb445bcef42336d76ce2907547aab3c2fab"
+    },
+    {
+      "index": 30,
+      "txid": "e0e2507d62d126e2da0998910b81f2c1752f4eb20cc9b83f051bb381baf1dc42",
+      "height": 636,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "ea1a9b1aa2af5ef2d839041483e75a150d323ab577c4c4d187ef7f6bfc3db571"
+    },
+    {
+      "index": 31,
+      "txid": "68471ad2afeaffed98e76dee609327e31d70feec1c961144928161cc0638dc99",
+      "height": 638,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "db7f8eb2cec66668730d02c9b8e07e6fc994617b0807b2a0e52a2c6220bcc2ea"
+    },
+    {
+      "index": 32,
+      "txid": "10d743a5555a24d4928a1e1c9b1ed0a7dac4030b39230e996a9f9d7d4962d2f4",
+      "height": 640,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "966316bcb49f8e318aa7c903ecb2e6d89343e5861097cfb8a47234e1943dcb51"
+    },
+    {
+      "index": 33,
+      "txid": "26f17f2d3aee3cca2db3ac42196ebc0d1133079e774e189564d0f24c31a7ca6f",
+      "height": 642,
+      "vsize": 795,
+      "feeSats": "1801",
+      "stateRoot": "df4f13019b70d8824055df274a5efee8a67e0ee31815a9f65895c3588ba87459"
+    },
+    {
+      "index": 34,
+      "txid": "b0f8e1b56d039c9c45df08b5362bc921d81b111523ffc16c29939f349abf21ec",
+      "height": 644,
+      "vsize": 796,
+      "feeSats": "1802",
+      "stateRoot": "aeb76c0a77067b8d444c36e62698ea73f31260a7e57902178753901a4e4cf39e"
+    },
+    {
+      "index": 35,
+      "txid": "63b47293d7ac6f38a80aed9c653ef574944619938025b76f81c682fe9b92b546",
+      "height": 646,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "fb1fa6abbf7b06d60e5adbcd13151cf746c90c763c3a152692b257eae0292c0e"
+    },
+    {
+      "index": 36,
+      "txid": "c081a80c555029c1912f072b63a0e63abfd9d6ddfafdc097b8d02580463c126e",
+      "height": 648,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "4fead7f12974a41cfd5b369728beea23c62bb5453e9aa28e4dda1d7323ddf812"
+    },
+    {
+      "index": 37,
+      "txid": "6698e3714525dd38fb2a12ac52efd13d6102f9fa3e06827fba7d81c3aaa0cb0e",
+      "height": 650,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "e57a58fe9e88d82a67687a3b562f68ab389ba8734dfa92b6caaeb4e871d5abe1"
+    },
+    {
+      "index": 38,
+      "txid": "16b7a3e13e91c5cfbc11ce90670373ab8748cd74bc1fedf63c6b7a0aeb30f06a",
+      "height": 652,
+      "vsize": 796,
+      "feeSats": "1801",
+      "stateRoot": "0699c63163b493de84919b05525c383fd8b1746f19fbc9a393a36b57368620be"
+    },
+    {
+      "index": 39,
+      "txid": "d7e2a1cdd5c3b97217c4abb5c4c6b857d0bc39fbe8fb681963e20174948f1180",
+      "height": 654,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "ead2408242f069a09cd814844ea5631aa88d9643991e4647e922ee2ce4f10ffb"
+    },
+    {
+      "index": 40,
+      "txid": "a46c8edd8008190bcb431bc761d8b01ba5030f483d62a55cc0f30d467bd36366",
+      "height": 656,
+      "vsize": 794,
+      "feeSats": "1801",
+      "stateRoot": "e21bc912e6406f953fec45623b0d2c715b52fd7588e871abc63e57d802d79697"
+    },
+    {
+      "index": 41,
+      "txid": "0cdfa3079374404ba659ffee247aca03a0c7229d977e7dea8eeb37d1bbbd9740",
+      "height": 658,
+      "vsize": 795,
+      "feeSats": "1800",
+      "stateRoot": "3404f327ada1390da877dd34c7033017fe4d92a42d7d98573c93653d48a17124"
+    }
+  ],
+  "marketOperations": {
+    "listings": [
+      {
+        "label": "low-price-burn",
+        "txid": "869e69458499a9a7a8cb037015d35bd3a37443eb56dff636c38e0ad451f5baf1",
+        "height": 660,
+        "valueAtomic": "81000000000000",
+        "unitPriceSats": 10,
+        "grossSats": "8100",
+        "sellerBurnAtomic": "8100000000000",
+        "vsize": 644,
+        "feeSats": "783",
+        "stateRoot": "a0e7e017b87ae06850cd7938c361682aee59d230253c00266aac12a6d21bb5f9",
+        "changeNote": {
+          "assetId": 0,
+          "value": "900000000000",
+          "credits": "250",
+          "rho": "645274854646415469421164784225779500102520339106906374389620909079132571",
+          "s": "1762289692830574990398332949690008628564000062264547279672479358136859645",
+          "memoHash": "0347d9c3e66c07dbe1640af9d07c26bd5cf3467babb9ac0826feb93ea33829b6"
+        },
+        "changeCommitment": "6314964509893308271061541643601401823501979839792398051066448338828988464751",
+        "sellerRefundSpendSecret": "771378770558203855502469474593222862963091042603195597578506657873764806",
+        "sellerRefundPk": "21218923999317980325958830325016548035213598124628041777075566557901843139051"
+      },
+      {
+        "label": "split-for-two-sellers",
+        "txid": "aaeab5a04adde7a11696f3fbd923b0a0c0c1776e3b094699a5db954f43edf907",
+        "height": 664,
+        "valueAtomic": "40500000000000",
+        "unitPriceSats": 225,
+        "grossSats": "91125",
+        "sellerBurnAtomic": "0",
+        "vsize": 648,
+        "feeSats": "783",
+        "stateRoot": "16dc0a43b9b174d72d65816e4c03002aeeafd554c53e03d3810923829f3fc862",
+        "changeNote": {
+          "assetId": 0,
+          "value": "40500000000000",
+          "credits": "0",
+          "rho": "665434205688948349245104994358835821391373445392343981663809555051235808",
+          "s": "1072925526286761060038044919008515931532473549523964519729579814200563772",
+          "memoHash": "4678a5e6b327534e5a837fd6f551a7fa518190d2da749ddf12a968da4755f126"
+        },
+        "changeCommitment": "8419462869155003468563905310618849606415120472275495273090666534671886101149",
+        "sellerRefundSpendSecret": "393851699028021596362515077844035637086427726584752692898698004632866628",
+        "sellerRefundPk": "14237411204229053230614896899341896718645540214312685082101386035974921276282"
+      },
+      {
+        "label": "seller-51",
+        "txid": "7b8744622abb0c8ef3ef540f0f0022701d999df12f1f34fe34c268c0ba3d14ed",
+        "height": 670,
+        "valueAtomic": "40500000000000",
+        "unitPriceSats": 225,
+        "grossSats": "91125",
+        "sellerBurnAtomic": "0",
+        "vsize": 652,
+        "feeSats": "783",
+        "stateRoot": "9fdccd2adca62f283ce0853e59bfcbb6e7c0e16a009456e40006d381259a5dd5",
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "0",
+          "rho": "99337084405771860235414539372022302100058226378881045847086573893242225",
+          "s": "57029120555933477947051395748687953253982871855357048490966696965459948",
+          "memoHash": "19948ae90f48f45c5259cece87f67bd65cd6eb86ad4768d87486e1692c39b5aa"
+        },
+        "changeCommitment": "19519763291179113988665090025972576442299412229767008508014916818189350951008",
+        "sellerRefundSpendSecret": "1213846207368949830269045892738175229062596088210724430054761006858719797",
+        "sellerRefundPk": "14332752678562801318023396927104901405428806917789235624604509445316821756669"
+      },
+      {
+        "label": "seller-50",
+        "txid": "861e365788fe4b19d8d75c6219aac0362ed734a7db395c2c00b49b69fcbf6cef",
+        "height": 672,
+        "valueAtomic": "40500000000000",
+        "unitPriceSats": 225,
+        "grossSats": "91125",
+        "sellerBurnAtomic": "0",
+        "vsize": 657,
+        "feeSats": "783",
+        "stateRoot": "154827124d0c984edecd45ca3f799930b9e3134d0f3de02fd031e378ea4ef58d",
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "0",
+          "rho": "967212068941142478999245353857632705230940846442302145905370747553684398",
+          "s": "1171898588679912842259087332879270582426781671256166572938408588861794880",
+          "memoHash": "fd24ca6f10bc0c65650f4b42eb3218369e778359bd02266875b9afe05496b3f7"
+        },
+        "changeCommitment": "7173046148239709559916732190294352886911377112553536020946266042211646314637",
+        "sellerRefundSpendSecret": "1503380011796037620235793405896629473672385004835436502506410282678382846",
+        "sellerRefundPk": "5590018970933029151678063391079727726885291825755783672723190735024128943321"
+      },
+      {
+        "label": "no-referrer-buyer-listing",
+        "txid": "3b182aa59a1146cb8bd52835fec7a92cf2ffa7938cb35853577cf5e1af0df90b",
+        "height": 676,
+        "valueAtomic": "9900000000000",
+        "unitPriceSats": 225,
+        "grossSats": "22275",
+        "sellerBurnAtomic": "0",
+        "vsize": 650,
+        "feeSats": "783",
+        "stateRoot": "f47c62f6884ec0d6876dafc16052f0aa171c50a33e6141b4aa53631f08bc319a",
+        "changeNote": {
+          "assetId": 0,
+          "value": "0",
+          "credits": "100",
+          "rho": "1185087560887528188748237461876214557366271561466300049238915203922573002",
+          "s": "1713146712157114482924789046218974275180969458655557476150115855481274784",
+          "memoHash": "61af2091abf173f26eae49eb73f17d61d2944050e55ae878eab2efd8ef1db348"
+        },
+        "changeCommitment": "4090446989474681467421743872558947200191290286028455167912521307808616518795",
+        "sellerRefundSpendSecret": "1685520417049009395796579619449520381706006756811781070828744552109401716",
+        "sellerRefundPk": "18572451573578691145669109263372495246095900856144011205314769067884561414348"
+      }
+    ],
+    "cancels": [
+      {
+        "label": "low-price-burn",
+        "txid": "ee14d8122bea3436e1b762ed8a49e457d7b8a8b3fb13acb4d4b4ec2a3a803496",
+        "height": 662,
+        "refundedNote": {
+          "assetId": 0,
+          "valueAtomic": "81000000000000",
+          "credits": "0",
+          "ownerPk": "21218923999317980325958830325016548035213598124628041777075566557901843139051",
+          "rho": "18556706317237990263593697988829751729767135695133265083982077275866647453323",
+          "commitment": "11996599632514070940749718928108365682070352888372108951069724087014279105726",
+          "s": "0"
+        },
+        "vsize": 310,
+        "feeSats": "297",
+        "stateRoot": "491f2b2739995e7c58e24a762d358e5b89d37cf4c1d9c4ec9f10c6b7d86f45a0"
+      },
+      {
+        "label": "split-for-two-sellers",
+        "txid": "3458f29c6147a559fe2ce77c90b257d887b4545cfa05a4c6af59341da7994577",
+        "height": 666,
+        "refundedNote": {
+          "assetId": 0,
+          "valueAtomic": "40500000000000",
+          "credits": "0",
+          "ownerPk": "14237411204229053230614896899341896718645540214312685082101386035974921276282",
+          "rho": "11237289629846237664917355254250443683129740568921186276982174099296032284811",
+          "commitment": "19920460482696263944332499600828128939433792659077942964338190545603116527431",
+          "s": "0"
+        },
+        "vsize": 310,
+        "feeSats": "297",
+        "stateRoot": "dfef5a78b2a7665b163e766a2d8bd6faf2b07d97a5a13ffdd388dbb0708b1b1d"
+      }
+    ],
+    "buys": [
+      {
+        "txid": "0b59f647e21954a4e14b771c8b7f21ce742887cc74d2bc0ed2501d3a253fe20c",
+        "height": 674,
+        "listings": [
+          "7b8744622abb0c8ef3ef540f0f0022701d999df12f1f34fe34c268c0ba3d14ed",
+          "861e365788fe4b19d8d75c6219aac0362ed734a7db395c2c00b49b69fcbf6cef"
+        ],
+        "grossSats": "182250",
+        "vsize": 662,
+        "feeSats": "754",
+        "verifiedPayment": true,
+        "stateRoot": "ff6f1a272f260c9f8c8be4922e3901e532d504307314978aeaaf8f93e9b918f4"
+      },
+      {
+        "txid": "7f3dc90193274a6cb5a5c8164445bf67863f5406bebc54961113ad8d122d3ccb",
+        "height": 678,
+        "grossSats": "22275",
+        "noReferrerSats": "1113",
+        "nodeFeeSats": [
+          {
+            "scriptHex": "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba",
+            "outputIndex": 3,
+            "sats": "3168"
+          }
+        ],
+        "vsize": 505,
+        "stateRoot": "096a34f829bc70e4ba60b5af5a21b88cfcb513d02e21551bafd7d4641e29af3d",
+        "verifiedPayment": true
+      }
+    ],
+    "setupTransfers": [
+      {
+        "txid": "94763cc35c716e61f939e223e292acf87137dd486948b11914f992fa0cb982d4",
+        "height": 668,
+        "valueAtomic": "40500000000000",
+        "vsize": 795,
+        "feeSats": "1801",
+        "stateRoot": "ff60a65d682e648038969f725581687aab9e85baa82bfcf0cb24a3c326b46da1",
+        "outputNote": {
+          "assetId": "0",
+          "valueAtomic": "40500000000000",
+          "credits": "0",
+          "ownerPk": "3772398180650206149121463454751847939512599706509454496587501254314925307012",
+          "rho": "1136261650761145103551699798036236270015417374763767379106894196480112571",
+          "s": "705674238703548832689171590094239664034192820272060252851081176958430626",
+          "commitment": "15859476040806872371340105176675997080174927051666233904185733621650987611690",
+          "viewSecretHex": "abababababababababababababababababababababababababababababababab"
+        }
+      }
+    ]
+  },
+  "operationCount": 52,
+  "reorgs": [
+    {
+      "depth": 9,
+      "commonAncestorHeight": 678,
+      "invalidatedCommitHash": "2a61bdfc2efc0cc6cf26d5089f115702159157cdbe9d77c53fe174d034ed36e3",
+      "branchATxid": "c760c46edb97dc2555e3dbd0caef9f26829174db9b60ad5373408ff01efb4b60",
+      "branchAHeight": 680,
+      "branchATipHash": "6e9b925709b1111b30bc2ae539b4e8d28efcdfea337f724cecf765087804ab0e",
+      "branchATipHeight": 687,
+      "branchBTxid": "0fddf55be8adc119e86d109c010511a6948e8b3165eadad28118bbfa69df80fe",
+      "branchBHeight": 680,
+      "branchBTipHeight": 688,
+      "branchAReplayed": false,
+      "branchBAccepted": true,
+      "rollbackRoot": "096a34f829bc70e4ba60b5af5a21b88cfcb513d02e21551bafd7d4641e29af3d",
+      "stateRoot": "8251223fbbda500f995631f9a647ff39bd6e335f36385c6da471b84ff2937b43",
+      "independentReplayRoot": "8251223fbbda500f995631f9a647ff39bd6e335f36385c6da471b84ff2937b43",
+      "rollbackLossAtomic": "0",
+      "vsizeA": 795,
+      "feeSatsA": "1801",
+      "vsizeB": 796,
+      "feeSatsB": "1801",
+      "outputNote": {
+        "assetId": "0",
+        "valueAtomic": "10000000000000",
+        "credits": "0",
+        "ownerPk": "15019017829464136898712001196201811044780002613291719624999286471061899513066",
+        "rho": "1247205998506089602233836775453405896043302784307120136781266430784333102",
+        "s": "605757089725560406678614294825130756721744996344081467812759094225613966",
+        "commitment": "17856928553555714474945586858180358975512583760930088576110074584428309450176",
+        "viewSecretHex": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      }
+    },
+    {
+      "depth": 10,
+      "commonAncestorHeight": 688,
+      "invalidatedCommitHash": "0e950d00c18b522f806585c189f5fd167fd256a02557e77c94b75aee562db05d",
+      "branchATxid": "ae362a8d971ea5adf2cf3120fe607504ee0212bc1b2e29574770265f69917bfa",
+      "branchAHeight": 690,
+      "branchATipHash": "50cc86f51bff89ef0609cfce60a2563e9cb029d60478f34e778d4a37dcd8b7e1",
+      "branchATipHeight": 698,
+      "branchBTxid": "2011d6b4b1ba7ba1299078363e4a31c6cdb377ad3067da848a6940d7a3686821",
+      "branchBHeight": 690,
+      "branchBTipHeight": 699,
+      "branchAReplayed": false,
+      "branchBAccepted": true,
+      "rollbackRoot": "8251223fbbda500f995631f9a647ff39bd6e335f36385c6da471b84ff2937b43",
+      "stateRoot": "b7a38968f81c3a8bb7d55523996a98539774dc5bfe40e42e2f263127923fca67",
+      "independentReplayRoot": "b7a38968f81c3a8bb7d55523996a98539774dc5bfe40e42e2f263127923fca67",
+      "rollbackLossAtomic": "0",
+      "vsizeA": 796,
+      "feeSatsA": "1799",
+      "vsizeB": 795,
+      "feeSatsB": "1801",
+      "outputNote": {
+        "assetId": "0",
+        "valueAtomic": "10000000000000",
+        "credits": "0",
+        "ownerPk": "15019017829464136898712001196201811044780002613291719624999286471061899513066",
+        "rho": "649019687349473967708595082303412868072306792650588907234762046375969400",
+        "s": "1127641579437911199235707581200480535589162586524424085431576301413220663",
+        "commitment": "5400712449009390157424351222795555028943513895436311363152060149720269153318",
+        "viewSecretHex": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      }
+    }
+  ],
+  "marketOpenedAtHeight": 568,
+  "marketReplayStateRoot": "b7a38968f81c3a8bb7d55523996a98539774dc5bfe40e42e2f263127923fca67",
+  "finalStateRoot": "b7a38968f81c3a8bb7d55523996a98539774dc5bfe40e42e2f263127923fca67",
+  "operationReplayRootsMatch": true,
+  "next": "H2"
+}

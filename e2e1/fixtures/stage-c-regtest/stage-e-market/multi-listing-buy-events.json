@@ -1,0 +1,41 @@
+[
+  {
+    "type": "BUY",
+    "txid": "e010c03cb3b14310fd896130632f8f51197577d1ca396afd86b97ab338cfed2f",
+    "listingId": "f44b9dc45f2406c1e1571cbadb8de42d62d846c5fc5647fb9759325a9105837e",
+    "lotIndex": 0,
+    "height": 660,
+    "txIndex": 1,
+    "accepted": true,
+    "outcome": "sold",
+    "reason": null,
+    "noteCommitment": "20369016702619075120595723746189916234848005616699515700572494673233474403579",
+    "valueAtomic": "100000000000"
+  },
+  {
+    "type": "BUY",
+    "txid": "e010c03cb3b14310fd896130632f8f51197577d1ca396afd86b97ab338cfed2f",
+    "listingId": "a185226b3b936f8450623dff2a5a194d41e268f6c3c9d4918ec29bc73be79d9a",
+    "lotIndex": 0,
+    "height": 660,
+    "txIndex": 1,
+    "accepted": true,
+    "outcome": "sold",
+    "reason": null,
+    "noteCommitment": "6156586190989365637128304841385151000703959097554428447222761819690982359089",
+    "valueAtomic": "100000000000"
+  },
+  {
+    "type": "BUY",
+    "txid": "e010c03cb3b14310fd896130632f8f51197577d1ca396afd86b97ab338cfed2f",
+    "listingId": "0df3d0abec614f7b02e041130142c7fb23a1ec1a90f22b424c30cfd1ad29736a",
+    "lotIndex": 0,
+    "height": 660,
+    "txIndex": 1,
+    "accepted": true,
+    "outcome": "sold",
+    "reason": null,
+    "noteCommitment": "15068168103562819000896217541112826267775045737365816227591211233386074228901",
+    "valueAtomic": "100000000000"
+  }
+]

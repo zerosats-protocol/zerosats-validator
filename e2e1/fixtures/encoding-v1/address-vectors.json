@@ -1,0 +1,56 @@
+[
+  {
+    "network": "mainnet",
+    "ownerPk": "1",
+    "viewPkHex": "a4e09292b651c278b9772c569f5fa9bb13d906b46ab68c9df9dc2b4409f8a209",
+    "address": "zsat1qqqsqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpf8qj2ftv5wz0zuhwtzkna06nwcnmyrtg64k3jwlnhptgsyl3gsfp958d7"
+  },
+  {
+    "network": "mainnet",
+    "ownerPk": "12345678901234567890123456789012345678901234567890",
+    "viewPkHex": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59",
+    "address": "zsat1qrfq507wjmcu07r6wsn9pgfulz4xjcmlwgyqqqqqqqqqqqqqqqqqpn5d8tgued3na3ahpstczjjuwmkdq2tg2pgdx3r5tws9su89sl2eaujyag"
+  },
+  {
+    "network": "mainnet",
+    "ownerPk": "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+    "viewPkHex": "5dfedd3b6bd47f6fa28ee15d969d5bb0ea53774d488bdaf9df1c6e0124b3ef22",
+    "address": "zsat1qqqqqq8sj067zsu3wzuhjj8gxv596kypsxmy259c9xsrrctjfejrqh07m5akh4rld73gac2aj6w4hv822dm56jytmtua78rwqyjt8mez2h45hj"
+  },
+  {
+    "network": "signet",
+    "ownerPk": "1",
+    "viewPkHex": "a4e09292b651c278b9772c569f5fa9bb13d906b46ab68c9df9dc2b4409f8a209",
+    "address": "tzsat1qqqsqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpf8qj2ftv5wz0zuhwtzkna06nwcnmyrtg64k3jwlnhptgsyl3gsfapmnxc"
+  },
+  {
+    "network": "signet",
+    "ownerPk": "12345678901234567890123456789012345678901234567890",
+    "viewPkHex": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59",
+    "address": "tzsat1qrfq507wjmcu07r6wsn9pgfulz4xjcmlwgyqqqqqqqqqqqqqqqqqpn5d8tgued3na3ahpstczjjuwmkdq2tg2pgdx3r5tws9su89sl2epcaskw"
+  },
+  {
+    "network": "signet",
+    "ownerPk": "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+    "viewPkHex": "5dfedd3b6bd47f6fa28ee15d969d5bb0ea53774d488bdaf9df1c6e0124b3ef22",
+    "address": "tzsat1qqqqqq8sj067zsu3wzuhjj8gxv596kypsxmy259c9xsrrctjfejrqh07m5akh4rld73gac2aj6w4hv822dm56jytmtua78rwqyjt8mezkn6qu5"
+  },
+  {
+    "network": "regtest",
+    "ownerPk": "1",
+    "viewPkHex": "a4e09292b651c278b9772c569f5fa9bb13d906b46ab68c9df9dc2b4409f8a209",
+    "address": "rzsat1qqqsqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpf8qj2ftv5wz0zuhwtzkna06nwcnmyrtg64k3jwlnhptgsyl3gsfxmvw39"
+  },
+  {
+    "network": "regtest",
+    "ownerPk": "12345678901234567890123456789012345678901234567890",
+    "viewPkHex": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59",
+    "address": "rzsat1qrfq507wjmcu07r6wsn9pgfulz4xjcmlwgyqqqqqqqqqqqqqqqqqpn5d8tgued3na3ahpstczjjuwmkdq2tg2pgdx3r5tws9su89sl2e6z2dpn"
+  },
+  {
+    "network": "regtest",
+    "ownerPk": "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+    "viewPkHex": "5dfedd3b6bd47f6fa28ee15d969d5bb0ea53774d488bdaf9df1c6e0124b3ef22",
+    "address": "rzsat1qqqqqq8sj067zsu3wzuhjj8gxv596kypsxmy259c9xsrrctjfejrqh07m5akh4rld73gac2aj6w4hv822dm56jytmtua78rwqyjt8mezdfdatf"
+  }
+]

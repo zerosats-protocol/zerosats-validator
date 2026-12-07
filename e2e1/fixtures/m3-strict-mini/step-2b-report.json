@@ -1,0 +1,457 @@
+{
+  "step": "2b",
+  "status": "complete",
+  "network": "regtest",
+  "datadir": "/tmp/zerosats-m3-strict-mini",
+  "start": {
+    "height": 900,
+    "stateRoot": "1461893c1ef5fba053bbaf9907943b1ab0f19bd6cee23830ac4cabed4e758288",
+    "replayStateRoot": "87667eb2360a98c1f877daf3115d9938e1331f69d26157b9fcc44b544112b521"
+  },
+  "sellerListings": [
+    {
+      "seller": 1,
+      "anchorKeyId": 57,
+      "anchorScriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+      "txid": "9013f618187f0e94ead5501c54f379513ce520f99ed28866f0bbe4d62d9218ad",
+      "grossSats": "102150000",
+      "accepted": true
+    },
+    {
+      "seller": 2,
+      "anchorKeyId": 58,
+      "anchorScriptHex": "51204a201e2b336656bcc28ba99a4840c22200cb1fbc1a51c9823be9920721d9eec3",
+      "txid": "a0f98006135c030187c9014f8a60838e09dbd85f6eeb6b2eb5322a37a5c985a6",
+      "grossSats": "101250000",
+      "accepted": true
+    },
+    {
+      "seller": 3,
+      "anchorKeyId": 59,
+      "anchorScriptHex": "5120f882b59278854e9cae7aba809d33324a3c26199874d7541518de383775186d45",
+      "txid": "e7f7d5019188386785b9602d505721c916b0b54a83152d5c4c9c25372cec3c2d",
+      "grossSats": "96075000",
+      "accepted": true
+    }
+  ],
+  "buys": [
+    {
+      "txid": "915e7f889d9d8976d14e32c5218361a8bbd3753a95efd59edbd0cc427128b812",
+      "height": 929,
+      "grossSats": "639063",
+      "accepted": true,
+      "sellerPayouts": [
+        {
+          "listingTxid": "4bcac8f62cceaefe3c35ce337c36a5251bd396e017f776afd3dea25e704506de",
+          "lotIndex": 0,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "587939"
+        }
+      ],
+      "referrerFeeSats": "0"
+    },
+    {
+      "txid": "0d7515e0126dc9529b66428d52919c2990fb591f34d54580f8f00cb41f29ed7a",
+      "height": 939,
+      "grossSats": "299475000",
+      "accepted": true,
+      "sellerPayouts": [
+        {
+          "listingTxid": "9013f618187f0e94ead5501c54f379513ce520f99ed28866f0bbe4d62d9218ad",
+          "lotIndex": 0,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "93978000"
+        },
+        {
+          "listingTxid": "a0f98006135c030187c9014f8a60838e09dbd85f6eeb6b2eb5322a37a5c985a6",
+          "lotIndex": 0,
+          "scriptHex": "51204a201e2b336656bcc28ba99a4840c22200cb1fbc1a51c9823be9920721d9eec3",
+          "amountSats": "93150000"
+        },
+        {
+          "listingTxid": "e7f7d5019188386785b9602d505721c916b0b54a83152d5c4c9c25372cec3c2d",
+          "lotIndex": 0,
+          "scriptHex": "5120f882b59278854e9cae7aba809d33324a3c26199874d7541518de383775186d45",
+          "amountSats": "88389000"
+        }
+      ],
+      "referrerFeeSats": "93150000"
+    },
+    {
+      "txid": "0b0bfd37aef2dc7ced690f2053f6831fc1a7964b83f66bbc593a42c5e118b39f",
+      "height": 941,
+      "grossSats": "5112500",
+      "accepted": true,
+      "sellerPayouts": [
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 0,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 1,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 2,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 3,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 4,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 5,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 6,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 7,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 8,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 9,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 10,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 11,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 12,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 13,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 14,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 15,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 16,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 17,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 18,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        },
+        {
+          "listingTxid": "1d7d1041abec2704b083c3304f424f5346de0189c13782b4303c55887e99c231",
+          "lotIndex": 19,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "235175"
+        }
+      ],
+      "referrerFeeSats": "0"
+    },
+    {
+      "txid": "20566460e73c0706ea620030bfb7bbbc6fd366ec90a8f257f9e6278edf52483e",
+      "height": 943,
+      "grossSats": "639063",
+      "accepted": true,
+      "sellerPayouts": [
+        {
+          "listingTxid": "4bcac8f62cceaefe3c35ce337c36a5251bd396e017f776afd3dea25e704506de",
+          "lotIndex": 1,
+          "scriptHex": "5120991d57511f70e03a0486bd4700009c1583c2e94e6d742cca61d8fc4e011f3bed",
+          "amountSats": "587939"
+        }
+      ],
+      "referrerFeeSats": "31953"
+    }
+  ],
+  "buyCoverage": {
+    "singleSellerBuyTxid": "915e7f889d9d8976d14e32c5218361a8bbd3753a95efd59edbd0cc427128b812",
+    "threeSellerBuyTxid": "0d7515e0126dc9529b66428d52919c2990fb591f34d54580f8f00cb41f29ed7a",
+    "twentyLotBuyTxid": "0b0bfd37aef2dc7ced690f2053f6831fc1a7964b83f66bbc593a42c5e118b39f",
+    "twentyLotCount": 20,
+    "thirdPartyReferrerBuyTxid": "20566460e73c0706ea620030bfb7bbbc6fd366ec90a8f257f9e6278edf52483e",
+    "referrerPayoutSats": "31953",
+    "referrerScriptHex": "51204a201e2b336656bcc28ba99a4840c22200cb1fbc1a51c9823be9920721d9eec3"
+  },
+  "race": {
+    "height": 995,
+    "sharedAnchorOutpoint": {
+      "txid": "0f79f640e2c4ed5d60abf6955b49e8f9f740771cb9bed9e2f625f2b7a9774cab",
+      "vout": 0
+    },
+    "winnerTxid": "1c725267cec16af165b37cdc6381aa0a808d6100d48e700c9f3d62a95d5dc095",
+    "winnerAccepted": true,
+    "loserTxid": "0c416eaac75eda36eb7e1876ab6021fef5622d792006f179e23632a4bdb85b04",
+    "coreRejected": true,
+    "coreRejectReason": "sendrawtransaction: {\"code\":-26,\"message\":\"insufficient fee, rejecting replacement 0c416eaac75eda36eb7e1876ab6021fef5622d792006f179e23632a4bdb85b04, less fees than conflicting txs; 0.00000537 < 0.00001074\"}",
+    "blockHash": "1a73db5701de9b0134caf32f8d379699d9e636c7c08b11ee53b0d1cf8ef12e01",
+    "blockTxids": [
+      "4e4b4b23de73926d3bda5a0806391447d424c0b5ae317715b11f94b80ee8eb8d",
+      "1c725267cec16af165b37cdc6381aa0a808d6100d48e700c9f3d62a95d5dc095"
+    ],
+    "winnerReplayAccepted": true,
+    "winnerOnChainAnchorSpendCount": 1
+  },
+  "confirmedAfterDoubleSpend": {
+    "label": "确认后双花",
+    "height": 949,
+    "sharedAnchorOutpoint": {
+      "txid": "4bcac8f62cceaefe3c35ce337c36a5251bd396e017f776afd3dea25e704506de",
+      "vout": 2
+    },
+    "winnerTxid": "4659a2a41b3f12249faf11c4f5c57cd0d5fce636151f788fa846eeccfafc1bb2",
+    "winnerAccepted": true,
+    "loserTxid": "edbcc3581b3f1ba22809c81bafdc4cdeedd8732788fc7b85a4495e4d8cda7fb0",
+    "coreRejected": true,
+    "coreRejectReason": "missing-inputs",
+    "winnerOnChainAnchorSpendCount": 1
+  },
+  "lowPriceList": {
+    "requestedGrossSatsPerPackage": 99999,
+    "txid": "b06668190af4cf77eefc8117a50b3f4955e569d0640f844b799525575d1d74f1",
+    "acceptedByBitcoinCore": true,
+    "replayAccepted": false,
+    "replayRejectReason": "lot 0 is below the minimum lot price",
+    "stateRootBefore": "fcda93eac4f71981d30c23001c7713879d6963bf423aa858ed7aaa0d438cbcc3",
+    "stateRootAfter": "fcda93eac4f71981d30c23001c7713879d6963bf423aa858ed7aaa0d438cbcc3",
+    "stateUnchanged": true,
+    "comparisonMethod": "记录紧邻无效 LIST 前后块的 stateRoot；另将高度索引/price history 字段与 Bitcoin 原始 UTXO 索引移除后，对 state/ledger/nodeLedger 规范化 JSON 比较。原始 UTXO 索引按链上真实输入输出前进；其余 listing、note、nullifier、stake、余额等 ZSAT 状态逐字段相同。"
+  },
+  "replay": {
+    "blockCount": 1026,
+    "acceptedEventCount": 187,
+    "rejectedEventCount": 16,
+    "stateRoot": "fcda93eac4f71981d30c23001c7713879d6963bf423aa858ed7aaa0d438cbcc3"
+  },
+  "corePackageChanged": false,
+  "gitCommitted": false,
+  "acceptedEventCount": 187,
+  "rejectedEvents": [
+    {
+      "txid": "5c1f1b16c0847a99e4bd3efed13d9f6c839a6ac33d11e0cc7339c0263b32bb23",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "a939e65a84821c912aa804d26b37948e941829f998d472a99d99f6ad4aebfa20",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "83c108d5154d8704bfc3aeed9746d59d62e799fd33ef2d3860b6bc1699b62597",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "9df6caacc9dee6821978f3eb93d06410302e624f2f0f5a00c0fa5fd4a7cc9da9",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "c41fe54c113cbafcfe6ebbe6402924d5a8017f08215a0407bcf970f173878a80",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "5aebf5419284a5e92b71d6bc546844fc1881c0af5911b87588c119ff8aa268e8",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "de7e56b224d1b0fd46852faeb58928de1588df82fef5a81cb14f8e9c7dc9e76e",
+      "type": "LIST",
+      "reason": "LIST anchor value or output index mismatch"
+    },
+    {
+      "txid": "57460da364599dd304e8428a06fc8cede8e89e14cf8b2f3a62db9744571fcf3a",
+      "type": "LIST",
+      "reason": "LIST proof root is not in the known note-root window"
+    },
+    {
+      "txid": "9685ecfc11754281865b96ab5643a7f97f754e7790306daaeb406352b74485e2",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "84ed2780bc353c5aea08ce4005673e5ea2601b98b5caf5f8f6124ead850ec596",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "1eb1afea275eccf1f26a0d1fa943595c9c2ec48b4b0a04b8f11c507b9982d564",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "e7adc9ec4dbecf2bb3294adb845fc094486fb732891a5551a73985fcf64aba33",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "5664f7da3915c85714dfc422931ece186dfd19579a6712f77c2466f795015e1a",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "0d6597efbf5c2a2d05d0199876463815179b047373fc99b5beefab01cd578945",
+      "type": "LIST",
+      "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+    },
+    {
+      "txid": "0ce088bec46101bfe55fbdcffae3a5dc42ff8f54c8c7c5c4b53a13b148916b34",
+      "type": "LIST",
+      "reason": "LIST unit or rounded gross price table mismatch"
+    },
+    {
+      "txid": "b06668190af4cf77eefc8117a50b3f4955e569d0640f844b799525575d1d74f1",
+      "type": "LIST",
+      "reason": "lot 0 is below the minimum lot price"
+    }
+  ],
+  "rejectionSummary": {
+    "requiredLowPriceList": {
+      "txid": "b06668190af4cf77eefc8117a50b3f4955e569d0640f844b799525575d1d74f1",
+      "reason": "lot 0 is below the minimum lot price"
+    },
+    "additionalRejectedConstructionTrials": [
+      {
+        "txid": "5c1f1b16c0847a99e4bd3efed13d9f6c839a6ac33d11e0cc7339c0263b32bb23",
+        "type": "LIST",
+        "reason": "LIST anchor value or output index mismatch"
+      },
+      {
+        "txid": "a939e65a84821c912aa804d26b37948e941829f998d472a99d99f6ad4aebfa20",
+        "type": "LIST",
+        "reason": "LIST anchor value or output index mismatch"
+      },
+      {
+        "txid": "83c108d5154d8704bfc3aeed9746d59d62e799fd33ef2d3860b6bc1699b62597",
+        "type": "LIST",
+        "reason": "LIST anchor value or output index mismatch"
+      },
+      {
+        "txid": "9df6caacc9dee6821978f3eb93d06410302e624f2f0f5a00c0fa5fd4a7cc9da9",
+        "type": "LIST",
+        "reason": "LIST anchor value or output index mismatch"
+      },
+      {
+        "txid": "c41fe54c113cbafcfe6ebbe6402924d5a8017f08215a0407bcf970f173878a80",
+        "type": "LIST",
+        "reason": "LIST anchor value or output index mismatch"
+      },
+      {
+        "txid": "5aebf5419284a5e92b71d6bc546844fc1881c0af5911b87588c119ff8aa268e8",
+        "type": "LIST",
+        "reason": "LIST anchor value or output index mismatch"
+      },
+      {
+        "txid": "de7e56b224d1b0fd46852faeb58928de1588df82fef5a81cb14f8e9c7dc9e76e",
+        "type": "LIST",
+        "reason": "LIST anchor value or output index mismatch"
+      },
+      {
+        "txid": "57460da364599dd304e8428a06fc8cede8e89e14cf8b2f3a62db9744571fcf3a",
+        "type": "LIST",
+        "reason": "LIST proof root is not in the known note-root window"
+      },
+      {
+        "txid": "9685ecfc11754281865b96ab5643a7f97f754e7790306daaeb406352b74485e2",
+        "type": "LIST",
+        "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+      },
+      {
+        "txid": "84ed2780bc353c5aea08ce4005673e5ea2601b98b5caf5f8f6124ead850ec596",
+        "type": "LIST",
+        "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+      },
+      {
+        "txid": "1eb1afea275eccf1f26a0d1fa943595c9c2ec48b4b0a04b8f11c507b9982d564",
+        "type": "LIST",
+        "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+      },
+      {
+        "txid": "e7adc9ec4dbecf2bb3294adb845fc094486fb732891a5551a73985fcf64aba33",
+        "type": "LIST",
+        "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+      },
+      {
+        "txid": "5664f7da3915c85714dfc422931ece186dfd19579a6712f77c2466f795015e1a",
+        "type": "LIST",
+        "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+      },
+      {
+        "txid": "0d6597efbf5c2a2d05d0199876463815179b047373fc99b5beefab01cd578945",
+        "type": "LIST",
+        "reason": "LIST node payout script does not belong to a valid staked node at listing height"
+      },
+      {
+        "txid": "0ce088bec46101bfe55fbdcffae3a5dc42ff8f54c8c7c5c4b53a13b148916b34",
+        "type": "LIST",
+        "reason": "LIST unit or rounded gross price table mismatch"
+      }
+    ],
+    "coreMempoolRaceLoser": {
+      "txid": "0c416eaac75eda36eb7e1876ab6021fef5622d792006f179e23632a4bdb85b04",
+      "reason": "sendrawtransaction: {\"code\":-26,\"message\":\"insufficient fee, rejecting replacement 0c416eaac75eda36eb7e1876ab6021fef5622d792006f179e23632a4bdb85b04, less fees than conflicting txs; 0.00000537 < 0.00001074\"}",
+      "includedInReplay": false
+    }
+  }
+}

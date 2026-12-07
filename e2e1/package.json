@@ -1,0 +1,119 @@
+{
+  "name": "zerosats-e2e1",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": "22.23.5"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./wallet-api": {
+      "types": "./wallet-api/index.d.mts",
+      "import": "./wallet-api/index.mjs"
+    },
+    "./wallet-browser": {
+      "types": "./src/wallet-browser.d.mts",
+      "import": "./src/wallet-browser.mjs"
+    },
+    "./consensus": {
+      "types": "./src/consensus.d.mts",
+      "import": "./src/consensus.mjs"
+    },
+    "./consensus/params": {
+      "types": "./src/consensus-params.d.mts",
+      "import": "./src/consensus-params.mjs"
+    },
+    "./consensus/browser": {
+      "types": "./src/consensus-browser.d.mts",
+      "import": "./src/consensus-browser.mjs"
+    },
+    "./claim-owner-browser": {
+      "types": "./src/claim-owner-browser.d.mts",
+      "import": "./src/claim-owner-browser.mjs"
+    },
+    "./market-key-derivation-browser": {
+      "types": "./src/market-key-derivation-browser.d.mts",
+      "import": "./src/market-key-derivation-browser.mjs"
+    },
+    "./market-settlement-browser": {
+      "types": "./src/market-settlement-browser.d.mts",
+      "import": "./src/market-settlement-browser.mjs"
+    },
+    "./mint-pricing": {
+      "types": "./src/mint-pricing.d.mts",
+      "import": "./src/mint-pricing.mjs"
+    },
+    "./price-ticks": {
+      "types": "./src/price-ticks.d.mts",
+      "import": "./src/price-ticks.mjs"
+    },
+    "./scan-digests": {
+      "types": "./src/scan-digests-browser.d.mts",
+      "import": "./src/scan-digests-browser.mjs"
+    },
+    "./fixtures/scan-pages": {
+      "types": "./fixtures/scan-pages/index.d.mts",
+      "import": "./fixtures/scan-pages/index.mjs"
+    }
+  },
+  "scripts": {
+    "bench": "node scripts/bench.mjs",
+    "bench:state-root-v2": "node scripts/bench-state-root-v2-scaling.mjs",
+    "bench:state-root-v2-real-replay": "node scripts/bench-state-root-v2-real-replay.mjs",
+    "pretest": "node scripts/check-build-artifacts.mjs",
+    "test": "node --test --test-force-exit test/*.test.mjs",
+    "check:fast": "npm test && npm run lint",
+    "check:relay-regtest": "node --test --test-force-exit test/relay-regtest-slow.mjs",
+    "check:cancel-regtest": "node --test --test-force-exit test/cancel-without-presign-regtest-slow.mjs",
+    "check:outspend-regtest": "node --test --test-force-exit test/outspend-regtest-slow.mjs",
+    "check:cpfp-regtest": "node --test --test-force-exit test/cpfp-regtest-slow.mjs",
+    "check:forwarding-regtest": "node --test --test-force-exit test/presign-forwarding-regtest-slow.mjs",
+    "check:node-key-regtest": "node --test --test-force-exit test/node-key-wallet-regtest-slow.mjs",
+    "check:node-startup": "node --test --test-force-exit --test-concurrency=1 test/node-startup-regtest-slow.mjs test/node-digest-regtest-slow.mjs",
+    "check:core-constants": "node ../scripts/check-core-constants.mjs",
+    "check:core-dependencies": "node scripts/check-core-dependencies.mjs",
+    "check:frontend-imports": "node ../scripts/check-frontend-imports.mjs",
+    "check:public-params": "node scripts/check-public-params.mjs",
+    "check:browser-entry": "node scripts/check-browser-entry.mjs",
+    "check:browser-runtime": "node scripts/check-browser-runtime.mjs",
+    "check:poseidon-constants": "node scripts/generate-poseidon-constants.mjs --check",
+    "check:build-artifacts": "node scripts/check-build-artifacts.mjs",
+    "lint": "npm run check:core-constants && npm run check:core-dependencies && node scripts/check-code-quality.mjs && node scripts/check-public-types.mjs && node scripts/check-declaration-syntax.mjs && node scripts/check-browser-entry.mjs && node ../scripts/check-no-formal-testing-exports.mjs",
+    "format:check": "prettier --check --print-width 120 \"src/**/*.mjs\" \"wallet-api/**/*.mjs\" \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"ceremony/**/*.mjs\" \"../packages/zsat-core/src/**/*.mjs\" \"../scripts/**/*.mjs\"",
+    "check:node-version": "node scripts/check-node-version.mjs",
+    "check": "npm run check:node-version && npm test && npm run check:relay-regtest && npm run check:cancel-regtest && npm run check:outspend-regtest && npm run check:cpfp-regtest && npm run check:node-startup && npm run check:golden-vectors && npm run check:production-secrets && npm run check:verification-keys && npm run lint && npm run format:check && npm run check:browser-entry && npm run check:browser-runtime && npm run check:poseidon-constants && npm run check:frontend-imports && npm run check:public-params && npm run check:replay-roots && npm run check:incremental-roots && npm run check:market-undo && npm run check:owned-chain-state && npm run check:workspace-deduplication && npm run check:archive-imports && npm run check:no-network-default",
+    "check:verification-keys": "node scripts/check-verification-keys.mjs",
+    "check:replay-roots": "node scripts/check-replay-roots.mjs",
+    "check:scale": "CHECK_SCALE_CHAIN=1 node scripts/check-replay-roots.mjs",
+    "check:incremental-roots": "node scripts/check-incremental-roots.mjs",
+    "check:market-undo": "node scripts/replay_mini_market.mjs fixtures/m3-strict-mini-final-v21 --block-count=2300 --verify-undo-depth=50 && node scripts/replay_mini_market.mjs fixtures/m4-one-fifth-v28 --block-count=700 --verify-undo-depth=50 && node scripts/replay_mini_market.mjs fixtures/m3-strict-mini-final-v21 --block-count=2300 --verify-undo-depth=300 --undo-window=100 && node scripts/replay_mini_market.mjs fixtures/m3-strict-mini-final-v21 --block-count=2097 --verify-undo-depth=1",
+    "check:owned-chain-state": "node scripts/replay_mini_market.mjs fixtures/m3-strict-mini-final-v21 --block-count=2300 --verify-owned-chain-state",
+    "check:golden-vectors": "node scripts/check-golden-vector-coverage.mjs",
+    "check:workspace-deduplication": "node scripts/check-workspace-deduplication.mjs",
+    "build:claim-owner": "mkdir -p build/claim-owner && ./node_modules/.bin/circom2 circuits/claim_owner.circom --O2 --r1cs --wasm --sym --inspect -l node_modules -o build/claim-owner && node scripts/setup-claim-owner.mjs",
+    "build:hold": "mkdir -p build/hold && ./node_modules/.bin/circom2 circuits/hold.circom --O2 --r1cs --wasm --sym --inspect -l node_modules -o build/hold && node scripts/setup-hold.mjs",
+    "e2e:mint": "npm test && python3 scripts/mint_regtest.py",
+    "fresh-chain:schedule": "node scripts/generate_fresh_chain.mjs",
+    "build:referral-transfer": "mkdir -p build/transfer2x2-referral && ./node_modules/.bin/circom2 circuits/transfer2x2-referral.circom --O2 --r1cs --wasm --sym --inspect -l node_modules -o build/transfer2x2-referral && node scripts/setup-referral-transfer.mjs",
+    "check:production-secrets": "node scripts/check-production-secrets.mjs",
+    "check:archive-imports": "node scripts/check-archive-imports.mjs",
+    "bench:market-apply-scaling": "node scripts/bench-market-apply-scaling.mjs",
+    "check:no-network-default": "node ../scripts/check-no-network-default.mjs"
+  },
+  "devDependencies": {
+    "circom2": "0.2.23",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "prettier": "3.6.2",
+    "snarkjs": "0.7.6",
+    "wasmbuilder": "0.0.16",
+    "wasmcurves": "0.2.2"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@scure/btc-signer": "2.4.1"
+  }
+}

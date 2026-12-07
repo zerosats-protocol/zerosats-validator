@@ -1,0 +1,62 @@
+{
+  "chainReportPath": "e2e1/fixtures/stage-c-regtest/stage-c-report.json",
+  "fixtureDir": "e2e1/fixtures/stage-c-regtest",
+  "sourceMintKeysPath": "e2e1/fixtures/stage-c-regtest/oversell_a-payload.json.keys.json",
+  "priorTransferPaths": [
+    "e2e1/fixtures/stage-c-regtest/d1_full_privacy_partial_note-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d2_semi_private-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d4_three_credits-transfer.json"
+  ],
+  "spendTransferPath": "e2e1/fixtures/stage-c-regtest/d2_semi_private-transfer.json",
+  "nodePayoutScriptHex": "001414a351ceca3c2d4c40135cbf49d33497ebfc7b61",
+  "additionalPriorCommitments": [
+    "20823670719601289270580002953245241593129887315153953034871991965318556752600",
+    "21533086391977895696009422711983941711330518620679324145071518792220783125188",
+    "20637364265991354379173803820386529778224962415122186622352925117343933414964",
+    "11595917899444808637777203480249326657068908111449575309207868197780886137070",
+    "7283516521109789976452224947995913812290756242035687500631125966781062600911",
+    "9261309779853333192099749141818030933424475538581827192885861081638445153297",
+    "145916625563616830999819330286130037368086492133307573787881488347940183001",
+    "18026494500575707481696730021875749464453825645660974280669819523628423705197"
+  ],
+  "spendNoteOverride": {
+    "assetId": 0,
+    "value": "344444444444",
+    "credits": "5",
+    "rho": "356931072566209965539651661238497536830783868645342141428893950108876205",
+    "s": "60856846649273820680538226764833238322349039519500357190092006073211131",
+    "memoHash": "871b44040657703d09ecc4e95f7fd32ed3fa280ec5cbe46f884210bb59f155bb"
+  },
+  "spendAdditionalIndex": 2,
+  "spendOwnerPkOverride": "19662926316851954239102685175504450870027146965091013484269614504749839661435",
+  "spendSecretOverride": "384168259626892416712754094495523805379009090569561925201970490270881685",
+  "listing": {
+    "type": "LIST",
+    "shareTableAtomic": [
+      "100000000000"
+    ],
+    "sharePricesSats": [
+      125000
+    ],
+    "anchorOutputIndexes": [
+      0
+    ],
+    "listingHeight": 642,
+    "recentSales": [],
+    "rulesVersion": 1,
+    "outputs": [
+      {
+        "sats": 330,
+        "scriptHex": "51200202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "sats": 240,
+        "scriptHex": "51024e73"
+      },
+      {
+        "sats": 44430,
+        "scriptHex": "00140b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+      }
+    ]
+  }
+}

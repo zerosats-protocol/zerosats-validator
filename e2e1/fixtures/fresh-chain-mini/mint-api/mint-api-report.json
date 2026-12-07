@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "network": "isolated Bitcoin Core regtest only",
+  "core": "/Satoshi:31.1.0/",
+  "minterCount": 5,
+  "checkpoints": [
+    {
+      "minter": 0,
+      "commitTxid": "b135108b14e54bb3001417e0240a497961806b3c7ca7985fc85a90950dce3093",
+      "revealTxid": "0b5f9063959840b7f2588aca15337ac5aaa20fb39223230f2f570455a7a140f1",
+      "revealHeight": 104,
+      "validatorReplayAccepted": true,
+      "stateRoot": "7deeed1c9d41bb4c6140705c7fa07b4b31c8bbe795b2a5ad3410f98e4a5e36d8",
+      "payloadBytes": 584,
+      "commitVsize": 153,
+      "revealVsize": 408,
+      "coreMempoolAcceptance": true
+    },
+    {
+      "minter": 1,
+      "commitTxid": "e334e9254605c65eb4a8f9fec1a8e2480c5e69824114ee8fb9ecd3c8946ad2fb",
+      "revealTxid": "b6f426c5dcc53d0b951784b639dadadc975f3bd401354b80e6a7a0b772cb14c2",
+      "revealHeight": 106,
+      "validatorReplayAccepted": true,
+      "stateRoot": "a0310517858027036302f7167ade5b7cc69a43f7d10a42f9a39b5ab9733a6fb6",
+      "payloadBytes": 584,
+      "commitVsize": 153,
+      "revealVsize": 408,
+      "coreMempoolAcceptance": true
+    },
+    {
+      "minter": 2,
+      "commitTxid": "7bfdbc5196c76664631188377f8a97486f1411e3cea143305b2e76918dba9ad4",
+      "revealTxid": "fd170b1ff52954ada610e430b33430e122b916ca0e86a4e32d833cc40e4b5c3a",
+      "revealHeight": 108,
+      "validatorReplayAccepted": true,
+      "stateRoot": "d2424f4fff20d08780d1d28f66d0d637d376fa88fee0a4222dde44c042b7a2c0",
+      "payloadBytes": 584,
+      "commitVsize": 153,
+      "revealVsize": 408,
+      "coreMempoolAcceptance": true
+    },
+    {
+      "minter": 3,
+      "commitTxid": "ebe7bfbc33a6c77ec86d68e043f0022a76e868e4a43ab32b6743db942009a2a4",
+      "revealTxid": "d58149b76b33f862ef6355a4952f30d823878daf4a35b53b96c879486a7f39cc",
+      "revealHeight": 110,
+      "validatorReplayAccepted": true,
+      "stateRoot": "88c498eeaa3a6563b33a39a1ede00eb0424c71cabfdf361ad3169a352f2b8e29",
+      "payloadBytes": 584,
+      "commitVsize": 153,
+      "revealVsize": 408,
+      "coreMempoolAcceptance": true
+    },
+    {
+      "minter": 4,
+      "commitTxid": "ea6ef14ea407b6def06d22b884cc547eb88d700170d646e0545c651b2dd5cf0f",
+      "revealTxid": "8b129f1d685333f8deca067807c2dda6acbe0950ccc795e33d2d4c2890b637be",
+      "revealHeight": 112,
+      "validatorReplayAccepted": true,
+      "stateRoot": "9fa02059e908c1a7cd53275a471a8f6a449142bc338e63dea065d9891f464658",
+      "payloadBytes": 584,
+      "commitVsize": 153,
+      "revealVsize": 408,
+      "coreMempoolAcceptance": true
+    }
+  ],
+  "validatorReplayAccepted": true,
+  "replayStateRoot": "9fa02059e908c1a7cd53275a471a8f6a449142bc338e63dea065d9891f464658",
+  "rawBlockCount": 113,
+  "rawBlockDir": "e2e1/fixtures/fresh-chain-mini/mint-api"
+}

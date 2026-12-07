@@ -1,0 +1,21 @@
+{
+  "type": "CANCEL",
+  "listingTxid": "f8da807cde43891015b66592f8ab6d6ebde0776f6495d688795b1bd990675a2e",
+  "lotIndexes": [
+    2
+  ],
+  "outputs": [
+    {
+      "sats": 330,
+      "scriptHex": "5120abfa9090b4f2212d6a6a1ee881c2f73d78291fb101a48c7878a35383c4c14a20"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 44760,
+      "scriptHex": "5120ec764160064bd5c1e4d42a3eb44ddad9775755d97f0d81411f952ffd165b9fe2"
+    }
+  ]
+}

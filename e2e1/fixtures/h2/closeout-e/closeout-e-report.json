@@ -1,0 +1,249 @@
+{
+  "title": "H2 1/5 closeout",
+  "status": "H2_1_5_PASS",
+  "date": "2026-10-28",
+  "network": "isolated Bitcoin Core regtest only; no push",
+  "fixtureDir": "fixtures/h2/closeout-e",
+  "datadir": "/tmp/zerosats-h2-closeout-e",
+  "schedule": {
+    "seed": "z1-h2-v1",
+    "minters": 20,
+    "nodes": 4,
+    "scheduledOperations": 100,
+    "actions": 129
+  },
+  "operationCounts": {
+    "mintTransactions": 230,
+    "stakes": 4,
+    "digests": 12,
+    "transfers": 91,
+    "listings": 8,
+    "cancels": 4,
+    "buys": 4,
+    "recordedTotal": 107
+  },
+  "parameters": {
+    "minLotPriceSats": 100000,
+    "minBuyTotalSats": 12500,
+    "anchorRefundSats": 330,
+    "formalValuesUsed": true,
+    "testOnlyLotMinimumOverride": null
+  },
+  "supply": {
+    "shares": 3780,
+    "zsatPerShare": 1000,
+    "totalZsat": 3780000,
+    "atomicPerZsat": "100000000",
+    "atomicPerShare": "100000000000"
+  },
+  "unitHandChecks": {
+    "mint": "1 share = 1,000 ZSAT; 1,000 × 10 sats/ZSAT = 10,000 sats.",
+    "list": "closeout-e LIST: 900,000 ZSAT × 14 sats/ZSAT = 12,600,000 sats.",
+    "buy": "multi-seller BUY: (900,000 + 450,000) ZSAT × 15 sats/ZSAT = 20,250,000 sats.",
+    "lowPriceBurn": "900,000 ZSAT × 10% = 90,000 ZSAT burned; atomic amount 9,000,000,000,000."
+  },
+  "tickTable": {
+    "validLevelsUnder40": "10–19 at 1-sat steps; 20–40 at 2-sat steps.",
+    "observedOnChain": [
+      14,
+      15
+    ]
+  },
+  "scenarios": {
+    "splitAndLowPriceBurn": {
+      "status": "PASS",
+      "txid": "f95e5db0c10495d8965d8c61ce3ac3560c06cdcf76715a6076537a075deed56a",
+      "height": 950,
+      "unitPriceSats": 14,
+      "valueAtomic": "90000000000000",
+      "grossSats": "12600000",
+      "burnedAtomic": "9000000000000"
+    },
+    "multiSellerBuy": {
+      "status": "PASS",
+      "txid": "73719853ffe6a9a19a37c74a8d7f2f5300f6108457ab098d34089299d9c3075d",
+      "height": 964,
+      "grossSats": "20250000",
+      "verifiedPayment": true,
+      "sellerPayments": [
+        {
+          "listingTxid": "26add139d534d1e0a0cee02f6504b910c4f616f66290a1966c1abb39911d4175",
+          "scriptHex": "512031b2f82a8cf74e72612eaf7ab2ca7ef3905fe7d0df6e252e9a8ecabfc53194c4",
+          "amountSats": "12420000",
+          "expected92PercentSats": "12420000"
+        },
+        {
+          "listingTxid": "98d2560f723b598bf71ddc08c995dc441541943b91a353c5eed755b10cb1004f",
+          "scriptHex": "5120fc0f0b3e39c64c2ca8c5ce8ae4d4c371406b482c28a91b8190c97a6f85eba713",
+          "amountSats": "6210000",
+          "expected92PercentSats": "6210000"
+        }
+      ]
+    },
+    "batchCancel": {
+      "status": "PASS",
+      "txid": "11e429c5c825d2aef96b5cd916346ed1e283661a5dc8a10f4493eceac04f891d",
+      "height": 960,
+      "lotCount": 2
+    },
+    "priceUpshift": {
+      "status": "PASS",
+      "event": {
+        "height": 1038,
+        "from": 14,
+        "to": 15,
+        "trigger": "current_price_lots_bought_out_with_higher_sale"
+      },
+      "assertion": "from === beforeUpshift && to === nextTick(beforeUpshift)"
+    },
+    "priceDownshift": {
+      "status": "PASS",
+      "event": {
+        "height": 1032,
+        "from": 15,
+        "to": 14,
+        "trigger": "36_block_no_buyer_timeout"
+      },
+      "reason": "36-block no-buyer timeout",
+      "assertion": "from === priceBefore && to === prevTick(priceBefore)"
+    },
+    "sameAnchorRace": {
+      "status": "PASS",
+      "winnerTxid": "00ab77db341f8a6c6c383862af42d904d39384a4b1c48f8c62d5864891040272",
+      "loserAllowed": false,
+      "loserRejectReason": "missing-inputs",
+      "loserBuyerCoinStillUnspent": true,
+      "zsatOutcome": "输家交易因 missing-inputs 被 Bitcoin Core 拒绝、从未上链，因此不扣 ZSAT；并非由验证器判无效后退款。"
+    },
+    "reorgAcrossPriceAdjustment": {
+      "status": "PASS",
+      "scenario": {
+        "commonAncestorHeight": 1037,
+        "orphanedBuyTxid": "00ab77db341f8a6c6c383862af42d904d39384a4b1c48f8c62d5864891040272",
+        "orphanedPriceEvent": {
+          "height": 1038,
+          "from": 14,
+          "to": 15,
+          "trigger": "current_price_lots_bought_out_with_higher_sale"
+        },
+        "orphanedBranchTip": 1039,
+        "orphanedBranchStateRoot": "1ab3950482ae0dfaedea2a7d77690398cf36ad2a4b8ec78aa5cd8e447d2e5167",
+        "replacementTip": 1040,
+        "replacementPrice": 14,
+        "replacementStateRoot": "d337b8f8787d823f9da70bba6200a8adc73cff9d9d03639c522bbbbc17d4ea08",
+        "loserRejectReason": "missing-inputs",
+        "loserBuyerCoinStillUnspent": true,
+        "loserCarrierCommitTxid": "36c7bad5e2fb4a5b63b5682dd632be6b304aae523cb18ed10e3037efcaa97c81",
+        "loserCarrierCommitHeight": 1039
+      }
+    }
+  },
+  "payoutTotalsSats": {
+    "mintTransactions": 230,
+    "treasury": 43934000,
+    "voucherWallet": 5750000,
+    "referrerByPayoutScript": {
+      "00142a1e08f332c9f0fb37ed3bcbdc146f816491c075": 2312500
+    },
+    "nodeByPayoutScript": {
+      "5120290798c2b6476830da12fe02287e9e777aa3fba1c355b17a722d362f84614fba": 1800000
+    },
+    "designatedNoReferrer": 675000,
+    "calculation": "Summed only role-bound outputs from raw MINT/BUY transactions; the rejected post-sellout MINT still paid its on-chain treasury/voucher outputs."
+  },
+  "mainChain": {
+    "rawBlocks": 990,
+    "stateRoot": "f6869d1f9fffeb465eb2c64eb5cd2194f1a499585f1c85b462c22d6717cdf418",
+    "marketOpenedAtHeight": 742
+  },
+  "completeChain": {
+    "rawBlocks": 1043,
+    "finalStateRoot": "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5",
+    "independentReplayProcesses": 3,
+    "independentReplayRoots": [
+      "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5",
+      "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5",
+      "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5"
+    ],
+    "allEqual": true,
+    "replayMethod": "three separate Node processes, each replayed the 1,043 raw blocks from genesis"
+  },
+  "tests": {
+    "npm test": "172/172 passed",
+    "npm run check:production-secrets": "PASS"
+  },
+  "dust": {
+    "publicFunctionsAlwaysCheck": true,
+    "zeroOrdinaryOutputRejected": true,
+    "estimatorOutput": "vsize only",
+    "thresholdSats": {
+      "P2TR": 330,
+      "P2WSH": 330,
+      "P2WPKH": 294,
+      "P2PKH": 546,
+      "unknown": 546
+    },
+    "anchor": {
+      "sats": 330,
+      "type": "P2TR"
+    },
+    "belowThresholdOutputs": []
+  },
+  "historicalExcluded": {
+    "closeoutB": "void: pre-unit-fix market evidence; retained",
+    "closeoutC": "void: pre-unit-fix market evidence; retained",
+    "closeoutCFinal": "void: pre-unit-fix market evidence; retained",
+    "full204100Market": "void: pre-unit-fix market evidence; MINT portion remains historically valid",
+    "legacyMiniMarket": "void: pre-unit-fix market evidence",
+    "priorHarnessAttempts": [
+      "closeout-d-attempt1",
+      "closeout-d-attempt2",
+      "closeout-d-attempt3",
+      "closeout-d-attempt4",
+      "closeout-d-supplement-attempt1"
+    ],
+    "closeoutD": "superseded by fixtures/h2/closeout-e; retained, not deleted"
+  },
+  "sourceReports": [
+    "mini-chain-report.json",
+    "market-supplement-report.json"
+  ],
+  "readOnlyWebPriceReferences": [
+    {
+      "file": "../zerosats_web/src/pages/Pages.tsx",
+      "references": "current-price and ladder labels display sats/ZSAT; lot rows display total sats; minimum-per-lot UI derives from minimumLotMilliZsat."
+    },
+    {
+      "file": "../zerosats_web/src/market/quotes.ts",
+      "references": "re-exports validator tick and lotAmountSats helpers; converts minimum lot sats to milli-ZSAT for display/input validation."
+    },
+    {
+      "file": "../zerosats_web/src/market/ladder.ts",
+      "references": "builds UI price ladder using shared validator tick functions."
+    },
+    {
+      "file": "../zerosats_web/src/server/regtest-plugin.ts",
+      "references": "passes replay currentPrice and unitPriceSats into market snapshot; no market conversion change."
+    },
+    {
+      "file": "../zerosats_web/src/wallet/regtest-client.ts",
+      "references": "types currentPrice and unitPriceSats fields; no market conversion."
+    }
+  ],
+  "mainChainOperationCounts": {
+    "mintTransactions": 230,
+    "stakes": 4,
+    "digests": 12,
+    "transfers": 91,
+    "listings": 6,
+    "cancels": 2,
+    "buys": 3,
+    "recordedTotal": 102
+  },
+  "supplementOperations": {
+    "listings": 2,
+    "cancels": 2,
+    "buys": 1,
+    "recordedTotal": 5
+  }
+}

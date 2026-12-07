@@ -1,0 +1,977 @@
+[
+  {
+    "type": "MINT",
+    "input": {
+      "assetId": 0,
+      "requestedShares": 1,
+      "paymentSats": "1",
+      "voucherSats": "1",
+      "buyerPk": "1",
+      "buyerViewPk": "0101010101010101010101010101010101010101010101010101010101010101",
+      "buyerCiphertext": "0202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202",
+      "referral": {
+        "referrerPk": "0"
+      },
+      "hbody": "1",
+      "envelope": "0101000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "hex": "5a53415401010001040000000001000000010000000000000001000000000000000100000000000000000000000000000000000000000000000000000000000000010101010101010101010101010101010101010101010101010101010101010102020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020001000000000000000000000000000000000000000000000000000000000000000101000000000000000000000000000000000000000000000000000000000000000000000000",
+    "parsed": {
+      "kind": 1,
+      "version": 3,
+      "assetId": 0,
+      "requestedShares": 1,
+      "paymentSats": "1",
+      "voucherSats": "1",
+      "buyerPk": "1",
+      "hbody": "1",
+      "envelope": "0101000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "type": "CANCEL",
+    "input": {
+      "type": "CANCEL",
+      "version": 1,
+      "listingTxid": "1111111111111111111111111111111111111111111111111111111111111111",
+      "lotIndexes": [
+        0
+      ],
+      "envelopeHex": "0501000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbody": "17874496992103531185258947875790192597247113285374397902816003690523458035617"
+    },
+    "hex": "5a534154010100050205050001000604010000001d000920001111111111111111111111111111111111111111111111111111111111111111270002a15f40c7f7e33319ae529a8ad5eeef25c07a5ec4b508ee4fc719e6d5559b84272800034c00303530313030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030304900040100060400000000",
+    "parsed": {
+      "version": 1,
+      "listingTxid": "1111111111111111111111111111111111111111111111111111111111111111",
+      "hbody": "17874496992103531185258947875790192597247113285374397902816003690523458035617",
+      "envelopeHex": "0501000000000000000000000000000000000000000000000000000000000000000000000000",
+      "lotIndexes": [
+        0
+      ],
+      "type": "CANCEL"
+    }
+  },
+  {
+    "type": "LIST",
+    "input": {
+      "type": "LIST",
+      "version": 1,
+      "shareTableAtomic": [
+        "100000000000"
+      ],
+      "sharePricesSats": [
+        100000
+      ],
+      "unitPriceSats": [
+        100000
+      ],
+      "lotGrossPricesSats": [
+        100000000
+      ],
+      "refHeight": 0,
+      "burnsAtomic": [
+        "0"
+      ],
+      "sellerBurnAtomic": "0",
+      "vPubOutAtomic": "100000000000",
+      "buyerLotValuesAtomic": [
+        "100000000000"
+      ],
+      "noteRoot": "3",
+      "shareTableHash": "94221240d0da2668c562ea46842bfbe7b006084731b61c6f5f1e3d7fe8e60e79",
+      "anchorOutputIndexes": [
+        0
+      ],
+      "sellerRefundPk": "1",
+      "sellerRefundViewPkHex": "1111111111111111111111111111111111111111111111111111111111111111",
+      "sellerRecognitionCiphertextHex": "2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "rulesVersion": 1,
+      "envelopeHex": "03010000000094221240d0da2668c562ea46842bfbe7b006084731b61c6f5f1e3d7fe8e60e79",
+      "hbody": "4927728804411924533851718973524340547398705057792243487166378332381239394061"
+    },
+    "hex": "5a53415401010003020513000100060401000000020002010000000000000000000000000000000000000000000000000000000000000003000920001111111111111111111111111111111111111111111111111111111111111111040009b0002222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222050009200094221240d0da2668c562ea46842bfbe7b006084731b61c6f5f1e3d7fe8e60e7906000604010000000900070800e87648170000000a00040100070800000000000000000c00040100060800e1f505000000000d0002030000000000000000000000000000000000000000000000000000000000000010000401000604000000002700020d3f05b7448756bb85c6102d2718220c1747699b799532c16a7e06e7e3fee40a2800034c00303330313030303030303030393432323132343064306461323636386335363265613436383432626662653762303036303834373331623631633666356631653364376665386536306537392900040100070800e87648170000002b00070800000000000000002c00040100070800e87648170000002f000401000608a086010000000000350006040000000036000401000608a086010000000000",
+    "parsed": {
+      "version": 1,
+      "sellerRefundPk": "1",
+      "sellerRefundViewPkHex": "1111111111111111111111111111111111111111111111111111111111111111",
+      "sellerRecognitionCiphertextHex": "2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "shareTableHash": "94221240d0da2668c562ea46842bfbe7b006084731b61c6f5f1e3d7fe8e60e79",
+      "rulesVersion": 1,
+      "vPubOutAtomic": "100000000000",
+      "burnsAtomic": [
+        "0"
+      ],
+      "lotGrossPricesSats": [
+        100000000
+      ],
+      "noteRoot": "3",
+      "anchorOutputIndexes": [
+        0
+      ],
+      "hbody": "4927728804411924533851718973524340547398705057792243487166378332381239394061",
+      "envelopeHex": "03010000000094221240d0da2668c562ea46842bfbe7b006084731b61c6f5f1e3d7fe8e60e79",
+      "shareTableAtomic": [
+        "100000000000"
+      ],
+      "sellerBurnAtomic": "0",
+      "buyerLotValuesAtomic": [
+        "100000000000"
+      ],
+      "unitPriceSats": [
+        100000
+      ],
+      "refHeight": 0,
+      "sharePricesSats": [
+        100000
+      ],
+      "type": "LIST"
+    }
+  },
+  {
+    "type": "BUY",
+    "input": {
+      "type": "BUY",
+      "version": 1,
+      "anchors": [
+        {
+          "listingTxid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "lotIndex": 0,
+          "sellerOutputIndex": 0,
+          "nodeFeeOutputIndex": 1,
+          "anchorRefundOutputIndex": 2
+        }
+      ],
+      "buyerPk": "5",
+      "buyerKeyIndex": "0",
+      "referrerPk": "0",
+      "rulesVersion": 1,
+      "buyerPaidOutputIndexes": [
+        0,
+        1
+      ],
+      "referrerOutputIndex": null,
+      "nodeFeeOutputIndexes": [
+        1
+      ],
+      "fixedNodeFeeOutputIndex": 1,
+      "envelopeHex": "0401000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbody": "21490718172339554657913443579294540304620769956211911302505318448489629966387",
+      "encodingVersion": 3
+    },
+    "hex": "5a5341540101000403050a00060006040100000017000205000000000000000000000000000000000000000000000000000000000000001a000200000000000000000000000000000000000000000000000000000000000000001c000401000505001d00092000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1e000604000000001f00060400000000200006040100000021000604020000002300040200060400000000060401000000240000250004010006040100000026000604010000002700023360abcb6c4976654bc8e8b4de612975e39614336aac14c71e407b46c050832f4f0007080000000000000000",
+    "parsed": {
+      "rulesVersion": 1,
+      "buyerPk": "5",
+      "referrerPk": "0",
+      "anchors": [
+        {
+          "listingTxid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "lotIndex": 0,
+          "sellerOutputIndex": 0,
+          "nodeFeeOutputIndex": 1,
+          "anchorRefundOutputIndex": 2
+        }
+      ],
+      "buyerPaidOutputIndexes": [
+        0,
+        1
+      ],
+      "referrerOutputIndex": null,
+      "nodeFeeOutputIndexes": [
+        1
+      ],
+      "fixedNodeFeeOutputIndex": 1,
+      "hbody": "21490718172339554657913443579294540304620769956211911302505318448489629966387",
+      "buyerKeyIndex": "0",
+      "type": "BUY",
+      "version": 1,
+      "encodingVersion": 3,
+      "envelopeHex": "0401000000000000000000000000000000000000000000000000000000000000000000000000",
+      "envelope": "0401000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "type": "BUY",
+    "input": {
+      "type": "BUY",
+      "version": 1,
+      "anchors": [
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 0,
+          "sellerOutputIndex": 0,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 21
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 1,
+          "sellerOutputIndex": 1,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 22
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 2,
+          "sellerOutputIndex": 2,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 23
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 3,
+          "sellerOutputIndex": 3,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 24
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 4,
+          "sellerOutputIndex": 4,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 25
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 5,
+          "sellerOutputIndex": 5,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 26
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 6,
+          "sellerOutputIndex": 6,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 27
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 7,
+          "sellerOutputIndex": 7,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 28
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 8,
+          "sellerOutputIndex": 8,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 29
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 9,
+          "sellerOutputIndex": 9,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 30
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 10,
+          "sellerOutputIndex": 10,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 31
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 11,
+          "sellerOutputIndex": 11,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 32
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 12,
+          "sellerOutputIndex": 12,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 33
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 13,
+          "sellerOutputIndex": 13,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 34
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 14,
+          "sellerOutputIndex": 14,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 35
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 15,
+          "sellerOutputIndex": 15,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 36
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 16,
+          "sellerOutputIndex": 16,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 37
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 17,
+          "sellerOutputIndex": 17,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 38
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 18,
+          "sellerOutputIndex": 18,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 39
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 19,
+          "sellerOutputIndex": 19,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 40
+        }
+      ],
+      "buyerPk": "6",
+      "buyerKeyIndex": "18446744073709551615",
+      "referrerPk": "0",
+      "rulesVersion": 1,
+      "buyerPaidOutputIndexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "referrerOutputIndex": null,
+      "nodeFeeOutputIndexes": [
+        20
+      ],
+      "fixedNodeFeeOutputIndex": 20,
+      "envelopeHex": "0401000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbody": "832790797470855119142815257170661186050113212740024027321995068320978040865",
+      "encodingVersion": 3
+    },
+    "hex": "5a5341540101000403050a00060006040100000017000206000000000000000000000000000000000000000000000000000000000000001a000200000000000000000000000000000000000000000000000000000000000000001c000414000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604000000001f00060400000000200006041400000021000604150000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604010000001f00060401000000200006041400000021000604160000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604020000001f00060402000000200006041400000021000604170000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604030000001f00060403000000200006041400000021000604180000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604040000001f00060404000000200006041400000021000604190000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604050000001f000604050000002000060414000000210006041a0000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604060000001f000604060000002000060414000000210006041b0000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604070000001f000604070000002000060414000000210006041c0000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604080000001f000604080000002000060414000000210006041d0000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604090000001f000604090000002000060414000000210006041e0000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e0006040a0000001f0006040a0000002000060414000000210006041f0000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e0006040b0000001f0006040b000000200006041400000021000604200000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e0006040c0000001f0006040c000000200006041400000021000604210000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e0006040d0000001f0006040d000000200006041400000021000604220000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e0006040e0000001f0006040e000000200006041400000021000604230000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e0006040f0000001f0006040f000000200006041400000021000604240000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604100000001f00060410000000200006041400000021000604250000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604110000001f00060411000000200006041400000021000604260000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604120000001f00060412000000200006041400000021000604270000000505001d00092000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1e000604130000001f0006041300000020000604140000002100060428000000230004150006040000000006040100000006040200000006040300000006040400000006040500000006040600000006040700000006040800000006040900000006040a00000006040b00000006040c00000006040d00000006040e00000006040f0000000604100000000604110000000604120000000604130000000604140000002400002500040100060414000000260006041400000027000221f867be5d967457ca3efd6ca8c3a56518345d293320e99886096e7bc757d7014f000708ffffffffffffffff",
+    "parsed": {
+      "rulesVersion": 1,
+      "buyerPk": "6",
+      "referrerPk": "0",
+      "anchors": [
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 0,
+          "sellerOutputIndex": 0,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 21
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 1,
+          "sellerOutputIndex": 1,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 22
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 2,
+          "sellerOutputIndex": 2,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 23
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 3,
+          "sellerOutputIndex": 3,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 24
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 4,
+          "sellerOutputIndex": 4,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 25
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 5,
+          "sellerOutputIndex": 5,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 26
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 6,
+          "sellerOutputIndex": 6,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 27
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 7,
+          "sellerOutputIndex": 7,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 28
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 8,
+          "sellerOutputIndex": 8,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 29
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 9,
+          "sellerOutputIndex": 9,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 30
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 10,
+          "sellerOutputIndex": 10,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 31
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 11,
+          "sellerOutputIndex": 11,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 32
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 12,
+          "sellerOutputIndex": 12,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 33
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 13,
+          "sellerOutputIndex": 13,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 34
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 14,
+          "sellerOutputIndex": 14,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 35
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 15,
+          "sellerOutputIndex": 15,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 36
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 16,
+          "sellerOutputIndex": 16,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 37
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 17,
+          "sellerOutputIndex": 17,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 38
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 18,
+          "sellerOutputIndex": 18,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 39
+        },
+        {
+          "listingTxid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lotIndex": 19,
+          "sellerOutputIndex": 19,
+          "nodeFeeOutputIndex": 20,
+          "anchorRefundOutputIndex": 40
+        }
+      ],
+      "buyerPaidOutputIndexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "referrerOutputIndex": null,
+      "nodeFeeOutputIndexes": [
+        20
+      ],
+      "fixedNodeFeeOutputIndex": 20,
+      "hbody": "832790797470855119142815257170661186050113212740024027321995068320978040865",
+      "buyerKeyIndex": "18446744073709551615",
+      "type": "BUY",
+      "version": 1,
+      "encodingVersion": 3,
+      "envelopeHex": "0401000000000000000000000000000000000000000000000000000000000000000000000000",
+      "envelope": "0401000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "type": "BUY",
+    "input": {
+      "type": "BUY",
+      "version": 1,
+      "anchors": [
+        {
+          "listingTxid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "lotIndex": 0,
+          "sellerOutputIndex": 0,
+          "nodeFeeOutputIndex": 3,
+          "anchorRefundOutputIndex": 4
+        },
+        {
+          "listingTxid": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "lotIndex": 0,
+          "sellerOutputIndex": 1,
+          "nodeFeeOutputIndex": 3,
+          "anchorRefundOutputIndex": 5
+        },
+        {
+          "listingTxid": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "lotIndex": 0,
+          "sellerOutputIndex": 2,
+          "nodeFeeOutputIndex": 3,
+          "anchorRefundOutputIndex": 6
+        }
+      ],
+      "buyerPk": "7",
+      "buyerKeyIndex": "1",
+      "referrerPk": "0",
+      "rulesVersion": 1,
+      "buyerPaidOutputIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "referrerOutputIndex": null,
+      "nodeFeeOutputIndexes": [
+        3
+      ],
+      "fixedNodeFeeOutputIndex": 3,
+      "envelopeHex": "0401000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbody": "7047059345203683749734041771509902142233619408497569739089155567983153722681",
+      "encodingVersion": 3
+    },
+    "hex": "5a5341540101000403050a00060006040100000017000207000000000000000000000000000000000000000000000000000000000000001a000200000000000000000000000000000000000000000000000000000000000000001c000403000505001d00092000cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc1e000604000000001f00060400000000200006040300000021000604040000000505001d00092000dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd1e000604000000001f00060401000000200006040300000021000604050000000505001d00092000eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1e000604000000001f00060402000000200006040300000021000604060000002300040400060400000000060401000000060402000000060403000000240000250004010006040300000026000604030000002700023935f1c065d0cf0a327ccdb765db33da9852067f2ef2c592bc71c5ac867e940f4f0007080100000000000000",
+    "parsed": {
+      "rulesVersion": 1,
+      "buyerPk": "7",
+      "referrerPk": "0",
+      "anchors": [
+        {
+          "listingTxid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "lotIndex": 0,
+          "sellerOutputIndex": 0,
+          "nodeFeeOutputIndex": 3,
+          "anchorRefundOutputIndex": 4
+        },
+        {
+          "listingTxid": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "lotIndex": 0,
+          "sellerOutputIndex": 1,
+          "nodeFeeOutputIndex": 3,
+          "anchorRefundOutputIndex": 5
+        },
+        {
+          "listingTxid": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "lotIndex": 0,
+          "sellerOutputIndex": 2,
+          "nodeFeeOutputIndex": 3,
+          "anchorRefundOutputIndex": 6
+        }
+      ],
+      "buyerPaidOutputIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "referrerOutputIndex": null,
+      "nodeFeeOutputIndexes": [
+        3
+      ],
+      "fixedNodeFeeOutputIndex": 3,
+      "hbody": "7047059345203683749734041771509902142233619408497569739089155567983153722681",
+      "buyerKeyIndex": "1",
+      "type": "BUY",
+      "version": 1,
+      "encodingVersion": 3,
+      "envelopeHex": "0401000000000000000000000000000000000000000000000000000000000000000000000000",
+      "envelope": "0401000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "type": "STAKE",
+    "input": {
+      "type": "STAKE",
+      "version": 1,
+      "stakeAtomic": "100000000000",
+      "nodePayoutScriptHex": "00141111111111111111111111111111111111111111",
+      "nodeSignPk": "2222222222222222222222222222222222222222222222222222222222222222",
+      "unstakeRefundPk": "2",
+      "unstakeRefundViewPkHex": "3333333333333333333333333333333333333333333333333333333333333333",
+      "unstakeRecognitionCiphertextHex": "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+      "noteRoot": "5",
+      "changeCiphertextHex": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+      "envelopeHex": "0701000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbody": "9054299154721623172728185028726820212030157147660965354550994060487778440768",
+      "vPubOutAtomic": "100000000000"
+    },
+    "hex": "5a5341540101000702050c0001000604010000000900070800e87648170000000d000205000000000000000000000000000000000000000000000000000000000000000e0009b00055555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555550f000916000014111111111111111111111111111111111111111127000240166172a14ff19510f38d5c0d361cfd416bb3d9943819523bec08263d8d04142800034c00303730313030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303800070800e8764817000000390009200022222222222222222222222222222222222222222222222222222222222222223a000202000000000000000000000000000000000000000000000000000000000000003b0009200033333333333333333333333333333333333333333333333333333333333333333c0009b0004444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+    "parsed": {
+      "version": 1,
+      "vPubOutAtomic": "100000000000",
+      "noteRoot": "5",
+      "changeCiphertextHex": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+      "nodePayoutScriptHex": "00141111111111111111111111111111111111111111",
+      "hbody": "9054299154721623172728185028726820212030157147660965354550994060487778440768",
+      "envelopeHex": "0701000000000000000000000000000000000000000000000000000000000000000000000000",
+      "stakeAtomic": "100000000000",
+      "nodeSignPk": "2222222222222222222222222222222222222222222222222222222222222222",
+      "unstakeRefundPk": "2",
+      "unstakeRefundViewPkHex": "3333333333333333333333333333333333333333333333333333333333333333",
+      "unstakeRecognitionCiphertextHex": "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+      "type": "STAKE"
+    }
+  },
+  {
+    "type": "DIGEST",
+    "input": {
+      "type": "DIGEST",
+      "version": 1,
+      "stakeTxid": "6666666666666666666666666666666666666666666666666666666666666666",
+      "height": 1,
+      "running_version": 1,
+      "signal": {
+        "V": 0,
+        "H": 0,
+        "rule_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "state_root": "7777777777777777777777777777777777777777777777777777777777777777",
+      "sig": "98bc565b9f58b416ea7c20508ab59f3e377449dfe1be386d03004362dab4c677f42bc4a204a7e2a12473db38a8cc02f513fb96556dc29b7ee5df1d38944c6c57",
+      "envelopeHex": "0a01000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbody": "17195866805566765399216346909415606930284161068082892498281458825209373456851",
+      "digestVersion": 2,
+      "apiUrl": ""
+    },
+    "hex": "5a5341540101000a02050b000100060401000000270002d3f9b6eef806b0c4fa8187ab572fa7ed5924a58e60d84e2ec8445237058404262800034c00306130313030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303e00060201003f00060202004000030000410005030042000602000043000604000000004400092000000000000000000000000000000000000000000000000000000000000000000045000920007777777777777777777777777777777777777777777777777777777777777777460009400098bc565b9f58b416ea7c20508ab59f3e377449dfe1be386d03004362dab4c677f42bc4a204a7e2a12473db38a8cc02f513fb96556dc29b7ee5df1d38944c6c57470009200066666666666666666666666666666666666666666666666666666666666666664800060401000000",
+    "parsed": {
+      "version": 1,
+      "hbody": "17195866805566765399216346909415606930284161068082892498281458825209373456851",
+      "envelopeHex": "0a01000000000000000000000000000000000000000000000000000000000000000000000000",
+      "running_version": 1,
+      "digestVersion": 2,
+      "apiUrl": "",
+      "signal": {
+        "V": 0,
+        "H": 0,
+        "rule_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "state_root": "7777777777777777777777777777777777777777777777777777777777777777",
+      "sig": "98bc565b9f58b416ea7c20508ab59f3e377449dfe1be386d03004362dab4c677f42bc4a204a7e2a12473db38a8cc02f513fb96556dc29b7ee5df1d38944c6c57",
+      "stakeTxid": "6666666666666666666666666666666666666666666666666666666666666666",
+      "height": 1,
+      "type": "DIGEST"
+    }
+  },
+  {
+    "type": "UNSTAKE",
+    "input": {
+      "type": "UNSTAKE",
+      "version": 1,
+      "stakeTxid": "9999999999999999999999999999999999999999999999999999999999999999",
+      "sig": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "envelopeHex": "0b01000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbody": "3177068240453201748419834126443939744071175770960653254991058423179673376931"
+    },
+    "hex": "5a5341540101000b020505000100060401000000270002a398f092be5d3cf063cb553a9549b47697d9d7af2197e137fc1020962a2806072800034c00306230313030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030304600094000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa47000920009999999999999999999999999999999999999999999999999999999999999999",
+    "parsed": {
+      "version": 1,
+      "hbody": "3177068240453201748419834126443939744071175770960653254991058423179673376931",
+      "envelopeHex": "0b01000000000000000000000000000000000000000000000000000000000000000000000000",
+      "sig": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "stakeTxid": "9999999999999999999999999999999999999999999999999999999999999999",
+      "type": "UNSTAKE"
+    }
+  },
+  {
+    "type": "TRANSFER",
+    "input": {
+      "type": "TRANSFER",
+      "version": 1,
+      "root": "13266328328765397522819326707711787335075845108078610061201823201748403494553",
+      "creditsSpent": 0,
+      "hbody": "5457814447108197935345235977668905968750654308245478674691721458435056566861",
+      "envelopeHex": "0201000000005aee2ac1706dbc235b35399452d2d8a086eb8c1918da68537e4e4a3a8a1141eb",
+      "ciphertextsHex": [
+        "88825c117441318080d27aed0053f27787acaf7edf8822828281e1442ec787757542a7664294a7c448c6158e0acb6b4897f9ee56ad375dffef8d49b673e1522e0498c55f2cebc262e904ba014a789ffd3eb6b6876a1fcf8813270ffe1f9424dec5d9dea82a6962224148c4f9ddb5d1ebc6612f81f3d99c0a2d569c9107df2f7da2c4c64d4155159db5b09e33dcd07623c2a240a82f0d74a41c1813ec5115abfbf4baeccd735db41b859e754aa559da9e",
+        "414d1cc11b2de47b2528e6913771ab0496b883b43e63271d1ebe9c64c32f6071bb2a876cde96a7b37572473b9afb6e99dad3e6c8338297c2cf7895c3c2d6d2c254fe6728af67488691f8d42d0e47ebe64ccf4a143a0e82d33913b46e5ec71243fedb3b00b215ffc1b7895c835962fb980af756f02e355bba2fb066bbe0b3367583349db4c1a6548b45d56f74529dfdfa11a26a89b0f6af7802e02e2fae95a42c6dde117f761357cf564fdc2283cc7953"
+      ],
+      "nullifiers": [
+        "21031155608376795579433535956172134950301506189753086685031221326532009291574",
+        "21596808980031276337412663503394193766153066681785567248942865312842912035858"
+      ],
+      "outputCommitments": [
+        "4117617389443211520985338087338991415846090515720605086172741963586356295449",
+        "4373999667427659268058841161118345231425521502779958388798364783965233096359"
+      ],
+      "proof": "93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c11"
+    },
+    "hex": "5a5341540101000202050900010006040100000012000a93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c112700024d82ed67be9482790c53e210aba702e3cdc119327d9fdf5e966d4d2a7503110c2800034c0030323031303030303030303035616565326163313730366462633233356233353339393435326432643861303836656238633139313864613638353337653465346133613861313134316562550002991eb6bba2cb3c33f84832a5640e97e71bcff9b64009ac8698c14857ca79541d5600060400000000570004020009b00088825c117441318080d27aed0053f27787acaf7edf8822828281e1442ec787757542a7664294a7c448c6158e0acb6b4897f9ee56ad375dffef8d49b673e1522e0498c55f2cebc262e904ba014a789ffd3eb6b6876a1fcf8813270ffe1f9424dec5d9dea82a6962224148c4f9ddb5d1ebc6612f81f3d99c0a2d569c9107df2f7da2c4c64d4155159db5b09e33dcd07623c2a240a82f0d74a41c1813ec5115abfbf4baeccd735db41b859e754aa559da9e09b000414d1cc11b2de47b2528e6913771ab0496b883b43e63271d1ebe9c64c32f6071bb2a876cde96a7b37572473b9afb6e99dad3e6c8338297c2cf7895c3c2d6d2c254fe6728af67488691f8d42d0e47ebe64ccf4a143a0e82d33913b46e5ec71243fedb3b00b215ffc1b7895c835962fb980af756f02e355bba2fb066bbe0b3367583349db4c1a6548b45d56f74529dfdfa11a26a89b0f6af7802e02e2fae95a42c6dde117f761357cf564fdc2283cc79535d0004020002366f049d04e94fb8cd861ae1e35c6d75adc193efae964da8543ff56255367f2e0212f452098f57137ec0ac53ae3a166197a61242b093c72d9c5add1e0a575cbf2f5e000402000219b7fa5e2572655b37b28d008ff61852d9f6664beff5feb5969d9378257d1a0902a726b29558eb79d02a8462f1fc63c0fdda76f02486fd0b54a57bfdb19898ab09",
+    "parsed": {
+      "version": 1,
+      "proof": "93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c11",
+      "hbody": "5457814447108197935345235977668905968750654308245478674691721458435056566861",
+      "envelopeHex": "0201000000005aee2ac1706dbc235b35399452d2d8a086eb8c1918da68537e4e4a3a8a1141eb",
+      "root": "13266328328765397522819326707711787335075845108078610061201823201748403494553",
+      "creditsSpent": 0,
+      "ciphertextsHex": [
+        "88825c117441318080d27aed0053f27787acaf7edf8822828281e1442ec787757542a7664294a7c448c6158e0acb6b4897f9ee56ad375dffef8d49b673e1522e0498c55f2cebc262e904ba014a789ffd3eb6b6876a1fcf8813270ffe1f9424dec5d9dea82a6962224148c4f9ddb5d1ebc6612f81f3d99c0a2d569c9107df2f7da2c4c64d4155159db5b09e33dcd07623c2a240a82f0d74a41c1813ec5115abfbf4baeccd735db41b859e754aa559da9e",
+        "414d1cc11b2de47b2528e6913771ab0496b883b43e63271d1ebe9c64c32f6071bb2a876cde96a7b37572473b9afb6e99dad3e6c8338297c2cf7895c3c2d6d2c254fe6728af67488691f8d42d0e47ebe64ccf4a143a0e82d33913b46e5ec71243fedb3b00b215ffc1b7895c835962fb980af756f02e355bba2fb066bbe0b3367583349db4c1a6548b45d56f74529dfdfa11a26a89b0f6af7802e02e2fae95a42c6dde117f761357cf564fdc2283cc7953"
+      ],
+      "nullifiers": [
+        "21031155608376795579433535956172134950301506189753086685031221326532009291574",
+        "21596808980031276337412663503394193766153066681785567248942865312842912035858"
+      ],
+      "outputCommitments": [
+        "4117617389443211520985338087338991415846090515720605086172741963586356295449",
+        "4373999667427659268058841161118345231425521502779958388798364783965233096359"
+      ],
+      "type": "TRANSFER"
+    }
+  },
+  {
+    "type": "CLAIM",
+    "input": {
+      "type": "CLAIM",
+      "version": 2,
+      "records": [
+        {
+          "recordId": "golden-record-1"
+        }
+      ],
+      "proofs": [
+        {
+          "ownerId": "1",
+          "proof": {
+            "proof": "93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c11"
+          }
+        }
+      ],
+      "ticket": {
+        "ownerPk": "1",
+        "buyerKeyIndex": "18446744073709551615",
+        "commitment": "2"
+      },
+      "fees": {
+        "feeSats": 2200,
+        "feeOutputIndex": 0
+      }
+    },
+    "hex": "5a534154010100060205050001000604020000004b000401000501004a00030f00676f6c64656e2d7265636f72642d314c0004010005020012000a93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c1154000201000000000000000000000000000000000000000000000000000000000000004d000503004e000201000000000000000000000000000000000000000000000000000000000000004f000708ffffffffffffffff500002020000000000000000000000000000000000000000000000000000000000000051000502005200060898080000000000005300060400000000",
+    "parsed": {
+      "version": 2,
+      "records": [
+        {
+          "recordId": "golden-record-1"
+        }
+      ],
+      "proofs": [
+        {
+          "proof": "93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c11",
+          "ownerId": "1"
+        }
+      ],
+      "ticket": {
+        "ownerPk": "1",
+        "buyerKeyIndex": "18446744073709551615",
+        "commitment": "2"
+      },
+      "fees": {
+        "feeSats": 2200,
+        "feeOutputIndex": 0
+      },
+      "type": "CLAIM"
+    }
+  },
+  {
+    "type": "CLAIM",
+    "input": {
+      "type": "CLAIM",
+      "version": 2,
+      "records": [
+        {
+          "recordId": "golden-record-1"
+        }
+      ],
+      "proofs": [
+        {
+          "ownerId": "1",
+          "proof": {
+            "proof": "93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c11"
+          }
+        }
+      ],
+      "ticket": {
+        "ownerPk": "1",
+        "buyerKeyIndex": "0",
+        "commitment": "2"
+      },
+      "fees": {
+        "feeSats": 2200,
+        "feeOutputIndex": 0
+      }
+    },
+    "hex": "5a534154010100060205050001000604020000004b000401000501004a00030f00676f6c64656e2d7265636f72642d314c0004010005020012000a93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c1154000201000000000000000000000000000000000000000000000000000000000000004d000503004e000201000000000000000000000000000000000000000000000000000000000000004f0007080000000000000000500002020000000000000000000000000000000000000000000000000000000000000051000502005200060898080000000000005300060400000000",
+    "parsed": {
+      "version": 2,
+      "records": [
+        {
+          "recordId": "golden-record-1"
+        }
+      ],
+      "proofs": [
+        {
+          "proof": "93f52a26e0c68c051de808140c6191a6e0be2cea1a68882f391d394f98cc9e19495ff3b27f5ea143fa609b591da20cf901ded58541daed367d6fd8669981df2536399816442e1294739524616d9d1bea5623431a6eed00e36e731cef7b6c2f0949e55beac1724b0c2dd8fd44e346ab2c753023d64ff72d04dc67de028f4cec098a3db6c30bdaaa1bd7a528321e73f3383ab77b10ca86838086b0f2fc4cb2b026b5896bfa221f173a6bd3526a7fc014db41e6517ded8d2847fca04c0b774d92180e8a0d064856879137341c4fbb9b3561b31f558ac2097030e5f169bef975cf20d980aa62ca02ea4b0bcc01956a4c4ec1f8218904d1bee966cf47516e32e69c11",
+          "ownerId": "1"
+        }
+      ],
+      "ticket": {
+        "ownerPk": "1",
+        "buyerKeyIndex": "0",
+        "commitment": "2"
+      },
+      "fees": {
+        "feeSats": 2200,
+        "feeOutputIndex": 0
+      },
+      "type": "CLAIM"
+    },
+    "name": "CLAIM u64 zero ticket index"
+  },
+  {
+    "type": "CLAIM",
+    "input": {
+      "type": "CLAIM",
+      "version": 2,
+      "records": [
+        {
+          "recordId": "claim-referrer-golden"
+        }
+      ],
+      "proofs": [],
+      "ticket": {
+        "ownerPk": "123",
+        "buyerKeyIndex": "0",
+        "commitment": "456"
+      },
+      "fees": {
+        "feeSats": 1,
+        "feeOutputIndex": 0
+      },
+      "referrerPayoutScriptHex": "0014abababababababababababababababababababab"
+    },
+    "hex": "5a534154010100060205060001000604020000004b000401000501004a00031500636c61696d2d72656665727265722d676f6c64656e4c000400004d000503004e00027b000000000000000000000000000000000000000000000000000000000000004f0007080000000000000000500002c8010000000000000000000000000000000000000000000000000000000000005100050200520006080100000000000000530006040000000062000916000014abababababababababababababababababababab",
+    "parsed": {
+      "version": 2,
+      "records": [
+        {
+          "recordId": "claim-referrer-golden"
+        }
+      ],
+      "proofs": [],
+      "ticket": {
+        "ownerPk": "123",
+        "buyerKeyIndex": "0",
+        "commitment": "456"
+      },
+      "fees": {
+        "feeSats": 1,
+        "feeOutputIndex": 0
+      },
+      "referrerPayoutScriptHex": "0014abababababababababababababababababababab",
+      "type": "CLAIM"
+    }
+  },
+  {
+    "type": "VOUCHER_BUY",
+    "input": {
+      "type": "VOUCHER_BUY",
+      "version": 1,
+      "count": 5,
+      "paymentSats": "25000",
+      "paymentOutputIndex": 1,
+      "buyerPk": "1",
+      "buyerViewPkHex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "buyerCiphertextHex": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "envelopeHex": "0e01000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbody": "1887594484186100349165015161959651769893064044842184568920597069257413409556"
+    },
+    "hex": "5a5341540101000e02050900010006040100000017000201000000000000000000000000000000000000000000000000000000000000001800092000222222222222222222222222222222222222222222222222222222222222222227000214bbcecc2cf3e3411a2ca0554e7051fab72bc35aa8641f3e5f941cb532572c042800034c0030653031303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030650006040500000066000708a861000000000000670009b00033333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333336800060401000000",
+    "parsed": {
+      "version": 1,
+      "buyerPk": "1",
+      "buyerViewPkHex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "hbody": "1887594484186100349165015161959651769893064044842184568920597069257413409556",
+      "envelopeHex": "0e01000000000000000000000000000000000000000000000000000000000000000000000000",
+      "count": 5,
+      "paymentSats": "25000",
+      "buyerCiphertextHex": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "paymentOutputIndex": 1,
+      "type": "VOUCHER_BUY"
+    }
+  }
+]

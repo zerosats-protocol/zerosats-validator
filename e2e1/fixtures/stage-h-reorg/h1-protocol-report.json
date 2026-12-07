@@ -1,0 +1,482 @@
+{
+  "network": "Bitcoin Core regtest only",
+  "cases": {
+    "referral_rebinding": {
+      "status": "PASS",
+      "network": "Bitcoin Core regtest only",
+      "core_version": "/Satoshi:31.1.0/",
+      "core_branch_switch": true,
+      "switch_method": "invalidateblock followed by replacement branch mining",
+      "common_ancestor_height": 304,
+      "invalidated_block_hash": "0a9b4bd6a6ea34715dd9e280317f195d98f89162a66c25402eebe79e4f621c29",
+      "branch_A_tip_hash": "48390b81bcfc35dc6b6fba0b35aece535829c84416b5188f5d7453a04dc7dfcc",
+      "branch_B_tip_hash": "2b662dcac243143ea9e8f42f830492ab87a40ae937dd74ad2712638b1391e8c3",
+      "branch_A_tip_height": 306,
+      "branch_B_tip_height": 312,
+      "independent_replay_roots_equal": true,
+      "branches": {
+        "A": {
+          "raw_block_count": 307,
+          "state_root": "13b8600f7e80e0d67a263f30985ee7f537c6deb47fdc3389e0720192719b1fb2",
+          "market_state_root": "504bebdb3eb57e039eb27a679edd28cc87fe345a431fd210ba59427852c337bf",
+          "mint_state_root": "642ca924574b5c338bb0a97fe752fa8af66d03712632b6b104aaf96c869f2b69",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "1333333333332",
+            "mint_burn_atomic": "88888888888",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "944444444444",
+            "listed_principal_atomic": "0",
+            "staked_principal_atomic": "300000000000",
+            "left_atomic": "1244444444444",
+            "right_atomic": "1244444444444",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 6,
+            "STAKE": 3,
+            "DIGEST": 6,
+            "LIST": 0,
+            "BUY": 0
+          }
+        },
+        "B": {
+          "raw_block_count": 313,
+          "state_root": "166b92a7a121e88f29645168cb8deba1ebbde26d9e3fd9ea0c4fad1c69ba6402",
+          "market_state_root": "63c4113f8a4347ea9cb1cd10261b59bcd7e79444473805f2fd20c8fc80e9d7c1",
+          "mint_state_root": "ced1b8b0b25b9f845372c5a8a90ef6901d3abe8e048380d77f4dc881f8d18bda",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "1333333333332",
+            "mint_burn_atomic": "88888888888",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "944444444444",
+            "listed_principal_atomic": "0",
+            "staked_principal_atomic": "300000000000",
+            "left_atomic": "1244444444444",
+            "right_atomic": "1244444444444",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 6,
+            "STAKE": 3,
+            "DIGEST": 6,
+            "LIST": 1,
+            "BUY": 1
+          },
+          "independent_raw_replay_root": "166b92a7a121e88f29645168cb8deba1ebbde26d9e3fd9ea0c4fad1c69ba6402"
+        }
+      },
+      "replay_method": "fresh processes extract raw Core blocks, verify proofs, replay from genesis; second process uses 17-block chunks",
+      "referrer_A": "13377623690824916797327209540443066247715962236839283896963055328700043345550",
+      "referrer_B": "3370092681714607727019534888747304108045661953819543369463810453568040251648",
+      "payer_script_hash": "21ed58cf4ffe84a6dd9fe0d9c2061bcc60ac070c28cfe105c6e9f64c779d1572",
+      "r2_identity_script": "0014b576ccaf3100024da683f4597a972d20b442fa5c",
+      "r1_identity_script": "00145c26ab37afb7899d85d11321a50d549da535573f",
+      "r2_payment_accepted": true,
+      "wrong_referrer_payment_accepted": false,
+      "referral_payment_sats": 6250,
+      "r2_payment_txid": "33257828c323c59ad82e446994a39e69e755eb8b4c5060541c358af24a8e7f7a",
+      "wrong_referrer_payment_txid": "6dee7221567e50c21c5612314acf7b184092af55c99a9013881c86f823007aa1"
+    },
+    "oversell_order_swap": {
+      "status": "PASS",
+      "network": "Bitcoin Core regtest only",
+      "core_version": "/Satoshi:31.1.0/",
+      "core_branch_switch": true,
+      "switch_method": "invalidateblock followed by replacement branch mining",
+      "common_ancestor_height": 141,
+      "invalidated_block_hash": "3312b01005959065f221f6990984a55597df3a4a7c47683fc28cdaa9d9ff4794",
+      "branch_A_tip_hash": "6922c2932b1e7552356d1a1981b274573452319a06ca2d738759320b29f75548",
+      "branch_B_tip_hash": "23a5045ffd462594226f38f6d51502fb04d8751788141401c1f0d757dee68e84",
+      "branch_A_tip_height": 143,
+      "branch_B_tip_height": 144,
+      "independent_replay_roots_equal": true,
+      "branches": {
+        "A": {
+          "raw_block_count": 144,
+          "state_root": "974a8db76f3bbe856c76584cc31e1a2a257697383dee88a3e2dc2c4fb1134126",
+          "market_state_root": "9ef8314251917e60d583e938ad288566a1ab3eb20e7569db4a0943f9c6f0fb4a",
+          "mint_state_root": "915f269b9e56f4ff8bbf9214b74cb6eee55154363a8e8495127ee115f3a4470b",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "666666666666",
+            "mint_burn_atomic": "66666666666",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "600000000000",
+            "listed_principal_atomic": "0",
+            "staked_principal_atomic": "0",
+            "left_atomic": "600000000000",
+            "right_atomic": "600000000000",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 2,
+            "STAKE": 0,
+            "DIGEST": 0,
+            "LIST": 0,
+            "BUY": 0
+          }
+        },
+        "B": {
+          "raw_block_count": 145,
+          "state_root": "dedc9cb308c89b296b5d48a1518b9d829c765444cadaec7bb829cda3fd6088f8",
+          "market_state_root": "e771ad7d66f8119f2ff9cf5300453d00bfb49e85dd3d8f0daa2a0fda1c05928a",
+          "mint_state_root": "fd17eef32c310bd846ce9f42834ca392061c9a9c5124360d85a287f25af729d6",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "666666666666",
+            "mint_burn_atomic": "66666666666",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "600000000000",
+            "listed_principal_atomic": "0",
+            "staked_principal_atomic": "0",
+            "left_atomic": "600000000000",
+            "right_atomic": "600000000000",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 2,
+            "STAKE": 0,
+            "DIGEST": 0,
+            "LIST": 0,
+            "BUY": 0
+          },
+          "independent_raw_replay_root": "dedc9cb308c89b296b5d48a1518b9d829c765444cadaec7bb829cda3fd6088f8"
+        }
+      },
+      "replay_method": "fresh processes extract raw Core blocks, verify proofs, replay from genesis; second process uses 17-block chunks",
+      "allocations_A": {
+        "X": 4,
+        "Y": 2
+      },
+      "overpayment_A": {
+        "X": 0,
+        "Y": 250000
+      },
+      "overpayment_ledger_A": [
+        {
+          "txid": "92c58d5e2f57cfd5538431d34cbc8f2341c656636734819aa2ef4a744c154596",
+          "height": 143,
+          "tx_index": 1,
+          "overpaid_sats": 250000,
+          "payer_script_pubkey": "00144c40d42e0548a57ff3a5bf213fcf28d15ad92805"
+        }
+      ],
+      "allocations_B": {
+        "X": 2,
+        "Y": 4
+      },
+      "overpayment_B": {
+        "X": 250000,
+        "Y": 0
+      },
+      "overpayment_ledger_B": [
+        {
+          "txid": "74b8ca58f4a368d03ed481e727fd55a68b9a35f6baf61dad8fd9de00f968e147",
+          "height": 143,
+          "tx_index": 1,
+          "overpaid_sats": 250000,
+          "payer_script_pubkey": "00144c40d42e0548a57ff3a5bf213fcf28d15ad92805"
+        }
+      ]
+    },
+    "seller_burn_rollback": {
+      "status": "PASS",
+      "network": "Bitcoin Core regtest only",
+      "core_version": "/Satoshi:31.1.0/",
+      "core_branch_switch": true,
+      "switch_method": "invalidateblock followed by replacement branch mining",
+      "common_ancestor_height": 316,
+      "invalidated_block_hash": "0dd4d06be658468083d8f856a74c090297336124a392a973f07c290a738530d9",
+      "branch_A_tip_hash": "1380b222238dd63f189947c2bf9850576e27b86e92e95efede053c366130c3dd",
+      "branch_B_tip_hash": "0e81174fdf4ca314e6c38f66210123e96c747e7340c90602879737bf4a61fde1",
+      "branch_A_tip_height": 318,
+      "branch_B_tip_height": 320,
+      "independent_replay_roots_equal": true,
+      "branches": {
+        "A": {
+          "raw_block_count": 319,
+          "state_root": "bdd0aa3dc9153768712b8566c2dcf511ad4d384faa0ac16546acebd6217acdfd",
+          "market_state_root": "0c461e85d28cfa014d7ac894d4da9849545e9aae709c9485ffe85ccd8ee1b5c9",
+          "mint_state_root": "632729794c97bbecb26439e9753d6c67da9d997c5f48b53ee977874160b535b9",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "1777777777776",
+            "mint_burn_atomic": "177777777776",
+            "seller_burn_atomic": "18000000000",
+            "unspent_private_notes_atomic": "1102000000000",
+            "listed_principal_atomic": "180000000000",
+            "staked_principal_atomic": "300000000000",
+            "left_atomic": "1582000000000",
+            "right_atomic": "1582000000000",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 5,
+            "STAKE": 3,
+            "DIGEST": 9,
+            "LIST": 2,
+            "BUY": 5
+          }
+        },
+        "B": {
+          "raw_block_count": 321,
+          "state_root": "df8a940926e07f9f22da4146c0ca0bc4e7bbd17423d8fae3c1818d1eaba9f545",
+          "market_state_root": "f0668707f3ab7d986e54a5b2616a74b2329b956fe5f6ea528effdcf6a3ce26b8",
+          "mint_state_root": "632729794c97bbecb26439e9753d6c67da9d997c5f48b53ee977874160b535b9",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "1777777777776",
+            "mint_burn_atomic": "177777777776",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "1200000000000",
+            "listed_principal_atomic": "100000000000",
+            "staked_principal_atomic": "300000000000",
+            "left_atomic": "1600000000000",
+            "right_atomic": "1600000000000",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 5,
+            "STAKE": 3,
+            "DIGEST": 9,
+            "LIST": 2,
+            "BUY": 5
+          },
+          "independent_raw_replay_root": "df8a940926e07f9f22da4146c0ca0bc4e7bbd17423d8fae3c1818d1eaba9f545"
+        }
+      },
+      "replay_method": "fresh processes extract raw Core blocks, verify proofs, replay from genesis; second process uses 17-block chunks",
+      "seller_burn_A_atomic": "18000000000",
+      "seller_burn_B_before_reuse_atomic": "0",
+      "same_note_reused": true,
+      "supply_restored_atomic": "18000000000",
+      "source_note_commitment": "6691505275202936818692827461263350000459115443826722508392757523852467770009",
+      "source_note_nullifier": "3857738062256882322550424443984683267528878318673017773544971731728146847236",
+      "removed_listing_txid": "c253b55d5fb1da52bcff373f16de6ee9e7d60abb7c8567bae0ee11393e572043",
+      "new_listing_txid": "dce82340a5b5857b25c220e4f61f8850e3d44570f345bf2ff18c0b6cd1438313",
+      "before_note_reuse": {
+        "raw_block_count": 319,
+        "state_root": "3184c2825e6b13227e01a303771f19533af5180157ebccce8829091cbd358354",
+        "market_state_root": "2af2b84165f155e3c54ca3a8529ae2f4833d904051e79178cd128cf146e5adac",
+        "mint_state_root": "632729794c97bbecb26439e9753d6c67da9d997c5f48b53ee977874160b535b9",
+        "supply": {
+          "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+          "minted_atomic": "1777777777776",
+          "mint_burn_atomic": "177777777776",
+          "seller_burn_atomic": "0",
+          "unspent_private_notes_atomic": "1300000000000",
+          "listed_principal_atomic": "0",
+          "staked_principal_atomic": "300000000000",
+          "left_atomic": "1600000000000",
+          "right_atomic": "1600000000000",
+          "equation_holds": true
+        },
+        "accepted_event_counts": {
+          "MINT": 5,
+          "STAKE": 3,
+          "DIGEST": 9,
+          "LIST": 1,
+          "BUY": 5
+        }
+      }
+    },
+    "nth_stake_rollback_3_nodes": {
+      "status": "PASS",
+      "network": "Bitcoin Core regtest only",
+      "core_version": "/Satoshi:31.1.0/",
+      "core_branch_switch": true,
+      "switch_method": "invalidateblock followed by replacement branch mining",
+      "common_ancestor_height": 150,
+      "invalidated_block_hash": "0a05e7b9984a908931f5c652ca4f62f38fa70e4636fa936c1973f5b64aff9d06",
+      "branch_A_tip_hash": "39d1a872dcfedc2d85be452bff5aa719aa672b4c832ed8b6e1a011a9cbb07ae6",
+      "branch_B_tip_hash": "598dd13f37a29ff9d60aafb5f35d94c292faacb2090c51884843779c28c6993f",
+      "branch_A_tip_height": 298,
+      "branch_B_tip_height": 300,
+      "independent_replay_roots_equal": true,
+      "branches": {
+        "A": {
+          "raw_block_count": 299,
+          "state_root": "c237e8de4cd0efee55da6ab88da5ac8fa7bc3a835fd2ffb348f3f206109b04ce",
+          "market_state_root": "3c4e442622aec891b6fe5cf274bb561257e7abc4e6c4dfe6ea40fd0d25bbad79",
+          "mint_state_root": "414ebf6674f691e6ad1ef72651313286fe9af87926e9d005dc404eb107acbe62",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "666666666666",
+            "mint_burn_atomic": "66666666666",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "300000000000",
+            "listed_principal_atomic": "0",
+            "staked_principal_atomic": "300000000000",
+            "left_atomic": "600000000000",
+            "right_atomic": "600000000000",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 3,
+            "STAKE": 3,
+            "DIGEST": 6,
+            "LIST": 0,
+            "BUY": 0
+          }
+        },
+        "B": {
+          "raw_block_count": 301,
+          "state_root": "c77ea0039094145a336d496f7fd4301fbee3fe7238007f3d83001f546d3d900c",
+          "market_state_root": "468e5a521fa3244220726f67f2c6f860ca9b037cdbf724d0188b87e0cc621e01",
+          "mint_state_root": "414ebf6674f691e6ad1ef72651313286fe9af87926e9d005dc404eb107acbe62",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "666666666666",
+            "mint_burn_atomic": "66666666666",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "400000000000",
+            "listed_principal_atomic": "0",
+            "staked_principal_atomic": "200000000000",
+            "left_atomic": "600000000000",
+            "right_atomic": "600000000000",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 3,
+            "STAKE": 2,
+            "DIGEST": 4,
+            "LIST": 0,
+            "BUY": 0
+          },
+          "independent_raw_replay_root": "c77ea0039094145a336d496f7fd4301fbee3fe7238007f3d83001f546d3d900c"
+        }
+      },
+      "replay_method": "fresh processes extract raw Core blocks, verify proofs, replay from genesis; second process uses 17-block chunks",
+      "threshold": 3,
+      "default_20_node_gate": false,
+      "stake_minimum_atomic": "100000000000",
+      "regtest_stake_override_zsat": 1000,
+      "protocol_default_stake_zsat": 100000,
+      "warmup_blocks": 144,
+      "market_open_A": true,
+      "market_open_B": false,
+      "valid_nodes_A": 3,
+      "valid_nodes_B": 2,
+      "removed_stake_txid": "48f0d747b3cfca5841744bd921e6bdc03682fa9b33cc7a5a78a8fec48a4d86b6",
+      "preserved_mint_txid": "9332baf048c4e2eae2ac602ac5d0f8a9cd09038609ff6c674ad06ed86ebbb2f8",
+      "closed_gate_LIST": {
+        "type": "LIST",
+        "txid": "b11ec7aab3550aa158f6fabcd1e55157b20fb3ba6b4341290cb19dd24ee3f6a8",
+        "height": 298,
+        "txIndex": 1,
+        "accepted": false,
+        "reason": "market node threshold and warmup gate are not open"
+      },
+      "closed_gate_BUY": {
+        "txid": "e3f2e74a8183a7a15d6474aca75e0c6aa74871401af5579db1320dbbab685af8",
+        "core_confirmed": true,
+        "recognized_market_events": 0,
+        "handling": "BTC transaction remains valid and confirmed; rejected LIST never registered its anchors, so BUY is ignored by protocol replay and creates no ZSAT/refund note."
+      },
+      "negative_LIST_scope": "Carrier intentionally lacks Groth16 proof: replay rejects on closed gate before proof verification; this isolates gate ordering.",
+      "latch_semantics": "A later node drop preserves a canonical opening latch; this test removes the historical opening quorum itself, so replay must never open on B."
+    },
+    "nth_stake_rollback_20_nodes": {
+      "status": "PASS",
+      "network": "Bitcoin Core regtest only",
+      "core_version": "/Satoshi:31.1.0/",
+      "core_branch_switch": true,
+      "switch_method": "invalidateblock followed by replacement branch mining",
+      "common_ancestor_height": 218,
+      "invalidated_block_hash": "6d94df650794dda7ae01c1dc42d0d416f452816cc2e023c26bd3ff7ed7973f1e",
+      "branch_A_tip_hash": "7fb29638ecd7dba24ccdac1c42c346c5242803560ffa7b7545c440984d7ccd52",
+      "branch_B_tip_hash": "47c2131fb3247d3dee1e5b2f9c4e2728b8a0f78a877d09c76b2e1988af52ad2e",
+      "branch_A_tip_height": 366,
+      "branch_B_tip_height": 368,
+      "independent_replay_roots_equal": true,
+      "branches": {
+        "A": {
+          "raw_block_count": 367,
+          "state_root": "be37066430de9ee196acdcbd46533dfe81a68afa5d718ffe730d6c77827e9195",
+          "market_state_root": "68c6cea3ecd551caf1258c69f349ceec86f10fddd4e0308d23148ecfdbb12e3a",
+          "mint_state_root": "9d7cf9271425c0500757789b4d571357c4c8d6513bbf9274d1b2b0a15341107b",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "4444444444440",
+            "mint_burn_atomic": "444444444440",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "2000000000000",
+            "listed_principal_atomic": "0",
+            "staked_principal_atomic": "2000000000000",
+            "left_atomic": "4000000000000",
+            "right_atomic": "4000000000000",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 20,
+            "STAKE": 20,
+            "DIGEST": 40,
+            "LIST": 0,
+            "BUY": 0
+          }
+        },
+        "B": {
+          "raw_block_count": 369,
+          "state_root": "312eaeab24b9299af77b0651f9c769ab939832f6eb545dadacce86afa841f299",
+          "market_state_root": "e80b8113edc8bad05bf1a6c1bd512fbdb3da187b1d5b87c57dae77624edc8f51",
+          "mint_state_root": "9d7cf9271425c0500757789b4d571357c4c8d6513bbf9274d1b2b0a15341107b",
+          "supply": {
+            "equation": "minted - mint_burn - seller_burn = unspent_private_notes + listed_principal + staked_principal",
+            "minted_atomic": "4444444444440",
+            "mint_burn_atomic": "444444444440",
+            "seller_burn_atomic": "0",
+            "unspent_private_notes_atomic": "2100000000000",
+            "listed_principal_atomic": "0",
+            "staked_principal_atomic": "1900000000000",
+            "left_atomic": "4000000000000",
+            "right_atomic": "4000000000000",
+            "equation_holds": true
+          },
+          "accepted_event_counts": {
+            "MINT": 20,
+            "STAKE": 19,
+            "DIGEST": 38,
+            "LIST": 0,
+            "BUY": 0
+          },
+          "independent_raw_replay_root": "312eaeab24b9299af77b0651f9c769ab939832f6eb545dadacce86afa841f299"
+        }
+      },
+      "replay_method": "fresh processes extract raw Core blocks, verify proofs, replay from genesis; second process uses 17-block chunks",
+      "threshold": 20,
+      "default_20_node_gate": true,
+      "stake_minimum_atomic": "100000000000",
+      "regtest_stake_override_zsat": 1000,
+      "protocol_default_stake_zsat": 100000,
+      "warmup_blocks": 144,
+      "market_open_A": true,
+      "market_open_B": false,
+      "valid_nodes_A": 20,
+      "valid_nodes_B": 19,
+      "removed_stake_txid": "46f21d7022f902e9d119dad5d1f6630014b79869797b6a9b5bde065e83f428a4",
+      "preserved_mint_txid": "69314aaa73a1fe5c6aa85ec97944c70616d8f9dd2ea930260134125b67d46700",
+      "closed_gate_LIST": {
+        "type": "LIST",
+        "txid": "20f99d47a284b84558f42a358f1efde36a77bb078b094812afd4698cfc059f66",
+        "height": 366,
+        "txIndex": 1,
+        "accepted": false,
+        "reason": "market node threshold and warmup gate are not open"
+      },
+      "closed_gate_BUY": {
+        "txid": "86d31b5353d3ee668bf56d5107e36176f4c252b413a23479e53fa346c30518b7",
+        "core_confirmed": true,
+        "recognized_market_events": 0,
+        "handling": "BTC transaction remains valid and confirmed; rejected LIST never registered its anchors, so BUY is ignored by protocol replay and creates no ZSAT/refund note."
+      },
+      "negative_LIST_scope": "Carrier intentionally lacks Groth16 proof: replay rejects on closed gate before proof verification; this isolates gate ordering.",
+      "latch_semantics": "A later node drop preserves a canonical opening latch; this test removes the historical opening quorum itself, so replay must never open on B."
+    }
+  },
+  "tdd": "Dedicated four-scenario unittest first ran RED with five assertion failures because the H1 runner was missing.",
+  "completed_case_count": 5,
+  "required_case_count": 5,
+  "status": "PASS"
+}

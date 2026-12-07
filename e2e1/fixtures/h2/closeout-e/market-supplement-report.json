@@ -1,0 +1,322 @@
+{
+  "status": "PASS",
+  "network": "isolated Bitcoin Core regtest only",
+  "datadir": "/tmp/zerosats-h2-closeout-e",
+  "appendedTo": "fixtures/h2/closeout-e/mini-chain-report.json",
+  "baseStateRoot": "f6869d1f9fffeb465eb2c64eb5cd2194f1a499585f1c85b462c22d6717cdf418",
+  "scenarios": {
+    "timeoutDownshift": {
+      "listingTxid": "8320e03fed0280b89a901df3350eda43dcb13fb732d46940bdef18bd025508f4",
+      "listingHeight": 991,
+      "priceBefore": 15,
+      "event": {
+        "height": 1032,
+        "from": 15,
+        "to": 14,
+        "trigger": "36_block_no_buyer_timeout"
+      },
+      "blocksMinedAfterList": 41,
+      "timeoutCancelTxid": "9e4f1846d62a34b7af919a71cbcfdff4dc97fb1a8e9a4e586a1bcf82676ede03"
+    },
+    "sameAnchorDoubleBuyerRace": {
+      "listingTxid": "a3a14f7dea54ba866a063c8d04dcba0039ccf839f0771da89a37a5c44ea34ce6",
+      "lotCount": 1,
+      "price": 15,
+      "winnerTxid": "00ab77db341f8a6c6c383862af42d904d39384a4b1c48f8c62d5864891040272",
+      "loserCommitTxid": "36c7bad5e2fb4a5b63b5682dd632be6b304aae523cb18ed10e3037efcaa97c81",
+      "loserAllowed": false,
+      "loserRejectReason": "missing-inputs",
+      "loserBuyerCoinStillUnspent": true,
+      "winnerAccepted": true
+    },
+    "priceUpshift": {
+      "height": 1038,
+      "from": 14,
+      "to": 15,
+      "trigger": "current_price_lots_bought_out_with_higher_sale"
+    },
+    "priceAdjustmentReorg": {
+      "commonAncestorHeight": 1037,
+      "orphanedBuyTxid": "00ab77db341f8a6c6c383862af42d904d39384a4b1c48f8c62d5864891040272",
+      "orphanedPriceEvent": {
+        "height": 1038,
+        "from": 14,
+        "to": 15,
+        "trigger": "current_price_lots_bought_out_with_higher_sale"
+      },
+      "orphanedBranchTip": 1039,
+      "orphanedBranchStateRoot": "1ab3950482ae0dfaedea2a7d77690398cf36ad2a4b8ec78aa5cd8e447d2e5167",
+      "replacementTip": 1040,
+      "replacementPrice": 14,
+      "replacementStateRoot": "d337b8f8787d823f9da70bba6200a8adc73cff9d9d03639c522bbbbc17d4ea08",
+      "loserRejectReason": "missing-inputs",
+      "loserBuyerCoinStillUnspent": true,
+      "loserCarrierCommitTxid": "36c7bad5e2fb4a5b63b5682dd632be6b304aae523cb18ed10e3037efcaa97c81",
+      "loserCarrierCommitHeight": 1039
+    },
+    "bulkCancel": {
+      "txid": "0bc47d696e0a75a2fac98065eb05d25e1903271a04a9c54c739c22d04cb5fa3b",
+      "height": 1042,
+      "lotIndexes": [
+        0
+      ],
+      "refundedNotes": [
+        {
+          "assetId": 0,
+          "valueAtomic": "40000000000000",
+          "credits": "0",
+          "ownerPk": "3925304180051133248996652835448319769815786785400523232110894504108724283731",
+          "rho": "16871715924012200321860098181213286007783004429386418091971890006561440720283",
+          "commitment": "21760898788788473209756836062601737455766879811538250874688841499266944635245"
+        }
+      ],
+      "vsize": 310,
+      "stateRoot": "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5"
+    }
+  },
+  "priceHistory": [
+    {
+      "height": 742,
+      "price": 14
+    },
+    {
+      "height": 744,
+      "price": 14
+    },
+    {
+      "height": 750,
+      "price": 14
+    },
+    {
+      "height": 756,
+      "price": 14
+    },
+    {
+      "height": 762,
+      "price": 14
+    },
+    {
+      "height": 768,
+      "price": 14
+    },
+    {
+      "height": 774,
+      "price": 14
+    },
+    {
+      "height": 780,
+      "price": 14
+    },
+    {
+      "height": 786,
+      "price": 14
+    },
+    {
+      "height": 792,
+      "price": 14
+    },
+    {
+      "height": 798,
+      "price": 14
+    },
+    {
+      "height": 804,
+      "price": 14
+    },
+    {
+      "height": 810,
+      "price": 14
+    },
+    {
+      "height": 816,
+      "price": 14
+    },
+    {
+      "height": 822,
+      "price": 14
+    },
+    {
+      "height": 828,
+      "price": 14
+    },
+    {
+      "height": 834,
+      "price": 14
+    },
+    {
+      "height": 840,
+      "price": 14
+    },
+    {
+      "height": 846,
+      "price": 14
+    },
+    {
+      "height": 852,
+      "price": 14
+    },
+    {
+      "height": 858,
+      "price": 14
+    },
+    {
+      "height": 864,
+      "price": 14
+    },
+    {
+      "height": 870,
+      "price": 14
+    },
+    {
+      "height": 876,
+      "price": 14
+    },
+    {
+      "height": 882,
+      "price": 14
+    },
+    {
+      "height": 888,
+      "price": 14
+    },
+    {
+      "height": 894,
+      "price": 14
+    },
+    {
+      "height": 900,
+      "price": 14
+    },
+    {
+      "height": 906,
+      "price": 14
+    },
+    {
+      "height": 912,
+      "price": 14
+    },
+    {
+      "height": 918,
+      "price": 14
+    },
+    {
+      "height": 924,
+      "price": 14
+    },
+    {
+      "height": 930,
+      "price": 14
+    },
+    {
+      "height": 936,
+      "price": 14
+    },
+    {
+      "height": 942,
+      "price": 14
+    },
+    {
+      "height": 948,
+      "price": 15
+    },
+    {
+      "height": 954,
+      "price": 15
+    },
+    {
+      "height": 960,
+      "price": 15
+    },
+    {
+      "height": 966,
+      "price": 15
+    },
+    {
+      "height": 972,
+      "price": 15
+    },
+    {
+      "height": 978,
+      "price": 15
+    },
+    {
+      "height": 984,
+      "price": 15
+    },
+    {
+      "height": 990,
+      "price": 15
+    },
+    {
+      "height": 996,
+      "price": 15
+    },
+    {
+      "height": 1002,
+      "price": 15
+    },
+    {
+      "height": 1008,
+      "price": 15
+    },
+    {
+      "height": 1014,
+      "price": 15
+    },
+    {
+      "height": 1020,
+      "price": 15
+    },
+    {
+      "height": 1026,
+      "price": 15
+    },
+    {
+      "height": 1032,
+      "price": 14
+    },
+    {
+      "height": 1038,
+      "price": 14
+    }
+  ],
+  "priceEvents": [
+    {
+      "height": 742,
+      "from": null,
+      "to": 14,
+      "trigger": "market_open_last_mint_stage"
+    },
+    {
+      "height": 948,
+      "from": 14,
+      "to": 15,
+      "trigger": "current_price_lots_bought_out_with_higher_sale"
+    },
+    {
+      "height": 1032,
+      "from": 15,
+      "to": 14,
+      "trigger": "36_block_no_buyer_timeout"
+    }
+  ],
+  "independentRawReplays": [
+    {
+      "process": 1,
+      "stateRoot": "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5",
+      "blockCount": 1043
+    },
+    {
+      "process": 2,
+      "stateRoot": "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5",
+      "blockCount": 1043
+    },
+    {
+      "process": 3,
+      "stateRoot": "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5",
+      "blockCount": 1043
+    }
+  ],
+  "rawBlockCount": 1043,
+  "finalStateRoot": "6820df065ef4fd782af3c07e4f59932d10a29cc43351f75191e47448d6b725e5"
+}

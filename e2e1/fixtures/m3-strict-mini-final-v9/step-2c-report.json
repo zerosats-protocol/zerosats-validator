@@ -1,0 +1,278 @@
+{
+  "step": "2c",
+  "status": "complete",
+  "network": "regtest",
+  "datadir": "/tmp/zerosats-m3-v2-regenerated-full",
+  "startHeight": 900,
+  "cancel": [
+    {
+      "txid": "98ade97d92047d152c411cdb60b7393fe46d01fb0d5c6404473f35f107b7e83f",
+      "amountSats": "660",
+      "lotIndexes": [
+        2,
+        3
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "b449baf138ee3cfbecf348e5b1621a68900011ae39f5e3bfcd30349d3660bab7",
+      "amountSats": "330",
+      "lotIndexes": [
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "f530394557f7f2c1f38632090644106ac6193d753a8230f8a5a4447e45a77980",
+      "amountSats": "660",
+      "listingTxid": "11b5b94482bea8f1050ce1aab4de945ea7439aef826f758c0293f5df1ac98221",
+      "lotIndexes": [
+        0,
+        1
+      ],
+      "accepted": true
+    }
+  ],
+  "refundTickets": {
+    "anchorSpendTxid": "0fce1ed7afd25f904de669b1be0805d42c9f8b7feba48d688c88d2edb56c5ca3",
+    "anchorSpendAccepted": true,
+    "anchorSpendAmountAtomic": "22500000000000",
+    "tickets": [
+      {
+        "listingTxid": "b58a63e2182de70b6115cdf58010065bcb5e1e8a05562646b278d0d4618f9604",
+        "lotIndex": 0,
+        "commitment": "10839869669149924459830655184724044586665044501711837529231351089466646682225",
+        "amountAtomic": "223333333332"
+      },
+      {
+        "listingTxid": "53b7ad0a581418f36917b64ca782f3732027385a7bb52770cc5c5b004c9f9f1e",
+        "lotIndex": 0,
+        "commitment": "7595221483736298011488201643254793925570100386740227773558806234879566388979",
+        "amountAtomic": "18160000000000"
+      }
+    ],
+    "spends": [
+      {
+        "txid": "220de1a8b9c6599b3d7745e9bdb9f8cc4867774b6f8115e8472001a986ad3c99",
+        "listingTxid": "b58a63e2182de70b6115cdf58010065bcb5e1e8a05562646b278d0d4618f9604",
+        "amountAtomic": "223333333332",
+        "accepted": true,
+        "nullifiers": [
+          "19078315641772511470206424264181709088518419870995802389947480464299436159088",
+          "14890378727476154225598652736090309890486637172600946832242359452044735485715"
+        ]
+      },
+      {
+        "txid": "5b1bc29161c5fca2b1d7c82e6b2a094c1b0c0700e4d337082b6a27987ecb7883",
+        "listingTxid": "53b7ad0a581418f36917b64ca782f3732027385a7bb52770cc5c5b004c9f9f1e",
+        "amountAtomic": "18160000000000",
+        "accepted": true,
+        "nullifiers": [
+          "11720929846609308826929261295597440796919832335653470914878297010821687498402",
+          "17899990682318580990052060429148008865344471546582683665199690014247262492849"
+        ]
+      }
+    ]
+  },
+  "duplicateNullifier": {
+    "firstTxid": "220de1a8b9c6599b3d7745e9bdb9f8cc4867774b6f8115e8472001a986ad3c99",
+    "firstAmountAtomic": "223333333332",
+    "secondTxid": "516eba716c43cf46060328e6cd287341bca78b305db64bd714981950e2b14714",
+    "secondAmountAtomic": "223333333332",
+    "secondNetworkFeeSats": "5000018564",
+    "reason": "TRANSFER reuses a spent note nullifier",
+    "accepted": false,
+    "stateRootBefore": "5b7ca34bc6ee15d708ae54366c5d7c654d84299db97b21eb754b4467ab43d7eb",
+    "stateRootAfter": "5b7ca34bc6ee15d708ae54366c5d7c654d84299db97b21eb754b4467ab43d7eb",
+    "stateUnchanged": true,
+    "differingPaths": [],
+    "comparisonMethod": "比较 state、ledger、nodeLedger，忽略高度/历史/价格事件/rawUtxos 等链高派生字段；拒绝交易仅推进 Bitcoin UTXO 与无效事件记录。"
+  },
+  "priceChanges": {
+    "increase": {
+      "txid": "b15fc534e5d3fca60379c403583bb3df066aedc1a3fddc6afa94ccc373cd4400",
+      "amountSats": "440250",
+      "from": "14",
+      "to": "15",
+      "event": {
+        "height": 978,
+        "from": 14,
+        "to": 15,
+        "trigger": "current_price_lots_bought_out_with_higher_sale"
+      }
+    },
+    "decrease": {
+      "txid": "27efc7adb1716d15b5ecd1e4f73f3c56929d7684d4abaf8ea56e63f719056be3",
+      "amountSats": "412020",
+      "from": "15",
+      "to": "14",
+      "event": {
+        "height": 996,
+        "from": 15,
+        "to": 14,
+        "trigger": "burned_low_price_sales"
+      },
+      "lowPriceListingTxid": "ade7fd16105b043fbbc04d842d35001c72902d4d9f1a49d30efe1388d3ec303b",
+      "sellerBurnAtomic": "3237299999990"
+    }
+  },
+  "deviantDigest": {
+    "transactions": [
+      {
+        "txid": "162d0dc41be85256ef4be3ddda5b792a7c2fc7a40d4bdee02e034d3035f405f2",
+        "amountSats": "4999998340",
+        "stakeTxid": "2318d574db57587687a2e52b6cbc09bbe510f8e207e2d42f1cfadab26fea0bee",
+        "submittedStateRoot": "54af1850f4afcd23e1514b40a20c76d0241c468a3767352f5e3274777d13d057",
+        "accepted": true
+      },
+      {
+        "txid": "7b443703122dafbb9039cfd887672b95c7542f96f610299400b638772aa5135e",
+        "amountSats": "5000046833",
+        "stakeTxid": "84f9f96cc6acd5e39b63cb816ca13f9582feb4fd464db0f3d8c5bae398323014",
+        "submittedStateRoot": "54af1850f4afcd23e1514b40a20c76d0241c468a3767352f5e3274777d13d057",
+        "accepted": true
+      },
+      {
+        "txid": "0483d3411889befb3c382578f84747b29c3c4ebf195ec8443601132513708db4",
+        "amountSats": "5000095326",
+        "stakeTxid": "1f35a3319bee51d234636c5fd737982fbee2ce01f52120706f1c761d5c5d0ec6",
+        "submittedStateRoot": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "accepted": true
+      }
+    ],
+    "amountSats": "5000095326",
+    "accepted": true,
+    "submittedStateRoot": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "computedStateRoot": "54af1850f4afcd23e1514b40a20c76d0241c468a3767352f5e3274777d13d057",
+    "deviants": [
+      "1f35a3319bee51d234636c5fd737982fbee2ce01f52120706f1c761d5c5d0ec6"
+    ],
+    "majorityRoot": "54af1850f4afcd23e1514b40a20c76d0241c468a3767352f5e3274777d13d057",
+    "postDigestUserTransfer": {
+      "txid": "1574b68488dbc039b3649ea24d252bff87d322119c1f423d2bd0a9d15c4446c3",
+      "amountAtomic": "111666666665",
+      "accepted": true
+    }
+  },
+  "carryover2b": {
+    "raceWinnerTxid": "d1af70ac8ff57dc7d68bed4656531b333e618de7763a4db99314b5c33439b730",
+    "raceLoserTxid": "453324a8a53972b6177bb42c8e9a6f0635d5bdc3216a64d647417242cde3a289",
+    "lowPriceListTxid": "6620f0a29e3e9107e60b877f283519bc0258146080612f8672ac5288108c0c70",
+    "lowPriceListAmountSats": "99999"
+  },
+  "replay": {
+    "acceptedEventCount": 205,
+    "rejectedEventCount": 4,
+    "stateRoot": "9dcdff569678e7040d1253c5631dbe6b82c8e68f3bec66dec2b97e52bd0f018a"
+  },
+  "priceNoteConsolidations": [
+    {
+      "txid": "a1f79503404b1ff924441d1641e6f8558edf8a2b27f985b6f880030f92d3c627",
+      "amountAtomic": "2711666666665",
+      "inputsAtomic": [
+        "2600000000000",
+        "111666666665"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "a22f1d1cd8f4f5c2b59366c887db77b15cf7e450939730bb67a2e1b8f6057174",
+      "amountAtomic": "2823333333330",
+      "inputsAtomic": [
+        "2711666666665",
+        "111666666665"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "9cb146480a791a271e2484d9fe876a4219f71a0cca4f769c0620f2f2be14e330",
+      "amountAtomic": "2934999999995",
+      "inputsAtomic": [
+        "2823333333330",
+        "111666666665"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "74bff980852850c8cdd7af496f15b1d58b6f3837b5a2385b869821e0bf488d5a",
+      "amountAtomic": "223333333330",
+      "inputsAtomic": [
+        "111666666665",
+        "111666666665"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "8013b746ad5811f3c793f97785a9132a7fdcf18195024d905b098b6568ea04e8",
+      "amountAtomic": "334999999995",
+      "inputsAtomic": [
+        "223333333330",
+        "111666666665"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "41b20f37e3d730c1022bc99931f76a307d1334b62bc6cfe46eb1449baf016e62",
+      "amountAtomic": "446666666660",
+      "inputsAtomic": [
+        "334999999995",
+        "111666666665"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "c2810344103575ea417b419665318296f6b940e79528ce90e8b7d3be2864be0d",
+      "amountAtomic": "558333333325",
+      "inputsAtomic": [
+        "446666666660",
+        "111666666665"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "940400ca7af722dfc8586c8650a8732efdfe967a3a659da7319807a4d211064b",
+      "amountAtomic": "669999999990",
+      "inputsAtomic": [
+        "558333333325",
+        "111666666665"
+      ],
+      "accepted": true
+    },
+    {
+      "txid": "91165695a686b8df0e732d9bc74bce65476a198decc8cf10c57c951462af9e6b",
+      "amountAtomic": "3269999999990",
+      "inputsAtomic": [
+        "669999999990",
+        "2600000000000"
+      ],
+      "accepted": true
+    }
+  ],
+  "rejectedEvents": [
+    {
+      "txid": "6620f0a29e3e9107e60b877f283519bc0258146080612f8672ac5288108c0c70",
+      "type": "LIST",
+      "reason": "lot 0 is below the minimum lot price"
+    },
+    {
+      "txid": "0fce1ed7afd25f904de669b1be0805d42c9f8b7feba48d688c88d2edb56c5ca3",
+      "type": "UNKNOWN",
+      "reason": "no valid BUY envelope on anchor spend"
+    },
+    {
+      "txid": "0fce1ed7afd25f904de669b1be0805d42c9f8b7feba48d688c88d2edb56c5ca3",
+      "type": "UNKNOWN",
+      "reason": "no valid BUY envelope on anchor spend"
+    },
+    {
+      "txid": "516eba716c43cf46060328e6cd287341bca78b305db64bd714981950e2b14714",
+      "type": "TRANSFER",
+      "reason": "TRANSFER reuses a spent note nullifier"
+    }
+  ],
+  "rejectionReasonCounts": {
+    "lot 0 is below the minimum lot price": 1,
+    "no valid BUY envelope on anchor spend": 2,
+    "TRANSFER reuses a spent note nullifier": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "network": "Bitcoin Core regtest only",
+  "core_version": "Bitcoin Core daemon version v31.1.0 bitcoind",
+  "test_cap_shares": 2,
+  "start_height": 104,
+  "old_soldout_height": 106,
+  "old_close_height": 106,
+  "claim_height": 107,
+  "old_branch_claim_accepted": true,
+  "old_branch_root": "97f39cf346e596f44d947808470d529f786a6170c006ecb73b1ff551029ff269",
+  "reorg": {
+    "invalidated_soldout_block": "43cd5a930fa83b54c6cee5857703308176db7955aa667c34174d84c36b7f6c3f",
+    "replacement_block": "512dcb251eb4186d163685521cb74eea0b72e4475b87e30b59c9f7ea3e1834b9",
+    "common_ancestor_height": 105
+  },
+  "replacement_close_height": 12200,
+  "replacement_claim_accepted": false,
+  "replacement_claim_reason": "claim is before mint close height",
+  "replacement_state_root": "2b48f3b64a0173ad8430f7e6674179c98e3d7e4f8fa468f4041647e3fbb97ad8",
+  "independent_replay_roots_equal": true,
+  "replacement_raw_block_count": 108,
+  "pending_entitlement_restored": true,
+  "claimed_note_absent": true,
+  "fixture_dir": "e2e1/fixtures/stage-h-reorg/mint-close-reorg/replacement-branch"
+}

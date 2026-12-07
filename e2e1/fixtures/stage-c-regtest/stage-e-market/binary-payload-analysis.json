@@ -1,0 +1,743 @@
+{
+  "encodingVersion": 2,
+  "integerEncoding": "fixed-width LE integers (u8/u16/u32/u64/field-u256), compact numeric field IDs, raw fixed-hex fields",
+  "proofEncoding": "BN254 Groth16 compressed G1/G2 points: 32+64+32 = 128 bytes, decoded back to affine coordinates before verification",
+  "listByLotCount": [
+    {
+      "lots": 1,
+      "payloadBytes": 1316,
+      "revealVsize": 505
+    },
+    {
+      "lots": 10,
+      "payloadBytes": 2000,
+      "revealVsize": 1064
+    },
+    {
+      "lots": 20,
+      "payloadBytes": 2760,
+      "revealVsize": 1685
+    }
+  ],
+  "buyByAnchorCount": [
+    {
+      "anchors": 1,
+      "payloadBytes": 322,
+      "revealVsize": 457
+    },
+    {
+      "anchors": 1,
+      "payloadBytes": 322,
+      "revealVsize": 457
+    },
+    {
+      "anchors": 2,
+      "payloadBytes": 416,
+      "revealVsize": 667
+    },
+    {
+      "anchors": 2,
+      "payloadBytes": 572,
+      "revealVsize": 713
+    },
+    {
+      "anchors": 3,
+      "payloadBytes": 494,
+      "revealVsize": 830
+    },
+    {
+      "anchors": 3,
+      "payloadBytes": 650,
+      "revealVsize": 877
+    },
+    {
+      "anchors": 5,
+      "payloadBytes": 806,
+      "revealVsize": 1203
+    },
+    {
+      "anchors": 10,
+      "payloadBytes": 1196,
+      "revealVsize": 2020
+    },
+    {
+      "anchors": 20,
+      "payloadBytes": 1976,
+      "revealVsize": 3654
+    },
+    {
+      "anchors": 30,
+      "payloadBytes": 2756,
+      "revealVsize": 5287
+    }
+  ],
+  "buySlimVariants": {
+    "status": "passed",
+    "baselineOneLotReferenceVsize": [
+      531,
+      555
+    ],
+    "results": [
+      {
+        "variant": "S1",
+        "anchorCount": 1,
+        "txid": "0a2f02ac9eb9c741a38807b97c5223ced5a0be7002147d0c47e593e86b04a884",
+        "vsize": 524,
+        "weight": 2093,
+        "payloadBytes": 514,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "0a2f02ac9eb9c741a38807b97c5223ced5a0be7002147d0c47e593e86b04a884",
+          "wtxid": "c318d7e9991f508f2c65e1056fb147e710cc7dc95a79c7a9c90d2ba44b2d77b4",
+          "allowed": true,
+          "vsize": 524,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 9.541e-05,
+            "effective-includes": [
+              "c318d7e9991f508f2c65e1056fb147e710cc7dc95a79c7a9c90d2ba44b2d77b4"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S3",
+        "anchorCount": 1,
+        "txid": "f88b217f7d02c1ca0087b6426369b69d0e38c643868eb3d604563059fde12a29",
+        "vsize": 507,
+        "weight": 2026,
+        "payloadBytes": 323,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "f88b217f7d02c1ca0087b6426369b69d0e38c643868eb3d604563059fde12a29",
+          "wtxid": "e3151feb40bac61bac1116abdc15dee052cb32178b7107b37cd228fbd2e3b535",
+          "allowed": true,
+          "vsize": 507,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 9.861e-05,
+            "effective-includes": [
+              "e3151feb40bac61bac1116abdc15dee052cb32178b7107b37cd228fbd2e3b535"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1+S3",
+        "anchorCount": 1,
+        "txid": "e559e8721a0580a7567ae64537a286215228e24cc80f3940c1b952602d2cd51f",
+        "vsize": 477,
+        "weight": 1905,
+        "payloadBytes": 326,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "e559e8721a0580a7567ae64537a286215228e24cc80f3940c1b952602d2cd51f",
+          "wtxid": "b2639d92a9db9a6f72847b5d4d422dd9e0ad4f401fde0b405c51a722ffaeb03e",
+          "allowed": true,
+          "vsize": 477,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 0.00010482,
+            "effective-includes": [
+              "b2639d92a9db9a6f72847b5d4d422dd9e0ad4f401fde0b405c51a722ffaeb03e"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "baseline",
+        "anchorCount": 2,
+        "txid": "9376a1aa2a57419c9ee703bf1eced86aca68d7d113a3725b0a0cce2d8e7f5235",
+        "vsize": 713,
+        "weight": 2851,
+        "payloadBytes": 572,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "9376a1aa2a57419c9ee703bf1eced86aca68d7d113a3725b0a0cce2d8e7f5235",
+          "wtxid": "e45165b87b9b01bf4c818ca8adf44c15cc17e7bc37a79baf077c409a30f2f9c3",
+          "allowed": true,
+          "vsize": 713,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 7.012e-05,
+            "effective-includes": [
+              "e45165b87b9b01bf4c818ca8adf44c15cc17e7bc37a79baf077c409a30f2f9c3"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1",
+        "anchorCount": 2,
+        "txid": "64dccb885e762773ebf4dc0c220b40df70bf3492ed878c0e3a4eb56884a65675",
+        "vsize": 687,
+        "weight": 2747,
+        "payloadBytes": 592,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "64dccb885e762773ebf4dc0c220b40df70bf3492ed878c0e3a4eb56884a65675",
+          "wtxid": "6afe59361a1a28e5b6b0bbe8e0d96818ae62d19d73ffa643755c00507912f6a4",
+          "allowed": true,
+          "vsize": 687,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 7.278e-05,
+            "effective-includes": [
+              "6afe59361a1a28e5b6b0bbe8e0d96818ae62d19d73ffa643755c00507912f6a4"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S3",
+        "anchorCount": 2,
+        "txid": "24b6ee5b765218a40daf5138eac59c7ab878502ed273f4343f6625b5fc28d781",
+        "vsize": 670,
+        "weight": 2679,
+        "payloadBytes": 401,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "24b6ee5b765218a40daf5138eac59c7ab878502ed273f4343f6625b5fc28d781",
+          "wtxid": "6236adb5929576f22916a06e7afff5df938b0772932b05793c07e8fc543d2fc7",
+          "allowed": true,
+          "vsize": 670,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 7.462e-05,
+            "effective-includes": [
+              "6236adb5929576f22916a06e7afff5df938b0772932b05793c07e8fc543d2fc7"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1+S3",
+        "anchorCount": 2,
+        "txid": "fc77e966657a9e7a4f3ae816682146b58061592e64fd2312c930825ee8d079d6",
+        "vsize": 640,
+        "weight": 2558,
+        "payloadBytes": 404,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "fc77e966657a9e7a4f3ae816682146b58061592e64fd2312c930825ee8d079d6",
+          "wtxid": "e518b54115c6c5321166eb660962b45a6d411ac08a3a3edaadf6ffb4ccc45c0e",
+          "allowed": true,
+          "vsize": 640,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 7.812e-05,
+            "effective-includes": [
+              "e518b54115c6c5321166eb660962b45a6d411ac08a3a3edaadf6ffb4ccc45c0e"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "baseline",
+        "anchorCount": 3,
+        "txid": "c255e89b389ada14186af6f27d45441a31ea2f3ec811f221a6178b241bd42566",
+        "vsize": 877,
+        "weight": 3505,
+        "payloadBytes": 650,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "c255e89b389ada14186af6f27d45441a31ea2f3ec811f221a6178b241bd42566",
+          "wtxid": "9d4964cae227b4a3a040e0e9405546a2d64fc9fe93c479d64df2391e663c287a",
+          "allowed": true,
+          "vsize": 877,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 5.701e-05,
+            "effective-includes": [
+              "9d4964cae227b4a3a040e0e9405546a2d64fc9fe93c479d64df2391e663c287a"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1",
+        "anchorCount": 3,
+        "txid": "dbd248173bbf2d495103ef564befaf82493216521a57151fa4ffa3df7257ff80",
+        "vsize": 851,
+        "weight": 3401,
+        "payloadBytes": 670,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "dbd248173bbf2d495103ef564befaf82493216521a57151fa4ffa3df7257ff80",
+          "wtxid": "ec41fdeae531f7b0f995bacc9940f7dd0c4fd9e5fc0aefaa6752275078aee909",
+          "allowed": true,
+          "vsize": 851,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 5.875e-05,
+            "effective-includes": [
+              "ec41fdeae531f7b0f995bacc9940f7dd0c4fd9e5fc0aefaa6752275078aee909"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S3",
+        "anchorCount": 3,
+        "txid": "9d820a4ef532a57b8d5804029cf1e9a371f7cb2cad3365c75238049d15b1ca34",
+        "vsize": 833,
+        "weight": 3332,
+        "payloadBytes": 479,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "9d820a4ef532a57b8d5804029cf1e9a371f7cb2cad3365c75238049d15b1ca34",
+          "wtxid": "baf735c5a0441cee65147fb28875440d500a329c7af48f661a6e70afa4b3891b",
+          "allowed": true,
+          "vsize": 833,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 6.002e-05,
+            "effective-includes": [
+              "baf735c5a0441cee65147fb28875440d500a329c7af48f661a6e70afa4b3891b"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1+S3",
+        "anchorCount": 3,
+        "txid": "745abb289c570de73752122ccf0b25faaad5aebbe8668903775d4b75234760c5",
+        "vsize": 803,
+        "weight": 3211,
+        "payloadBytes": 482,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "745abb289c570de73752122ccf0b25faaad5aebbe8668903775d4b75234760c5",
+          "wtxid": "3f04c9c3b3525878b8e7999eb25e27b9a6eb196a3fc854b608d311f11e2d3934",
+          "allowed": true,
+          "vsize": 803,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 6.226e-05,
+            "effective-includes": [
+              "3f04c9c3b3525878b8e7999eb25e27b9a6eb196a3fc854b608d311f11e2d3934"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "baseline",
+        "anchorCount": 5,
+        "txid": "21ca9ad4750e645815be6149f75039acd736693ec8fee711072ae83904122513",
+        "vsize": 1203,
+        "weight": 4812,
+        "payloadBytes": 806,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "21ca9ad4750e645815be6149f75039acd736693ec8fee711072ae83904122513",
+          "wtxid": "efed955d3dc2fb64330ca1d3b73015feb9275ccb29a3fe7030f19ae4fb630aee",
+          "allowed": true,
+          "vsize": 1203,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 4.156e-05,
+            "effective-includes": [
+              "efed955d3dc2fb64330ca1d3b73015feb9275ccb29a3fe7030f19ae4fb630aee"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1",
+        "anchorCount": 5,
+        "txid": "b1e7e1de337f7fe776e9493860e9185537f64241342c3dcb9ec1acf7cd109a57",
+        "vsize": 1177,
+        "weight": 4708,
+        "payloadBytes": 826,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "b1e7e1de337f7fe776e9493860e9185537f64241342c3dcb9ec1acf7cd109a57",
+          "wtxid": "3631fd50a86a006c91b6aa0b17278445342f76d5a6b7876860dfac3016c75204",
+          "allowed": true,
+          "vsize": 1177,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 4.248e-05,
+            "effective-includes": [
+              "3631fd50a86a006c91b6aa0b17278445342f76d5a6b7876860dfac3016c75204"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S3",
+        "anchorCount": 5,
+        "txid": "5917b88d3058334b2409f7309fbe5b1f43c14043b3a1d27c9eb88b635284eac2",
+        "vsize": 1160,
+        "weight": 4640,
+        "payloadBytes": 635,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "5917b88d3058334b2409f7309fbe5b1f43c14043b3a1d27c9eb88b635284eac2",
+          "wtxid": "c3623c2cf24833585fa04c88e2d56b420b6817820f9d883d8c22b83632578b9b",
+          "allowed": true,
+          "vsize": 1160,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 4.31e-05,
+            "effective-includes": [
+              "c3623c2cf24833585fa04c88e2d56b420b6817820f9d883d8c22b83632578b9b"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1+S3",
+        "anchorCount": 5,
+        "txid": "1c34374748e4908b96043aab8735eeb11b6fd81a1db3100c1c88c62f24f2b429",
+        "vsize": 1130,
+        "weight": 4519,
+        "payloadBytes": 638,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "1c34374748e4908b96043aab8735eeb11b6fd81a1db3100c1c88c62f24f2b429",
+          "wtxid": "b0674008d2434e5cd5d96c0467663ced2876b92ff814f4bd3263d4a598ffdbb1",
+          "allowed": true,
+          "vsize": 1130,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 4.424e-05,
+            "effective-includes": [
+              "b0674008d2434e5cd5d96c0467663ced2876b92ff814f4bd3263d4a598ffdbb1"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "baseline",
+        "anchorCount": 10,
+        "txid": "db84d16b22bdd9649fc81b382ad047d91b967b6680efe7cd28160709f8ab488d",
+        "vsize": 2020,
+        "weight": 8079,
+        "payloadBytes": 1196,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "db84d16b22bdd9649fc81b382ad047d91b967b6680efe7cd28160709f8ab488d",
+          "wtxid": "1f5ed72b8fd7b11dd0bebe85af11ba5121ce3a3fef07ee9deb47fa1a908d45d3",
+          "allowed": true,
+          "vsize": 2020,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 2.475e-05,
+            "effective-includes": [
+              "1f5ed72b8fd7b11dd0bebe85af11ba5121ce3a3fef07ee9deb47fa1a908d45d3"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1",
+        "anchorCount": 10,
+        "txid": "8cc2307d898a1af40503827837ed265223fee38d6364e7418462e865cb09fb69",
+        "vsize": 1994,
+        "weight": 7975,
+        "payloadBytes": 1216,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "8cc2307d898a1af40503827837ed265223fee38d6364e7418462e865cb09fb69",
+          "wtxid": "50de45201605b149783bedc6359fdc21c09534db6791534b97a1d1d6f8618454",
+          "allowed": true,
+          "vsize": 1994,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 2.507e-05,
+            "effective-includes": [
+              "50de45201605b149783bedc6359fdc21c09534db6791534b97a1d1d6f8618454"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S3",
+        "anchorCount": 10,
+        "txid": "e4b20ced763229d84a0117c06e4535107fa6a1e33f394d1c6daea7b486b141f0",
+        "vsize": 1977,
+        "weight": 7906,
+        "payloadBytes": 1025,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "e4b20ced763229d84a0117c06e4535107fa6a1e33f394d1c6daea7b486b141f0",
+          "wtxid": "db91affd254e8a8dd21b720fe42a1926040bc2973737db92a000c860b4a86372",
+          "allowed": true,
+          "vsize": 1977,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 2.529e-05,
+            "effective-includes": [
+              "db91affd254e8a8dd21b720fe42a1926040bc2973737db92a000c860b4a86372"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1+S3",
+        "anchorCount": 10,
+        "txid": "d6ee6ad5d473b690e628b33e2a7a4597687685341d01cf1f33aa37b7c349aec5",
+        "vsize": 1947,
+        "weight": 7785,
+        "payloadBytes": 1028,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "d6ee6ad5d473b690e628b33e2a7a4597687685341d01cf1f33aa37b7c349aec5",
+          "wtxid": "d0a31042acb780dcbdbfec70dd027f8cf631b4367b473bc77bd1e35ef5972296",
+          "allowed": true,
+          "vsize": 1947,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 2.568e-05,
+            "effective-includes": [
+              "d0a31042acb780dcbdbfec70dd027f8cf631b4367b473bc77bd1e35ef5972296"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "baseline",
+        "anchorCount": 20,
+        "txid": "6036eeeb163e7b6404e4cf6a82a96779d7887297ff69ba865dd98d1394bb0c10",
+        "vsize": 3654,
+        "weight": 14613,
+        "payloadBytes": 1976,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "6036eeeb163e7b6404e4cf6a82a96779d7887297ff69ba865dd98d1394bb0c10",
+          "wtxid": "760ed928e9dd205a18b8a3ef82eb15165a811e26939670bd0ff4d3de08ba6bd2",
+          "allowed": true,
+          "vsize": 3654,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 1.368e-05,
+            "effective-includes": [
+              "760ed928e9dd205a18b8a3ef82eb15165a811e26939670bd0ff4d3de08ba6bd2"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1",
+        "anchorCount": 20,
+        "txid": "faffe393d3566211c52fe9a46fbaa8f349adac5aa972e06a2e5e8699138a3a31",
+        "vsize": 3628,
+        "weight": 14509,
+        "payloadBytes": 1996,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "faffe393d3566211c52fe9a46fbaa8f349adac5aa972e06a2e5e8699138a3a31",
+          "wtxid": "f4c2a56d4956e22fc33f4e39287a6ca27e99ecc905c587040ada6f9b45885b16",
+          "allowed": true,
+          "vsize": 3628,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 1.378e-05,
+            "effective-includes": [
+              "f4c2a56d4956e22fc33f4e39287a6ca27e99ecc905c587040ada6f9b45885b16"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S3",
+        "anchorCount": 20,
+        "txid": "01c7b027d1df755ae5a7e30256d9df6579d40d9c1f3c88d862eabc88b7a6bd41",
+        "vsize": 3611,
+        "weight": 14441,
+        "payloadBytes": 1805,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "01c7b027d1df755ae5a7e30256d9df6579d40d9c1f3c88d862eabc88b7a6bd41",
+          "wtxid": "a334e86a556b1e4a5308f6b7c1bc754c80ccfbca25fc7bd8dd44fe694cefa1f1",
+          "allowed": true,
+          "vsize": 3611,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 1.384e-05,
+            "effective-includes": [
+              "a334e86a556b1e4a5308f6b7c1bc754c80ccfbca25fc7bd8dd44fe694cefa1f1"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1+S3",
+        "anchorCount": 20,
+        "txid": "e6c8aef8815b63c258a69eeb456edb918a8f5903850437374c41521a03d6dbd8",
+        "vsize": 3580,
+        "weight": 14320,
+        "payloadBytes": 1808,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "e6c8aef8815b63c258a69eeb456edb918a8f5903850437374c41521a03d6dbd8",
+          "wtxid": "e093fb637a339cad623fce87310338ccb8e20386f0ef9ba0ac20429da42eec2d",
+          "allowed": true,
+          "vsize": 3580,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 1.396e-05,
+            "effective-includes": [
+              "e093fb637a339cad623fce87310338ccb8e20386f0ef9ba0ac20429da42eec2d"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "baseline",
+        "anchorCount": 30,
+        "txid": "2e458779527cf32fae614c5045abb94db3a74c656e485c693c063319803e4f97",
+        "vsize": 5287,
+        "weight": 21148,
+        "payloadBytes": 2756,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "2e458779527cf32fae614c5045abb94db3a74c656e485c693c063319803e4f97",
+          "wtxid": "918f3ddf66d42a1b564b9bfa1c8d722e592ea923bdf1d7c83cf999112f795590",
+          "allowed": true,
+          "vsize": 5287,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 9.45e-06,
+            "effective-includes": [
+              "918f3ddf66d42a1b564b9bfa1c8d722e592ea923bdf1d7c83cf999112f795590"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1",
+        "anchorCount": 30,
+        "txid": "fb42d32a2965de52398b8cfdf7edb7c0e01f5d7bfd7794cf07275105ad3c2e7d",
+        "vsize": 5261,
+        "weight": 21044,
+        "payloadBytes": 2776,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "fb42d32a2965de52398b8cfdf7edb7c0e01f5d7bfd7794cf07275105ad3c2e7d",
+          "wtxid": "68b5b011a6ee6ec64a37f1df10281cce013d31825afecbdfd3bc77b29048ef72",
+          "allowed": true,
+          "vsize": 5261,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 9.5e-06,
+            "effective-includes": [
+              "68b5b011a6ee6ec64a37f1df10281cce013d31825afecbdfd3bc77b29048ef72"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S3",
+        "anchorCount": 30,
+        "txid": "63bb91647c6dfbdc953429ff8e1080964485c0d255d25eb96103846aef6306be",
+        "vsize": 5244,
+        "weight": 20975,
+        "payloadBytes": 2585,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "63bb91647c6dfbdc953429ff8e1080964485c0d255d25eb96103846aef6306be",
+          "wtxid": "a71db316aa9e7814b504572fdc972a3589b796dcb5f0046d122ac0a4912c1ff3",
+          "allowed": true,
+          "vsize": 5244,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 9.53e-06,
+            "effective-includes": [
+              "a71db316aa9e7814b504572fdc972a3589b796dcb5f0046d122ac0a4912c1ff3"
+            ]
+          }
+        }
+      },
+      {
+        "variant": "S1+S3",
+        "anchorCount": 30,
+        "txid": "d5308edc4b184cecf4abd5dbf04ab5bc1f363fc965611f7443c92c7ddcbd00b8",
+        "vsize": 5214,
+        "weight": 20854,
+        "payloadBytes": 2588,
+        "commitVsize": 154,
+        "commitFeeSats": 1000,
+        "revealFeeSats": 5000,
+        "testmempoolaccept": {
+          "txid": "d5308edc4b184cecf4abd5dbf04ab5bc1f363fc965611f7443c92c7ddcbd00b8",
+          "wtxid": "dbca7b5cf00b01323782c8d87fa50dae060ea65ca173fb329b9861184d269e49",
+          "allowed": true,
+          "vsize": 5214,
+          "fees": {
+            "base": 5e-05,
+            "effective-feerate": 9.58e-06,
+            "effective-includes": [
+              "dbca7b5cf00b01323782c8d87fa50dae060ea65ca173fb329b9861184d269e49"
+            ]
+          }
+        }
+      }
+    ],
+    "S2": {
+      "status": "skipped_security_review",
+      "reason": "carrier tapscript uses a fixed, publicly known signing key; putting purchase principal in that output would expose it to third-party key theft before reveal."
+    }
+  },
+  "targetsVb": {
+    "LIST1": 600,
+    "BUY1": 400
+  },
+  "targetsMet": {
+    "LIST1": true,
+    "BUY1": false
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "anchors": [
+    {
+      "listingTxid": "fdef9b00ec6a697b7f9b552096388f17c4fe15103dce5deaec55ef38c95b77cb",
+      "lotIndex": 0,
+      "sellerOutputIndex": 0,
+      "nodeFeeOutputIndex": 4,
+      "anchorRefundOutputIndex": 5
+    },
+    {
+      "listingTxid": "fdef9b00ec6a697b7f9b552096388f17c4fe15103dce5deaec55ef38c95b77cb",
+      "lotIndex": 1,
+      "sellerOutputIndex": 1,
+      "nodeFeeOutputIndex": 4,
+      "anchorRefundOutputIndex": 6
+    },
+    {
+      "listingTxid": "fdef9b00ec6a697b7f9b552096388f17c4fe15103dce5deaec55ef38c95b77cb",
+      "lotIndex": 2,
+      "sellerOutputIndex": 2,
+      "nodeFeeOutputIndex": 4,
+      "anchorRefundOutputIndex": 7
+    }
+  ],
+  "outputs": [
+    {
+      "sats": 94498,
+      "scriptHex": "51205ad67e05be880b35bda28d68c18e3c553faaf6cea783874e8c74f5dff60fc10d"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205ad67e05be880b35bda28d68c18e3c553faaf6cea783874e8c74f5dff60fc10d"
+    },
+    {
+      "sats": 94498,
+      "scriptHex": "51205ad67e05be880b35bda28d68c18e3c553faaf6cea783874e8c74f5dff60fc10d"
+    },
+    {
+      "sats": 15407,
+      "scriptHex": "00141a3332e1135fa9e98451123ff1374b4d4907fe7c"
+    },
+    {
+      "sats": 11744,
+      "scriptHex": "00145ed50215217fa6d196168fe723e3bd88a9ab210f"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205ad67e05be880b35bda28d68c18e3c553faaf6cea783874e8c74f5dff60fc10d"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205ad67e05be880b35bda28d68c18e3c553faaf6cea783874e8c74f5dff60fc10d"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205ad67e05be880b35bda28d68c18e3c553faaf6cea783874e8c74f5dff60fc10d"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 2499734115,
+      "scriptHex": "0014a3a115626f826367d9e3f6cf2d19d30bcc1f8007"
+    }
+  ],
+  "referrerPk": "987",
+  "referrerScriptHex": "00141a3332e1135fa9e98451123ff1374b4d4907fe7c",
+  "rulesVersion": 1,
+  "buyerPaidOutputIndexes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "referrerOutputIndex": 3,
+  "nodeFeeOutputIndexes": [
+    4
+  ],
+  "fixedNodeFeeOutputIndex": 4,
+  "slimVariant": "S1"
+}

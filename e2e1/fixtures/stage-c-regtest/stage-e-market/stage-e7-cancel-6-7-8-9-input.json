@@ -1,0 +1,36 @@
+{
+  "type": "CANCEL",
+  "listingTxid": "ffef3540621c2bda5e85fa200620455250c8a2b81ef9fb5433a43ab74a4cc3af",
+  "lotIndexes": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "outputs": [
+    {
+      "sats": 330,
+      "scriptHex": "5120c28a95cb120291d68952d5a5a0f551a7c2e76d1f2693462b06621f7b698982de"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "5120c28a95cb120291d68952d5a5a0f551a7c2e76d1f2693462b06621f7b698982de"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "5120c28a95cb120291d68952d5a5a0f551a7c2e76d1f2693462b06621f7b698982de"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "5120c28a95cb120291d68952d5a5a0f551a7c2e76d1f2693462b06621f7b698982de"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 44760,
+      "scriptHex": "5120ebb0eeaa89aa323b51e0fca4ddc7e903095affcf0bd92fbf4d63c64f8743fa5b"
+    }
+  ]
+}

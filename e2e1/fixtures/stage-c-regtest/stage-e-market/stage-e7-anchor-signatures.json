@@ -1,0 +1,28 @@
+{
+  "listingTxid": "f8da807cde43891015b66592f8ab6d6ebde0776f6495d688795b1bd990675a2e",
+  "scriptHex": "5120abfa9090b4f2212d6a6a1ee881c2f73d78291fb101a48c7878a35383c4c14a20",
+  "sighashType": "SIGHASH_SINGLE|ANYONECANPAY",
+  "signatureStorage": "off-chain anchor bundle keyed by listing txid and lot index",
+  "inputSlots": "portable at any index when the same-index output is the signed seller payout",
+  "nSequence": 4294967293,
+  "lots": [
+    {
+      "lotIndex": 0,
+      "anchorVout": 0,
+      "sellerPayoutSats": 115000,
+      "singleAcpSignature": "ef3d96a9efc60e0129a03accf8faddcde3150c975df193052e01c70223366695ea3dc26865124cad4e058da0009146e419402296e7f2dd9cda28c3c0c38b8bfc83"
+    },
+    {
+      "lotIndex": 1,
+      "anchorVout": 1,
+      "sellerPayoutSats": 115000,
+      "singleAcpSignature": "217237b81a33c43b815b335dc23454c14de9c02c168e9282734024b8556624e4e9f112bc7d3cb118e35a1bc6c2b89f575c015268ed71220aee4b9810d6a6044e83"
+    },
+    {
+      "lotIndex": 2,
+      "anchorVout": 2,
+      "sellerPayoutSats": 115000,
+      "singleAcpSignature": "3d9dcbd848397bdd40597ba089ad5bcead2a5bc6ce9bf8cf961fc57e074a1edc0708d258f622c91d67b1931df90d026d3b00af8ac04c5c756db2aa979682f68683"
+    }
+  ]
+}

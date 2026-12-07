@@ -1,0 +1,51 @@
+{
+  "anchors": [
+    {
+      "listingTxid": "fdef9b00ec6a697b7f9b552096388f17c4fe15103dce5deaec55ef38c95b77cb",
+      "lotIndex": 0,
+      "sellerOutputIndex": 0,
+      "nodeFeeOutputIndex": 2,
+      "anchorRefundOutputIndex": 3
+    }
+  ],
+  "outputs": [
+    {
+      "sats": 94498,
+      "scriptHex": "51205ad67e05be880b35bda28d68c18e3c553faaf6cea783874e8c74f5dff60fc10d"
+    },
+    {
+      "sats": 5135,
+      "scriptHex": "0014f319da3f6bec77b12c78188bf777b720e5210f40"
+    },
+    {
+      "sats": 5581,
+      "scriptHex": "00145ed50215217fa6d196168fe723e3bd88a9ab210f"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "51205ad67e05be880b35bda28d68c18e3c553faaf6cea783874e8c74f5dff60fc10d"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 2499939546,
+      "scriptHex": "0014bf403bc07acd4d8612dead9085e7ade72dc7851a"
+    }
+  ],
+  "referrerPk": "987",
+  "referrerScriptHex": "0014f319da3f6bec77b12c78188bf777b720e5210f40",
+  "rulesVersion": 1,
+  "buyerPaidOutputIndexes": [
+    0,
+    1,
+    2
+  ],
+  "referrerOutputIndex": 1,
+  "nodeFeeOutputIndexes": [
+    2
+  ],
+  "fixedNodeFeeOutputIndex": 2,
+  "slimVariant": "S1"
+}

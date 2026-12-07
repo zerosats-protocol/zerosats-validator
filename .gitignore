@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+*.log
+.vite/
+coverage/
+# bitcoind regtest data dirs (none present at snapshot time)
+regtest/
+*-datadir/
+.bitcoin/
+# circuit build outputs and trusted-setup files (published separately, never committed)
+build
+*.zkey
+*.ptau
+*.r1cs
+*.wasm
+*.sym
+# keys, credentials and node configuration
+*.key
+*.pem
+*.credentials
+node.env
+!node.env.example

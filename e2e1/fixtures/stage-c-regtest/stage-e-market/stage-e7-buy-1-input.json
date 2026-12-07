@@ -1,0 +1,43 @@
+{
+  "type": "BUY",
+  "listingTxid": "f8da807cde43891015b66592f8ab6d6ebde0776f6495d688795b1bd990675a2e",
+  "lotIndexes": [
+    1
+  ],
+  "outputs": [
+    {
+      "sats": 115000,
+      "scriptHex": "5120abfa9090b4f2212d6a6a1ee881c2f73d78291fb101a48c7878a35383c4c14a20"
+    },
+    {
+      "sats": 12499,
+      "scriptHex": "5120589fec7e9aa96daaed54fdb128ac324207effae457a7b0d68bceb49150672249"
+    },
+    {
+      "sats": 330,
+      "scriptHex": "5120abfa9090b4f2212d6a6a1ee881c2f73d78291fb101a48c7878a35383c4c14a20"
+    },
+    {
+      "sats": 240,
+      "scriptHex": "51024e73"
+    },
+    {
+      "sats": 2499917261,
+      "scriptHex": "51206c76e8df471c72c37a8cdf8a193a1c404396a3625e9c5d092bad3e4bfe0ccc24"
+    }
+  ],
+  "referrerPk": "0",
+  "rulesVersion": 1,
+  "buyerPaidOutputIndexes": [
+    0,
+    1
+  ],
+  "sellerOutputIndex": 0,
+  "referrerOutputIndex": null,
+  "nodeFeeOutputIndex": 1,
+  "fixedNodeFeeOutputIndex": 1,
+  "anchorRefundOutputIndexes": [
+    2
+  ],
+  "slimVariant": "S1+S3"
+}

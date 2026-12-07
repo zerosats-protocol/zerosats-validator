@@ -1,0 +1,16 @@
+{
+  "name": "@zerosats/zsat-core",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./params/consensus": "./src/params/consensus.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.6"
+  }
+}

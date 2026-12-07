@@ -1,0 +1,95 @@
+{
+  "step": 3,
+  "network": "regtest",
+  "datadir": "/tmp/zerosats-m3-strict-mini",
+  "acceptedTransactions": [
+    "972eaa1b24b458adc14ccc1c2da718a85575e6c2fbc368a2beb6ff62116cf1d2",
+    "1067f539fdc75e4bb394b4958341ed5775deecbdfe29fb1ea033c640aba54fe8",
+    "ddbd83114b5e4061293c58e75663983ed3d8aa8f7d87d7eb487bd8df78c2a053",
+    "55ba6d85094df6e10da08fc08ba09cc3840ed6745bb2fb9ed3e87f449c1f58d7",
+    "575c8768f6f5101e5956e1041fe92c02954c6a3446d7097ceb50d9803ba91e0c"
+  ],
+  "proposalFailure": {
+    "txid": "972eaa1b24b458adc14ccc1c2da718a85575e6c2fbc368a2beb6ff62116cf1d2",
+    "status": "FAILED",
+    "closedHeight": 2103
+  },
+  "cooldown": {
+    "blocks": 1008,
+    "digestTxid": "1067f539fdc75e4bb394b4958341ed5775deecbdfe29fb1ea033c640aba54fe8",
+    "txAccepted": true,
+    "proposalCreated": false,
+    "resumesAtHeight": 3111
+  },
+  "normalUpgrade": {
+    "digestTxids": [
+      "ddbd83114b5e4061293c58e75663983ed3d8aa8f7d87d7eb487bd8df78c2a053",
+      "55ba6d85094df6e10da08fc08ba09cc3840ed6745bb2fb9ed3e87f449c1f58d7",
+      "575c8768f6f5101e5956e1041fe92c02954c6a3446d7097ceb50d9803ba91e0c"
+    ],
+    "status": "LOCKED_IN",
+    "requiredVersion": 3,
+    "activationHeight": 5128
+  },
+  "reorgs": [
+    {
+      "label": "depth-3-tip",
+      "commonAncestorHeight": 1091,
+      "reorgDepthBlocks": 3,
+      "originalBlockHash": "3965f3bc4854e149332249441d17e8696f8b994f0de271827c2822ed331908eb",
+      "alternateTipHeight": 1094,
+      "alternateTipHash": "257f756c0d47f44c798b655088f6cda44ee5b09263085a2da285ffc9d1a76c4b",
+      "originalRoot": "6a42bfb381669ed14552ae72fa56a40c80ea6e6ab47f0c0cb78667078913ba98",
+      "alternateRoot": "39da5095bc20653bc14d8eb711e004d13a510ce9f78666d21ae7d4f15a110249",
+      "restoredRoot": "6a42bfb381669ed14552ae72fa56a40c80ea6e6ab47f0c0cb78667078913ba98",
+      "restoredBranchMatchesReplay": true
+    },
+    {
+      "label": "price-decrease-boundary",
+      "commonAncestorHeight": 1081,
+      "reorgDepthBlocks": 3,
+      "originalBlockHash": "763fba4dd7b17bdae3acec5101df8edb208c089477128732726d9999df9489f9",
+      "alternateTipHeight": 1084,
+      "alternateTipHash": "2ff91653605e267b355535f5b8ac2f379721b2883e1ee72ce4ff20764aaaf264",
+      "originalRoot": "6a42bfb381669ed14552ae72fa56a40c80ea6e6ab47f0c0cb78667078913ba98",
+      "alternateRoot": "0e6db1e6d3f291e6b1a316ce34b6521a06bd9254fd131ac36c1b80ce42bc4e00",
+      "restoredRoot": "6a42bfb381669ed14552ae72fa56a40c80ea6e6ab47f0c0cb78667078913ba98",
+      "restoredBranchMatchesReplay": true,
+      "priceAdjustment": {
+        "triggerTxid": "057d064e55916e683ec4b3e1408358675e522ca58c0c9412235b5d97dc913200",
+        "adjustmentHeight": 1086,
+        "removedWithInvalidatedDescendantBranch": true
+      }
+    }
+  ],
+  "final": {
+    "height": 5130,
+    "blockHash": "6a8b200dba58937f0873acef7102797c65efe34264dba929e18a72b1ac4cb1c2",
+    "stateRoot": "2234ec4c3a3aa567b4766ef1fddb5e7a1e066c0c1da3b911ebbcb7960cff74f6"
+  },
+  "replay": {
+    "acceptedEventCount": 222,
+    "rejectedEventCount": 20,
+    "rejectionReasons": {
+      "LIST anchor value or output index mismatch": 7,
+      "LIST proof root is not in the known note-root window": 1,
+      "LIST node payout script does not belong to a valid staked node at listing height": 6,
+      "LIST unit or rounded gross price table mismatch": 1,
+      "lot 0 is below the minimum lot price": 1,
+      "no valid BUY envelope on anchor spend": 2,
+      "TRANSFER reuses a spent note nullifier": 1,
+      "DIGEST rule_version 1 is below required version 3": 1
+    }
+  },
+  "testWindowParameters": "upgrade voting and cooldown use formal 1,008-block consensus constants; test config has no override",
+  "upgradeActivation": {
+    "activationHeight": 5128,
+    "heightReached": 5130,
+    "upgradeStatusAtH": "OUTDATED",
+    "oldRuleVersion": 1,
+    "requiredRuleVersion": 3,
+    "txid": "4bc18a215020856343e22bbca7464342e2ccd7c99405e1dec3b62981c37ddf5e",
+    "accepted": false,
+    "rejectionReason": "DIGEST rule_version 1 is below required version 3"
+  }
+}

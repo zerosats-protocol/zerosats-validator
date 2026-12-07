@@ -1,0 +1,71 @@
+{
+  "network": "offline payload sizing; no chain broadcast",
+  "results": [
+    {
+      "records": 1,
+      "ownerCount": 1,
+      "payloadBytes": 1074,
+      "required80ByteChunks": 14,
+      "carrierLimitChunks": 200,
+      "carrierCapacityBytes": 15996,
+      "fits": true,
+      "vsize": 429,
+      "weight": 1713
+    },
+    {
+      "records": 10,
+      "ownerCount": 1,
+      "payloadBytes": 1793,
+      "required80ByteChunks": 23,
+      "carrierLimitChunks": 200,
+      "carrierCapacityBytes": 15996,
+      "fits": true,
+      "vsize": 613,
+      "weight": 2451
+    },
+    {
+      "records": 30,
+      "ownerCount": 1,
+      "payloadBytes": 3393,
+      "required80ByteChunks": 43,
+      "carrierLimitChunks": 200,
+      "carrierCapacityBytes": 15996,
+      "fits": true,
+      "vsize": 1023,
+      "weight": 4091
+    },
+    {
+      "records": 40,
+      "ownerCount": 1,
+      "payloadBytes": 4195,
+      "required80ByteChunks": 53,
+      "carrierLimitChunks": 200,
+      "carrierCapacityBytes": 15996,
+      "fits": true,
+      "vsize": 1228,
+      "weight": 4911
+    },
+    {
+      "records": 50,
+      "ownerCount": 1,
+      "payloadBytes": 4995,
+      "required80ByteChunks": 63,
+      "carrierLimitChunks": 200,
+      "carrierCapacityBytes": 15996,
+      "fits": true,
+      "vsize": 1433,
+      "weight": 5731
+    },
+    {
+      "records": 50,
+      "ownerCount": 4,
+      "payloadBytes": 7025,
+      "required80ByteChunks": 88,
+      "carrierLimitChunks": 200,
+      "carrierCapacityBytes": 15996,
+      "fits": true,
+      "vsize": 1946,
+      "weight": 7781
+    }
+  ]
+}

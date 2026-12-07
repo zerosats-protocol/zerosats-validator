@@ -1,0 +1,60 @@
+{
+  "chainReportPath": "e2e1/fixtures/stage-c-regtest/stage-c-report.json",
+  "fixtureDir": "e2e1/fixtures/stage-c-regtest",
+  "sourceMintKeysPath": "e2e1/fixtures/stage-c-regtest/oversell_c-payload.json.keys.json",
+  "priorTransferPaths": [
+    "e2e1/fixtures/stage-c-regtest/d1_full_privacy_partial_note-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d2_semi_private-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d4_three_credits-transfer.json"
+  ],
+  "spendTransferPath": "e2e1/fixtures/stage-c-regtest/d1_full_privacy_partial_note-transfer.json",
+  "nodePayoutScriptHex": "001414a351ceca3c2d4c40135cbf49d33497ebfc7b61",
+  "additionalPriorCommitments": [
+    "20823670719601289270580002953245241593129887315153953034871991965318556752600",
+    "21533086391977895696009422711983941711330518620679324145071518792220783125188",
+    "20637364265991354379173803820386529778224962415122186622352925117343933414964",
+    "11595917899444808637777203480249326657068908111449575309207868197780886137070",
+    "7283516521109789976452224947995913812290756242035687500631125966781062600911",
+    "9261309779853333192099749141818030933424475538581827192885861081638445153297"
+  ],
+  "spendNoteOverride": {
+    "assetId": 0,
+    "value": "122222222222",
+    "credits": "4",
+    "rho": "1436949415656054519456488713990457724238475583746234042053484169043357303",
+    "s": "1667559951641326734118299375803246294950407080485525801936857093783020104",
+    "memoHash": "c214e7447369e388ee62b104edc496214e04b617f0646ac51e7218a7504ef9d5"
+  },
+  "spendAdditionalIndex": 0,
+  "spendOwnerPkOverride": "11340058492764455812142438610017644140659063673108832998342014355148860070593",
+  "spendSecretOverride": "417528229160044055640087807515742000502508243731443019317586676018757333",
+  "listing": {
+    "type": "LIST",
+    "shareTableAtomic": [
+      "100000000000"
+    ],
+    "sharePricesSats": [
+      125000
+    ],
+    "anchorOutputIndexes": [
+      0
+    ],
+    "listingHeight": 640,
+    "recentSales": [],
+    "rulesVersion": 1,
+    "outputs": [
+      {
+        "sats": 330,
+        "scriptHex": "51200101010101010101010101010101010101010101010101010101010101010101"
+      },
+      {
+        "sats": 240,
+        "scriptHex": "51024e73"
+      },
+      {
+        "sats": 44430,
+        "scriptHex": "00140a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+      }
+    ]
+  }
+}

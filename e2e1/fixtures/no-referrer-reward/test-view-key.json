@@ -1,0 +1,5 @@
+{
+  "purpose": "Test networks only (regtest, signet): view secret for the no-referrer reward owner, so tests can decrypt its reward notes. Never used on mainnet.",
+  "viewSecretHex": "2af3350705821fdfa9ca524dd1259dc67979f56309663f796e556fdda674d5be",
+  "viewPkHex": "e15a069ba7da814ea39d2372312dde31459f0d974a32123864bb96a1b3e20b6d"
+}

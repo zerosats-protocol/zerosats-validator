@@ -1,0 +1,1704 @@
+{
+  "format": "m3-strict-mini-mint-checkpoint-v1",
+  "network": "regtest",
+  "height": 398,
+  "blockHash": "7f4d07e8a28df6fe619c0e26504124af8cd7378aeacccdcba0391e6510f8ea6d",
+  "stateRoot": "24a386b7d590726756637cd0991e2d8db1af9c57fe13fc508268ca57b26cc2a8",
+  "configPath": "e2e1/fixtures/m3-strict-mini-final-v11/config-mini.json",
+  "blocks": [
+    {
+      "height": 0,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000000.bin"
+    },
+    {
+      "height": 1,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000001.bin"
+    },
+    {
+      "height": 2,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000002.bin"
+    },
+    {
+      "height": 3,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000003.bin"
+    },
+    {
+      "height": 4,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000004.bin"
+    },
+    {
+      "height": 5,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000005.bin"
+    },
+    {
+      "height": 6,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000006.bin"
+    },
+    {
+      "height": 7,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000007.bin"
+    },
+    {
+      "height": 8,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000008.bin"
+    },
+    {
+      "height": 9,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000009.bin"
+    },
+    {
+      "height": 10,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000010.bin"
+    },
+    {
+      "height": 11,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000011.bin"
+    },
+    {
+      "height": 12,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000012.bin"
+    },
+    {
+      "height": 13,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000013.bin"
+    },
+    {
+      "height": 14,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000014.bin"
+    },
+    {
+      "height": 15,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000015.bin"
+    },
+    {
+      "height": 16,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000016.bin"
+    },
+    {
+      "height": 17,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000017.bin"
+    },
+    {
+      "height": 18,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000018.bin"
+    },
+    {
+      "height": 19,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000019.bin"
+    },
+    {
+      "height": 20,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000020.bin"
+    },
+    {
+      "height": 21,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000021.bin"
+    },
+    {
+      "height": 22,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000022.bin"
+    },
+    {
+      "height": 23,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000023.bin"
+    },
+    {
+      "height": 24,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000024.bin"
+    },
+    {
+      "height": 25,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000025.bin"
+    },
+    {
+      "height": 26,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000026.bin"
+    },
+    {
+      "height": 27,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000027.bin"
+    },
+    {
+      "height": 28,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000028.bin"
+    },
+    {
+      "height": 29,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000029.bin"
+    },
+    {
+      "height": 30,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000030.bin"
+    },
+    {
+      "height": 31,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000031.bin"
+    },
+    {
+      "height": 32,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000032.bin"
+    },
+    {
+      "height": 33,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000033.bin"
+    },
+    {
+      "height": 34,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000034.bin"
+    },
+    {
+      "height": 35,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000035.bin"
+    },
+    {
+      "height": 36,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000036.bin"
+    },
+    {
+      "height": 37,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000037.bin"
+    },
+    {
+      "height": 38,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000038.bin"
+    },
+    {
+      "height": 39,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000039.bin"
+    },
+    {
+      "height": 40,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000040.bin"
+    },
+    {
+      "height": 41,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000041.bin"
+    },
+    {
+      "height": 42,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000042.bin"
+    },
+    {
+      "height": 43,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000043.bin"
+    },
+    {
+      "height": 44,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000044.bin"
+    },
+    {
+      "height": 45,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000045.bin"
+    },
+    {
+      "height": 46,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000046.bin"
+    },
+    {
+      "height": 47,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000047.bin"
+    },
+    {
+      "height": 48,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000048.bin"
+    },
+    {
+      "height": 49,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000049.bin"
+    },
+    {
+      "height": 50,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000050.bin"
+    },
+    {
+      "height": 51,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000051.bin"
+    },
+    {
+      "height": 52,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000052.bin"
+    },
+    {
+      "height": 53,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000053.bin"
+    },
+    {
+      "height": 54,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000054.bin"
+    },
+    {
+      "height": 55,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000055.bin"
+    },
+    {
+      "height": 56,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000056.bin"
+    },
+    {
+      "height": 57,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000057.bin"
+    },
+    {
+      "height": 58,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000058.bin"
+    },
+    {
+      "height": 59,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000059.bin"
+    },
+    {
+      "height": 60,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000060.bin"
+    },
+    {
+      "height": 61,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000061.bin"
+    },
+    {
+      "height": 62,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000062.bin"
+    },
+    {
+      "height": 63,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000063.bin"
+    },
+    {
+      "height": 64,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000064.bin"
+    },
+    {
+      "height": 65,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000065.bin"
+    },
+    {
+      "height": 66,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000066.bin"
+    },
+    {
+      "height": 67,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000067.bin"
+    },
+    {
+      "height": 68,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000068.bin"
+    },
+    {
+      "height": 69,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000069.bin"
+    },
+    {
+      "height": 70,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000070.bin"
+    },
+    {
+      "height": 71,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000071.bin"
+    },
+    {
+      "height": 72,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000072.bin"
+    },
+    {
+      "height": 73,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000073.bin"
+    },
+    {
+      "height": 74,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000074.bin"
+    },
+    {
+      "height": 75,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000075.bin"
+    },
+    {
+      "height": 76,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000076.bin"
+    },
+    {
+      "height": 77,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000077.bin"
+    },
+    {
+      "height": 78,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000078.bin"
+    },
+    {
+      "height": 79,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000079.bin"
+    },
+    {
+      "height": 80,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000080.bin"
+    },
+    {
+      "height": 81,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000081.bin"
+    },
+    {
+      "height": 82,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000082.bin"
+    },
+    {
+      "height": 83,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000083.bin"
+    },
+    {
+      "height": 84,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000084.bin"
+    },
+    {
+      "height": 85,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000085.bin"
+    },
+    {
+      "height": 86,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000086.bin"
+    },
+    {
+      "height": 87,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000087.bin"
+    },
+    {
+      "height": 88,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000088.bin"
+    },
+    {
+      "height": 89,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000089.bin"
+    },
+    {
+      "height": 90,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000090.bin"
+    },
+    {
+      "height": 91,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000091.bin"
+    },
+    {
+      "height": 92,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000092.bin"
+    },
+    {
+      "height": 93,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000093.bin"
+    },
+    {
+      "height": 94,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000094.bin"
+    },
+    {
+      "height": 95,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000095.bin"
+    },
+    {
+      "height": 96,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000096.bin"
+    },
+    {
+      "height": 97,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000097.bin"
+    },
+    {
+      "height": 98,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000098.bin"
+    },
+    {
+      "height": 99,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000099.bin"
+    },
+    {
+      "height": 100,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000100.bin"
+    },
+    {
+      "height": 101,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000101.bin"
+    },
+    {
+      "height": 102,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000102.bin"
+    },
+    {
+      "height": 103,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000103.bin"
+    },
+    {
+      "height": 104,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000104.bin"
+    },
+    {
+      "height": 105,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000105.bin"
+    },
+    {
+      "height": 106,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000106.bin"
+    },
+    {
+      "height": 107,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000107.bin"
+    },
+    {
+      "height": 108,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000108.bin"
+    },
+    {
+      "height": 109,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000109.bin"
+    },
+    {
+      "height": 110,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000110.bin"
+    },
+    {
+      "height": 111,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000111.bin"
+    },
+    {
+      "height": 112,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000112.bin"
+    },
+    {
+      "height": 113,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000113.bin"
+    },
+    {
+      "height": 114,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000114.bin"
+    },
+    {
+      "height": 115,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000115.bin"
+    },
+    {
+      "height": 116,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000116.bin"
+    },
+    {
+      "height": 117,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000117.bin"
+    },
+    {
+      "height": 118,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000118.bin"
+    },
+    {
+      "height": 119,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000119.bin"
+    },
+    {
+      "height": 120,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000120.bin"
+    },
+    {
+      "height": 121,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000121.bin"
+    },
+    {
+      "height": 122,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000122.bin"
+    },
+    {
+      "height": 123,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000123.bin"
+    },
+    {
+      "height": 124,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000124.bin"
+    },
+    {
+      "height": 125,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000125.bin"
+    },
+    {
+      "height": 126,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000126.bin"
+    },
+    {
+      "height": 127,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000127.bin"
+    },
+    {
+      "height": 128,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000128.bin"
+    },
+    {
+      "height": 129,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000129.bin"
+    },
+    {
+      "height": 130,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000130.bin"
+    },
+    {
+      "height": 131,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000131.bin"
+    },
+    {
+      "height": 132,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000132.bin"
+    },
+    {
+      "height": 133,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000133.bin"
+    },
+    {
+      "height": 134,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000134.bin"
+    },
+    {
+      "height": 135,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000135.bin"
+    },
+    {
+      "height": 136,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000136.bin"
+    },
+    {
+      "height": 137,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000137.bin"
+    },
+    {
+      "height": 138,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000138.bin"
+    },
+    {
+      "height": 139,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000139.bin"
+    },
+    {
+      "height": 140,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000140.bin"
+    },
+    {
+      "height": 141,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000141.bin"
+    },
+    {
+      "height": 142,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000142.bin"
+    },
+    {
+      "height": 143,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000143.bin"
+    },
+    {
+      "height": 144,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000144.bin"
+    },
+    {
+      "height": 145,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000145.bin"
+    },
+    {
+      "height": 146,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000146.bin"
+    },
+    {
+      "height": 147,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000147.bin"
+    },
+    {
+      "height": 148,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000148.bin"
+    },
+    {
+      "height": 149,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000149.bin"
+    },
+    {
+      "height": 150,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000150.bin"
+    },
+    {
+      "height": 151,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000151.bin"
+    },
+    {
+      "height": 152,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000152.bin"
+    },
+    {
+      "height": 153,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000153.bin"
+    },
+    {
+      "height": 154,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000154.bin"
+    },
+    {
+      "height": 155,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000155.bin"
+    },
+    {
+      "height": 156,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000156.bin"
+    },
+    {
+      "height": 157,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000157.bin"
+    },
+    {
+      "height": 158,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000158.bin"
+    },
+    {
+      "height": 159,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000159.bin"
+    },
+    {
+      "height": 160,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000160.bin"
+    },
+    {
+      "height": 161,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000161.bin"
+    },
+    {
+      "height": 162,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000162.bin"
+    },
+    {
+      "height": 163,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000163.bin"
+    },
+    {
+      "height": 164,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000164.bin"
+    },
+    {
+      "height": 165,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000165.bin"
+    },
+    {
+      "height": 166,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000166.bin"
+    },
+    {
+      "height": 167,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000167.bin"
+    },
+    {
+      "height": 168,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000168.bin"
+    },
+    {
+      "height": 169,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000169.bin"
+    },
+    {
+      "height": 170,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000170.bin"
+    },
+    {
+      "height": 171,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000171.bin"
+    },
+    {
+      "height": 172,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000172.bin"
+    },
+    {
+      "height": 173,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000173.bin"
+    },
+    {
+      "height": 174,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000174.bin"
+    },
+    {
+      "height": 175,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000175.bin"
+    },
+    {
+      "height": 176,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000176.bin"
+    },
+    {
+      "height": 177,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000177.bin"
+    },
+    {
+      "height": 178,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000178.bin"
+    },
+    {
+      "height": 179,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000179.bin"
+    },
+    {
+      "height": 180,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000180.bin"
+    },
+    {
+      "height": 181,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000181.bin"
+    },
+    {
+      "height": 182,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000182.bin"
+    },
+    {
+      "height": 183,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000183.bin"
+    },
+    {
+      "height": 184,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000184.bin"
+    },
+    {
+      "height": 185,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000185.bin"
+    },
+    {
+      "height": 186,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000186.bin"
+    },
+    {
+      "height": 187,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000187.bin"
+    },
+    {
+      "height": 188,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000188.bin"
+    },
+    {
+      "height": 189,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000189.bin"
+    },
+    {
+      "height": 190,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000190.bin"
+    },
+    {
+      "height": 191,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000191.bin"
+    },
+    {
+      "height": 192,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000192.bin"
+    },
+    {
+      "height": 193,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000193.bin"
+    },
+    {
+      "height": 194,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000194.bin"
+    },
+    {
+      "height": 195,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000195.bin"
+    },
+    {
+      "height": 196,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000196.bin"
+    },
+    {
+      "height": 197,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000197.bin"
+    },
+    {
+      "height": 198,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000198.bin"
+    },
+    {
+      "height": 199,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000199.bin"
+    },
+    {
+      "height": 200,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000200.bin"
+    },
+    {
+      "height": 201,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000201.bin"
+    },
+    {
+      "height": 202,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000202.bin"
+    },
+    {
+      "height": 203,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000203.bin"
+    },
+    {
+      "height": 204,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000204.bin"
+    },
+    {
+      "height": 205,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000205.bin"
+    },
+    {
+      "height": 206,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000206.bin"
+    },
+    {
+      "height": 207,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000207.bin"
+    },
+    {
+      "height": 208,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000208.bin"
+    },
+    {
+      "height": 209,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000209.bin"
+    },
+    {
+      "height": 210,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000210.bin"
+    },
+    {
+      "height": 211,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000211.bin"
+    },
+    {
+      "height": 212,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000212.bin"
+    },
+    {
+      "height": 213,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000213.bin"
+    },
+    {
+      "height": 214,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000214.bin"
+    },
+    {
+      "height": 215,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000215.bin"
+    },
+    {
+      "height": 216,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000216.bin"
+    },
+    {
+      "height": 217,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000217.bin"
+    },
+    {
+      "height": 218,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000218.bin"
+    },
+    {
+      "height": 219,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000219.bin"
+    },
+    {
+      "height": 220,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000220.bin"
+    },
+    {
+      "height": 221,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000221.bin"
+    },
+    {
+      "height": 222,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000222.bin"
+    },
+    {
+      "height": 223,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000223.bin"
+    },
+    {
+      "height": 224,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000224.bin"
+    },
+    {
+      "height": 225,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000225.bin"
+    },
+    {
+      "height": 226,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000226.bin"
+    },
+    {
+      "height": 227,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000227.bin"
+    },
+    {
+      "height": 228,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000228.bin"
+    },
+    {
+      "height": 229,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000229.bin"
+    },
+    {
+      "height": 230,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000230.bin"
+    },
+    {
+      "height": 231,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000231.bin"
+    },
+    {
+      "height": 232,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000232.bin"
+    },
+    {
+      "height": 233,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000233.bin"
+    },
+    {
+      "height": 234,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000234.bin"
+    },
+    {
+      "height": 235,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000235.bin"
+    },
+    {
+      "height": 236,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000236.bin"
+    },
+    {
+      "height": 237,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000237.bin"
+    },
+    {
+      "height": 238,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000238.bin"
+    },
+    {
+      "height": 239,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000239.bin"
+    },
+    {
+      "height": 240,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000240.bin"
+    },
+    {
+      "height": 241,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000241.bin"
+    },
+    {
+      "height": 242,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000242.bin"
+    },
+    {
+      "height": 243,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000243.bin"
+    },
+    {
+      "height": 244,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000244.bin"
+    },
+    {
+      "height": 245,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000245.bin"
+    },
+    {
+      "height": 246,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000246.bin"
+    },
+    {
+      "height": 247,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000247.bin"
+    },
+    {
+      "height": 248,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000248.bin"
+    },
+    {
+      "height": 249,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000249.bin"
+    },
+    {
+      "height": 250,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000250.bin"
+    },
+    {
+      "height": 251,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000251.bin"
+    },
+    {
+      "height": 252,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000252.bin"
+    },
+    {
+      "height": 253,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000253.bin"
+    },
+    {
+      "height": 254,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000254.bin"
+    },
+    {
+      "height": 255,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000255.bin"
+    },
+    {
+      "height": 256,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000256.bin"
+    },
+    {
+      "height": 257,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000257.bin"
+    },
+    {
+      "height": 258,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000258.bin"
+    },
+    {
+      "height": 259,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000259.bin"
+    },
+    {
+      "height": 260,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000260.bin"
+    },
+    {
+      "height": 261,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000261.bin"
+    },
+    {
+      "height": 262,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000262.bin"
+    },
+    {
+      "height": 263,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000263.bin"
+    },
+    {
+      "height": 264,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000264.bin"
+    },
+    {
+      "height": 265,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000265.bin"
+    },
+    {
+      "height": 266,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000266.bin"
+    },
+    {
+      "height": 267,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000267.bin"
+    },
+    {
+      "height": 268,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000268.bin"
+    },
+    {
+      "height": 269,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000269.bin"
+    },
+    {
+      "height": 270,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000270.bin"
+    },
+    {
+      "height": 271,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000271.bin"
+    },
+    {
+      "height": 272,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000272.bin"
+    },
+    {
+      "height": 273,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000273.bin"
+    },
+    {
+      "height": 274,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000274.bin"
+    },
+    {
+      "height": 275,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000275.bin"
+    },
+    {
+      "height": 276,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000276.bin"
+    },
+    {
+      "height": 277,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000277.bin"
+    },
+    {
+      "height": 278,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000278.bin"
+    },
+    {
+      "height": 279,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000279.bin"
+    },
+    {
+      "height": 280,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000280.bin"
+    },
+    {
+      "height": 281,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000281.bin"
+    },
+    {
+      "height": 282,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000282.bin"
+    },
+    {
+      "height": 283,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000283.bin"
+    },
+    {
+      "height": 284,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000284.bin"
+    },
+    {
+      "height": 285,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000285.bin"
+    },
+    {
+      "height": 286,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000286.bin"
+    },
+    {
+      "height": 287,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000287.bin"
+    },
+    {
+      "height": 288,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000288.bin"
+    },
+    {
+      "height": 289,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000289.bin"
+    },
+    {
+      "height": 290,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000290.bin"
+    },
+    {
+      "height": 291,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000291.bin"
+    },
+    {
+      "height": 292,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000292.bin"
+    },
+    {
+      "height": 293,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000293.bin"
+    },
+    {
+      "height": 294,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000294.bin"
+    },
+    {
+      "height": 295,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000295.bin"
+    },
+    {
+      "height": 296,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000296.bin"
+    },
+    {
+      "height": 297,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000297.bin"
+    },
+    {
+      "height": 298,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000298.bin"
+    },
+    {
+      "height": 299,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000299.bin"
+    },
+    {
+      "height": 300,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000300.bin"
+    },
+    {
+      "height": 301,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000301.bin"
+    },
+    {
+      "height": 302,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000302.bin"
+    },
+    {
+      "height": 303,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000303.bin"
+    },
+    {
+      "height": 304,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000304.bin"
+    },
+    {
+      "height": 305,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000305.bin"
+    },
+    {
+      "height": 306,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000306.bin"
+    },
+    {
+      "height": 307,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000307.bin"
+    },
+    {
+      "height": 308,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000308.bin"
+    },
+    {
+      "height": 309,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000309.bin"
+    },
+    {
+      "height": 310,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000310.bin"
+    },
+    {
+      "height": 311,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000311.bin"
+    },
+    {
+      "height": 312,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000312.bin"
+    },
+    {
+      "height": 313,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000313.bin"
+    },
+    {
+      "height": 314,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000314.bin"
+    },
+    {
+      "height": 315,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000315.bin"
+    },
+    {
+      "height": 316,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000316.bin"
+    },
+    {
+      "height": 317,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000317.bin"
+    },
+    {
+      "height": 318,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000318.bin"
+    },
+    {
+      "height": 319,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000319.bin"
+    },
+    {
+      "height": 320,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000320.bin"
+    },
+    {
+      "height": 321,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000321.bin"
+    },
+    {
+      "height": 322,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000322.bin"
+    },
+    {
+      "height": 323,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000323.bin"
+    },
+    {
+      "height": 324,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000324.bin"
+    },
+    {
+      "height": 325,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000325.bin"
+    },
+    {
+      "height": 326,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000326.bin"
+    },
+    {
+      "height": 327,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000327.bin"
+    },
+    {
+      "height": 328,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000328.bin"
+    },
+    {
+      "height": 329,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000329.bin"
+    },
+    {
+      "height": 330,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000330.bin"
+    },
+    {
+      "height": 331,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000331.bin"
+    },
+    {
+      "height": 332,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000332.bin"
+    },
+    {
+      "height": 333,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000333.bin"
+    },
+    {
+      "height": 334,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000334.bin"
+    },
+    {
+      "height": 335,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000335.bin"
+    },
+    {
+      "height": 336,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000336.bin"
+    },
+    {
+      "height": 337,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000337.bin"
+    },
+    {
+      "height": 338,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000338.bin"
+    },
+    {
+      "height": 339,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000339.bin"
+    },
+    {
+      "height": 340,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000340.bin"
+    },
+    {
+      "height": 341,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000341.bin"
+    },
+    {
+      "height": 342,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000342.bin"
+    },
+    {
+      "height": 343,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000343.bin"
+    },
+    {
+      "height": 344,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000344.bin"
+    },
+    {
+      "height": 345,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000345.bin"
+    },
+    {
+      "height": 346,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000346.bin"
+    },
+    {
+      "height": 347,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000347.bin"
+    },
+    {
+      "height": 348,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000348.bin"
+    },
+    {
+      "height": 349,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000349.bin"
+    },
+    {
+      "height": 350,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000350.bin"
+    },
+    {
+      "height": 351,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000351.bin"
+    },
+    {
+      "height": 352,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000352.bin"
+    },
+    {
+      "height": 353,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000353.bin"
+    },
+    {
+      "height": 354,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000354.bin"
+    },
+    {
+      "height": 355,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000355.bin"
+    },
+    {
+      "height": 356,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000356.bin"
+    },
+    {
+      "height": 357,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000357.bin"
+    },
+    {
+      "height": 358,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000358.bin"
+    },
+    {
+      "height": 359,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000359.bin"
+    },
+    {
+      "height": 360,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000360.bin"
+    },
+    {
+      "height": 361,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000361.bin"
+    },
+    {
+      "height": 362,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000362.bin"
+    },
+    {
+      "height": 363,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000363.bin"
+    },
+    {
+      "height": 364,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000364.bin"
+    },
+    {
+      "height": 365,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000365.bin"
+    },
+    {
+      "height": 366,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000366.bin"
+    },
+    {
+      "height": 367,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000367.bin"
+    },
+    {
+      "height": 368,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000368.bin"
+    },
+    {
+      "height": 369,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000369.bin"
+    },
+    {
+      "height": 370,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000370.bin"
+    },
+    {
+      "height": 371,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000371.bin"
+    },
+    {
+      "height": 372,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000372.bin"
+    },
+    {
+      "height": 373,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000373.bin"
+    },
+    {
+      "height": 374,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000374.bin"
+    },
+    {
+      "height": 375,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000375.bin"
+    },
+    {
+      "height": 376,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000376.bin"
+    },
+    {
+      "height": 377,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000377.bin"
+    },
+    {
+      "height": 378,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000378.bin"
+    },
+    {
+      "height": 379,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000379.bin"
+    },
+    {
+      "height": 380,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000380.bin"
+    },
+    {
+      "height": 381,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000381.bin"
+    },
+    {
+      "height": 382,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000382.bin"
+    },
+    {
+      "height": 383,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000383.bin"
+    },
+    {
+      "height": 384,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000384.bin"
+    },
+    {
+      "height": 385,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000385.bin"
+    },
+    {
+      "height": 386,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000386.bin"
+    },
+    {
+      "height": 387,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000387.bin"
+    },
+    {
+      "height": 388,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000388.bin"
+    },
+    {
+      "height": 389,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000389.bin"
+    },
+    {
+      "height": 390,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000390.bin"
+    },
+    {
+      "height": 391,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000391.bin"
+    },
+    {
+      "height": 392,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000392.bin"
+    },
+    {
+      "height": 393,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000393.bin"
+    },
+    {
+      "height": 394,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000394.bin"
+    },
+    {
+      "height": 395,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000395.bin"
+    },
+    {
+      "height": 396,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000396.bin"
+    },
+    {
+      "height": 397,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000397.bin"
+    },
+    {
+      "height": 398,
+      "path": "e2e1/fixtures/m3-strict-mini-final-v11/chain-000398.bin"
+    }
+  ],
+  "acceptedMintCount": 95,
+  "mintTxids": [
+    "1adbc8327be155f033f0458b150a4a51420d208a3f7769618bd4fd32b9a1bcc5",
+    "97bdcbce489fb287919baec63509f8b3c5e04b11884e4e277264d72e5f8028b4",
+    "263b907e0919163a001b0463d3850ee7edac1e9853c229d02ceae4ce41be3695",
+    "5d55380566e2b91e6f7fc8250c2f3cca9b32671cb76ddc838a361c854cb95c7d",
+    "6bb68dd3f93b381141c595494908a1dc765790475ae732c7ce6d17ac04d46e08",
+    "dfa04780661f3cdcbbea0e1f044eeef07c4f719078934101ad22ece18dd3151e",
+    "7c617bed4282a2f91b1338dc496c5805db7af194aff5f47a885de84e8e6d6cf9",
+    "436dfb75e4efb3145d37f8265d9415c9b27787570f9fed8e080d3d65212797ba",
+    "76da76861d25f54e7677bf8b71b952524c4fc9499c87533a0cabb3e958433d47",
+    "322d683512dfd65285dd9187ec0cdc842c18b33a87d1b39078e1b00c2c827a47",
+    "300eeec2a33a14523282e52380feac5968dfcbff84e32493424be3158bcb1366",
+    "678973ec9876387911232e70932c5c5af143e3d708a6c2d56760e619bda57801",
+    "b4fce16e451980dc627e51acc5a86ebd6047869648f441f36fb12d5704415aaa",
+    "5c31d3b0a0dbdb5532888884317b91751ee8f15ee8c04f15d273e20caa8b7a7f",
+    "59fcbfe607c987b7ed24afe3c2d6880a322f67eb2d002478c196c67dab55fb3b",
+    "100e071bfefd80eb294cf0a8667ac3de75f2c481b867e489e0518123e5eca48f",
+    "2fb5f6646076f1c7347c9347f6e0575b7e8e64ab4fac3e10d643fd6d6fc3690e",
+    "aebc97d906c07a72be4b42b5ba909151c1f0fecc6a6e69f2a7825449db022449",
+    "1d98e98d33c89da9c471c03c3242f30a539f36168e2d8c45c2adf762993925cd",
+    "af3fcabb7bd4b4f8083ed9aedb8369726a32b3b8c2777d651bfac190ef35d70c",
+    "1664d2bd28e30eaf5a9396cb7910b8270f9b855aafdddf37c6fab3eb05472273",
+    "d3cb4a9e971e599335a269c9e930f650f1da515dab25fd09979cfc56432211ea",
+    "4dc675a702f304a75ec7fa8baae9d13fa7080b75591f77a6fb4aac8c83f0c4ca",
+    "1e7ef176c38135cb6c62bbc44e6e991c358eaae15c719256b4211ca30de967f1",
+    "6e53a7ba3d08470b9ed3fbd27e11502c9983012cab8a4bb8a49804ded8bb0e0c",
+    "7ca136dd3f9003972832aa732e8c99eb68974cfea0e407d933dc00a93517fb7c",
+    "f9afa1f4cff6d92764e2daeed1a2666fcc9e594e1a4cb178c4190c7110980682",
+    "b48ede8763ac1b9808b85bc34ec560898fdc9c8f69af1b744bbd7ee18e18a34d",
+    "55381e1d81a5f97b1642e5bb288fb64d96a275c4a4661cd203f9b4b77be864de",
+    "c8b0cbd869d22297d331e4d2faf3907c672f4db317ed9e55d3e3ecfdd14fbd46",
+    "41682c6929cffeed8bd1742587a8fcccb0e34f9aee639749ad43c733b0c8b0e7",
+    "7fd590a67c7a0c6760f03aee2b5b8032e0cb99fc99ed00052147edd669d8f18a",
+    "202c0ec9e98445535d263633f115e4419b1a370c7293db9e557fe86ef3c4122b",
+    "8ec2efa57fb1f7df8f52532cf50d245f2219ea8b6b7d662e70dbc05eb96db12f",
+    "ecfa643a08e36838f9454df6f59a630ba987522a98608fd1c95ca4b6830e24e8",
+    "8e6f33dbc4e46f037a1f5c3dd87fd03f2ed4df8ac22a1e7a11e1bb51ff061e7d",
+    "784883a96c464bb8b9855c6e4c085abd15c32c1746909e5f9151a1abb3db78b0",
+    "2edb20b0f1863893bd962141265061aea6f32a29638dcb992fd099574152938b",
+    "95fef2e6b1d43760967e853b505287cfb3f35e8865b2a44bc3b1e2a94f23ec68",
+    "c75ab7cbd1edb6eaa073359826024de3542167b88256378d5096d65d6d020640",
+    "a345681f3884fdd210d48f368ac153fef004bc72743204006d84f47fcebe18ad",
+    "d6623877bfdbdfba7953095ea20d537fc82a6916840406f31f606c2fc7228b74",
+    "085505244f7b0001db69f0d4fd24060d080f3dd56663f9c4d920b5dffe49946b",
+    "86e0d390dd2fd9b432eda535f05e41f4ceeb3053d5774c1094444e91a584f1c9",
+    "befef01582193ae25643140198cd50212d13b908044cd059ba62a1f6aba9f5a4",
+    "b59507fabd013d681a12fd6f41feb24c52ae1771455f7e4c011036adfd9b7b2a",
+    "d687ae62661b61edfe5b75296e2be27bad6ee98d04da66c19d793f082c956526",
+    "ff4314587f6ac67b5930ef37753c7f352da29b35f83b898b9878651b20965b67",
+    "212a8d7acd701b9e37f9ac22c53705d518359460c1d4973141b0d3e06be3d6cb",
+    "f0246b671bf1c6be40870abd16fd07cc61e81b9e461ae8f635a77c6102d281e4",
+    "01ed5440790faff8e29f055992a27e1c58feed38d130e7895fe439fd6ac9e825",
+    "20055baf5767211aa8b6664c647df6462d4d7238a055c33df721a1ced03810a9",
+    "c1aa68e4403864f3b96d63f013654ace3cfab2228ad121ea0b603cdcee945067",
+    "8b2b40ee0f2cdffd5a4ef851b891ae0618d4519c96dfa529812aaff228c591a7",
+    "d5141819a27e881cee83c06d50a47f38108f27036a78e1a4309498a35c13d8a4",
+    "df7224a58c39893fe5f4ff431260f6e50f15523da76690c126de3f41948a0e4d",
+    "4c4e7916a44b4284767882dd15e2e0fe0beab6a9e7f77b95529e32d1e7123e11",
+    "928f83740381c293c609ae9dbae39ef5b35ae2942825e1a6994354cca4e54b64",
+    "e999145ebbf73c8e94e9457f343d035712622551c5eb33b28c481e24b7dbf23c",
+    "fdab67806c82eebb0acfd6bc76d20d0c6f726121dcb2892698175fdeaa5e5981",
+    "6704f9b666bd7a2db9f6308aec0a776efeb50defa32366753a97e1797a33f649",
+    "77cf11f9a69e6195cdfe26b7da13902976c8acba242e8e80b84687e7d38366c1",
+    "66c5e121cae87c23c34def6a45273c6f81ac4a75bb7e4e73090f07e65a46c8ba",
+    "97eec044bc5470f492864df8948d3a58294d7e2aa4b75b4101f6ab6c81b6c4e3",
+    "1e73a1277af10dc98a6b0737e9039cb17e213c6b790fbf73f39e733fd8c48a23",
+    "8c94da1ca1ee2788685ddbc069aafb985361bfe98d0105f35a643f0289db6732",
+    "3bdb79f28c8e245487048f5ac8fe65bd82fd1cdf28c4160f509a5486c9c51262",
+    "fbdd37800f90f9748e5185ab04575a04bd8ddf34257317f85735e8a04ee21d8c",
+    "f3f6de1d255128794e36b8ff321745f1d3edb7defd53969cb4d9e6196bad3cbd",
+    "8ad2af81b8411022dfe67c51cee3c9c94ceacc00ed78888a5a7c440cb0073931",
+    "5ae8c7303cbaff568ef7c57208df4be5888217b006b040c257d6cb86cd603817",
+    "fef33b4047ac9fec98cb414d81081f6ce370de845d27342e751486d1e928ee3d",
+    "dbba639a30b5402edc1dbb8eb1cf85c10152aedae2dfa89cf35d0e009205452c",
+    "84d28f1fc9c578813ad286dc7811fda7c31b792e0b79ef97c0445e40fba69b42",
+    "78cf0cf3c81fbe891629e1f9096ffc932a158aee3d943e73d1f4dd8c53b9d125",
+    "cec61bccced5a15c172ae81f3df57f583eeb6f16b4a7dabb405a654a99693219",
+    "0d97801cefb580910b0a7aece974b245369b006a080ef89ea553d19b180cfe15",
+    "559f2795f6b75529b0e646e88c9da6c69734d7beca1b3bdc7a0483b249338d3c",
+    "0ceaed4840591c74899a99b7b14c8e70b910c5fe36c3a5c45383c981e00963df",
+    "40751d1e3fc48d997dd1e738d7d7efc5d9ca1e32702aa637dc1e05dc56e1a056",
+    "3328511d5d2c021b32a5847f108ce4e1c58b5d8cbfe9605204ae1fc4eb8154c1",
+    "78c8353117f48c335584296e76f7433f261468d29d12795e1195ba66b3e23321",
+    "cc095cd7e1829261a770568308190db45c7aaeac060ebdcff96f0da4f3db7f19",
+    "fe575787df1dfbaf91e2e8ee1207802bb725d846458333fd950f8401e6d96906",
+    "76659005a84540c71cedbc0675efc1a629f23ed790b243d0afd4ae7f52aa28a1",
+    "3cf6138cc715d0474a85d533faae0e51db66c72f9d2c8f8fdfb8cded2ce3e659",
+    "f9dceae1f37ef3211efa2fb3057b5f3d794ef2aeba6e5927729af225cfbf9e54",
+    "4d361e02d8817adb0e280a12996f03a725c86b6eaf09d91f4b9b33c5b2577376",
+    "942a05577b7e0fac614e202bc86de29de4f2a2bfa454f3e833c715d171f8b45a",
+    "7eb7821d6b25fbaabbbb6e1d8e652a93604a92bddbfe41c3473e518f962cafea",
+    "ecbe83969807cacbd97d7cd6faa8e1e25c6029ab70ffa07bd67fddf7e22dc091",
+    "24f267aa92537d52d323d2de5f879e2df6d18005e4ee2770a9128cf1f7bd37b0",
+    "7aed18cab69c6358901359e537023938bdc0afdb233dd78c7552d54ac0051552",
+    "e80188e14bc77ad3703a351eaf119575c8e039e5d9351738f46ca9966caeb0ba",
+    "9d334bc417e036945c7a6637fb031111fa000363e559cf14b2620a2a5af5a245"
+  ]
+}

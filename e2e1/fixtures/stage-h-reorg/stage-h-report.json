@@ -1,0 +1,411 @@
+{
+  "status": "partial_H1_E7_market_reorg_and_Exp4_eight_scenarios",
+  "network": "Bitcoin Core regtest only",
+  "reorg": {
+    "rolled_back_from_height": 338,
+    "old_tip_height": 709,
+    "new_tip_height": 710,
+    "removed_event": "legal BUY plus invalid BUY, CANCEL, and three derived-note spends from its descendants",
+    "before_state_root": "30425dfd37faf2e0612b2b258c77d6ef0ea0d7a1a587853cb36fb4cf549926f8",
+    "after_reorg_state_root": "6517f812dd7227aff0258240edbcc4d211350ca9b6b7eda47a6e751b04e0c7b5",
+    "full_replay_root": "6517f812dd7227aff0258240edbcc4d211350ca9b6b7eda47a6e751b04e0c7b5",
+    "chunked_replay_root": "6517f812dd7227aff0258240edbcc4d211350ca9b6b7eda47a6e751b04e0c7b5",
+    "independent_process_2_root": "6517f812dd7227aff0258240edbcc4d211350ca9b6b7eda47a6e751b04e0c7b5",
+    "all_replay_roots_equal": true,
+    "reorg_root_changed": true,
+    "replacement_blocks": 373
+  },
+  "limitations": [
+    "Four protocol-specific reorg scenarios remain unrun.",
+    "H2 20-node/100-minter/500-operation/two-settlement full story remains unimplemented."
+  ],
+  "exp4_regtest_evidence": {
+    "report": "../../umbra_validator/exp4/exp4-report.json",
+    "overall_status": "passed",
+    "real_sapling_scenarios": {
+      "scenario_1_transfer_rollback": {
+        "balances_after": {
+          "alice": 1000,
+          "bob": 0,
+          "carol": 0,
+          "dave": 0,
+          "erin": 0
+        },
+        "incremental_and_full_replay_equal": true,
+        "orphan_block": "083bd845b064eb3fec021585f0bd6b69bdd008e51d3c84ae56f172e58e25d9f9",
+        "state_root_after": "df695bfa0b6917673875e754c2e06287dd8ce4714b5c4cabeb2cac26d3a3919b",
+        "state_root_before": "a35bea02898cb9d222f67d6b0de9874659ee2b59f236dc927abca03f02649a50"
+      },
+      "scenario_2_stale_root_and_reinclusion": {
+        "balances_after_reinclusion": {
+          "alice": 600,
+          "bob": 400,
+          "carol": 0,
+          "dave": 0,
+          "erin": 0
+        },
+        "exp2_and_fresh_replay_equal": true,
+        "reinclusion_block": "0255f07b7e905ed7235c20f56f8adb5d2887387632d9dca9932739df9d65401f",
+        "reinclusion_outcome": {
+          "applied": true,
+          "index": 2,
+          "label": "height-117-record-0",
+          "reason": null
+        },
+        "stale_core_acceptance": {
+          "allowed": true,
+          "fees": {
+            "base": 1e-05,
+            "effective-feerate": 1.934e-05,
+            "effective-includes": [
+              "64108cc9083065a2ad61cbd14d1d1501867d5a107a1dd143920171873e3bf340"
+            ]
+          },
+          "txid": "1a7c9c65cc2635ae115752e7f3c2004722ac5e5c88618bec4a0e3d20f60a495a",
+          "vsize": 517,
+          "wtxid": "64108cc9083065a2ad61cbd14d1d1501867d5a107a1dd143920171873e3bf340"
+        },
+        "stale_umbra_outcome": {
+          "applied": false,
+          "index": 1,
+          "label": "height-115-record-0",
+          "reason": "unknown anchor"
+        },
+        "state_root_restored": true,
+        "state_root_unchanged_by_stale_record": true
+      },
+      "scenario_3_competing_listing_fills": {
+        "active_balances_after_reorg": {
+          "alice": 600,
+          "bob": 250,
+          "carol": 0,
+          "dave": 0,
+          "erin": 150
+        },
+        "bitcoin_core_branch_switch_observed": true,
+        "dave_branch_balances_before_reorg": {
+          "alice": 600,
+          "bob": 250,
+          "carol": 0,
+          "dave": 150,
+          "erin": 0
+        },
+        "dave_branch_tip_before_peer_sync": "483baabe0c1420514e748a86527bebd33aa594b1be1e8bf22096c2923f775f27",
+        "dave_fill_acceptance": {
+          "allowed": true,
+          "fees": {
+            "base": 1e-05,
+            "effective-feerate": 1.297e-05,
+            "effective-includes": [
+              "2f20bb60bb23c442c1d2987130992efb57053ec27ab0bf056e937847e6a71968"
+            ]
+          },
+          "txid": "848b88910ae4990b96587466dfb92c105e336353a4fc78a80307b32d9604e6a4",
+          "vsize": 771,
+          "wtxid": "2f20bb60bb23c442c1d2987130992efb57053ec27ab0bf056e937847e6a71968"
+        },
+        "dave_input_unspent_after_reorg": true,
+        "erin_branch_balances_before_reorg": {
+          "alice": 600,
+          "bob": 250,
+          "carol": 0,
+          "dave": 0,
+          "erin": 150
+        },
+        "erin_fill_acceptance": {
+          "allowed": true,
+          "fees": {
+            "base": 1e-05,
+            "effective-feerate": 1.297e-05,
+            "effective-includes": [
+              "81b92768d6c8dbbdfdaee9b0024200d317bcdedf1fe4eb2fc5b792da45e6cb22"
+            ]
+          },
+          "txid": "caef5a3f594f35f59b3cbcff6f1d9baa0ec897eab48d71083904d403b30d23fc",
+          "vsize": 771,
+          "wtxid": "81b92768d6c8dbbdfdaee9b0024200d317bcdedf1fe4eb2fc5b792da45e6cb22"
+        },
+        "exp2_and_fresh_replay_equal": true,
+        "listing_anchor": "b97beb108365da97f86cc9889e24dd0504c2a5a8a6614cc368134824722b8a65:0",
+        "winning_erin_tip": "3671a2e906d008e5517517a22754193bba3931acfbe9873708cb1a15f65b3e33"
+      },
+      "scenario_4_conflicting_note_spends": {
+        "active_balances_before_stale_rebroadcast": {
+          "alice": 600,
+          "bob": 150,
+          "carol": 100,
+          "dave": 0,
+          "erin": 150
+        },
+        "active_tip_after_core_reorg": "04426ae2f5702ced716a7a6d5ecc35f3590317efd45f1df4bb5d4ce55817194b",
+        "bitcoin_core_branch_switch_observed": true,
+        "carol_branch": {
+          "balances": {
+            "alice": 600,
+            "bob": 150,
+            "carol": 100,
+            "dave": 0,
+            "erin": 150
+          },
+          "btc_reveal_accepted": true,
+          "state_root": "d7f43d7712bcb3ee2b5ea1ce376e6074390a800c61614e5c411d2ba0cf53c42f",
+          "tip": "15f5a0e3fc09089784d06b860cbc2d1b867132e1d37e910f123839b9482dfa90"
+        },
+        "dave_branch": {
+          "balances": {
+            "alice": 600,
+            "bob": 100,
+            "carol": 0,
+            "dave": 100,
+            "erin": 200
+          },
+          "btc_reveals_accepted": [
+            true,
+            true
+          ],
+          "state_root": "460a872baf6dbad07637e4e1b2757a29cb6953b0be48eb53572e140799848a7e",
+          "tip": "39b330deb53e74737be56e4f7d2eb0386010e1dd04d19d709360be4aa3ec6b02"
+        },
+        "exp2_and_fresh_replay_equal": true,
+        "stale_rebroadcast_block": "4ee93874c24952ac484f04d79c535acc4feddba85a40133787db1bfd729df1a0",
+        "stale_rebroadcast_core_acceptance": {
+          "allowed": true,
+          "already_in_mempool": true
+        },
+        "stale_rebroadcast_umbra_outcome": {
+          "applied": false,
+          "index": 5,
+          "label": "height-130-record-0",
+          "reason": "unknown anchor"
+        },
+        "state_root_unchanged_by_stale_rebroadcast": true
+      },
+      "scenario_5_mint_and_dependent_transfer_rollback": {
+        "balances_after": {
+          "alice": 0,
+          "bob": 0,
+          "carol": 0,
+          "dave": 0,
+          "erin": 0
+        },
+        "entitlement_after": 1000,
+        "exp2_and_fresh_replay_equal": true,
+        "invalidated_mint_block": "7323030f3d4eb504e1900db9915cece34ab2fd718c83a3430d7d53c7f5d226cf",
+        "leaves_after": 0,
+        "root_after": "7a958a7dbff15af4460acc63c4b43eae6af549784f96750285c70bb8171c2580",
+        "root_before": "a35bea02898cb9d222f67d6b0de9874659ee2b59f236dc927abca03f02649a50"
+      },
+      "scenario_6_over_100_block_populated_fallback": {
+        "active_chain_tip": "03f2ad983e4ec60ac7c21aa57e036519015be02743dcad8107d81bc2a71d9a64",
+        "bitcoind_peak_rss_kib_sampled_during_switch_and_sync": 31888,
+        "common_ancestor_height": 113,
+        "elapsed_seconds_including_core_switch_and_sync": 14.855,
+        "exp2_state_root": "df695bfa0b6917673875e754c2e06287dd8ce4714b5c4cabeb2cac26d3a3919b",
+        "incremental_fallback_equals_fresh_rust_replay": true,
+        "measurement_scope": "bitcoind process only, sampled every 20 ms; Rust validator RSS not included",
+        "orphan_branch_height": 105,
+        "reorg_depth_blocks": 105,
+        "replayed_from_genesis": true,
+        "retained_shared_mint_leaf_count": 1,
+        "state_root": "df695bfa0b6917673875e754c2e06287dd8ce4714b5c4cabeb2cac26d3a3919b",
+        "status": "passed",
+        "wallet_balances": {
+          "alice": 1000,
+          "bob": 0,
+          "carol": 0,
+          "dave": 0,
+          "erin": 0
+        },
+        "winning_branch_height": 106
+      },
+      "scenario_6_ten_block_populated_reorg": {
+        "active_balances": {
+          "alice": 600,
+          "bob": 0,
+          "carol": 400,
+          "dave": 0,
+          "erin": 0
+        },
+        "bitcoind_peak_rss_kib_sampled_during_switch_and_sync": 16752,
+        "bob_branch_balances": {
+          "alice": 600,
+          "bob": 400,
+          "carol": 0,
+          "dave": 0,
+          "erin": 0
+        },
+        "bob_reveal_core_allowed": true,
+        "carol_branch_balances": {
+          "alice": 600,
+          "bob": 0,
+          "carol": 400,
+          "dave": 0,
+          "erin": 0
+        },
+        "carol_reveal_core_allowed": true,
+        "elapsed_seconds_including_core_switch_and_sync": 8.493,
+        "exp2_state_root": "13b9f1b6c664d29bb34ce61756cc85bbd80c2e24b9e3fdfc35e33f8c7ad224b3",
+        "incremental_equals_fresh_rust_replay": true,
+        "measurement_scope": "bitcoind process only, sampled every 20 ms; Rust validator RSS not included",
+        "orphan_branch_tip": "6c42ee7fc73286253f010d875fced98a5d85fdf61b9bb4cbaea71ab4c0036ccc",
+        "reorg_depth_blocks": 10,
+        "replayed_from_genesis": false,
+        "state_root": "13b9f1b6c664d29bb34ce61756cc85bbd80c2e24b9e3fdfc35e33f8c7ad224b3",
+        "status": "passed",
+        "winning_branch_tip": "0a47086872b15bc3a3e733b131414b724d69ed00681a0cab1e7ffbd817782a97"
+      },
+      "scenario_7_restart_and_sigkill_with_real_state": {
+        "caught_up_exp2_equal": true,
+        "caught_up_tip": "101a34a340d47e78597a9d0d67f7fc21ae419280d3d4a507f36cc5b0935feffc",
+        "core_block_after_sigkill": "101a34a340d47e78597a9d0d67f7fc21ae419280d3d4a507f36cc5b0935feffc",
+        "restart_exp2_equal": true,
+        "restart_matches_incremental_active_state": true,
+        "restart_state_root": "df695bfa0b6917673875e754c2e06287dd8ce4714b5c4cabeb2cac26d3a3919b",
+        "sigkill_before_atomic_replace_preserved_committed_tip": "03f2ad983e4ec60ac7c21aa57e036519015be02743dcad8107d81bc2a71d9a64",
+        "sigkill_before_atomic_replace_preserved_root": "df695bfa0b6917673875e754c2e06287dd8ce4714b5c4cabeb2cac26d3a3919b",
+        "status": "passed",
+        "tip_after_restart": "03f2ad983e4ec60ac7c21aa57e036519015be02743dcad8107d81bc2a71d9a64",
+        "validator_and_wallet_projection_persisted_separately": true
+      },
+      "scenario_8_same_block_double_spend": {
+        "active_balances": {
+          "alice": 600,
+          "bob": 0,
+          "carol": 400,
+          "dave": 0,
+          "erin": 0
+        },
+        "block": "4fda062c2d1dcf374a9519c010adf57972d1bbcb6d62b8c4c2a09d94bdc2a6fc",
+        "core_acceptance_bob": {
+          "allowed": true,
+          "fees": {
+            "base": 1e-05,
+            "effective-feerate": 1.934e-05,
+            "effective-includes": [
+              "2530f55470229aed3c9347267e0771abc5226e46a0c53794f776844373fb6e23"
+            ]
+          },
+          "txid": "78d71763b099ccce1fdc0ede2bc3e19cc132256af6a0926a06585144c9ab20c5",
+          "vsize": 517,
+          "wtxid": "2530f55470229aed3c9347267e0771abc5226e46a0c53794f776844373fb6e23"
+        },
+        "core_acceptance_carol": {
+          "allowed": true,
+          "fees": {
+            "base": 1e-05,
+            "effective-feerate": 1.934e-05,
+            "effective-includes": [
+              "7784749b926596a8448c6b74d68b5215a7effe6f756ccbecd7a49229559be1f5"
+            ]
+          },
+          "txid": "f82254a3b8219d7f8c78897586318d4add03525833a3a1aaa180e37139976873",
+          "vsize": 517,
+          "wtxid": "7784749b926596a8448c6b74d68b5215a7effe6f756ccbecd7a49229559be1f5"
+        },
+        "empty_block_undo_kept_anchors": true,
+        "empty_block_undo_kept_root": true,
+        "exp2_and_fresh_replay_equal": true,
+        "ordered_outcomes": [
+          {
+            "applied": true,
+            "index": 1,
+            "label": "height-116-record-0",
+            "reason": null
+          },
+          {
+            "applied": false,
+            "index": 2,
+            "label": "height-116-record-1",
+            "reason": "double spend: nullifier already used"
+          }
+        ],
+        "record_count_in_block": 2
+      }
+    },
+    "conclusion": "All eight requested scenarios ran against Bitcoin Core regtest with real Sapling payloads. The Rust verifier's incremental and fresh replay roots agreed with the Exp2 tool's independently validated state roots for each captured active-chain state."
+  },
+  "protocol_reorgs": {
+    "status": "partial_not_passed",
+    "required": [
+      "referral binding R1-to-R2",
+      "oversell X/Y order swap",
+      "seller burn removal",
+      "20th stake removal"
+    ],
+    "evidence": {
+      "referral_binding": "Existing C reorg rolls binding back to unbound; it does not compare R1 versus R2 or verify a later 5% payout to R2.",
+      "oversell_allocation": "Ordering and partial-fill behavior are unit/replay tested; no branch pair swapping X and Y has been mined.",
+      "seller_burn": "E7 contains confirmed 10% and 50% burn LISTs; no isolated branch switch removing one burn LIST has been run.",
+      "stake_registration": "Three proof-backed STAKEs and DIGESTs replay successfully; existing E7 reorg is not an isolated 20th-node rollback."
+    },
+    "note": "Do not count the partial evidence as satisfying the four requested H1 cases."
+  },
+  "H2": {
+    "status": "not_run",
+    "required": "20 nodes, 100 minters, 500 randomized operations, two settlements, at least two reorgs, three independent raw-chain replays",
+    "reason": "No H2 chain-generation harness/fixture exists yet."
+  },
+  "BUY_finalization": {
+    "status": "implemented_unit_verified",
+    "encodingVersion": 3,
+    "variant": "S1+S3",
+    "randomBuyerKeyIndex": "CSPRNG u32",
+    "recoveryTest": "seed plus chain records; matching duplicate index explicitly rejected",
+    "regtestVersion3Carrier": "not yet remined; prior 477 vB measurement used the same S1+S3 fields before the header version bump"
+  },
+  "continuation_2026_10_27": {
+    "BUY_v3_size_retest": {
+      "status": "passed_for_1_and_20; other_counts_testmempool_only",
+      "reference_v2_single_package_vsize": 477,
+      "confirmed_cases": [
+        {
+          "package_count": 1,
+          "encoding_version": 3,
+          "vsize": 477,
+          "height": 709,
+          "txid": "f9c2fc528d1dafcd5f9f783f81dc15af7247c68e543598d188454dc975ce8431",
+          "core_confirmed": true,
+          "raw_replay_accepted": true,
+          "sold_lots": 1,
+          "roots_equal": true,
+          "state_root": "bb3a1000306e056590835eb06d5d597b6f585b406720e586416436da9b1f06c5"
+        },
+        {
+          "package_count": 20,
+          "encoding_version": 3,
+          "vsize": 3580,
+          "height": 711,
+          "txid": "8498643c6fe6e2306a1fb5d638753a5960134f36bcecc913b6a8746efb30a309",
+          "core_confirmed": true,
+          "raw_replay_accepted": true,
+          "sold_lots": 20,
+          "roots_equal": true,
+          "state_root": "bb3a1000306e056590835eb06d5d597b6f585b406720e586416436da9b1f06c5"
+        }
+      ],
+      "mempool_only_vsize_by_count": {
+        "2": 640,
+        "3": 803,
+        "5": 1130,
+        "10": 1947
+      }
+    },
+    "H1_requested_scenarios": {
+      "referral_R1_to_R2": "not_run",
+      "oversell_X_Y_order_swap": "not_run_as_independent_Core_branch_pair",
+      "seller_burn_rollback_and_note_reuse": "not_run",
+      "stake_threshold_rollback": "not_run",
+      "default_20_node_gate": "not_run"
+    },
+    "H2": {
+      "status": "not_run",
+      "full_scale": "20 nodes, 100 minters, 500 random operations, 2 settlements, >=2 reorgs, 3 independent replays",
+      "one_fifth_scale": "not_run"
+    },
+    "blocker": "The existing harness has one confirmed E7 market reorg and does not implement the required isolated branch fixtures or H2 workload. Avoid treating existing broad Exp4 coverage as protocol-specific H1 completion."
+  },
+  "mint_lock_claim_security_assessment": {
+    "status": "skipped_security_risk",
+    "reason": "Existing buyerPk/referrerPk are Poseidon([spendSecret]) owner identifiers. The CLAIM spec does not define a verifiable signature key bound to those values; accepting a caller-supplied signing key permits an unrelated signer to claim an entitlement."
+  }
+}

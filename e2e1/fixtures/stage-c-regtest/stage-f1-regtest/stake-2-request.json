@@ -1,0 +1,31 @@
+{
+  "configPath": "e2e1/fixtures/stage-f1-regtest/config.json",
+  "chainReportPath": "e2e1/fixtures/stage-c-regtest/stage-c-report.json",
+  "fixtureDir": "e2e1/fixtures/stage-c-regtest",
+  "sourceMintKeysPath": "e2e1/fixtures/stage-c-regtest/oversell_a-payload.json.keys.json",
+  "priorTransferPaths": [
+    "e2e1/fixtures/stage-c-regtest/d1_full_privacy_partial_note-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d2_semi_private-transfer.json",
+    "e2e1/fixtures/stage-c-regtest/d4_three_credits-transfer.json"
+  ],
+  "spendTransferPath": "e2e1/fixtures/stage-c-regtest/d2_semi_private-transfer.json",
+  "additionalPriorCommitments": [
+    "11796659608576386134122933000619559415629941676270839606821005443409544680487",
+    "17251543356069651289618292840818917945060618727322115567407175776882424100413"
+  ],
+  "stake": {
+    "stakeAtomic": "100000000000",
+    "nodePayoutScriptHex": "0014c96d6fdc0b8cdcdd5c5ace4fd1198350ff2f2383",
+    "nodeSignPk": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+    "outputs": [
+      {
+        "sats": 240,
+        "scriptHex": "51024e73"
+      },
+      {
+        "sats": 44760,
+        "scriptHex": "00145915caa19bceb19ad6755ea2f7e88937024cbb92"
+      }
+    ]
+  }
+}
