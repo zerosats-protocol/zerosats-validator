@@ -2,19 +2,16 @@
 
 Zerosats is running on Bitcoin **signet** only. Mainnet has not launched, and no mainnet funds are at risk yet.
 
-## Reporting a vulnerability (signet / test-network phase)
+## Reporting a vulnerability
 
-During the test-network phase, please report security issues in the public Zerosats Telegram group:
-TODO: add the Telegram group link.
+Report security issues privately through GitHub: open the **Security** tab of this repository and choose
+**Report a vulnerability**. Only the maintainers can see the report.
 
 Include the commit you tested, the network (signet or regtest), and the steps or transactions that reproduce the
 problem. If the issue could let someone create ZSAT, spend notes they do not own, or split nodes onto different state
 roots, say so in the first line.
 
-## Before mainnet
-
-A private reporting channel will be set up before mainnet launch and announced in this file. Until then, do not
-assume any report is confidential.
+Problems that are not security issues can go to the public issue tracker.
 
 ## Scope
 
