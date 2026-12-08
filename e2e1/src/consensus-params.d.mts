@@ -97,6 +97,32 @@ export const STATUS_DIGEST_INTERVAL_BLOCKS: number;
 export const VOUCHER_PRICE_SATS: bigint;
 export const VOUCHERS_PER_MINT: number;
 export const ZSAT_PER_SHARE: bigint;
+/** MINT referral modes: "zsat-note-v1" (original rule) and "btc-10pct" (mainnet genesis rule). */
+export const MINT_REFERRAL_MODES: Readonly<{ ZSAT_NOTE_V1: "zsat-note-v1"; BTC_10PCT: "btc-10pct" }>;
+export type MintReferralMode = "zsat-note-v1" | "btc-10pct";
+/** ZSAT per share under "btc-10pct" (all to the buyer). */
+export const BTC_REFERRAL_ZSAT_PER_SHARE: bigint;
+export const MINT_ECONOMICS_BY_REFERRAL_MODE: Readonly<
+  Record<
+    MintReferralMode,
+    Readonly<{
+      mode: MintReferralMode;
+      zsatPerShare: bigint;
+      atomicPerShare: bigint;
+      baseSatsPerShare: bigint;
+      referralRewardAtomicPerShare: bigint;
+    }>
+  >
+>;
+/** The referrer's share of a "btc-10pct" MINT payment, in basis points. */
+export const MINT_REFERRAL_BPS: bigint;
+/** Smallest referrer payment; below it the whole MINT payment goes to the treasury. */
+export const MINT_REFERRAL_MIN_SATS: bigint;
+/** r = floor(P x 10%), and rEff = r when r reaches MINT_REFERRAL_MIN_SATS, else 0. */
+export function mintReferralSats(paymentSats: bigint | number | string): {
+  referralSats: bigint;
+  effectiveReferralSats: bigint;
+};
 export interface ConsensusMintEconomics {
   readonly stageShares: number;
   readonly stageUnitPricesSatsPerZsat: readonly number[];

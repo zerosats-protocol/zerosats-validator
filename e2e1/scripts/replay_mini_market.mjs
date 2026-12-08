@@ -205,6 +205,7 @@ for (let offset = 0; offset < blocks.length; ) {
           mintSoldAtomic: context.mintSoldAtomic,
           txid: context.tx.txid,
           referralRewardOwnerPk: context.referralRewardOwnerPk,
+          mintReferral: context.mintReferral,
         },
         testConfiguration,
       ),

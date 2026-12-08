@@ -1,15 +1,55 @@
 import {
   CONSENSUS_MINT_ECONOMICS,
-  ZSAT_PER_SHARE,
   ATOMIC_PER_SHARE,
+  MINT_ECONOMICS_BY_REFERRAL_MODE,
   ATOMIC_PER_ZSAT,
   MAX_MINT_SHARES_PER_TX,
 } from "../params/consensus.mjs";
 
+// Atomic units in one share for this mint configuration: mint.zsat_atomic_per_share when present (the strict config
+// check pins it to the referral mode's value, and the MINT verifier always sets it from the mode), else the original
+// rule's value. Only the values of a known referral mode are accepted.
+const KNOWN_ATOMIC_PER_SHARE = new Map(
+  Object.values(MINT_ECONOMICS_BY_REFERRAL_MODE).map((economics) => [economics.atomicPerShare, economics.zsatPerShare]),
+);
+// A config that names mint.referral_mode must carry its value (review 22: required in "btc-10pct"); one that names
+// neither is an original-rule config.
+export function mintAtomicPerShare(mintConfig) {
+  const configured = mintConfig?.zsat_atomic_per_share;
+  const mode = mintConfig?.referral_mode;
+  const modeEconomics = mode === undefined || mode === null ? null : (MINT_ECONOMICS_BY_REFERRAL_MODE[mode] ?? null);
+  if (mode !== undefined && mode !== null && modeEconomics === null) {
+    throw new RangeError(`mint.referral_mode ${String(mode)} is not a MINT referral mode`);
+  }
+  if (configured === undefined || configured === null) {
+    if (modeEconomics !== null && modeEconomics.atomicPerShare !== ATOMIC_PER_SHARE) {
+      throw new TypeError(`mint.zsat_atomic_per_share is required for MINT referral mode ${mode}`);
+    }
+    return ATOMIC_PER_SHARE;
+  }
+  const value = BigInt(configured);
+  if (!KNOWN_ATOMIC_PER_SHARE.has(value)) throw new RangeError("mint.zsat_atomic_per_share is not a consensus value");
+  if (modeEconomics !== null && modeEconomics.atomicPerShare !== value) {
+    throw new RangeError(`mint.zsat_atomic_per_share does not match MINT referral mode ${mode}`);
+  }
+  return value;
+}
+function mintZsatPerShare(mintConfig) {
+  return KNOWN_ATOMIC_PER_SHARE.get(mintAtomicPerShare(mintConfig));
+}
+
 export const DEFAULT_MINT_STAGE_UNIT_PRICES = CONSENSUS_MINT_ECONOMICS.stageUnitPricesSatsPerZsat;
 
-function forEachMintStageTranche(requestedAtomic, cursorAtomic, maximumAtomic, prices, stageShares, visit) {
-  const stageAtomic = BigInt(stageShares) * ATOMIC_PER_SHARE;
+function forEachMintStageTranche(
+  requestedAtomic,
+  cursorAtomic,
+  maximumAtomic,
+  prices,
+  stageShares,
+  atomicPerShare,
+  visit,
+) {
+  const stageAtomic = BigInt(stageShares) * atomicPerShare;
   let remainingAtomic = requestedAtomic;
   let positionAtomic = cursorAtomic;
   while (remainingAtomic > 0n && positionAtomic < maximumAtomic) {
@@ -32,8 +72,8 @@ export function allocateMintPayment(paymentSats, requestedAtomic, mintSoldAtomic
   let remainingSats = BigInt(paymentSats);
   const requestedAmountAtomic = BigInt(requestedAtomic);
   let cursorAtomic = BigInt(mintSoldAtomic);
-  const maximumAtomic = BigInt(mintNetworkValues(mintConfig).totalShares) * ATOMIC_PER_SHARE;
-  const maximumRequestAtomic = BigInt(MAX_MINT_SHARES_PER_TX) * ATOMIC_PER_SHARE;
+  const maximumAtomic = BigInt(mintNetworkValues(mintConfig).totalShares) * mintAtomicPerShare(mintConfig);
+  const maximumRequestAtomic = BigInt(MAX_MINT_SHARES_PER_TX) * mintAtomicPerShare(mintConfig);
   if (
     remainingSats < 0n ||
     requestedAmountAtomic < 0n ||
@@ -51,6 +91,7 @@ export function allocateMintPayment(paymentSats, requestedAtomic, mintSoldAtomic
     maximumAtomic,
     prices,
     mintNetworkValues(mintConfig).stageShares,
+    mintAtomicPerShare(mintConfig),
     (stageRemainingAtomic, priceSatsPerZsat) => {
       // Floor affordability so allocation never exceeds the sats available at this stage price.
       // bigint-division: floor affordable atomic units to avoid allocating beyond payment.
@@ -79,9 +120,9 @@ export function quoteMintAtomicPayment(requestedAtomic, mintSoldAtomic, mintConf
   const prices = stagePricesFor(mintConfig);
   let remainingAtomic = BigInt(requestedAtomic);
   let cursorAtomic = BigInt(mintSoldAtomic);
-  const maximumAtomic = BigInt(mintNetworkValues(mintConfig).totalShares) * ATOMIC_PER_SHARE;
+  const maximumAtomic = BigInt(mintNetworkValues(mintConfig).totalShares) * mintAtomicPerShare(mintConfig);
   let sats = 0n;
-  const maximumRequestAtomic = BigInt(MAX_MINT_SHARES_PER_TX) * ATOMIC_PER_SHARE;
+  const maximumRequestAtomic = BigInt(MAX_MINT_SHARES_PER_TX) * mintAtomicPerShare(mintConfig);
   if (
     remainingAtomic < 0n ||
     remainingAtomic > maximumRequestAtomic ||
@@ -96,6 +137,7 @@ export function quoteMintAtomicPayment(requestedAtomic, mintSoldAtomic, mintConf
     maximumAtomic,
     prices,
     mintNetworkValues(mintConfig).stageShares,
+    mintAtomicPerShare(mintConfig),
     (trancheAtomic, price) => {
       // Ceiling each tranche separately prevents undercharging at fractional atomic boundaries.
       sats += (trancheAtomic * price + ATOMIC_PER_ZSAT - 1n) / ATOMIC_PER_ZSAT;
@@ -107,9 +149,9 @@ export function quoteMintAtomicPayment(requestedAtomic, mintSoldAtomic, mintConf
 
 export function quoteMintAtomicPaymentAtNextStage(requestedAtomic, mintSoldAtomic, mintConfig) {
   const networkValues = mintNetworkValues(mintConfig);
-  const stageAtomic = BigInt(networkValues.stageShares) * ATOMIC_PER_SHARE;
+  const stageAtomic = BigInt(networkValues.stageShares) * mintAtomicPerShare(mintConfig);
   const soldAtomic = BigInt(mintSoldAtomic);
-  const maximumAtomic = BigInt(networkValues.totalShares) * ATOMIC_PER_SHARE;
+  const maximumAtomic = BigInt(networkValues.totalShares) * mintAtomicPerShare(mintConfig);
   // bigint-division: floor to the stage containing the sold position.
   const stageEnd = (soldAtomic / stageAtomic + 1n) * stageAtomic;
   const remainingInStage = stageEnd - soldAtomic;
@@ -125,8 +167,8 @@ export function getMintAtomicStageQuote(requestedAtomic, mintSoldAtomic, mintCon
   const requestedAmountAtomic = BigInt(requestedAtomic);
   const soldAtomic = BigInt(mintSoldAtomic);
   const networkValues = mintNetworkValues(mintConfig);
-  const stageAtomic = BigInt(networkValues.stageShares) * ATOMIC_PER_SHARE;
-  const maximumAtomic = BigInt(networkValues.totalShares) * ATOMIC_PER_SHARE;
+  const stageAtomic = BigInt(networkValues.stageShares) * mintAtomicPerShare(mintConfig);
+  const maximumAtomic = BigInt(networkValues.totalShares) * mintAtomicPerShare(mintConfig);
   // bigint-division: floor to the stage containing the sold position.
   const stageEnd = (soldAtomic / stageAtomic + 1n) * stageAtomic;
   const allocatableAtomic =
@@ -194,7 +236,7 @@ export function quoteMintPayment(shares, soldShares, mintConfig) {
     const stageRemaining =
       cappedStageIndex === lastStageIndex ? remaining : stageSizeBigInt - (cursor % stageSizeBigInt);
     const count = remaining < stageRemaining ? remaining : stageRemaining;
-    sats += count * BigInt(prices[Number(cappedStageIndex)]) * ZSAT_PER_SHARE;
+    sats += count * BigInt(prices[Number(cappedStageIndex)]) * mintZsatPerShare(mintConfig);
     cursor += count;
     remaining -= count;
   }
@@ -217,7 +259,7 @@ export function affordableMintShares(paymentSats, requestedShares, soldShares, m
   const requestedSharesBigInt = BigInt(requestedShares);
   while (shares < requestedSharesBigInt) {
     const sharePosition = Number(BigInt(soldShares) + shares);
-    const cost = BigInt(unitPriceAtShare(sharePosition, mintConfig)) * ZSAT_PER_SHARE;
+    const cost = BigInt(unitPriceAtShare(sharePosition, mintConfig)) * mintZsatPerShare(mintConfig);
     if (available < cost) break;
     available -= cost;
     shares += 1n;
@@ -238,7 +280,7 @@ export function getMintStageView(soldShares, mintConfig) {
   return Object.freeze({
     stages: Object.freeze(
       prices.map((priceSatsPerZsat, index) => {
-        const priceSatsPerShareBigInt = BigInt(priceSatsPerZsat) * ZSAT_PER_SHARE;
+        const priceSatsPerShareBigInt = BigInt(priceSatsPerZsat) * mintZsatPerShare(mintConfig);
         // The published stage schedule is bounded far below Number.MAX_SAFE_INTEGER.
         if (priceSatsPerShareBigInt > BigInt(Number.MAX_SAFE_INTEGER)) {
           throw new RangeError("priceSatsPerShare exceeds the safe integer range");

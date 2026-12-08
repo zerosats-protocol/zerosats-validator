@@ -7,6 +7,13 @@ import { referrerPayoutChangeRejection } from "../rules/referral-grace.mjs";
 import { mintHeightStatus } from "../rules/mint-height.mjs";
 import { referrerPayoutSeq } from "../rules/referrer-payout-seq.mjs";
 import { ensurePayoutScriptIndexes, updateReferrerPayoutScriptIndex } from "./payout-script-index.mjs";
+import { isBtcReferralMint } from "../params/consensus.mjs";
+import { protocolScriptSet } from "../rules/protocol-destinations.mjs";
+
+export const BTC_REFERRAL_REGISTRATION_REJECTIONS = Object.freeze({
+  ineligible: "CLAIM referrer payout registration needs a qualified referrer (a MINT of at least one share)",
+  protocolScript: "CLAIM referrer payout script is a protocol script",
+});
 export async function processClaimTransaction(context) {
   const {
     tx,
@@ -27,6 +34,7 @@ export async function processClaimTransaction(context) {
       reason: payload.invalidReason ?? "CLAIM requires claim-aware replay",
     };
     const mintStatus = mintHeightStatus(block.height, ledger.mintCloseHeight);
+    const btcReferral = isBtcReferralMint(config);
     if (!payload.invalidReason && claimAware && mintStatus.closeHeightKnown) {
       if (actualFeeSats < 0n || BigInt(payload.fees?.feeSats ?? -1) !== actualFeeSats)
         validation = {
@@ -52,6 +60,9 @@ export async function processClaimTransaction(context) {
           config,
           expectedPayoutSeq: referrerPayoutSeq(ledger.referrers.get(String(payload.proofs?.[0]?.ownerId))),
           verifyOwnerProof: verifyClaimOwnerProof,
+          registrationOnlyOpen: btcReferral
+            ? Number.isSafeInteger(ledger.mintStartHeight) && block.height >= ledger.mintStartHeight
+            : undefined,
         });
     }
     // R3: a payout script registration or change is checked before the CLAIM changes any state, so a refused
@@ -64,6 +75,8 @@ export async function processClaimTransaction(context) {
         scriptHex: payload.referrerPayoutScriptHex.toLowerCase(),
         height: block.height,
         nodeLedger,
+        btcReferral,
+        network: config?.protocol?.network,
       });
       if (payoutRegistration.rejection) validation = { ok: false, reason: payoutRegistration.rejection };
     }
@@ -117,7 +130,15 @@ export async function processClaimTransaction(context) {
 // R3: classify what a CLAIM's referrerPayoutScriptHex does to the proven owner's entry. The same result is used
 // during validation and application. Kinds are "register", "unchanged", and "change".
 // New registrations, changes, and unchanged re-registrations all advance payoutSeq.
-function classifyPayoutRegistration({ ledger, referrer, scriptHex, height, nodeLedger }) {
+function classifyPayoutRegistration({ ledger, referrer, scriptHex, height, nodeLedger, btcReferral, network }) {
+  // "btc-10pct" (project decision 2026-12-07): only a qualified referrer may register or change a payout script, so
+  // the referrer table cannot be filled by anyone, and never with a script the protocol itself pays.
+  if (btcReferral && referrer?.payoutScriptHex !== scriptHex) {
+    if (!referrer?.eligible) return { kind: null, rejection: BTC_REFERRAL_REGISTRATION_REJECTIONS.ineligible };
+    if (protocolScriptSet(network).has(scriptHex)) {
+      return { kind: null, rejection: BTC_REFERRAL_REGISTRATION_REJECTIONS.protocolScript };
+    }
+  }
   if (!referrer?.payoutScriptHex) {
     return {
       kind: "register",

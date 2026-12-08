@@ -71,6 +71,10 @@ const parameterLiteralValues = new Set([
 const numericLiteralAllowlist = new Map([
   ["packages/zsat-core/src/encoding/bech32.mjs|const BITS_PER_WORD = 5;", "bech32 5-bit word size (BIP-173)"],
   [
+    "packages/zsat-core/src/encoding/mint-payload-v3.mjs|BTC_REFERRAL: 5,",
+    "MINT wire body version bytes (ENCODING.md); not a consensus parameter value",
+  ],
+  [
     "packages/zsat-core/src/state/state-root.mjs|STRING: 5,",
     "canonical state encoding type tag (frozen v1 serializeState format)",
   ],

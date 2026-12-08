@@ -1,4 +1,11 @@
-export { buildMint, scanMintKeys, MAX_MINT_KEY_INDEX, MINT_KEY_SCAN_GAP_LIMIT } from "./mint.mjs";
+export {
+  buildMint,
+  scanMintKeys,
+  releaseUnsignedMintKeyIndex,
+  markMintKeyIndexSigning,
+  MAX_MINT_KEY_INDEX,
+  MINT_KEY_SCAN_GAP_LIMIT,
+} from "./mint.mjs";
 export {
   prepareClaim,
   buildClaim,

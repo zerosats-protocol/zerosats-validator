@@ -3,6 +3,9 @@
 import { referralBindingKeyForScriptHex } from "../../packages/zsat-core/src/state/buy-proof-view.mjs";
 import {
   ATOMIC_PER_SHARE,
+  MINT_REFERRAL_MODES,
+  mintEconomicsFor,
+  mintReferralSats,
   MIN_MINT_SHARES_PER_TX,
   BN254_SCALAR_MODULUS,
   MAX_BUY_LOTS,
@@ -86,6 +89,34 @@ export function checkedProtocol(statusView) {
 export function statusViewReferrer(statusView, ownerPk) {
   const referrers = statusView.referrers;
   return referrers instanceof Map ? referrers.get(String(ownerPk)) : referrers?.[String(ownerPk)];
+}
+
+// JSON with sorted keys, so the same entry reads the same from every node whatever its field order.
+function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  if (value !== null && typeof value === "object") {
+    const keys = Object.keys(value).sort();
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(typeof value === "bigint" ? value.toString() : (value ?? null));
+}
+
+/**
+ * The status-view facts a "btc-10pct" MINT's referrer output is built from (review 23 M-1): the payer's binding key,
+ * the referrer it is bound to, and the entries of that referrer and of the one the referral code names. One canonical
+ * string, so the views of several nodes and the builder's own view compare exactly.
+ */
+export function mintReferralFacts(statusView, { payerScriptHex, referrerPk = null }) {
+  const payerBindingKey = referralBindingKeyFromScriptHex(payerScriptHex);
+  const bindings = statusView?.referralBindings;
+  const bound = (bindings instanceof Map ? bindings.get(payerBindingKey) : bindings?.[payerBindingKey]) ?? null;
+  const named = (ownerPk) => ownerPk !== null && ownerPk !== undefined && BigInt(ownerPk) !== 0n;
+  const owners = [...new Set([bound, referrerPk].filter(named).map(String))].sort();
+  return canonicalJson({
+    payerBindingKey,
+    boundReferrerPk: bound === null ? null : String(bound),
+    referrers: owners.map((ownerPk) => [ownerPk, statusViewReferrer(statusView, ownerPk) ?? null]),
+  });
 }
 
 export function minimumStakeAtomicForStatus(statusView) {
@@ -343,21 +374,26 @@ export function previewFees({
     const mint = statusView?.config?.mint;
     if (!mint || !Number.isSafeInteger(requestedShares) || requestedShares < MIN_MINT_SHARES_PER_TX)
       throw new TypeError("MINT requires configured mint terms and a positive requestedShares");
+    // A share is 10,000 ZSAT under "btc-10pct" and 9,000 under the original rule (mintEconomicsFor).
+    const economics = mintEconomicsFor(statusView.config);
+    const btcReferral = economics.mode === MINT_REFERRAL_MODES.BTC_10PCT;
+    const atomicPerShare = btcReferral ? economics.atomicPerShare : ATOMIC_PER_SHARE;
+    const pricing = btcReferral ? { ...mint, zsat_atomic_per_share: atomicPerShare } : mint;
     const mintPosition = statusView?.mint?.mintSoldAtomic;
     const legacyShares = statusView?.mint?.mintedShares ?? statusView?.mint?.soldShares ?? 0;
-    const mintSoldAtomic = mintPosition === undefined ? BigInt(legacyShares) * ATOMIC_PER_SHARE : BigInt(mintPosition);
+    const mintSoldAtomic = mintPosition === undefined ? BigInt(legacyShares) * atomicPerShare : BigInt(mintPosition);
     // bigint-division: mintedShares is the floored compatibility display value.
-    const mintedShares = Number(mintSoldAtomic / ATOMIC_PER_SHARE);
-    const requestedMintAtomic = BigInt(requestedShares) * ATOMIC_PER_SHARE;
+    const mintedShares = Number(mintSoldAtomic / atomicPerShare);
+    const requestedMintAtomic = BigInt(requestedShares) * atomicPerShare;
     const stageQuote = mint.stage_unit_prices
-      ? getMintAtomicStageQuote(requestedMintAtomic, mintSoldAtomic, mint)
+      ? getMintAtomicStageQuote(requestedMintAtomic, mintSoldAtomic, pricing)
       : null;
     const price = stageQuote?.currentPaymentSats ?? BigInt(requestedShares) * BigInt(mint.sats_per_share);
     const voucherSats = BigInt(mint.voucher_count_per_mint) * BigInt(mint.voucher_price_sats);
     const buffered = stageQuote?.nextStagePaymentSats ?? price;
     const crossStageSharesBigInt = stageQuote?.crossingAtomic ?? 0n;
-    const crossStageWholeShares = crossStageSharesBigInt / ATOMIC_PER_SHARE;
-    const hasCrossStageFraction = crossStageSharesBigInt % ATOMIC_PER_SHARE !== 0n;
+    const crossStageWholeShares = crossStageSharesBigInt / atomicPerShare;
+    const hasCrossStageFraction = crossStageSharesBigInt % atomicPerShare !== 0n;
     return {
       operation,
       networkFeeSats,
@@ -367,6 +403,15 @@ export function previewFees({
       nextStageBufferedTreasuryPaymentSats: buffered.toString(),
       voucherPayoutSats: voucherSats.toString(),
       voucherPayoutScriptHex: checkedProtocol(statusView).require("voucherPayoutScriptHex"),
+      referralMode: economics.mode,
+      // "btc-10pct": of the payment P, r goes to a payable referrer and P - r to the treasury (the treasury takes P
+      // when there is none); both amounts per payment choice.
+      ...(btcReferral
+        ? {
+            referralSatsIfReferred: mintReferralSats(price).effectiveReferralSats.toString(),
+            nextStageBufferedReferralSatsIfReferred: mintReferralSats(buffered).effectiveReferralSats.toString(),
+          }
+        : {}),
       ...(crossStageSharesBigInt > 0n
         ? {
             stageNotice: `本笔跨段，后 ${crossStageWholeShares}${hasCrossStageFraction ? " 份及零头" : " 份"}按下一段价格`,

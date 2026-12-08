@@ -70,6 +70,8 @@
     "check:cpfp-regtest": "node --test --test-force-exit test/cpfp-regtest-slow.mjs",
     "check:forwarding-regtest": "node --test --test-force-exit test/presign-forwarding-regtest-slow.mjs",
     "check:node-key-regtest": "node --test --test-force-exit test/node-key-wallet-regtest-slow.mjs",
+    "check:mint-referral-btc-regtest": "node --test --test-force-exit test/mint-referral-btc-regtest-slow.mjs",
+    "check:mixed-node-versions-regtest": "node --test --test-force-exit test/mixed-node-versions-regtest-slow.mjs",
     "check:node-startup": "node --test --test-force-exit --test-concurrency=1 test/node-startup-regtest-slow.mjs test/node-digest-regtest-slow.mjs",
     "check:core-constants": "node ../scripts/check-core-constants.mjs",
     "check:core-dependencies": "node scripts/check-core-dependencies.mjs",

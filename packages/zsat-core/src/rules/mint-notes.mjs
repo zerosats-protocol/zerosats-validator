@@ -1,8 +1,7 @@
 import {
-  ATOMIC_PER_SHARE,
   NETWORK_MINT_PARAMETERS,
   assertSupportedNetwork,
-  REFERRAL_REWARD_ATOMIC_PER_SHARE,
+  mintEconomicsFor,
   VOUCHERS_PER_MINT,
 } from "../params/consensus.mjs";
 import { poseidonHash, txidHalves } from "./note-primitives.mjs";
@@ -28,10 +27,11 @@ export async function deriveMintNotes({ record, txid, allocatedShares, allocated
   if (mintSoldAtomic === undefined || mintSoldAtomic === null) {
     throw new TypeError("mintSoldAtomic before this MINT is required");
   }
+  const { atomicPerShare, referralRewardAtomicPerShare } = mintEconomicsFor(config);
   const buyerAtomic =
-    allocatedAtomic === undefined ? BigInt(allocatedShares) * ATOMIC_PER_SHARE : BigInt(allocatedAtomic);
+    allocatedAtomic === undefined ? BigInt(allocatedShares) * atomicPerShare : BigInt(allocatedAtomic);
   const soldBeforeAtomic = BigInt(mintSoldAtomic);
-  const requestedAtomic = BigInt(record.requestedShares) * ATOMIC_PER_SHARE;
+  const requestedAtomic = BigInt(record.requestedShares) * atomicPerShare;
   if (soldBeforeAtomic < 0n || buyerAtomic < 0n || buyerAtomic > requestedAtomic)
     throw new RangeError("allocated shares are outside the request");
   if (buyerAtomic === 0n) return { buyer: null, referral: null, publicBurnAtomic: "0" };
@@ -44,15 +44,17 @@ export async function deriveMintNotes({ record, txid, allocatedShares, allocated
     rho: buyerRho,
   };
   buyer.commitment = await computeNoteCommitment(buyer, buyer.ownerPk, poseidonHash);
+  // "btc-10pct": the referrer is paid in BTC by the MINT itself, so the MINT makes no referral note.
+  if (referralRewardAtomicPerShare === 0n) return { buyer, referral: null, publicBurnAtomic: "0", rewardRole: null };
   const hasReferrer = BigInt(record.referral.referrerPk) !== 0n;
   const rewardOwnerPk = hasReferrer ? record.referral.referrerPk : noReferrerRewardOwnerId(config);
   const rewardRho = await deriveMintRho(txid, 1, config.mint.rho_domain);
   // bigint-division: Brief 09 step 1 floors cumulative rewards to atomic units; the difference preserves sellout.
   const rewardAfterAtomic =
     // bigint-division: floor the post-transaction cumulative reward in atomic units.
-    ((soldBeforeAtomic + buyerAtomic) * REFERRAL_REWARD_ATOMIC_PER_SHARE) / ATOMIC_PER_SHARE;
+    ((soldBeforeAtomic + buyerAtomic) * referralRewardAtomicPerShare) / atomicPerShare;
   // bigint-division: floor the pre-transaction cumulative reward in atomic units.
-  const rewardBeforeAtomic = (soldBeforeAtomic * REFERRAL_REWARD_ATOMIC_PER_SHARE) / ATOMIC_PER_SHARE;
+  const rewardBeforeAtomic = (soldBeforeAtomic * referralRewardAtomicPerShare) / atomicPerShare;
   const referral = {
     assetId: config.protocol.asset_id,
     value: (rewardAfterAtomic - rewardBeforeAtomic).toString(),

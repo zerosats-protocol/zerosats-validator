@@ -1,5 +1,6 @@
 import { parseStatusViewMapEntries } from "../../packages/zsat-core/src/status-view-raw.mjs";
 import { referrerPayoutSeq } from "../../packages/zsat-core/src/rules/referrer-payout-seq.mjs";
+import { mintReferralFacts } from "../src/wallet-preview-browser.mjs";
 import {
   attachAgreedDisplaySourceData,
   compareNoteScanBlocks,
@@ -480,6 +481,60 @@ export function validateNoteScanBlock(block) {
     )
   )
     throw nodeCheckError("NOTE_SCAN_ROOT_MISMATCH");
+}
+
+/**
+ * The facts a "btc-10pct" MINT pays its referrer from (mintReferralFacts: the payer's binding and the referrer entries
+ * involved), as up to three nodes report them from /status-view. One node could otherwise name its own script as the
+ * referrer's and take the referrer's 10% (review 23 M-1): the nodes asked must agree on the snapshot and on the facts,
+ * or nothing is returned (code MINT_REFERRAL_FACTS_MISMATCH). Pass the result to buildMint as confirmedMintReferral.
+ */
+export async function readAgreedMintReferral({
+  endpoints,
+  payerScriptHex,
+  referrerPk = null,
+  fetchImpl = globalThis.fetch,
+  cryptoApi = globalThis.crypto,
+}) {
+  if (typeof payerScriptHex !== "string" || !/^(?:[0-9a-f]{2})+$/i.test(payerScriptHex)) {
+    throw new TypeError("payerScriptHex must be the MINT carrier funding script");
+  }
+  if (referrerPk !== null && !/^\d+$/.test(String(referrerPk))) {
+    throw new TypeError("referrerPk must be a decimal field element");
+  }
+  const { bodies: views, answers } = await fetchAgreedSnapshots({
+    endpoints,
+    path: "/status-view",
+    fetchImpl,
+    cryptoApi,
+  });
+  const facts = views.map((view) => {
+    let parsed;
+    try {
+      parsed = {
+        referrers: parseStatusViewMapEntries(view?.referrers, "referrers"),
+        referralBindings: parseStatusViewMapEntries(view?.referralBindings, "referralBindings"),
+      };
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      throw nodeCheckError("NODE_STATUS_MALFORMED");
+    }
+    return mintReferralFacts(parsed, { payerScriptHex, referrerPk });
+  });
+  if (facts.some((value) => value !== facts[0])) {
+    throw Object.assign(new Error("the nodes asked report different referrer entries or bindings for this MINT"), {
+      code: "MINT_REFERRAL_FACTS_MISMATCH",
+    });
+  }
+  return Object.freeze({
+    facts: facts[0],
+    height: views[0].height,
+    stateRoot: views[0].stateRoot,
+    agreedNodes: views.length,
+    askedNodes: answers.length,
+    comparedNodes: views.length,
+    tradeable: views.length >= (answers.length < 2 ? answers.length : 2),
+  });
 }
 
 /**

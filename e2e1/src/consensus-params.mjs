@@ -77,6 +77,12 @@ export {
   VOUCHER_PRICE_SATS,
   VOUCHERS_PER_MINT,
   ZSAT_PER_SHARE,
+  BTC_REFERRAL_ZSAT_PER_SHARE,
+  MINT_ECONOMICS_BY_REFERRAL_MODE,
+  MINT_REFERRAL_BPS,
+  MINT_REFERRAL_MIN_SATS,
+  MINT_REFERRAL_MODES,
+  mintReferralSats,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
 export {
   ADDRESS_HRP,

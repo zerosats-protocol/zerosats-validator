@@ -9,9 +9,10 @@ import { verifyMintTransaction } from "./mint-verifier.mjs";
 import { commitmentsForMintNotes } from "./mint-note-tree.mjs";
 import { getPoseidon } from "../../packages/zsat-core/src/rules/note-primitives.mjs";
 import {
-  ATOMIC_PER_SHARE,
   getMintStartHeight,
   assertSupportedNetwork,
+  mintEconomicsFor,
+  MINT_REFERRAL_MODES,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
 import { validateMintStartHeight } from "../../packages/zsat-core/src/rules/mint-claim.mjs";
 import { rejectRemovedHistoricalOptions } from "../../packages/zsat-core/src/state/market-replay.mjs";
@@ -51,6 +52,12 @@ export async function replayMintBlocks(options) {
   const { blockFiles, configPath = resolve(root, "config.json"), caseMapPath = null } = options;
   const config = JSON.parse(await readFile(configPath, "utf8"));
   const network = assertSupportedNetwork(config?.protocol?.network);
+  // This MINT-only replay resolves no referrer, which a "btc-10pct" MINT needs (review 23 low): that mode replays with
+  // the market replay. Shares are counted in the configuration's own size, never the original rule's constant.
+  const { mode, atomicPerShare } = mintEconomicsFor(config);
+  if (mode === MINT_REFERRAL_MODES.BTC_10PCT) {
+    throw new Error("replayMintBlocks replays the original MINT rule only; replay btc-10pct with the market replay");
+  }
   const mintStartHeight = getMintStartHeight(network);
   const parser = resolve(root, "scripts/extract_mint_blocks.py");
   const manifestDirectory = mkdtempSync(join(tmpdir(), "zsat-mint-manifest-"));
@@ -130,9 +137,9 @@ export async function replayMintBlocks(options) {
     const expected = caseMap[transaction.txid] ?? null;
     const mintSoldBeforeAtomic = mintSoldAtomic.toString();
     if (validation.ok) {
-      mintSoldAtomic += BigInt(validation.allocatedAtomic ?? BigInt(validation.shares) * ATOMIC_PER_SHARE);
+      mintSoldAtomic += BigInt(validation.allocatedAtomic ?? BigInt(validation.shares) * atomicPerShare);
       // bigint-division: mintedShares is the floored compatibility field derived from atomic supply.
-      mintedShares = Number(mintSoldAtomic / ATOMIC_PER_SHARE);
+      mintedShares = Number(mintSoldAtomic / atomicPerShare);
       const burned = BigInt(validation.publicBurnAtomic ?? 0);
       mintedAtomic += BigInt(validation.noteValueAtomic) + BigInt(validation.rewardValueAtomic ?? 0) + burned;
       burnedAtomic += burned;

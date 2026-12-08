@@ -3,8 +3,13 @@ import {
   MAX_CLAIM_OWNERS,
   MARKET_CARRIER_COMMIT_SATS,
   MARKET_DUST_THRESHOLD_SATS,
+  MINT_REFERRAL_MODES,
+  getMintStartHeight,
+  mintEconomicsFor,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
 import { isMintClosedAtHeight } from "../../packages/zsat-core/src/rules/mint-height.mjs";
+import { assertMintStarted } from "../../packages/zsat-core/src/rules/mint-claim.mjs";
+import { protocolScriptSet } from "../../packages/zsat-core/src/rules/protocol-destinations.mjs";
 import { bytesHex } from "../src/market-payload-browser.mjs";
 import { computeClaimPayloadHashBrowser, encodeClaimPayloadBrowser } from "../src/claim-payload-browser.mjs";
 import { decodeZsatPayloadBrowser } from "../src/market-payload-browser.mjs";
@@ -71,7 +76,12 @@ function validateClaimIntent({
     throw new RangeError("feeRateSatVb must be a positive integer");
   const height = statusViewHeight(statusView, "check the mint close height");
   const closeHeight = statusView.mint?.closeHeight ?? statusView.mint?.endHeight;
-  if (!isMintClosedAtHeight(height, closeHeight))
+  // "btc-10pct": a referrer registers its payout script during the MINT, from the mint start, once it has minted
+  // (M-7), and never a protocol script; consensus refuses the CLAIM otherwise. Records still wait for the close.
+  const btcReferral = mintEconomicsFor(config).mode === MINT_REFERRAL_MODES.BTC_10PCT;
+  if (btcReferral && registrationOnly) {
+    assertMintStarted(height + 1, getMintStartHeight(config.protocol.network));
+  } else if (!isMintClosedAtHeight(height, closeHeight))
     throw new Error("CLAIM is not available before the mint close height");
   const entitlementRows = statusView.mint?.entitlements ?? statusView.entitlements;
   if (!Array.isArray(entitlementRows)) throw new TypeError("statusView.mint.entitlements is required");
@@ -93,6 +103,9 @@ function validateClaimIntent({
     if (!isAllowedPayoutScriptHex(String(referrerPayoutScriptHex)))
       throw new TypeError("referrerPayoutScriptHex must be a standard Bitcoin script");
     if (owners.length !== 1) throw new RangeError("a referral payout script needs records of exactly one owner");
+    // "btc-10pct": consensus refuses a new or changed script of an unqualified owner, or a protocol script, whether
+    // the CLAIM only registers or also claims records (review 23 low).
+    if (btcReferral) assertBtcPayoutRegistrationAllowed(statusView, config, owners[0], referrerPayoutScriptHex);
     assertPayoutChangeAllowed(statusView, owners[0], String(referrerPayoutScriptHex).toLowerCase());
     assertPayoutSeqConfirmed(statusView, owners[0], confirmedPayoutSeq);
   }
@@ -134,6 +147,20 @@ function assertPayoutSeqConfirmed(statusView, ownerId, confirmedPayoutSeq) {
     throw Object.assign(new Error("the status view's payoutSeq differs from the one three nodes agree on"), {
       code: "REFERRER_PAYOUT_SEQ_MISMATCH",
     });
+  }
+}
+
+function assertBtcPayoutRegistrationAllowed(statusView, config, ownerId, scriptHex) {
+  const script = String(scriptHex).toLowerCase();
+  const referrer = statusViewReferrer(statusView, ownerId);
+  if (referrer?.payoutScriptHex === script) return;
+  if (!referrer?.eligible) {
+    throw Object.assign(new Error("mint at least one share before registering a referral payout script"), {
+      code: "REFERRER_NOT_QUALIFIED",
+    });
+  }
+  if (protocolScriptSet(config.protocol.network).has(script)) {
+    throw new Error("a protocol script cannot be registered as a referral payout script");
   }
 }
 

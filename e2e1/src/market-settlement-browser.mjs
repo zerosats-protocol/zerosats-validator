@@ -1048,7 +1048,9 @@ function decodeBlockPayloads(block, decodeZsatPayloadBrowser) {
         ownerPk: decoded.buyerPk,
         ciphertextHex: bytesToHex(decoded.buyerCiphertext),
       });
-      if (decoded.referral?.referrerPk !== "0") {
+      // Only body v4 carries a referrer note; a v5 MINT ("btc-10pct") pays its referrer in BTC and names only its key
+      // (review 23 H-1: a v5 referral must never stop the scan).
+      if (decoded.referral?.referrerCiphertext instanceof Uint8Array && decoded.referral.referrerPk !== "0") {
         commitmentEntries.push({
           txid,
           type: "MINT",

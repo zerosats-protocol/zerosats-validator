@@ -1,8 +1,11 @@
 import { Bytes } from "./bytes.mjs";
-import { BN254_SCALAR_MODULUS } from "../params/consensus.mjs";
+import { BN254_SCALAR_MODULUS, MINT_REFERRAL_MODES } from "../params/consensus.mjs";
 import { NOTE_CIPHERTEXT_BYTES } from "./note-ciphertext.mjs";
 const FIELD = BN254_SCALAR_MODULUS;
-// Compatibility filename: this module encodes and decodes only the current formal MINT body v4.
+// Compatibility filename: this module encodes and decodes the formal MINT bodies v4 and v5. v5 (mint referral mode
+// "btc-10pct", DESIGN-MINT-REFERRAL-BTC-20261207.md) carries only referrerPk in its referral section: the referrer is
+// paid in BTC by an output, so there is no referrer note to encrypt. Which body a network accepts is a consensus rule
+// (mint-verifier-implementation.mjs), not a decoder choice.
 import { ENVELOPE_TYPES, parseEnvelope } from "./envelope.mjs";
 import { computeHbody } from "./hbody.mjs";
 import { decodePayloadHeader, encodePayloadHeader } from "./payload-envelope.mjs";
@@ -54,39 +57,64 @@ function hasReferral(referral) {
   return BigInt(referral?.referrerPk ?? 0) !== 0n;
 }
 
-export function mintV4HbodyCiphertext(record) {
-  const ciphertext = [
-    fieldBytes(record.buyerPk, "buyerPk"),
-    fixedBytes(record.buyerViewPk, 32, "buyerViewPk"),
-    fixedBytes(record.buyerCiphertext, CIPHER, "buyerCiphertext"),
-  ];
-  const referral = record.referral;
+export const MINT_BODY_VERSIONS = Object.freeze({
+  NOTE_REFERRAL: 4,
+  BTC_REFERRAL: 5,
+});
 
-  if (hasReferral(referral)) {
-    ciphertext.push(
-      Bytes.from([1]),
-      fieldBytes(referral.referrerPk, "referrerPk"),
+// The one MINT body a referral mode accepts: v4 (referrer note) under the original rule, v5 (referrerPk only) under
+// "btc-10pct". The verifier judges the other body an invalid MINT; nodes treat it as an undecodable payload.
+export function mintBodyVersionForReferralMode(mode) {
+  if (mode === MINT_REFERRAL_MODES.BTC_10PCT) return MINT_BODY_VERSIONS.BTC_REFERRAL;
+  if (mode === MINT_REFERRAL_MODES.ZSAT_NOTE_V1) return MINT_BODY_VERSIONS.NOTE_REFERRAL;
+  throw new RangeError(`${String(mode)} is not a MINT referral mode`);
+}
+
+function bodyVersionOf(record) {
+  const version = record.encodingVersion ?? MINT_BODY_VERSIONS.NOTE_REFERRAL;
+  if (version !== MINT_BODY_VERSIONS.NOTE_REFERRAL && version !== MINT_BODY_VERSIONS.BTC_REFERRAL) {
+    throw new TypeError("unsupported MINT body encoding");
+  }
+  return version;
+}
+
+// The referral section: v4 carries the referrer note's view key and ciphertext, v5 only the referrer's key.
+function referralFields(record) {
+  const referral = record.referral;
+  if (!hasReferral(referral)) return [Bytes.from([0])];
+  const fields = [Bytes.from([1]), fieldBytes(referral.referrerPk, "referrerPk")];
+  if (bodyVersionOf(record) === MINT_BODY_VERSIONS.NOTE_REFERRAL) {
+    fields.push(
       fixedBytes(referral.referrerViewPk, 32, "referrerViewPk"),
       fixedBytes(referral.referrerCiphertext, CIPHER, "referrerCiphertext"),
     );
-  } else {
-    ciphertext.push(Bytes.from([0]));
   }
-  return Bytes.concat(ciphertext);
+  return fields;
 }
 
-export function encodeMintPayloadV4(record) {
+export function mintV4HbodyCiphertext(record) {
+  return Bytes.concat([
+    fieldBytes(record.buyerPk, "buyerPk"),
+    fixedBytes(record.buyerViewPk, 32, "buyerViewPk"),
+    fixedBytes(record.buyerCiphertext, CIPHER, "buyerCiphertext"),
+    ...referralFields(record),
+  ]);
+}
+
+function encodeMintPayload(record, version) {
   const envelope = fixedBytes(record.envelope, 38, "envelope");
   const parsed = parseEnvelope(envelope);
   if (parsed.kind !== "active" || parsed.type !== ENVELOPE_TYPES.MINT) {
-    throw new TypeError("MINT v4 envelope has wrong type or version");
+    throw new TypeError(`MINT v${version} envelope has wrong type or version`);
   }
-
-  const referral = record.referral;
-  const referred = hasReferral(referral);
-  const fields = [
+  // hbody is computed from the same record, so it must already name this body version (or none, for v4).
+  if ((record.encodingVersion ?? MINT_BODY_VERSIONS.NOTE_REFERRAL) !== version) {
+    throw new TypeError(`MINT record names body v${record.encodingVersion ?? 4}, not v${version}`);
+  }
+  const versioned = { ...record, encodingVersion: version };
+  return Bytes.concat([
     encodePayloadHeader("MINT"),
-    Bytes.from([4]),
+    Bytes.from([version]),
     intBytes(record.assetId ?? 0, 4),
     intBytes(record.requestedShares, 4),
     intBytes(record.paymentSats, 8),
@@ -94,17 +122,18 @@ export function encodeMintPayloadV4(record) {
     fieldBytes(record.buyerPk, "buyerPk"),
     fixedBytes(record.buyerViewPk, 32, "buyerViewPk"),
     fixedBytes(record.buyerCiphertext, CIPHER, "buyerCiphertext"),
-    Bytes.from([referred ? 1 : 0]),
-  ];
-  if (referred) {
-    fields.push(
-      fieldBytes(referral.referrerPk, "referrerPk"),
-      fixedBytes(referral.referrerViewPk, 32, "referrerViewPk"),
-      fixedBytes(referral.referrerCiphertext, CIPHER, "referrerCiphertext"),
-    );
-  }
-  fields.push(fieldBytes(record.hbody, "hbody"), envelope);
-  return Bytes.concat(fields);
+    ...referralFields(versioned),
+    fieldBytes(record.hbody, "hbody"),
+    envelope,
+  ]);
+}
+
+export function encodeMintPayloadV4(record) {
+  return encodeMintPayload(record, MINT_BODY_VERSIONS.NOTE_REFERRAL);
+}
+
+export function encodeMintPayloadV5(record) {
+  return encodeMintPayload(record, MINT_BODY_VERSIONS.BTC_REFERRAL);
 }
 
 export function decodeMintPayloadV4(payload) {
@@ -117,10 +146,13 @@ export function decodeMintPayloadV4(payload) {
   if (bodyVersion === 3) {
     throw new TypeError("MINT body v3 is not accepted by the formal decoder");
   }
-  if (bodyVersion !== 4) throw new TypeError("unsupported MINT body encoding");
+  if (bodyVersion !== MINT_BODY_VERSIONS.NOTE_REFERRAL && bodyVersion !== MINT_BODY_VERSIONS.BTC_REFERRAL) {
+    throw new TypeError("unsupported MINT body encoding");
+  }
+  const noteReferral = bodyVersion === MINT_BODY_VERSIONS.NOTE_REFERRAL;
 
   const expectedNoReferralLength = 9 + 4 + 4 + 8 + 8 + 32 + 32 + CIPHER + 1 + 32 + 38;
-  const expectedReferralLength = expectedNoReferralLength + 32 + 32 + CIPHER;
+  const expectedReferralLength = expectedNoReferralLength + 32 + (noteReferral ? 32 + CIPHER : 0);
   if (bytes.length !== expectedNoReferralLength && bytes.length !== expectedReferralLength) {
     throw new RangeError("MINT payload has invalid length or trailing bytes");
   }
@@ -146,11 +178,9 @@ export function decodeMintPayloadV4(payload) {
   if (present === 1) {
     const referrerPk = readField(take(32), "referrerPk");
     if (BigInt(referrerPk) === 0n) throw new TypeError("MINT referral flag requires nonzero referrerPk");
-    referral = {
-      referrerPk,
-      referrerViewPk: take(32),
-      referrerCiphertext: take(CIPHER),
-    };
+    referral = noteReferral
+      ? { referrerPk, referrerViewPk: take(32), referrerCiphertext: take(CIPHER) }
+      : { referrerPk };
   } else {
     referral = { referrerPk: "0" };
   }

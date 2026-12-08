@@ -24,7 +24,7 @@ export async function replayMintBlocks(options) {
     config,
     claimAware: true,
     verifyClaimOwnerProof,
-    verifyMint: async ({ tx, payload, block, mintedShares, mintSoldAtomic, referralRewardOwnerPk }) => {
+    verifyMint: async ({ tx, payload, block, mintedShares, mintSoldAtomic, referralRewardOwnerPk, mintReferral }) => {
       if (cutoffHeight !== null && block.height > cutoffHeight)
         return { ok: false, reason: "mint cutoff reached", overpaymentSats: 0 };
       if (customVerifyMint)
@@ -35,6 +35,7 @@ export async function replayMintBlocks(options) {
           mintedShares,
           mintSoldAtomic,
           referralRewardOwnerPk,
+          mintReferral,
         });
       const rawPayload = tx.marketPayloadHex ?? tx.zsat_payload_hex;
       if (!rawPayload) return { ok: false, reason: "MINT payload is missing" };
@@ -47,6 +48,7 @@ export async function replayMintBlocks(options) {
         txid: tx.txid,
         decodedPayload: payload,
         referralRewardOwnerPk,
+        mintReferral,
       });
     },
   };

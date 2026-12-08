@@ -45,6 +45,8 @@ export {
 export {
   buildMint,
   scanMintKeys,
+  releaseUnsignedMintKeyIndex,
+  markMintKeyIndexSigning,
   prepareClaim,
   buildClaim,
   buildReferrerRegistration,
@@ -92,6 +94,7 @@ export { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
 export { setWalletPayloadRuleVersion, walletPayloadRuleVersion } from "../wallet-api/wallet-rule-version.mjs";
 export {
   fetchAgreedNoteScans,
+  readAgreedMintReferral,
   readAgreedReferrerPayoutSeq,
   verifyNodeEndpointAgreement,
 } from "../wallet-api/node-discovery.mjs";

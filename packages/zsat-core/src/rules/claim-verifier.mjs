@@ -46,6 +46,9 @@ export async function verifyClaimTransaction({
   config,
   verifyOwnerProof,
   expectedPayoutSeq = undefined,
+  // "btc-10pct": a registration-only CLAIM is allowed once the MINT window has started (the replay passes whether it
+  // has), so referrers can be paid during the MINT. Undefined keeps the original rule: from the close height on.
+  registrationOnlyOpen = undefined,
 }) {
   try {
     if (payload.type !== "CLAIM" || payload.version !== 3) return { ok: false, reason: "unsupported CLAIM version" };
@@ -70,8 +73,14 @@ export async function verifyClaimTransaction({
         reason: "CLAIM contains a missing or duplicate entitlement record",
       };
     if (isRegistrationOnlyClaim(payload)) {
-      if (!isMintClosedAtHeight(height, closeHeight))
-        return { ok: false, reason: `CLAIM is available at mint close height ${closeHeight} or later` };
+      if (registrationOnlyOpen === undefined ? !isMintClosedAtHeight(height, closeHeight) : !registrationOnlyOpen)
+        return {
+          ok: false,
+          reason:
+            registrationOnlyOpen === undefined
+              ? `CLAIM is available at mint close height ${closeHeight} or later`
+              : "registration-only CLAIM is available from the mint start height",
+        };
       if (!Array.isArray(payload.proofs) || payload.proofs.length !== 1)
         return { ok: false, reason: "registration-only CLAIM must contain exactly one owner proof" };
       const ownerId = String(payload.proofs[0]?.ownerId ?? "");

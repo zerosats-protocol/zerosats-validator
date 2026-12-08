@@ -6,8 +6,8 @@ import { resolve } from "node:path";
 
 const REPO_ROOT = resolve(import.meta.dirname, "../../..");
 
-// The public repository is a single-commit snapshot of this internal commit; the history before it is not published.
-export const SNAPSHOT_SOURCE_COMMIT = "c10d5a6dd";
+// The public repository holds snapshots of internal commits; this is the latest. The internal history is not published.
+export const SNAPSHOT_SOURCE_COMMIT = "3f17ec093";
 
 // The web front end's src directory: ZSAT_FRONTEND_DIR (relative to the repository root), else the sibling checkout.
 export function frontendSourceRoot(env = process.env) {

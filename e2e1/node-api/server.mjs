@@ -262,6 +262,7 @@ async function outspendRoute(service, answer) {
 function createGetRoutes({
   follower,
   network,
+  mintReferralMode,
   proofKeySha256,
   publicApiUrl,
   feeEstimates,
@@ -281,6 +282,7 @@ function createGetRoutes({
         read((snapshot) =>
           statusView(snapshot, {
             network,
+            referralMode: mintReferralMode,
             syncStoppedAtHeight: follower.stoppedAtHeight,
             scanAccStoppedAtHeight: follower.scanAccStoppedAtHeight ?? null,
             proofKeySha256,
@@ -291,7 +293,7 @@ function createGetRoutes({
           }),
         ),
     ],
-    [/^\/params$/, () => paramsView()],
+    [/^\/params$/, () => paramsView({ network, referralMode: mintReferralMode })],
     [
       /^\/outspend\/([0-9a-f]{64})\/([0-9]{1,10})$/,
       (match) => outspendRoute(outspendService, (service) => service.outspend(match[1], Number(match[2]))),
@@ -319,7 +321,10 @@ function createGetRoutes({
     [/^\/nodes$/, () => read(nodesView)],
     [
       /^\/status-view$/,
-      () => read((snapshot) => statusViewRawView(snapshot, { network, presignStore, anchorMempool })),
+      () =>
+        read((snapshot) =>
+          statusViewRawView(snapshot, { network, referralMode: mintReferralMode, presignStore, anchorMempool }),
+        ),
     ],
     [
       /^\/listings\/([0-9a-f]{64})\/presigs$/,
@@ -382,7 +387,7 @@ function createGetRoutes({
         return read((snapshot) => marketPriceView(snapshot, options));
       },
     ],
-    [/^\/mint\/stage$/, () => read((snapshot) => mintStageView(snapshot, { network }))],
+    [/^\/mint\/stage$/, () => read((snapshot) => mintStageView(snapshot, { network, referralMode: mintReferralMode }))],
     [
       /^\/explorer\/blocks$/,
       (match, searchParams) => {
@@ -718,6 +723,7 @@ async function refuseTradingWhenOutdated(follower) {
 export function createNodeApiServer({
   follower,
   network,
+  mintReferralMode = undefined,
   relayTransaction,
   relayQuoteService = null,
   proofKeySha256,
@@ -748,6 +754,7 @@ export function createNodeApiServer({
   const getRoutes = createGetRoutes({
     follower,
     network,
+    mintReferralMode,
     proofKeySha256,
     publicApiUrl,
     feeEstimates,

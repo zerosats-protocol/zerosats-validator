@@ -31,6 +31,8 @@ import {
   MAX_REFERRER_REGISTRATIONS_PER_BATCH,
   buildList,
   buildMint,
+  releaseUnsignedMintKeyIndex,
+  markMintKeyIndexSigning,
   scanMintKeys,
   buildPsbt,
   buildStake,
@@ -48,6 +50,11 @@ import {
   readAgreedReferrerPayoutSeq,
 } from "../wallet-api/index.mjs";
 import { buildBrowserCancel } from "../wallet-api/market-cancel.mjs";
+import { releaseFailedMintDraft } from "../wallet-api/mint.mjs";
+import {
+  currentPayloadRuleVersion,
+  setPayloadRuleVersion,
+} from "../../packages/zsat-core/src/encoding/payload-envelope.mjs";
 import { createListingPayload, createMultiListingBuyPayload } from "../src/market-payload.mjs";
 import { createListingPayloadBrowser, decodeMarketPayloadBrowser } from "../src/market-payload-browser.mjs";
 import { createMintPayloadV4 } from "../src/mint-builder.mjs";
@@ -1258,6 +1265,124 @@ test("buildBuy assembles and self-checks payments from intent and the status vie
   );
 });
 
+test("a MINT draft's key index: released before signing it is reusable, after handing to signing never", async () => {
+  const carrierSecret = new Uint8Array(32);
+  carrierSecret[31] = 52;
+  let coin = 0;
+  const utxo = (amountSats) => ({
+    txid: (++coin).toString(16).padStart(64, "b"),
+    index: 0,
+    scriptHex: paymentScriptHex,
+    amountSats,
+    confirmedHeight: 0,
+  });
+  const build = (mintKeyIndex) =>
+    buildMint({
+      requestedShares: 1,
+      fundingUtxos: [utxo("3000000")],
+      carrierFundingUtxo: utxo("100000"),
+      carrierSigningPubKeyHex: Buffer.from(pubSchnorr(carrierSecret)).toString("hex"),
+      feeRateSatVb: 1,
+      statusView: { ...RULE_STATE, protocol: protocolStatus, height: 100, config, mint: { mintedShares: 0 } },
+      walletSeedHex: mintKeyFixture.seedHex,
+      mintKeyIndex,
+    });
+  const notHeld = { code: "MINT_KEY_INDEX_NOT_HELD" };
+  const signing = { code: "MINT_KEY_INDEX_ALREADY_SIGNING" };
+
+  // Draft, stop before signing (referral notice, new terms), release, rebuild on the same index.
+  const first = await build(40);
+  assert.match(first.mintKeyToken, /^[0-9a-f]{32}$/);
+  await assert.rejects(build(40), { code: "MINT_KEY_INDEX_DRAFTED" });
+  assert.throws(() => releaseUnsignedMintKeyIndex({ mintKeyIndex: 40 }), notHeld);
+  assert.throws(() => releaseUnsignedMintKeyIndex({ mintKeyIndex: 40, mintKeyToken: "00".repeat(16) }), notHeld);
+  releaseUnsignedMintKeyIndex(first);
+  assert.throws(() => releaseUnsignedMintKeyIndex(first), notHeld, "released twice");
+  const rebuilt = await build(40);
+  assert.equal(rebuilt.mintKeyIndex, 40);
+  assert.notEqual(rebuilt.mintKeyToken, first.mintKeyToken);
+  // The first draft's token does not touch the rebuilt draft's hold.
+  assert.throws(() => markMintKeyIndexSigning(first), notHeld);
+
+  // Handed to signing: neither released nor rebuilt, whatever the token.
+  markMintKeyIndexSigning(rebuilt);
+  assert.throws(() => releaseUnsignedMintKeyIndex(rebuilt), signing);
+  assert.throws(() => markMintKeyIndexSigning(rebuilt), signing);
+  // Review 26 low-3: the code is new, the text is what the website matched before it.
+  await assert.rejects(build(40), { code: "MINT_KEY_INDEX_USED", message: "mintKeyIndex 40 was already used" });
+
+  // Another draft's index with this draft's token, and an index never drafted, are refused.
+  const other = await build(41);
+  assert.throws(() => releaseUnsignedMintKeyIndex({ mintKeyIndex: 41, mintKeyToken: rebuilt.mintKeyToken }), notHeld);
+  assert.throws(() => releaseUnsignedMintKeyIndex({ mintKeyIndex: 42, mintKeyToken: other.mintKeyToken }), notHeld);
+  releaseUnsignedMintKeyIndex(other);
+
+  // Review 25 L-1: two builds of one index at the same time; only one returns a draft.
+  const results = await Promise.allSettled([build(50), build(50)]);
+  const built = results.filter((result) => result.status === "fulfilled");
+  const refused = results.filter((result) => result.status === "rejected");
+  assert.equal(built.length, 1);
+  assert.equal(refused.length, 1);
+  assert.equal(refused[0].reason.code, "MINT_KEY_INDEX_DRAFTED");
+  releaseUnsignedMintKeyIndex(built[0].value);
+  assert.equal((await build(50)).mintKeyIndex, 50);
+});
+
+test("a MINT build that fails its post-build check gives its key index back and keeps its own error", async () => {
+  const carrierSecret = new Uint8Array(32);
+  carrierSecret[31] = 53;
+  let coin = 0;
+  const utxo = (amountSats) => ({
+    txid: (++coin).toString(16).padStart(64, "c"),
+    index: 0,
+    scriptHex: paymentScriptHex,
+    amountSats,
+    confirmedHeight: 0,
+  });
+  const build = (mintKeyIndex, mint = { mintedShares: 0 }) =>
+    buildMint({
+      requestedShares: 1,
+      fundingUtxos: [utxo("3000000")],
+      carrierFundingUtxo: utxo("100000"),
+      carrierSigningPubKeyHex: Buffer.from(pubSchnorr(carrierSecret)).toString("hex"),
+      feeRateSatVb: 1,
+      statusView: { ...RULE_STATE, protocol: protocolStatus, height: 100, config, mint },
+      walletSeedHex: mintKeyFixture.seedHex,
+      mintKeyIndex,
+    });
+
+  // Review 25 L-8: the payload is encoded after the build read the mint position, so switching the process-wide header
+  // version there makes the payload carry another version than statusView.ruleVersion; the post-build check refuses it.
+  const previousRuleVersion = currentPayloadRuleVersion();
+  const switchingMint = {
+    mintedShares: 0,
+    get mintSoldAtomic() {
+      setPayloadRuleVersion(RULE_STATE.ruleVersion + 1);
+      return undefined;
+    },
+  };
+  await assert.rejects(build(70, switchingMint), { code: "PAYLOAD_RULE_VERSION_MISMATCH" });
+  assert.equal(currentPayloadRuleVersion(), previousRuleVersion);
+  // The failed draft's index was given back: the same index builds again.
+  const rebuilt = await build(70);
+  assert.equal(rebuilt.mintKeyIndex, 70);
+  releaseUnsignedMintKeyIndex(rebuilt);
+
+  // Review 26 low-2: a release that is refused (a scan saw the index on chain meanwhile) does not replace the build's
+  // error, and leaves the index used.
+  const draft = await build(71);
+  const onChain = await deriveMintOneTimeKeyFromSeed({ ...mintKeyFixture, keyIndex: 71 });
+  const pkHex = (pk) => (typeof pk === "string" ? pk : Buffer.from(pk).toString("hex"));
+  await scanMintKeys({
+    walletSeedHex: mintKeyFixture.seedHex,
+    isMintOwnerPk: (buyerPk) => pkHex(buyerPk) === pkHex(onChain.buyerPk),
+    gapLimit: 80,
+  });
+  assert.throws(() => releaseUnsignedMintKeyIndex(draft), { code: "MINT_KEY_INDEX_ALREADY_SIGNING" });
+  assert.doesNotThrow(() => releaseFailedMintDraft(draft));
+  await assert.rejects(build(71), { code: "MINT_KEY_INDEX_USED", message: "mintKeyIndex 71 was already used" });
+});
+
 test("buildMint derives MINT payload and commit/reveal PSBTs from intent and status config", async () => {
   const carrierSecret = new Uint8Array(32);
   carrierSecret[31] = 51;
@@ -1287,10 +1412,9 @@ test("buildMint derives MINT payload and commit/reveal PSBTs from intent and sta
   };
   await assert.rejects(buildMint(mintOptions), /wallet seed must be 16 to 64 bytes in hex/);
   const draft = await buildMint({ ...mintOptions, walletSeedHex: mintKeyFixture.seedHex });
-  await assert.rejects(
-    buildMint({ ...mintOptions, walletSeedHex: mintKeyFixture.seedHex }),
-    /mintKeyIndex 7 was already used/,
-  );
+  await assert.rejects(buildMint({ ...mintOptions, walletSeedHex: mintKeyFixture.seedHex }), {
+    code: "MINT_KEY_INDEX_DRAFTED",
+  });
   assert.equal(draft.operation, "MINT");
   assertSigningPlanMatchesPsbts(draft);
   assert.equal(draft.mintKeyIndex, 7);

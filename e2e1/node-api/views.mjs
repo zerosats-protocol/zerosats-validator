@@ -12,6 +12,7 @@ import {
 } from "../../packages/zsat-core/src/params/consensus.mjs";
 import {
   createStatusViewRaw,
+  jsonSafe,
   marketOpenStatusAt,
   publicNodeExclusions,
 } from "../../packages/zsat-core/src/status-view-raw.mjs";
@@ -24,6 +25,9 @@ import {
   getMintStartHeight,
   assertSupportedNetwork,
   minimumStakeAtomicForRuleVersion,
+  MINT_REFERRAL_MODES,
+  mintEconomicsFor,
+  mintTotalSupplyAtomic,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
 import {
   activeRuleVersionAt,
@@ -125,6 +129,7 @@ export function statusView(
   snapshot,
   {
     network,
+    referralMode = undefined,
     syncStoppedAtHeight,
     scanAccStoppedAtHeight = null,
     proofKeySha256,
@@ -138,13 +143,16 @@ export function statusView(
   const { ledger, nodeLedger, height, stateRoot } = snapshot;
   const validNodeCount = height < 0 ? 0 : countValidMarketNodes(nodeLedger, height);
   const destinations = protocolDestinations(network);
-  const mintStatus = height < 0 ? null : createMintStatusView({ state: ledger, height, network });
+  const mintStatus = height < 0 ? null : createMintStatusView({ state: ledger, height, network, referralMode });
   const market = marketOpenStatusAt({ ledger, nodeLedger, height, network });
   const openStatus = market ?? null;
   // The rule version the next block runs under (activeRuleVersionAt): payloads built now must carry it, and a STAKE
   // in that block must meet its minimum.
   const nextBlockRuleVersion = activeRuleVersionAt(nodeLedger, Math.max(0, height + 1));
   const minimumStakeAtomic = minimumStakeAtomicForRuleVersion(network, nextBlockRuleVersion);
+  const btcReferral =
+    mintEconomicsFor({ protocol: { network }, mint: referralMode === undefined ? {} : { referral_mode: referralMode } })
+      .mode === MINT_REFERRAL_MODES.BTC_10PCT;
   const referrers = Object.fromEntries(
     [...ledger.referrers]
       .sort(([left], [right]) => compareAscending(left, right))
@@ -157,6 +165,9 @@ export function statusView(
           registrationHeight: referrer.registrationHeight ?? null,
           changedAtHeight: referrer.changedAtHeight ?? null,
           payoutSeq: String(referrer.payoutSeq ?? 0),
+          // "btc-10pct" only: what qualified the referrer, so a wallet can tell why it may register (review 23 low).
+          // The original rule's /status is unchanged.
+          ...(btcReferral ? { qualification: jsonSafe(referrer.qualification ?? null) } : {}),
         },
       ]),
   );
@@ -205,13 +216,27 @@ export function statusView(
   };
 }
 
-// The frontend compares these against its own copy; they are the same constants the validator runs with.
-export function paramsView() {
-  return Object.fromEntries(
+// The frontend compares these against its own copy; they are the same constants the validator runs with. The share
+// size, its referral reward and the supply follow the node's MINT referral mode (review 23 M-3): under the original
+// rule the view is exactly the constants; under "btc-10pct" those values are the mode's.
+export function paramsView({ network = null, referralMode = undefined } = {}) {
+  const view = Object.fromEntries(
     Object.keys(consensusParameters)
       .sort()
       .map((name) => [name, consensusParameters[name]]),
   );
+  if (network === null) return view;
+  const mintConfig = { protocol: { network }, mint: referralMode === undefined ? {} : { referral_mode: referralMode } };
+  const economics = mintEconomicsFor(mintConfig);
+  if (economics.mode !== MINT_REFERRAL_MODES.BTC_10PCT) return view;
+  return {
+    ...view,
+    ZSAT_PER_SHARE: economics.zsatPerShare,
+    ATOMIC_PER_SHARE: economics.atomicPerShare,
+    MINT_BASE_SATS_PER_SHARE: economics.baseSatsPerShare,
+    REFERRAL_REWARD_ATOMIC_PER_SHARE: economics.referralRewardAtomicPerShare,
+    MINT_TOTAL_SUPPLY_ATOMIC: mintTotalSupplyAtomic(mintConfig),
+  };
 }
 
 // anchorMempool (optional) adds the non-consensus anchorSpentInMempool / anchorSpendingTxid fields (anchor-mempool.mjs).
@@ -322,10 +347,10 @@ export function nodesView(snapshot) {
   return { height: snapshot.height, nodes: listNodeEndpoints(snapshot) };
 }
 
-export function mintStageView(snapshot, { network } = {}) {
+export function mintStageView(snapshot, { network, referralMode = undefined } = {}) {
   assertSupportedNetwork(network);
   // Before the first block (height -1) nothing is sold yet; the stage table is the one at height 0.
-  const mint = createMintStatusView({ state: snapshot.ledger, height: snapshot.height, network });
+  const mint = createMintStatusView({ state: snapshot.ledger, height: snapshot.height, network, referralMode });
   const { mintedShares, mintSoldAtomic, closeHeight, ...stage } = mint;
   return {
     ...stage,
@@ -450,7 +475,10 @@ function newestDigestPerStake(digests) {
 
 // GET /status-view: the public chain state a wallet builds its statusView from (buildStatusView); null before the
 // first block.
-export function statusViewRawView(snapshot, { network, presignStore = null, anchorMempool = null }) {
+export function statusViewRawView(
+  snapshot,
+  { network, referralMode = undefined, presignStore = null, anchorMempool = null },
+) {
   assertSupportedNetwork(network);
   if (snapshot.height < 0) return null;
   const raw = createStatusViewRaw({
@@ -459,6 +487,7 @@ export function statusViewRawView(snapshot, { network, presignStore = null, anch
     height: snapshot.height,
     stateRoot: snapshot.stateRoot,
     network,
+    referralMode,
   });
   // M14: both lists grow with the chain. A wallet reads only the two newest price checkpoints before its LIST height
   // (allowedListRefHeights) and each stake's newest DIGEST (hasRecentDigest, relay-node-check), so the view keeps the

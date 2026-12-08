@@ -47,6 +47,10 @@ export const NETWORK_MINT_PARAMETERS = Object.freeze({
     voucherHotPayoutAddress: "bcrt1pet7ep3czdu9k4wvdlz2fp5p8x2yp7t6ttyqg2c6cmh0lgeuu9laspse7la",
     noReferrerRewardOwnerId: TEST_NO_REFERRER_REWARD_OWNER_ID,
     noReferrerRewardViewPkHex: TEST_NO_REFERRER_REWARD_VIEW_PK_HEX,
+    // The recorded regtest chains use the original rule; a regtest configuration may select "btc-10pct" with
+    // mint.referral_mode (mintReferralModeFor).
+    mintReferralMode: "zsat-note-v1",
+    mintReferralModeSelectable: true,
   }),
   // Internal-test signet keys, generated 2026-10-31; the private keys stay with the operator, outside the repository.
   signet: Object.freeze({
@@ -61,6 +65,9 @@ export const NETWORK_MINT_PARAMETERS = Object.freeze({
     voucherHotPayoutAddress: "tb1p95ptah39fcxtmms6d0hh56akpjlllr7zhr5km96da54vuuddwztsu9vm3l",
     noReferrerRewardOwnerId: TEST_NO_REFERRER_REWARD_OWNER_ID,
     noReferrerRewardViewPkHex: TEST_NO_REFERRER_REWARD_VIEW_PK_HEX,
+    // Signet's MINT window ran under the original rule; replaying its history must keep that rule.
+    mintReferralMode: "zsat-note-v1",
+    mintReferralModeSelectable: false,
   }),
   mainnet: Object.freeze({
     ...CONSENSUS_MINT_ECONOMICS,
@@ -71,8 +78,11 @@ export const NETWORK_MINT_PARAMETERS = Object.freeze({
     treasuryAddress: "",
     voucherPoolAddress: "",
     voucherHotPayoutAddress: "",
+    // Mainnet genesis rule (project decision 2026-12-07): no referral ZSAT note, so no no-referrer reward owner.
     noReferrerRewardOwnerId: "",
     noReferrerRewardViewPkHex: "",
+    mintReferralMode: "btc-10pct",
+    mintReferralModeSelectable: false,
   }),
 });
 
@@ -133,6 +143,79 @@ if (ATOMIC_PER_SHARE % 9n !== 0n) {
 export const REFERRAL_REWARD_ATOMIC_PER_SHARE = ATOMIC_PER_SHARE / 9n;
 export const MINT_TOTAL_SUPPLY_ATOMIC =
   BigInt(MINT_TOTAL_SHARES) * (ATOMIC_PER_SHARE + REFERRAL_REWARD_ATOMIC_PER_SHARE);
+
+// How a MINT rewards its referrer, fixed per network at genesis (no upgrade changes it).
+// "zsat-note-v1": the original rule. A share is 9,000 ZSAT to the buyer plus a 1,000 ZSAT referral note
+//   (ATOMIC_PER_SHARE, REFERRAL_REWARD_ATOMIC_PER_SHARE above keep these values).
+// "btc-10pct" (project decision 2026-12-07): a share is 10,000 ZSAT, all to the buyer; the MINT may pay 10% of its
+//   payment in BTC to the referrer's registered payout script, and the treasury receives the rest.
+export const MINT_REFERRAL_MODES = Object.freeze({ ZSAT_NOTE_V1: "zsat-note-v1", BTC_10PCT: "btc-10pct" });
+export const BTC_REFERRAL_ZSAT_PER_SHARE = 10_000n;
+export const MINT_ECONOMICS_BY_REFERRAL_MODE = Object.freeze({
+  [MINT_REFERRAL_MODES.ZSAT_NOTE_V1]: Object.freeze({
+    mode: MINT_REFERRAL_MODES.ZSAT_NOTE_V1,
+    zsatPerShare: ZSAT_PER_SHARE,
+    atomicPerShare: ATOMIC_PER_SHARE,
+    baseSatsPerShare: MINT_BASE_SATS_PER_SHARE,
+    referralRewardAtomicPerShare: REFERRAL_REWARD_ATOMIC_PER_SHARE,
+  }),
+  [MINT_REFERRAL_MODES.BTC_10PCT]: Object.freeze({
+    mode: MINT_REFERRAL_MODES.BTC_10PCT,
+    zsatPerShare: BTC_REFERRAL_ZSAT_PER_SHARE,
+    atomicPerShare: BTC_REFERRAL_ZSAT_PER_SHARE * ATOMIC_PER_ZSAT,
+    baseSatsPerShare: BigInt(MINT_STAGE_UNIT_PRICES_SATS_PER_ZSAT[0]) * BTC_REFERRAL_ZSAT_PER_SHARE,
+    referralRewardAtomicPerShare: 0n,
+  }),
+});
+// The referrer's share of a "btc-10pct" MINT payment, in basis points, and the smallest payment to it: below this
+// the whole payment goes to the treasury (a smaller output would be dust).
+export const MINT_REFERRAL_BPS = 1_000n;
+export const MINT_REFERRAL_MIN_SATS = 546n;
+
+// The MINT referral mode of a configuration: the network's fixed mode, or on regtest the mode mint.referral_mode
+// selects. Any other override is refused, never ignored.
+export function mintReferralModeFor(config) {
+  const network = assertSupportedNetwork(config?.protocol?.network);
+  const parameters = NETWORK_MINT_PARAMETERS[network];
+  const requested = config?.mint?.referral_mode;
+  if (requested === undefined || requested === null) return parameters.mintReferralMode;
+  if (!Object.hasOwn(MINT_ECONOMICS_BY_REFERRAL_MODE, requested)) {
+    throw new RangeError(`mint.referral_mode ${String(requested)} is not a MINT referral mode`);
+  }
+  if (requested !== parameters.mintReferralMode && !parameters.mintReferralModeSelectable) {
+    throw new RangeError(`mint.referral_mode ${requested} is not allowed on ${network}`);
+  }
+  return requested;
+}
+
+export function mintEconomicsFor(config) {
+  return MINT_ECONOMICS_BY_REFERRAL_MODE[mintReferralModeFor(config)];
+}
+
+export function isBtcReferralMint(config) {
+  return mintReferralModeFor(config) === MINT_REFERRAL_MODES.BTC_10PCT;
+}
+
+// Atomic units sold when every share of the network sells (the ZSAT supply in "btc-10pct").
+export function mintTotalSupplyAtomic(config) {
+  const network = assertSupportedNetwork(config?.protocol?.network);
+  const economics = mintEconomicsFor(config);
+  const shares = BigInt(NETWORK_MINT_PARAMETERS[network].totalShares);
+  return shares * (economics.atomicPerShare + economics.referralRewardAtomicPerShare);
+}
+
+// r = floor(P x 10%) and rEff = r when r reaches MINT_REFERRAL_MIN_SATS, else 0. The wallet and consensus both call
+// this; the remainder of the floor stays with the treasury.
+export function mintReferralSats(paymentSats) {
+  const payment = BigInt(paymentSats);
+  if (payment < 0n) throw new RangeError("MINT payment must be nonnegative");
+  // bigint-division: floor the referrer share; the remainder stays with the treasury.
+  const referralSats = (payment * MINT_REFERRAL_BPS) / 10_000n;
+  return {
+    referralSats,
+    effectiveReferralSats: referralSats >= MINT_REFERRAL_MIN_SATS ? referralSats : 0n,
+  };
+}
 export const PRICE_TICK_SCALE_BASE = 1_000;
 export const PRICE_TICK_HIGH_SEGMENT_MULTIPLIER = 5;
 export const PRICE_TICK_ENTRY_INTERVAL_DIVISOR = 20;

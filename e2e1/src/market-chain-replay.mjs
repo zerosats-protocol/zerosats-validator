@@ -50,6 +50,7 @@ export function verifyMarketReplayMint(context) {
     txid: context.tx.txid,
     allowHistorical: context.allowHistorical,
     referralRewardOwnerPk: context.referralRewardOwnerPk,
+    mintReferral: context.mintReferral,
   });
 }
 

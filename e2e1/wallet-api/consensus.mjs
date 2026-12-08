@@ -1,6 +1,5 @@
 import {
   ANCHOR_REFUND_SATS_PER_SHARE,
-  ATOMIC_PER_SHARE,
   ATOMIC_PER_ZSAT,
   BUYER_FIXED_FEE_SATS,
   MAX_BUY_LOTS,
@@ -19,7 +18,6 @@ import {
   QUIET_PERIOD_BLOCKS,
   MIN_BUY_TOTAL_SATS,
   MIN_LOT_PRICE_SATS,
-  REFERRAL_REWARD_ATOMIC_PER_SHARE,
   STATUS_DIGEST_INTERVAL_BLOCKS,
   VOUCHER_PRICE_SATS,
   VOUCHERS_PER_MINT,
@@ -31,13 +29,22 @@ import {
   PRICE_MIN_SALES_FOR_ADJUSTMENT,
   PRICE_NO_BUYER_TIMEOUT_BLOCKS,
   PRICE_TICK_FIXED_INTERVALS,
-  ZSAT_PER_SHARE,
 } from "../src/consensus-params.mjs";
-import { assertSupportedNetwork } from "../../packages/zsat-core/src/params/consensus.mjs";
+import {
+  assertSupportedNetwork,
+  mintEconomicsFor,
+  mintTotalSupplyAtomic,
+  MINT_REFERRAL_BPS,
+  MINT_REFERRAL_MIN_SATS,
+} from "../../packages/zsat-core/src/params/consensus.mjs";
 
 // Reads from ./consensus/params so NETWORK_MARKET_PARAMETERS carries the derived no-referrer payout address.
-export function getConsensusParameters(network) {
+// The share size and the MINT referral follow the network's referral mode: fixed on signet and mainnet, and on
+// regtest the configuration's mint.referral_mode (pass it as options.referralMode).
+export function getConsensusParameters(network, { referralMode = undefined } = {}) {
   assertSupportedNetwork(network);
+  const mintConfig = { protocol: { network }, mint: referralMode === undefined ? {} : { referral_mode: referralMode } };
+  const economics = mintEconomicsFor(mintConfig);
   const market = NETWORK_MARKET_PARAMETERS[network];
   const mint = NETWORK_MINT_PARAMETERS[network];
   return Object.freeze({
@@ -53,8 +60,13 @@ export function getConsensusParameters(network) {
     MAX_LISTING_BURN_BPS,
     MAX_PRICE_DOWN_TICKS_PER_WINDOW,
     PRICE_DOWN_WINDOW_BLOCKS,
-    ZSAT_PER_SHARE,
-    REFERRAL_REWARD_ATOMIC_PER_SHARE,
+    ZSAT_PER_SHARE: economics.zsatPerShare,
+    REFERRAL_REWARD_ATOMIC_PER_SHARE: economics.referralRewardAtomicPerShare,
+    MINT_REFERRAL_MODE: economics.mode,
+    // "btc-10pct": r = floor(P x MINT_REFERRAL_BPS / 10000) sats, paid only when r >= MINT_REFERRAL_MIN_SATS.
+    MINT_REFERRAL_BPS,
+    MINT_REFERRAL_MIN_SATS,
+    MINT_TOTAL_SUPPLY_ATOMIC: mintTotalSupplyAtomic(mintConfig),
     MIN_VALID_NODES_TO_OPEN: market.minimumNodes,
     MARKET_OPEN_FALLBACK_DELAY_BLOCKS: market.openFallbackDelayBlocks,
     MIN_VALID_NODES_TO_OPEN_AFTER_FALLBACK: market.fallbackMinimumNodes,
@@ -80,6 +92,6 @@ export function getConsensusParameters(network) {
     PRICE_TICK_FIXED_INTERVALS,
     STATUS_DIGEST_INTERVAL_BLOCKS,
     ATOMIC_PER_ZSAT,
-    ATOMIC_PER_SHARE,
+    ATOMIC_PER_SHARE: economics.atomicPerShare,
   });
 }

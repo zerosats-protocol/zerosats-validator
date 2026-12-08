@@ -28,6 +28,8 @@ export { tryDecryptCommittedNote, tryDecryptRefundRecognition } from "../src/not
 export {
   buildMint,
   scanMintKeys,
+  releaseUnsignedMintKeyIndex,
+  markMintKeyIndexSigning,
   MAX_MINT_KEY_INDEX,
   MINT_KEY_SCAN_GAP_LIMIT,
   prepareClaim,
@@ -66,5 +68,10 @@ export {
 export { estimateTxVsize, estimateTxFeeSats } from "./tx-estimates.mjs";
 export { setWalletNetwork } from "./wallet-network.mjs";
 export { setWalletPayloadRuleVersion, walletPayloadRuleVersion } from "./wallet-rule-version.mjs";
-export { fetchAgreedNoteScans, readAgreedReferrerPayoutSeq, verifyNodeEndpointAgreement } from "./node-discovery.mjs";
+export {
+  fetchAgreedNoteScans,
+  readAgreedMintReferral,
+  readAgreedReferrerPayoutSeq,
+  verifyNodeEndpointAgreement,
+} from "./node-discovery.mjs";
 export { verifyNodeDigest, verifyNodeUnstake } from "../src/node-signature-verification.mjs";

@@ -16,6 +16,7 @@ import { createChainFollower } from "./chain-follower.mjs";
 import { RelayRejection, createNodeApiServer } from "./server.mjs";
 import { createClientAddressReader } from "./client-address.mjs";
 import {
+  mintReferralModeFor,
   resolveMintReplayStartHeight,
   STATUS_DIGEST_INTERVAL_BLOCKS,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
@@ -228,6 +229,7 @@ async function main() {
     deferCheckpointHash: true,
     spendIndex,
     network,
+    referralMode: mintReferralModeFor(config),
   });
   const relayTransaction = async (rawTxHex) => {
     try {
@@ -502,6 +504,8 @@ async function main() {
   const server = createNodeApiServer({
     follower,
     network,
+    // A regtest node may run the "btc-10pct" MINT referral mode; the mint views count shares with its value.
+    mintReferralMode: config.mint?.referral_mode ?? undefined,
     relayTransaction,
     relayQuoteService: relayQuoteProxy,
     clientAddress: createClientAddressReader({ proxyHeader: process.env.ZSAT_CLIENT_ADDRESS_HEADER ?? "" }),

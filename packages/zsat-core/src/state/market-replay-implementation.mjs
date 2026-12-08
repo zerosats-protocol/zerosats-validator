@@ -69,6 +69,7 @@ import {
   MARKET_UNDO_WINDOW_BLOCKS,
 } from "../params/consensus.mjs";
 import { processListingTransaction } from "./market-replay-listing.mjs";
+import { mintEconomicsFor } from "../params/consensus.mjs";
 import { snapshotListingNodeCandidates } from "./market-listing-node.mjs";
 import { processMarketSpendTransaction } from "./market-replay-spend.mjs";
 import { resolveRawPrevout } from "./raw-prevout-resolution.mjs";
@@ -178,6 +179,7 @@ export async function replayMarketBlocksInternal(
     initialMintedShares,
     takeInitialStateOwnership,
     firstReplayHeight,
+    mintEconomicsFor(config).atomicPerShare,
   );
   if (originIndexStore) {
     if (prevoutSource !== "block") throw new TypeError("an origin index store needs block prevouts");

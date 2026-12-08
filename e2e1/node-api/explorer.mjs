@@ -27,6 +27,8 @@ function transactionView(event, ledger, nodeLedger) {
     record.stage = event.stage ?? null;
     record.paidSats = String(event.totalPriceSats ?? 0);
     record.hasReferrer = event.hasReferrer === true;
+    // "btc-10pct": hasReferrer means the BTC referral was established; the paid amount is public in the outputs.
+    if (event.referralPaidSats !== undefined) record.referralPaidSats = String(event.referralPaidSats);
   } else if (event.type === "CLAIM") {
     record.entitlementCount = (event.records ?? []).length;
   } else if (event.type === "TRANSFER") {

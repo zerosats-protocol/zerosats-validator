@@ -147,6 +147,16 @@ export function scanMintKeys(options: {
   keys: { mintKeyIndex: number; buyerSpendSecret: string; buyerPk: string; buyerViewSecretKeyHex: string }[];
   nextMintKeyIndex: number;
 }>;
+/**
+ * A MINT draft holds its mintKeyIndex (with a one-time mintKeyToken) until it is released or handed to signing.
+ * releaseUnsignedMintKeyIndex gives the index back after the user stopped before signing (referral notice, new terms,
+ * cancel), so the rebuild can use it; markMintKeyIndexSigning, called right before the PSBTs go to the signer, makes
+ * the index permanently used. Errors carry code MINT_KEY_INDEX_NOT_HELD or MINT_KEY_INDEX_ALREADY_SIGNING; a build on
+ * a still-held index throws MINT_KEY_INDEX_DRAFTED, and on an index handed to signing or seen on chain
+ * MINT_KEY_INDEX_USED (message "mintKeyIndex N was already used", unchanged).
+ */
+export function releaseUnsignedMintKeyIndex(draft: { mintKeyIndex: number; mintKeyToken: string }): void;
+export function markMintKeyIndexSigning(draft: { mintKeyIndex: number; mintKeyToken: string }): void;
 export const MAX_MINT_KEY_INDEX: number;
 export const MINT_KEY_SCAN_GAP_LIMIT: number;
 export function prepareClaim(...args: any[]): any;
@@ -739,6 +749,29 @@ export function fetchAgreedNoteScans(options: {
   readonly rootSource: "single-node" | "agreed";
   readonly agreedNodes: number;
   /** How many nodes were asked and how many answered comparably; tradeable is false when one of several did. */
+  readonly askedNodes: number;
+  readonly comparedNodes: number;
+  readonly tradeable: boolean;
+}>;
+/**
+ * The facts a "btc-10pct" MINT pays its referrer from (the payer's binding and the referrer entries involved) as up to
+ * three randomly chosen nodes report them from /status-view; throws when their snapshots or facts differ (code
+ * MINT_REFERRAL_FACTS_MISMATCH). buildMint requires the result as confirmedMintReferral under "btc-10pct" and refuses
+ * a status view whose facts differ (MINT_REFERRAL_MISMATCH): retry with a fresh status view.
+ */
+export function readAgreedMintReferral(options: {
+  endpoints: ReadonlyArray<{ readonly stakeId: string; readonly apiUrl: string; readonly lastDigestHeight: number }>;
+  /** The MINT's carrier funding script: the payer address the referral binding follows. */
+  payerScriptHex: string;
+  /** The ownerPk the referral code names, or null. */
+  referrerPk?: string | null;
+  fetchImpl?: typeof fetch;
+  cryptoApi?: Pick<Crypto, "getRandomValues">;
+}): Promise<{
+  readonly facts: string;
+  readonly height: number;
+  readonly stateRoot: string;
+  readonly agreedNodes: number;
   readonly askedNodes: number;
   readonly comparedNodes: number;
   readonly tradeable: boolean;

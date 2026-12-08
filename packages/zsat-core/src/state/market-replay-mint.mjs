@@ -2,12 +2,19 @@ import { Bytes } from "../encoding/bytes.mjs";
 import { sha, scriptHash, mintPayerScript, rememberNoteRoot } from "./market-state.mjs";
 import { appendNoteCommitments } from "./note-tree-state.mjs";
 import { computeMintCloseHeight } from "../rules/mint-claim.mjs";
-import { ATOMIC_PER_SHARE, NETWORK_MINT_PARAMETERS, assertSupportedNetwork } from "../params/consensus.mjs";
+import {
+  MINT_REFERRAL_MODES,
+  NETWORK_MINT_PARAMETERS,
+  assertSupportedNetwork,
+  mintEconomicsFor,
+} from "../params/consensus.mjs";
 import { getMintStageView, quoteMintAtomicPayment } from "../rules/mint-pricing.mjs";
 import { markLedgerStateKeyDirty } from "./state-root-v2-cache.mjs";
 import { recordReferrerQualification } from "./market-referrer-qualification.mjs";
 import { isSelfReferral } from "../rules/referral-self.mjs";
 import { isMintClosedAfterHeight } from "../rules/mint-height.mjs";
+import { ReplayContextError } from "../rules/referral-grace.mjs";
+import { resolveBtcMintReferral } from "../rules/mint-referral-btc.mjs";
 
 export async function processMintTransaction(context) {
   const {
@@ -23,9 +30,13 @@ export async function processMintTransaction(context) {
     resolved,
     events,
   } = context;
-  const networkParameters = NETWORK_MINT_PARAMETERS[assertSupportedNetwork(config?.protocol?.network)];
+  const network = assertSupportedNetwork(config?.protocol?.network);
+  const networkParameters = NETWORK_MINT_PARAMETERS[network];
   if (payload?.type === "MINT") {
-    const soldBeforeMintAtomic = BigInt(ledger.mintSoldAtomic ?? BigInt(ledger.mintedShares ?? 0) * ATOMIC_PER_SHARE);
+    const economics = mintEconomicsFor(config);
+    const btcReferral = economics.mode === MINT_REFERRAL_MODES.BTC_10PCT;
+    const atomicPerShare = economics.atomicPerShare;
+    const soldBeforeMintAtomic = BigInt(ledger.mintSoldAtomic ?? BigInt(ledger.mintedShares ?? 0) * atomicPerShare);
     // Resolved once per replay (fixed start and lock duration, test values only through the testing entry).
     const { mintDurationBlocks } = context;
     const totalMintShares = testMintConfiguration?.maxShares ?? networkParameters.totalShares;
@@ -86,6 +97,21 @@ export async function processMintTransaction(context) {
       else referralRewardOwnerPk = mintReferrerPk;
       if (referralIgnoredReason !== null) referralRewardOwnerPk = "0";
     }
+    // The referrer this MINT is judged against: the payer's bound referrer, else the payload's (events report it).
+    const candidateReferrerPk = priorMintBinding ?? (hasMintReferrer ? mintReferrerPk : null);
+    const mintReferral = btcReferral
+      ? resolveBtcMintReferral({
+          referrerFor: (ownerPk) => ledger.referrers.get(String(ownerPk)),
+          boundReferrerPk: priorMintBinding,
+          payloadReferrerPk: hasMintReferrer ? mintReferrerPk : null,
+          buyerPk: payload.buyerPk,
+          payerBindingKey: mintBindingKey,
+          payerScriptHex: mintPayer,
+          height: block.height,
+          network,
+        })
+      : undefined;
+    if (btcReferral) referralIgnoredReason = mintReferral.ignoredReason;
     let validation = {
       ok: false,
       reason: "proofless MINT verifier is not configured",
@@ -101,10 +127,13 @@ export async function processMintTransaction(context) {
           txIndex,
           config,
           mintedShares: ledger.mintedShares ?? 0,
-          mintSoldAtomic: ledger.mintSoldAtomic ?? BigInt(ledger.mintedShares ?? 0) * ATOMIC_PER_SHARE,
+          mintSoldAtomic: ledger.mintSoldAtomic ?? BigInt(ledger.mintedShares ?? 0) * atomicPerShare,
           referralRewardOwnerPk,
+          mintReferral,
         });
       } catch (error) {
+        // Replay wiring errors stop the replay; judging the MINT invalid would fork this node from the others.
+        if (error instanceof ReplayContextError) throw error;
         validation = {
           ok: false,
           reason: `MINT verification failed: ${error.message}`,
@@ -122,7 +151,7 @@ export async function processMintTransaction(context) {
         reason: validation.reason ?? "MINT is invalid",
         requestedShares: payload.requestedShares ?? payload.shares ?? 0,
         hasReferrer: hasMintReferrer,
-        referrerPk: hasMintReferrer ? mintReferrerPk : null,
+        referrerPk: btcReferral ? candidateReferrerPk : hasMintReferrer ? mintReferrerPk : null,
         referralIgnoredReason,
         payerScriptHex: mintPayer,
         payerScriptHash: mintBindingKey,
@@ -130,11 +159,11 @@ export async function processMintTransaction(context) {
       });
       return true;
     }
-    const allocatedAtomic = BigInt(validation.allocatedAtomic ?? BigInt(validation.shares) * ATOMIC_PER_SHARE);
+    const allocatedAtomic = BigInt(validation.allocatedAtomic ?? BigInt(validation.shares) * atomicPerShare);
     const nextMintSoldAtomic =
-      BigInt(ledger.mintSoldAtomic ?? BigInt(ledger.mintedShares ?? 0) * ATOMIC_PER_SHARE) + allocatedAtomic;
+      BigInt(ledger.mintSoldAtomic ?? BigInt(ledger.mintedShares ?? 0) * atomicPerShare) + allocatedAtomic;
     // ENCODING.md fractional mint allocation: enforce the atomic supply cap before any state mutation.
-    if (allocatedAtomic <= 0n || nextMintSoldAtomic > BigInt(totalMintShares) * ATOMIC_PER_SHARE) {
+    if (allocatedAtomic <= 0n || nextMintSoldAtomic > BigInt(totalMintShares) * atomicPerShare) {
       events.push({
         type: "MINT",
         txid: tx.txid,
@@ -176,33 +205,41 @@ export async function processMintTransaction(context) {
         },
       });
     }
+    // "btc-10pct": the referral is decided by the outputs too (judgeMintReferralOutputs), and only an established one
+    // binds the payer address.
+    if (btcReferral) referralIgnoredReason = validation.referralVerdict.referralIgnoredReason;
+    const establishesBinding = btcReferral
+      ? validation.referralVerdict.referralEstablished
+      : hasMintReferrer && referralIgnoredReason === null;
     if (
       mintPayer &&
       notes.buyer.ownerPk !== undefined &&
-      hasMintReferrer &&
-      referralIgnoredReason === null &&
+      establishesBinding &&
       mintBindingKey &&
       priorMintBinding === undefined
     ) {
       markLedgerStateKeyDirty(ledger, "referral-bindings", mintBindingKey);
-      ledger.referralBindings.set(mintBindingKey, mintReferrerPk);
+      ledger.referralBindings.set(mintBindingKey, btcReferral ? mintReferral.referral.ownerPk : mintReferrerPk);
     }
-    const mintStage = getMintStageView(ledger.mintedShares ?? 0, config.mint).currentStage;
+    const mintStage = getMintStageView(ledger.mintedShares ?? 0, {
+      ...config.mint,
+      zsat_atomic_per_share: atomicPerShare,
+    }).currentStage;
     const totalPriceSats = String(
       validation.chargedSats ??
         quoteMintAtomicPayment(
-          BigInt(validation.allocatedAtomic ?? BigInt(validation.shares) * ATOMIC_PER_SHARE),
+          BigInt(validation.allocatedAtomic ?? BigInt(validation.shares) * atomicPerShare),
           soldBeforeMintAtomic,
-          config.mint,
+          { ...config.mint, zsat_atomic_per_share: atomicPerShare },
         ),
     );
     let buyerId = null;
     let referralId = null;
     ledger.mintSoldAtomic = nextMintSoldAtomic;
     // bigint-division: mintedShares is the required floored compatibility projection.
-    ledger.mintedShares = Number(ledger.mintSoldAtomic / ATOMIC_PER_SHARE);
+    ledger.mintedShares = Number(ledger.mintSoldAtomic / atomicPerShare);
     const buyerValueAtomic = BigInt(
-      validation.noteValueAtomic ?? notes.buyer.value ?? ATOMIC_PER_SHARE * BigInt(validation.shares),
+      validation.noteValueAtomic ?? notes.buyer.value ?? atomicPerShare * BigInt(validation.shares),
     );
     const referralValueAtomic = BigInt(validation.rewardValueAtomic ?? notes.referral?.value ?? 0);
     const burn = BigInt(validation.publicBurnAtomic ?? 0);
@@ -232,7 +269,7 @@ export async function processMintTransaction(context) {
         });
         ledger.pendingClaimAtomic += BigInt(notes.referral.value);
       }
-      if (ledger.mintSoldAtomic === BigInt(totalMintShares) * ATOMIC_PER_SHARE)
+      if (ledger.mintSoldAtomic === BigInt(totalMintShares) * atomicPerShare)
         ledger.mintCloseHeight = computeMintCloseHeight({
           startHeight: ledger.mintStartHeight,
           soldOutHeight: block.height,
@@ -255,11 +292,13 @@ export async function processMintTransaction(context) {
       accepted: true,
       mintedShares: validation.shares,
       stage: mintStage,
-      allocatedAtomic: String(validation.allocatedAtomic ?? BigInt(validation.shares) * ATOMIC_PER_SHARE),
+      allocatedAtomic: String(validation.allocatedAtomic ?? BigInt(validation.shares) * atomicPerShare),
       mintSoldBeforeAtomic: soldBeforeMintAtomic.toString(),
       requestedShares: validation.requestedShares ?? payload.requestedShares ?? payload.shares ?? validation.shares,
       hasReferrer: validation.hasReferrer ?? hasMintReferrer,
-      referrerPk: validation.referrerPk ?? (hasMintReferrer ? mintReferrerPk : null),
+      referrerPk: btcReferral
+        ? candidateReferrerPk
+        : (validation.referrerPk ?? (hasMintReferrer ? mintReferrerPk : null)),
       referralIgnoredReason,
       payerScriptHex: mintPayer,
       payerScriptHash: mintBindingKey,
@@ -271,6 +310,14 @@ export async function processMintTransaction(context) {
       rewardCommitment: validation.rewardCommitment ?? null,
       rewardValueAtomic: validation.rewardValueAtomic ?? null,
       rewardCredits: notes.referral?.credits ?? null,
+      ...(btcReferral
+        ? {
+            referralSats: validation.referralVerdict.referralSats,
+            referralPaidSats: validation.referralVerdict.referralPaidSats,
+            referralOutputIndex: validation.referralVerdict.referralOutputIndex,
+            referralPayoutScriptHex: validation.referralVerdict.referralPayoutScriptHex ?? null,
+          }
+        : {}),
       overpaymentSats: validation.overpaymentSats ?? 0,
       buyerPk: String(payload.buyerPk),
       stage: mintStage,

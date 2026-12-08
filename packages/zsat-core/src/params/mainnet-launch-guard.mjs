@@ -58,14 +58,19 @@ export const KNOWN_TEST_PARAMETER_VALUES = Object.freeze({
   ),
 });
 
-const REQUIRED_MAINNET_VALUES = Object.freeze([
-  ["noReferrerRewardOwnerId", NETWORK_MINT_PARAMETERS.mainnet.noReferrerRewardOwnerId],
-  ["noReferrerRewardViewPkHex", NETWORK_MINT_PARAMETERS.mainnet.noReferrerRewardViewPkHex],
-  ["treasuryAddress", NETWORK_MINT_PARAMETERS.mainnet.treasuryAddress],
-  ["voucherPoolAddress", NETWORK_MINT_PARAMETERS.mainnet.voucherPoolAddress],
-  ["voucherHotPayoutAddress", NETWORK_MINT_PARAMETERS.mainnet.voucherHotPayoutAddress],
-  ["noReferrerPayoutScriptHex", NETWORK_MARKET_PARAMETERS.mainnet.noReferrerPayoutScriptHex],
-]);
+// Mainnet values that must be fixed before launch. Mainnet runs the "btc-10pct" MINT referral rule (project decision
+// 2026-12-07), which has no referral ZSAT note, so the no-referrer reward owner and view key are not required.
+export function requiredMainnetLaunchValues(
+  mintParameters = NETWORK_MINT_PARAMETERS.mainnet,
+  marketParameters = NETWORK_MARKET_PARAMETERS.mainnet,
+) {
+  return Object.freeze([
+    ["treasuryAddress", mintParameters.treasuryAddress],
+    ["voucherPoolAddress", mintParameters.voucherPoolAddress],
+    ["voucherHotPayoutAddress", mintParameters.voucherHotPayoutAddress],
+    ["noReferrerPayoutScriptHex", marketParameters.noReferrerPayoutScriptHex],
+  ]);
+}
 
 const TEST_VALUES_BY_FIELD = Object.freeze({
   noReferrerRewardOwnerId: new Set(KNOWN_TEST_PARAMETER_VALUES.noReferrerRewardOwnerIds),
@@ -113,37 +118,36 @@ function scriptFromMainnetCandidate(value, field) {
 }
 
 /** Refuse mainnet launch/replay/wallet setup until pinned values are fixed and contain no public test destinations. */
-export function assertMainnetLaunchParameters(config) {
+// `tables` are the mainnet parameter tables; only tests pass others, to check a fully configured mainnet.
+export function assertMainnetLaunchParameters(
+  config,
+  tables = {
+    mint: NETWORK_MINT_PARAMETERS.mainnet,
+    market: NETWORK_MARKET_PARAMETERS.mainnet,
+    upgrade: NETWORK_UPGRADE_PARAMETERS.mainnet,
+  },
+) {
   if (config?.protocol?.network !== "mainnet") return true;
 
   const mint = config.mint ?? {};
   const referral = config.referral ?? {};
   const market = config.market ?? {};
   const candidateValues = {
-    noReferrerRewardOwnerId: [
-      NETWORK_MINT_PARAMETERS.mainnet.noReferrerRewardOwnerId,
-      referral.no_referrer_reward_owner_id,
-    ],
-    noReferrerRewardViewPkHex: [
-      NETWORK_MINT_PARAMETERS.mainnet.noReferrerRewardViewPkHex,
-      referral.no_referrer_reward_view_pk_hex,
-    ],
-    treasuryAddress: [NETWORK_MINT_PARAMETERS.mainnet.treasuryAddress, mint.treasury_address, mint.treasury_script],
+    noReferrerRewardOwnerId: [tables.mint.noReferrerRewardOwnerId, referral.no_referrer_reward_owner_id],
+    noReferrerRewardViewPkHex: [tables.mint.noReferrerRewardViewPkHex, referral.no_referrer_reward_view_pk_hex],
+    treasuryAddress: [tables.mint.treasuryAddress, mint.treasury_address, mint.treasury_script],
     voucherPoolAddress: [
-      NETWORK_MINT_PARAMETERS.mainnet.voucherPoolAddress,
+      tables.mint.voucherPoolAddress,
       mint.voucher_pool_address,
       mint.voucher_pool_script,
       mint.voucher_payout_script,
     ],
     voucherHotPayoutAddress: [
-      NETWORK_MINT_PARAMETERS.mainnet.voucherHotPayoutAddress,
+      tables.mint.voucherHotPayoutAddress,
       mint.voucher_hot_payout_address,
       mint.voucher_hot_payout_script,
     ],
-    noReferrerPayoutScriptHex: [
-      NETWORK_MARKET_PARAMETERS.mainnet.noReferrerPayoutScriptHex,
-      market.no_referrer_payout_script,
-    ],
+    noReferrerPayoutScriptHex: [tables.market.noReferrerPayoutScriptHex, market.no_referrer_payout_script],
   };
 
   for (const field of ["noReferrerRewardOwnerId", "noReferrerRewardViewPkHex"]) {
@@ -165,13 +169,16 @@ export function assertMainnetLaunchParameters(config) {
     }
   }
 
-  for (const [field, value] of REQUIRED_MAINNET_VALUES) {
+  if (tables.mint.mintReferralMode !== "btc-10pct") {
+    throw new TypeError("MAINNET_LAUNCH_PARAMETER_INVALID: mintReferralMode");
+  }
+  for (const [field, value] of requiredMainnetLaunchValues(tables.mint, tables.market)) {
     if (!normalized(value)) throw new TypeError(`MAINNET_LAUNCH_PARAMETER_UNSET: ${field}`);
   }
   // B1 rule v3: the guardian period cannot work without the genesis anchor node's x-only signing key, and the
   // mainnet guardian period must be enabled.
-  const anchorNodeSignPkHex = normalized(NETWORK_UPGRADE_PARAMETERS.mainnet.anchorNodeSignPkHex);
-  if (!NETWORK_UPGRADE_PARAMETERS.mainnet.guardianEnabled || !/^[0-9a-f]{64}$/.test(anchorNodeSignPkHex)) {
+  const anchorNodeSignPkHex = normalized(tables.upgrade.anchorNodeSignPkHex);
+  if (!tables.upgrade.guardianEnabled || !/^[0-9a-f]{64}$/.test(anchorNodeSignPkHex)) {
     throw new TypeError("MAINNET_LAUNCH_PARAMETER_UNSET: anchorNodeSignPkHex");
   }
   return true;

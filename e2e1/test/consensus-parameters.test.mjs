@@ -212,6 +212,11 @@ test("wallet consensus parameters match config values and are immutable", async 
     OPENING_PRICE_POLICY: "last_minted_stage_unit_price",
     MIN_STAKE_ATOMIC: 10_000_000_000_000n,
     MINT_DURATION_BLOCKS: 12_096,
+    // The network's MINT referral mode (regtest's default is the original rule; DESIGN-MINT-REFERRAL-BTC-20261207).
+    MINT_REFERRAL_MODE: "zsat-note-v1",
+    MINT_REFERRAL_BPS: 1_000n,
+    MINT_REFERRAL_MIN_SATS: 546n,
+    MINT_TOTAL_SUPPLY_ATOMIC: 2_100_000_000_000_000n,
     MINT_STAGE_SHARES: 100,
     MINT_TOTAL_SHARES: 2_100,
     NETWORK_MARKET_PARAMETERS: {

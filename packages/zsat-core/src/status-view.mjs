@@ -1,6 +1,6 @@
 import {
-  ATOMIC_PER_SHARE,
   getMintStartHeight,
+  mintEconomicsFor,
   NETWORK_MARKET_PARAMETERS,
   NETWORK_MINT_PARAMETERS,
   assertSupportedNetwork,
@@ -24,12 +24,17 @@ export function getStatusViewCoreAddresses(network) {
   });
 }
 
-export function createMintStatusView({ state, height, network }) {
+// referralMode: a regtest node's selected MINT referral mode (mint.referral_mode); other networks use their own.
+export function createMintStatusView({ state, height, network, referralMode = undefined }) {
   if (!state || !Number.isSafeInteger(height) || height < -1) {
     throw new TypeError("state and a height of at least -1 are required");
   }
-  const mintSoldAtomic = BigInt(state.mintSoldAtomic ?? BigInt(state.mintedShares ?? 0) * ATOMIC_PER_SHARE);
   assertSupportedNetwork(network);
+  const { atomicPerShare, mode } = mintEconomicsFor({
+    protocol: { network },
+    mint: referralMode === undefined ? {} : { referral_mode: referralMode },
+  });
+  const mintSoldAtomic = BigInt(state.mintSoldAtomic ?? BigInt(state.mintedShares ?? 0) * atomicPerShare);
   const mintParameters = NETWORK_MINT_PARAMETERS[network];
   const configuredMintStartHeight = getMintStartHeight(network);
   const mintStartHeight =
@@ -45,9 +50,11 @@ export function createMintStatusView({ state, height, network }) {
         })
       : null);
   // bigint-division: displayed whole shares are floored from the atomic counter.
-  const mintedShares = Number(mintSoldAtomic / ATOMIC_PER_SHARE);
+  const mintedShares = Number(mintSoldAtomic / atomicPerShare);
   return Object.freeze({
     height,
+    // The MINT referral mode this view's numbers follow; a wallet refuses a view in another mode (review 23 M-2).
+    referralMode: mode,
     mintStartHeight,
     mintedShares,
     mintSoldAtomic: mintSoldAtomic.toString(),
@@ -55,6 +62,7 @@ export function createMintStatusView({ state, height, network }) {
     ...getMintStageView(mintedShares, {
       stage_shares: mintParameters.stageShares,
       max_shares: mintParameters.totalShares,
+      zsat_atomic_per_share: atomicPerShare,
     }),
   });
 }
@@ -65,7 +73,7 @@ export function createStatusViewFromConsensusState({ state, config, height }) {
   }
   const network = config.protocol?.network;
   assertSupportedNetwork(network);
-  const mint = createMintStatusView({ state, height, network });
+  const mint = createMintStatusView({ state, height, network, referralMode: config.mint?.referral_mode ?? undefined });
   const marketParameters = NETWORK_MARKET_PARAMETERS[network];
   const predictedListingHeight = predictListingHeight(height);
   const allowedRefHeights = allowedListRefHeights(state.priceHistory ?? [], predictedListingHeight);

@@ -11,7 +11,17 @@ function uniqueOutput(outputs, scriptHex, label) {
 import { quoteMintPayment } from "./mint-pricing.mjs";
 import { MAX_MINT_SHARES_PER_TX, MIN_MINT_SHARES_PER_TX } from "../params/consensus.mjs";
 
-export function validateMintTerms(config, shares, mintedShares, outputs, allocatedShares = shares) {
+// paymentSats: in "btc-10pct" the declared payment P covers the price, because the treasury may receive P minus the
+// referrer's share (rules/mint-referral-btc.mjs judges the treasury output).
+// Omitted, the treasury output must cover it.
+export function validateMintTerms(
+  config,
+  shares,
+  mintedShares,
+  outputs,
+  allocatedShares = shares,
+  { paymentSats = null } = {},
+) {
   if (!Number.isSafeInteger(shares) || shares < MIN_MINT_SHARES_PER_TX || shares > config.max_shares) {
     return invalid("share count must be an integer within the configured mint cap");
   }
@@ -38,8 +48,8 @@ export function validateMintTerms(config, shares, mintedShares, outputs, allocat
   const expectedTreasury = config.stage_unit_prices
     ? quoteMintPayment(allocatedShares, mintedShares, config)
     : BigInt(shares) * BigInt(config.sats_per_share);
-  if (BigInt(treasury.output.sats) < expectedTreasury)
-    return invalid("treasury payment does not cover allocated share price");
+  const coveringSats = paymentSats === null ? BigInt(treasury.output.sats) : BigInt(paymentSats);
+  if (coveringSats < expectedTreasury) return invalid("treasury payment does not cover allocated share price");
 
   const voucherScript = config.voucher_payout_script ?? config.voucher_pool_script;
   const voucher = uniqueOutput(outputs, voucherScript, "voucher payout wallet");
@@ -55,7 +65,7 @@ export function validateMintTerms(config, shares, mintedShares, outputs, allocat
     credits: config.voucher_count_per_mint,
     overpaidShares: shares - allocatedShares,
     expectedTreasurySats: expectedTreasury.toString(),
-    overpaymentSats: (BigInt(treasury.output.sats) - expectedTreasury).toString(),
+    overpaymentSats: (coveringSats - expectedTreasury).toString(),
   };
 }
 

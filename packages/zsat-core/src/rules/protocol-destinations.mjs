@@ -60,6 +60,24 @@ export function protocolDestinations(network) {
   return destinations;
 }
 
+// Every script the protocol itself pays (treasury, voucher wallets, the no-referrer payout, the P2A marker). A referrer
+// payout script may never be one of them ("btc-10pct": registration refuses it, and a MINT whose referrer scripts meet
+// one treats the referrer as invalid). Values a network has not fixed yet are left out.
+export function protocolScriptSet(network) {
+  const destinations = protocolDestinations(network);
+  return new Set(
+    [
+      destinations.treasuryScriptHex,
+      destinations.voucherPayoutScriptHex,
+      destinations.voucherHotPayoutScriptHex,
+      destinations.noReferrerPayoutScriptHex,
+      destinations.p2aScriptHex,
+    ]
+      .filter(Boolean)
+      .map((script) => String(script).toLowerCase()),
+  );
+}
+
 // The value a wallet builds with; a value the network has not fixed yet stops construction.
 export function requireProtocolDestination(network, field) {
   const value = protocolDestinations(network)[field];

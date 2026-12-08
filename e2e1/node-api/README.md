@@ -147,7 +147,8 @@ Explorer fields and their sources:
   current consensus market price. `tradeVolumeSats` sums public sale amounts in that block's `roundSales` entries.
   `nodes` is the count from `countValidMarketNodes(nodeLedger, height)`.
 - MINT `shares`, `stage`, and `paidSats` come from the accepted replay event. `hasReferrer` is a boolean derived from
-  whether the MINT payload's public `referral.referrerPk` field is nonzero. CLAIM `entitlementCount` is the length of
+  whether the MINT payload's public `referral.referrerPk` field is nonzero; under mint referral mode `btc-10pct` it
+  says whether the BTC referral was established, and `referralPaidSats` gives the sats paid to the referrer. CLAIM `entitlementCount` is the length of
   the accepted event's claimed entitlement identifiers. CLAIM payload records contain identifiers, not amounts; the
   entitlement amounts are held in replay state and are not public chain bytes, so the Explorer omits amounts, owners,
   and note contents.
@@ -210,7 +211,8 @@ they accept it only when the derived numeric commitment equals the returned comm
 
 Each block's `nullifiers` are the accepted TRANSFER, LIST, and STAKE nullifiers, in transaction and input order, as canonical decimal
 strings. `mints` contains accepted public MINT fields (`txid`, `buyerPk`, `rewardOwnerPk`, `rewardRole`, `rewardValueAtomic`,
-`rewardCredits`, `shares`, `stage`, `totalPriceSats`, `allocatedAtomic`, and `entitlementIds`); `claims` contains accepted
+`rewardCredits`, `shares`, `stage`, `totalPriceSats`, `allocatedAtomic`, and `entitlementIds`; under `btc-10pct` also
+`referralSats`, `referralPaidSats`, `referrerPk`, `referralPayoutScriptHex`, and `referralIgnoredReason`); `claims` contains accepted
 claim transaction ids, claimed entitlement ids, and the public CLAIM note fields needed for local recovery. Claims do not repeat
 MINT transaction ids; entitlement ids identify the claimed records independently of node history. All three
 arrays are captured with the block and removed with it on a reorg, so replaying the same block produces identical JSON.

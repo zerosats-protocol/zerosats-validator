@@ -367,6 +367,8 @@ export function createStatusViewRaw(params: {
   height: number;
   stateRoot: string;
   network: "mainnet" | "signet" | "regtest";
+  /** A regtest node's selected MINT referral mode (mint.referral_mode); other networks use their own. */
+  referralMode?: "zsat-note-v1" | "btc-10pct";
 }): StatusViewRaw;
 /** The builders' statusView: chain state from the node, config and proof keys from the wallet's own parameters. */
 export function buildStatusView(

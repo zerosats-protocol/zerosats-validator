@@ -318,7 +318,14 @@ function compactStateForRoot(ledger, nodeLedger) {
   };
 }
 
-function initializeMarketLedger(initialLedger, initialMintedShares, takeOwnership = false, firstReplayHeight = null) {
+// atomicPerShare: the replay's MINT referral mode value (params mintEconomicsFor); a share count converts only with it.
+function initializeMarketLedger(
+  initialLedger,
+  initialMintedShares,
+  takeOwnership = false,
+  firstReplayHeight = null,
+  atomicPerShare = ATOMIC_PER_SHARE,
+) {
   // Replay owns its working copy: callers may reuse a checkpoint after a reorg.
   let ledger;
   if (initialLedger) {
@@ -351,9 +358,9 @@ function initializeMarketLedger(initialLedger, initialMintedShares, takeOwnershi
   }
   ledger.mintedShares ??= initialMintedShares;
   if (!initialLedger) {
-    ledger.mintSoldAtomic = BigInt(initialMintedShares) * ATOMIC_PER_SHARE;
+    ledger.mintSoldAtomic = BigInt(initialMintedShares) * atomicPerShare;
   }
-  ledger.mintSoldAtomic ??= BigInt(ledger.mintedShares ?? initialMintedShares) * ATOMIC_PER_SHARE;
+  ledger.mintSoldAtomic ??= BigInt(ledger.mintedShares ?? initialMintedShares) * atomicPerShare;
   ledger.pendingEntitlements ??= new Map();
   ledger.knownNoteRoots ??= new Set();
   ledger.knownNoteRootHistory ??= [...ledger.knownNoteRoots].map((root) => ({

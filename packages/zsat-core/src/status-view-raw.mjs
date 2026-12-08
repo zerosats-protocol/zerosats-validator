@@ -142,10 +142,10 @@ export function publicListing(listing) {
 }
 
 /** The node's GET /status-view: public chain state at the snapshot height, nothing about any client. */
-export function createStatusViewRaw({ ledger, nodeLedger, height, stateRoot, network }) {
+export function createStatusViewRaw({ ledger, nodeLedger, height, stateRoot, network, referralMode = undefined }) {
   assertSupportedNetwork(network);
   if (!Number.isSafeInteger(height) || height < 0) throw new TypeError("a nonnegative height is required");
-  const mint = createMintStatusView({ state: ledger, height, network });
+  const mint = createMintStatusView({ state: ledger, height, network, referralMode });
   const open = marketOpenStatusAt({ ledger, nodeLedger, height, network });
   // The shared prediction includes a wallet submission block before LIST confirmation.
   const predictedListingHeight = predictListingHeight(height);

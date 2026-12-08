@@ -5,7 +5,13 @@ import signetConfig from "../config.signet.json" with { type: "json" };
 import {
   assertMainnetLaunchParameters,
   KNOWN_TEST_PARAMETER_VALUES,
+  requiredMainnetLaunchValues,
 } from "../../packages/zsat-core/src/params/mainnet-launch-guard.mjs";
+import {
+  NETWORK_MARKET_PARAMETERS,
+  NETWORK_MINT_PARAMETERS,
+  NETWORK_UPGRADE_PARAMETERS,
+} from "../../packages/zsat-core/src/params/consensus.mjs";
 import { replayMarketBlocks } from "../../packages/zsat-core/src/state/market-replay.mjs";
 import { checkedProtocol } from "../src/wallet-preview-browser.mjs";
 import { validateNodeStartupConfiguration, SIGNET_TEST_OWNER_WARNING } from "../node-api/network-safety.mjs";
@@ -114,7 +120,7 @@ test("mainnet refuses every known regtest/signet value at node start, replay, an
 test("mainnet refuses unset launch placeholders and signet startup emits its internal-test warning", () => {
   assert.throws(() => assertMainnetLaunchParameters(completeMainnetConfig()), {
     name: "TypeError",
-    message: "MAINNET_LAUNCH_PARAMETER_UNSET: noReferrerRewardOwnerId",
+    message: "MAINNET_LAUNCH_PARAMETER_UNSET: treasuryAddress",
   });
   const warnings = [];
   assert.equal(
@@ -151,4 +157,47 @@ test("mainnet rejects malformed payout destinations with a field-specific format
     name: "TypeError",
     message: "MAINNET_PARAMETER_FORMAT_INVALID: treasuryAddress",
   });
+});
+
+// Review 22 M-1: mainnet runs "btc-10pct", which has no no-referrer reward owner, so a fully configured mainnet
+// without one passes, and a mainnet table on any other MINT referral mode is refused.
+function configuredMainnetTables(config) {
+  return {
+    mint: {
+      ...NETWORK_MINT_PARAMETERS.mainnet,
+      treasuryAddress: config.mint.treasury_address,
+      voucherPoolAddress: config.mint.voucher_pool_address,
+      voucherHotPayoutAddress: config.mint.voucher_hot_payout_address,
+    },
+    market: {
+      ...NETWORK_MARKET_PARAMETERS.mainnet,
+      noReferrerPayoutScriptHex: config.market.no_referrer_payout_script,
+    },
+    upgrade: { ...NETWORK_UPGRADE_PARAMETERS.mainnet, guardianEnabled: true, anchorNodeSignPkHex: "05".repeat(32) },
+  };
+}
+
+test("a fully configured btc-10pct mainnet passes the launch guard without a no-referrer reward owner", () => {
+  const config = completeMainnetConfig();
+  delete config.referral.no_referrer_reward_owner_id;
+  delete config.referral.no_referrer_reward_view_pk_hex;
+  const tables = configuredMainnetTables(config);
+  assert.equal(tables.mint.noReferrerRewardOwnerId, "");
+  assert.equal(tables.mint.noReferrerRewardViewPkHex, "");
+  assert.equal(assertMainnetLaunchParameters(config, tables), true);
+  assert.deepEqual(
+    requiredMainnetLaunchValues().map(([field]) => field),
+    ["treasuryAddress", "voucherPoolAddress", "voucherHotPayoutAddress", "noReferrerPayoutScriptHex"],
+  );
+  assert.throws(
+    () =>
+      assertMainnetLaunchParameters(config, { ...tables, mint: { ...tables.mint, mintReferralMode: "zsat-note-v1" } }),
+    { message: "MAINNET_LAUNCH_PARAMETER_INVALID: mintReferralMode" },
+  );
+  assert.throws(
+    () => assertMainnetLaunchParameters(config, { ...tables, mint: { ...tables.mint, treasuryAddress: "" } }),
+    {
+      message: "MAINNET_LAUNCH_PARAMETER_UNSET: treasuryAddress",
+    },
+  );
 });

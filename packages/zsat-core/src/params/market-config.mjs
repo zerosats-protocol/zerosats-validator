@@ -1,11 +1,9 @@
 import {
   ANCHOR_REFUND_SATS_PER_SHARE,
-  ATOMIC_PER_SHARE,
   BUY_RHO_DOMAIN,
   BUYER_FIXED_FEE_SATS,
   CONSENSUS_MINT_ECONOMICS,
   MAX_MINT_SHARES_PER_TX,
-  MINT_BASE_SATS_PER_SHARE,
   MARKET_DUST_THRESHOLD_SATS,
   MIN_BUY_TOTAL_SATS,
   MIN_LOT_PRICE_SATS,
@@ -17,7 +15,6 @@ import {
   NETWORK_MINT_PARAMETERS,
   REFERRER_FEE_BPS,
   REFUND_RHO_DOMAIN,
-  REFERRAL_REWARD_ATOMIC_PER_SHARE,
   SELLER_FEE_BPS,
   SELLER_PAYOUT_BPS,
   VOUCHERS_PER_MINT,
@@ -25,6 +22,7 @@ import {
   UNSTAKE_DELAY_BLOCKS,
   UNSTAKE_RHO_DOMAIN,
   assertSupportedNetwork,
+  mintEconomicsFor,
 } from "./consensus.mjs";
 import { protocolDestinations } from "../rules/protocol-destinations.mjs";
 import { assertMainnetLaunchParameters } from "./mainnet-launch-guard.mjs";
@@ -120,6 +118,8 @@ export function assertMintConfigMatchesConsensus(config, { strict = false } = {}
   assertSupportedNetwork(network);
   assertMainnetLaunchParameters(config);
   const mintNetworkParameters = NETWORK_MINT_PARAMETERS[network];
+  // Validates mint.referral_mode as well: only regtest may select a mode other than its network's.
+  const economics = mintEconomicsFor(config);
   const mint = config?.mint;
   const referral = config?.referral;
   if (!mint || typeof mint !== "object") {
@@ -127,9 +127,9 @@ export function assertMintConfigMatchesConsensus(config, { strict = false } = {}
     throw new TypeError("mint configuration is required");
   }
   const mintParameters = Object.freeze({
-    sats_per_share: MINT_BASE_SATS_PER_SHARE,
+    sats_per_share: economics.baseSatsPerShare,
     stage_shares: mintNetworkParameters.stageShares,
-    zsat_atomic_per_share: ATOMIC_PER_SHARE,
+    zsat_atomic_per_share: economics.atomicPerShare,
     max_shares: mintNetworkParameters.totalShares,
     voucher_count_per_mint: VOUCHERS_PER_MINT,
     voucher_price_sats: VOUCHER_PRICE_SATS,
@@ -159,7 +159,7 @@ export function assertMintConfigMatchesConsensus(config, { strict = false } = {}
   const reward = referral?.reward_atomic_zsat_per_share;
   if (reward === undefined) {
     if (strict) throw new TypeError("referral.reward_atomic_zsat_per_share is required by formal consensus parameters");
-  } else if (BigInt(reward) !== REFERRAL_REWARD_ATOMIC_PER_SHARE) {
+  } else if (BigInt(reward) !== economics.referralRewardAtomicPerShare) {
     throw new RangeError("referral.reward_atomic_zsat_per_share does not match its formal consensus parameter");
   }
   const unstakeDelay = config?.nodes?.unstake_delay_blocks;
@@ -170,7 +170,8 @@ export function assertMintConfigMatchesConsensus(config, { strict = false } = {}
   }
   assertNodeConfigMatchesConsensus(config?.nodes, { strict, network });
   // The no-referrer reward owner decides who owns a MINT reward note, so every node must use the network's value.
-  if (strict) {
+  // "btc-10pct" has no reward note and no such owner.
+  if (strict && economics.referralRewardAtomicPerShare > 0n) {
     const network = config?.protocol?.network;
     const expectedOwnerId = NETWORK_MINT_PARAMETERS[network]?.noReferrerRewardOwnerId;
     if (!expectedOwnerId)

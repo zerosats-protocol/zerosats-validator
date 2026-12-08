@@ -1,5 +1,10 @@
 import { ENVELOPE_TYPES, parseEnvelope } from "../encoding/envelope.mjs";
-import { computeMintV4Hbody, decodeMintPayloadV4 } from "../encoding/mint-payload-v3.mjs";
+import {
+  computeMintV4Hbody,
+  decodeMintPayloadV4,
+  MINT_BODY_VERSIONS,
+  mintBodyVersionForReferralMode,
+} from "../encoding/mint-payload-v3.mjs";
 import { deriveMintNotes } from "./mint-notes.mjs";
 import { validateMintTerms } from "./mint-terms.mjs";
 import { allocateMintPayment, quoteMintAtomicPayment } from "./mint-pricing.mjs";
@@ -12,6 +17,9 @@ import {
   VOUCHER_PRICE_SATS,
 } from "../params/consensus.mjs";
 import { assertMintConfigMatchesConsensus } from "../params/market-config.mjs";
+import { mintEconomicsFor, MINT_REFERRAL_MODES } from "../params/consensus.mjs";
+import { judgeMintReferralOutputs } from "./mint-referral-btc.mjs";
+import { ReplayContextError } from "./referral-grace.mjs";
 
 function reject(reason, extra = {}) {
   return { ok: false, reason, ...extra };
@@ -28,6 +36,9 @@ export async function verifyMintTransactionInternal(
     allocatedShares = null,
     decodedPayload = null,
     referralRewardOwnerPk = undefined,
+    // "btc-10pct" only: the referrer the replay resolved before this MINT, { referral, ignoredReason }, where
+    // referral is { ownerPk, acceptedScripts } or null (state/market-replay-mint.mjs).
+    mintReferral = undefined,
   },
   testMintConfiguration,
 ) {
@@ -41,35 +52,66 @@ export async function verifyMintTransactionInternal(
   }
   if (record?.invalidReason) return reject(`invalid mint payload: ${record.invalidReason}`);
   if (record.assetId !== config.protocol.asset_id) return reject("mint uses unsupported asset id");
+  const economics = mintEconomicsFor(config);
+  const btcReferral = economics.mode === MINT_REFERRAL_MODES.BTC_10PCT;
+  if (btcReferral && mintReferral === undefined) {
+    // A wiring error, not a property of the MINT: it must stop the node, never mark the MINT invalid (review 22 M-2).
+    throw new ReplayContextError("a btc-10pct MINT needs the referrer resolved by the replay");
+  }
+  // Each referral mode accepts exactly one body: v4 (referrer note) under the original rule, v5 (referrerPk only)
+  // under "btc-10pct".
+  const bodyVersion = record.encodingVersion ?? MINT_BODY_VERSIONS.NOTE_REFERRAL;
+  const expectedBodyVersion = mintBodyVersionForReferralMode(economics.mode);
+  if (bodyVersion !== expectedBodyVersion)
+    return reject(`MINT body v${bodyVersion} is not accepted under mint referral mode ${economics.mode}`);
+  const atomicPerShare = btcReferral ? economics.atomicPerShare : BigInt(config.mint.zsat_atomic_per_share);
   const mintLimit = MAX_MINT_SHARES_PER_TX;
   const treasuryOutput = outputs.find(
     (output) => output.scriptHex.toLowerCase() === config.mint.treasury_script.toLowerCase(),
   );
-  if (!treasuryOutput || BigInt(record.paymentSats) !== BigInt(treasuryOutput.sats))
+  // "btc-10pct" judges the treasury output against P and P - rEff after the terms (judgeMintReferralOutputs).
+  if (!treasuryOutput || (!btcReferral && BigInt(record.paymentSats) !== BigInt(treasuryOutput.sats)))
     return reject("declared mint payment does not match treasury output");
   // The referral reward depends on the exact sold position before this MINT, so a caller must always supply it.
   if (mintSoldAtomic === undefined || mintSoldAtomic === null) {
     throw new TypeError("mintSoldAtomic before this MINT is required");
   }
   const soldAtomic = BigInt(mintSoldAtomic);
-  const requestedAtomic = BigInt(record.requestedShares) * BigInt(config.mint.zsat_atomic_per_share);
-  const maxPerTxAtomic = BigInt(mintLimit) * BigInt(config.mint.zsat_atomic_per_share);
+  const requestedAtomic = BigInt(record.requestedShares) * atomicPerShare;
+  const maxPerTxAtomic = BigInt(mintLimit) * atomicPerShare;
   const boundedRequestAtomic = requestedAtomic < maxPerTxAtomic ? requestedAtomic : maxPerTxAtomic;
   const consensusMintConfig = {
     ...config.mint,
     stage_shares: networkParameters.stageShares,
     stage_unit_prices: CONSENSUS_MINT_ECONOMICS.stageUnitPricesSatsPerZsat,
     max_shares: testMintConfiguration?.maxShares ?? networkParameters.totalShares,
+    zsat_atomic_per_share: atomicPerShare,
   };
   const allocation = allocateMintPayment(record.paymentSats, boundedRequestAtomic, soldAtomic, consensusMintConfig);
   let allocatedAtomic =
-    allocatedShares === null
-      ? allocation.allocatedAtomic
-      : BigInt(allocatedShares) * BigInt(config.mint.zsat_atomic_per_share);
+    allocatedShares === null ? allocation.allocatedAtomic : BigInt(allocatedShares) * atomicPerShare;
   // bigint-division: floor to the compatibility whole-share display field.
-  const allocated = Number(allocatedAtomic / BigInt(config.mint.zsat_atomic_per_share));
-  const terms = validateMintTerms(consensusMintConfig, record.requestedShares, mintedShares, outputs, allocated);
+  const allocated = Number(allocatedAtomic / atomicPerShare);
+  const terms = validateMintTerms(
+    consensusMintConfig,
+    record.requestedShares,
+    mintedShares,
+    outputs,
+    allocated,
+    btcReferral ? { paymentSats: record.paymentSats } : {},
+  );
   if (!terms.ok) return terms;
+  let referralVerdict = null;
+  if (btcReferral) {
+    referralVerdict = judgeMintReferralOutputs({
+      paymentSats: record.paymentSats,
+      outputs,
+      treasuryScriptHex: config.mint.treasury_script,
+      referral: mintReferral.referral ?? null,
+      ignoredReason: mintReferral.ignoredReason ?? null,
+    });
+    if (!referralVerdict.ok) return reject(referralVerdict.reason);
+  }
   const voucherCount = VOUCHERS_PER_MINT;
   const voucherPrice = VOUCHER_PRICE_SATS;
   if (BigInt(record.voucherSats) !== BigInt(voucherCount) * voucherPrice)
@@ -98,7 +140,7 @@ export async function verifyMintTransactionInternal(
   try {
     // Bound payer addresses always receive the referral reward through their original referrer.
     const notesRecord =
-      referralRewardOwnerPk === undefined
+      btcReferral || referralRewardOwnerPk === undefined
         ? record
         : {
             ...record,
@@ -145,8 +187,11 @@ export async function verifyMintTransactionInternal(
     rewardValueAtomic: notes.referral?.value ?? null,
     rewardOwnerPk: notes.referral?.ownerPk ?? null,
     publicBurnAtomic: notes.publicBurnAtomic,
-    referrerPk: notes.referral?.ownerPk ?? record.referral.referrerPk,
-    hasReferrer: notes.rewardRole === "referral",
+    referrerPk: btcReferral
+      ? String(mintReferral.referral?.ownerPk ?? record.referral.referrerPk)
+      : (notes.referral?.ownerPk ?? record.referral.referrerPk),
+    hasReferrer: btcReferral ? referralVerdict.referralEstablished : notes.rewardRole === "referral",
+    referralVerdict,
     buyerPk: record.buyerPk,
     notes,
     overpaymentSats,

@@ -8,6 +8,8 @@ export {
   finalize,
   buildMint,
   scanMintKeys,
+  releaseUnsignedMintKeyIndex,
+  markMintKeyIndexSigning,
   prepareClaim,
   buildClaim,
   buildReferrerRegistration,
@@ -61,6 +63,7 @@ export type { WalletStakeKeys } from "./market-settlement-browser.mjs";
 export { setWalletNetwork, setWalletPayloadRuleVersion, walletPayloadRuleVersion } from "../wallet-api/index.mjs";
 export {
   fetchAgreedNoteScans,
+  readAgreedMintReferral,
   readAgreedReferrerPayoutSeq,
   verifyNodeEndpointAgreement,
 } from "../wallet-api/node-discovery.mjs";

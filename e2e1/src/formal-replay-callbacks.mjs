@@ -98,6 +98,7 @@ export function createFormalReplayCallbacks(config) {
         mintSoldAtomic: context.mintSoldAtomic,
         txid: context.tx.txid,
         referralRewardOwnerPk: context.referralRewardOwnerPk,
+        mintReferral: context.mintReferral,
       }),
   };
 }
