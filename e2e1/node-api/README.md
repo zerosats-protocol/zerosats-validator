@@ -252,9 +252,11 @@ holding `user:password` for an rpcauth account, or bitcoind's `.cookie`),
 `ZSAT_POLL_SECONDS`. Blocks come from Bitcoin Core: the raw block goes through the chain extractor, and every
 input's previous output comes from `getblock` verbosity 3 (amounts converted from Bitcoin Core's decimal text
 exactly). Verifiers are the formal set in `src/formal-replay-callbacks.mjs`, the same one the replay command uses.
-Install the Python extractor dependency before starting the service with
-`python3 -m pip install -r e2e1/requirements.txt`; startup runs an extractor dependency self-check before following.
-`deploy/signet/` holds the server setup, systemd units and a connection diagnosis script.
+Install the Python extractor dependency before starting the service, in a venv whose `bin` comes first on the node's
+`PATH` (`python3 -m venv .venv && .venv/bin/python -m pip install -r e2e1/requirements.txt`; system Python on recent
+Debian and Ubuntu refuses a plain `pip install`); startup runs an extractor dependency self-check before following.
+`deploy/signet/` holds the server setup, systemd units and a connection diagnosis script. Step-by-step instructions
+for a node without stake, and for comparing its state roots with public nodes: `docs/OBSERVER-NODE.md`.
 
 To print the frozen replay start height for a network, run
 `node node-api/print-mint-start-height.mjs --network <regtest|signet|mainnet>`. It prints only the decimal height;

@@ -1,5 +1,41 @@
 # 内测 VPS 一键部署（signet）
 
+## Quick start in English: a node without stake
+
+This page is in Chinese, except for this section; an English version will follow. For the full observer-node guide,
+including two routes without this installer, see [`docs/OBSERVER-NODE.md`](../../docs/OBSERVER-NODE.md).
+
+1. **Server.** Get an Ubuntu 22.04 or 24.04 server with at least 4 GB of memory (8 GB recommended) and a 20 to 40 GB
+   SSD.
+2. **SSH host.** On your workstation, add it to `~/.ssh/config` as an SSH host, for example `my-node`, and check
+   that `ssh my-node` logs in with a key.
+3. **Firewall.** Open inbound TCP 22, 80 and 8443 in the provider's firewall, if it has one.
+4. **Prepare the checkout.** From a clean checkout of this repository:
+   ```bash
+   mkdir -p e2e1/build && cp -R e2e1/keys/signet/. e2e1/build/      # verification keys
+   cd deploy/vps
+   VALIDATOR_DIR="$(cd ../.. && pwd)" VALIDATOR_REF=HEAD NODE_KEY_SOURCE=random ZSAT_SSH_HOST=my-node ROLE=node ./deploy.sh
+   ```
+
+What the installer does on the server:
+
+- Installs a verified Bitcoin Core, Node.js 22.23.5, the dependencies and the node.
+- Sets up nginx with a Let's Encrypt certificate on port 8443.
+- Generates every secret on the server. None is printed or sent back.
+
+`NODE_KEY_SOURCE=random` gives the node a fresh signing key. It is needed when you have no wallet activation code.
+
+The installed node is a full node ready to be staked. Until you stake it:
+
+- It only replays the chain and serves the API.
+- It is not listed in `/nodes`.
+- Its relay wallet holds no coins.
+
+`./deploy.sh status` prints a read-only health check. To compare its state roots with a public node, see "Comparing
+with the public nodes" in `docs/OBSERVER-NODE.md`.
+
+## 中文说明
+
 一条命令在 Mac 上运行，把节点和网页打包上传到 VPS 并装好。分两种：官方服务器（网页 + 节点 + 热钱包）和只装节点的服务器。脚本可以重复运行：更新代码、改设置都是再跑一次。
 
 ## 你要做的（只有两步）
@@ -12,7 +48,7 @@
      IdentityFile ~/.ssh/<你的私钥>
    ```
    确认 `ssh my-node` 能用密钥登进去。
-2. Njalla 面板里的防火墙放行入站 22、80、443、8443。
+2. 如果云服务商有自己的防火墙，在它的控制台里放行入站 22、80、443、8443。
 
 然后运行：
 
@@ -62,7 +98,6 @@ VALIDATOR_REF=<提交号> ./deploy.sh          # 部署验证器的冻结提交�
   ```
   tar -xzf zsat-node-signet-<提交号>.tgz && sudo PUBLIC_IP=<服务器IP> bash zsat-bundle/deploy/install.sh zsat-bundle
   ```
-  代码开源前，这个包只发给我们自己的服务器。
 - 节点收款地址：默认在节点钱包里生成；运营者可以用 `NODE_PAYOUT_ADDRESS=<自己的地址>` 指定，隐私券结算付到这里。
 - 防火墙放行 22、80、8443。
 - Tor：只装节点的服务器默认不用（节点接口本来就公开服务器 IP）；想让 bitcoind 的连接和广播都走 Tor，加 `TOR_MODE=all`。官方服务器默认 `TOR_MODE=onion`。

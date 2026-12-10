@@ -134,6 +134,8 @@ proofs. `npm test` needs them because it makes proofs. A node does not need them
 
 ## Running a node
 
+- Observer node (no stake), step by step, and how to compare it with the public nodes:
+  [`docs/OBSERVER-NODE.md`](docs/OBSERVER-NODE.md).
 - Signet node on a Linux server: [`deploy/signet`](deploy/signet) (bitcoind and node systemd units, `node.env.example`).
 - One-command deployment from a workstation: [`deploy/vps/README.md`](deploy/vps/README.md).
 - Publishing a node endpoint: [`deploy/signet/NODE-ENDPOINTS.md`](deploy/signet/NODE-ENDPOINTS.md).

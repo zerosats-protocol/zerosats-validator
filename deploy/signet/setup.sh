@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Stage 2: install the Zerosats node service on a server where stage 1 (deploy/stage1-bitcoind-signet.md) already
-# runs bitcoind-signet. Ubuntu 22.04 or 24.04, run as root from the unpacked code directory:
+# Stage 2: install the Zerosats node service on a server where stage 1 (deploy/signet/BITCOIND.md) already
+# runs bitcoind-signet. Prepare the checkout first (npm ci, verification keys in e2e1/build, Python venv outside
+# /opt/zsat): docs/OBSERVER-NODE.md, section B. Ubuntu 22.04 or 24.04, run as root from the unpacked code directory:
 #   ALLOW_IPS="<ip> <ip>" ./deploy/signet/setup.sh
 # Before running, write the rpcauth account to /etc/zsat/bitcoind-rpc.credentials yourself, one line
 # "zsatnode:<password from rpcauth.py>", so the password never passes through this script or its output.
