@@ -8,6 +8,7 @@
 # Optional: VALIDATOR_DIR (checkout of VALIDATOR_REF, default $REA/zerosats_validator; REA defaults to the parent of this checkout), PUBLIC_IP (default: HostName of the ssh host), VALIDATOR_REF / WEB_REF (default main), TOR_MODE (onion|all),
 # DOMAIN (a name whose A record points at the server; default: the bare IP), WEB_ALLOW_IPS ("ip ip"), TLS (letsencrypt|selfsigned), NODE_PAYOUT_ADDRESS (node's own payout address),
 # NODE_URLS ("https://<ip>:8443,..." other nodes the website should also use; official server only).
+# HSTS_MAX_AGE (seconds of Strict-Transport-Security on the website; default 86400, 0 = no header; official only).
 # Nothing secret leaves the Mac or comes back: every key and password is generated on the server.
 set -euo pipefail
 
@@ -110,7 +111,7 @@ pass=(ROLE="$ROLE" PUBLIC_IP="$PUBLIC_IP")
 if [[ "$ROLE" == official ]]; then pass+=("NODE_URLS=$(printf '%q' "$ALL_NODE_URLS")"); fi
 # NODE_KEY_FILE is a path on the server (the activation code file copied there); NODE_KEY_SOURCE=random and
 # NODE_KEY_REPLACE=1 as in install.sh. They apply to this run only and are never stored in deploy.conf.
-for key in DOMAIN TOR_MODE WEB_ALLOW_IPS TLS NODE_PAYOUT_ADDRESS BITCOIN_VERSION NODE_VERSION ONION_SSH \
+for key in DOMAIN TOR_MODE WEB_ALLOW_IPS TLS NODE_PAYOUT_ADDRESS BITCOIN_VERSION NODE_VERSION ONION_SSH HSTS_MAX_AGE \
   NODE_KEY_FILE NODE_KEY_SOURCE NODE_KEY_REPLACE; do
   if [[ -n "${!key+x}" ]]; then pass+=("$key=$(printf '%q' "${!key}")"); fi
 done

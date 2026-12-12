@@ -643,6 +643,7 @@ export function createChainFollower({
         nodeLedger: chainState.nodeLedger,
         height: chainState.height,
         stateRoot: chainState.stateRoot,
+        firstRecordedHeight,
         blockRecords,
         explorerTransactionIndex,
         explorerSeriesCache,

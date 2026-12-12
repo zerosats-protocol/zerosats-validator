@@ -68,7 +68,7 @@ VALIDATOR_REF=<提交号> ./deploy.sh          # 部署验证器的冻结提交�
 | Tor | 默认 `TOR_MODE=onion`：能连 onion 节点。`TOR_MODE=all`：所有连接和广播都走 Tor，不暴露服务器 IP（主网用这个）。另开一个 SSH 的 .onion 地址，Mac 装了 Tor 就能匿名登录 |
 | Zerosats 节点 | 验证器 main 分支，systemd 服务 `zsat-node`，不写访问日志 |
 | 节点钱包 | bitcoind 里建两个钱包：`zsat-relay`（全隐私交易的节点代付，M5 3a）和 `zsat-hot`（隐私券自动付款热钱包，M5 3b） |
-| 网页 | 在 Mac 上按 signet 构建，nginx 提供；用 Let's Encrypt 的 IP 证书（6 天有效期，自动续期），失败时退回自签证书 |
+| 网页 | 在 Mac 上按 signet 构建，nginx 提供；用 Let's Encrypt 的 IP 证书（6 天有效期，自动续期），失败时退回自签证书；网站带 HSTS 头（默认一天，见"设置：HSTS"） |
 
 ## 硬件最低要求（signet，2026-11-10 在 my-node 实测）
 
@@ -160,6 +160,26 @@ ssh my-node 'sudo tar -C /var/lib/zsat -cf - relay-carrier.key relay-carrier-ind
    ssh my-node 'sudo install -o zsat -g zsat -m 600 ~/node-sign.key.restore /var/lib/zsat/node-sign.key && shred -u ~/node-sign.key.restore && sudo systemctl restart zsat-node'
    ```
 3. 运行 `./deploy.sh status`，确认打印的 `nodeSignPk` 和备份时记下的公钥一致。
+
+## 设置：HSTS（只对网站）
+
+官方服务器的网站（443 端口）带 `Strict-Transport-Security: max-age=86400` 响应头。浏览器收到后，一天之内对这个主机名只走 HTTPS。
+
+| 设置 | 说明 |
+| --- | --- |
+| `HSTS_MAX_AGE=<秒>` | 默认 86400（一天）。设为 `0` 或空值（`HSTS_MAX_AGE=`）就不发这个头 |
+
+- 不加 `includeSubDomains`，也不加 `preload`。
+- 设置的写法：
+  - 和其他设置一样，写进服务器的 `/etc/zsat/deploy.conf`。
+  - 改值就是再部署一次：`HSTS_MAX_AGE=<秒> ./deploy.sh`。
+  - 没写这个变量的部署沿用上次的值。
+- 只加在网站的 443 server 块：
+  - 节点接口（8443）不发。浏览器按主机名记 HSTS，不分端口，所以 443 上发过一次，就已经覆盖同一主机名的 8443。
+  - 80 端口的跳转和 Let's Encrypt 验证路径也不发。在 http 上发 HSTS，浏览器会忽略。
+- 只装节点的服务器（`ROLE=node`）没有网站，不发这个头。
+- 浏览器在两种情况下忽略这个头：主机名是 IP 地址；证书有错误，比如退回了自签证书。所以它只在有域名、有可信证书时生效。
+- 风险：发过 HSTS 以后，如果证书失效，或者退回了自签证书，浏览器在有效期内不让用户点"继续访问"。所以有效期先设一天。
 
 ## 已知限制
 

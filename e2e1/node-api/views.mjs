@@ -4,6 +4,7 @@ import * as consensusParameters from "../src/consensus-params.mjs";
 import { MAX_SCAN_BLOCKS_PER_PAGE } from "../wallet-api/node-discovery.mjs";
 import { SCAN_ACC_VERSION } from "../src/scan-accumulator.mjs";
 import { LOTS_DIGEST_VERSION, lotsDigest } from "../src/lots-digest.mjs";
+import { recordedFloor } from "./explorer.mjs";
 import {
   BN254_SCALAR_MODULUS,
   ATOMIC_PER_ZSAT,
@@ -381,7 +382,8 @@ function scanRecordSize(record, scanRecord) {
 // the block the next request starts at.
 export function notesScanView(snapshot, { fromHeight, limit }) {
   const blocks = [];
-  let height = fromHeight;
+  // Heights below the first block record hold nothing; skipping them leaves the page and nextHeight unchanged.
+  let height = Math.max(fromHeight, recordedFloor(snapshot));
   let pageBytes = 0;
   while (height <= snapshot.height && blocks.length < limit) {
     const record = snapshot.blockRecords.get(height);

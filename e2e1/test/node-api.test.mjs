@@ -192,6 +192,14 @@ test("explorer API pages block summaries, applies finality boundaries and keeps 
       [5, 4],
     );
     assert.equal((await node.get("/explorer/blocks?limit=51")).status, 400);
+    // Fable full review 12-11 (2) H-1: a cursor far above the tip reads as the tip and answers at once.
+    const farCursor = await node.get("/explorer/blocks?cursor=9999999999&limit=2");
+    assert.equal(farCursor.status, 200);
+    assert.deepEqual(
+      farCursor.body.blocks.map((block) => block.height),
+      [7, 6],
+    );
+    assert.equal(farCursor.body.nextCursor, "6");
 
     const unsettled = await node.get("/explorer/block/2");
     assert.equal(unsettled.body.final, false);

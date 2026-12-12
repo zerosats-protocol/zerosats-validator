@@ -2,7 +2,7 @@
 # Zerosats server, one-shot install (signet). Run as root on Ubuntu 22.04/24.04 x86_64, from an unpacked bundle:
 #   sudo PUBLIC_IP=<vps ipv4> [ROLE=official|node] [TOR_MODE=off|onion|all] [WEB_ALLOW_IPS="ip ..."] \
 #     [TLS=letsencrypt|selfsigned] [DOMAIN=<name>] [NODE_PAYOUT_ADDRESS=<tb1...>] [NODE_URLS="https://ip:8443,..."] \
-#     [ORIGIN_INDEX=off|on] [NODE_KEY_FILE=<activation code file> | NODE_KEY_SOURCE=random] [NODE_KEY_REPLACE=1] \
+#     [ORIGIN_INDEX=off|on] [HSTS_MAX_AGE=<seconds, 0 = off>] [NODE_KEY_FILE=<activation code file> | NODE_KEY_SOURCE=random] [NODE_KEY_REPLACE=1] \
 #     bash install.sh <bundle>
 # ORIGIN_INDEX=on keeps the carrier origin index on disk (SQLite under /var/lib/zsat) instead of in memory; default off.
 # ROLE=official (bundle has web/): website + node + voucher hot wallet. ROLE=node (node-only bundle): node + its API.
@@ -66,7 +66,7 @@ install -d -o root -g root -m 0700 "$DEPLOY_STATE"
 # Serialize deployment so build publication and firewall reconciliation cannot race.
 exec 9>"$DEPLOY_STATE/install.lock"
 flock -n 9 || die "another installation is running"
-SETTING_KEYS="ROLE PUBLIC_IP DOMAIN TOR_MODE WEB_ALLOW_IPS TLS NODE_PAYOUT_ADDRESS NODE_URLS BITCOIN_VERSION NODE_VERSION ONION_SSH ORIGIN_INDEX"
+SETTING_KEYS="ROLE PUBLIC_IP DOMAIN TOR_MODE WEB_ALLOW_IPS TLS NODE_PAYOUT_ADDRESS NODE_URLS BITCOIN_VERSION NODE_VERSION ONION_SSH ORIGIN_INDEX HSTS_MAX_AGE"
 # The protocol start height is a consensus parameter in the validator now (MINT_START_HEIGHT), not a deploy setting.
 [[ -z "${START_HEIGHT:-}" ]] || die "START_HEIGHT is no longer a setting: the start height is frozen in the validator code"
 declare -A CLI_SET=()
@@ -82,6 +82,16 @@ WEB_ALLOW_IPS="${WEB_ALLOW_IPS:-}"; TLS="${TLS:-letsencrypt}"; BITCOIN_VERSION="
 NODE_VERSION="${NODE_VERSION:-}"; ONION_SSH="${ONION_SSH:-}"; NODE_PAYOUT_ADDRESS="${NODE_PAYOUT_ADDRESS:-}"
 NODE_URLS="${NODE_URLS:-}"; DOMAIN="${DOMAIN:-}"; ORIGIN_INDEX="${ORIGIN_INDEX:-off}"
 [[ "$ORIGIN_INDEX" == off || "$ORIGIN_INDEX" == on ]] || die "ORIGIN_INDEX must be off or on"
+# HSTS begin: Strict-Transport-Security on the website (443, ROLE=official only), in seconds. Unset: one day. 0 or empty:
+# no header. No includeSubDomains, no preload. Browsers ignore the header on an IP address and on a connection with a
+# certificate error, so it only takes effect behind a trusted certificate for DOMAIN.
+HSTS_MAX_AGE="${HSTS_MAX_AGE-86400}"
+[[ -z "$HSTS_MAX_AGE" || "$HSTS_MAX_AGE" =~ ^[0-9]{1,9}$ ]] || die "HSTS_MAX_AGE must be whole seconds (0 or empty: no header)"
+HSTS_HEADER=""
+if [[ -n "$HSTS_MAX_AGE" ]] && (( 10#$HSTS_MAX_AGE > 0 )); then
+  HSTS_HEADER="add_header Strict-Transport-Security \"max-age=$((10#$HSTS_MAX_AGE))\" always;"
+fi
+# HSTS end
 # The on-disk origin index (M4) needs a validator that reads ZSAT_ORIGIN_INDEX_FILE; checked before anything changes.
 if [[ "$ORIGIN_INDEX" == on ]] && ! grep -q 'ZSAT_ORIGIN_INDEX_FILE' "$BUNDLE/validator/e2e1/node-api/main.mjs"; then
   die "ORIGIN_INDEX=on needs a validator with the on-disk origin index (ZSAT_ORIGIN_INDEX_FILE)"
@@ -719,6 +729,7 @@ server {
   add_header X-Content-Type-Options nosniff always;
   add_header Referrer-Policy no-referrer always;
   add_header Cache-Control \$zsat_cache_control always;
+  $HSTS_HEADER
   location = /_headers { return 404; }
   location ~ \.wasm\$ { types { } default_type application/wasm; }
   location / { try_files \$uri \$uri/ /index.html; }

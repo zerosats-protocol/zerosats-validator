@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createExplorerBlockRecord, explorerSeriesView } from "../node-api/explorer.mjs";
+import { createExplorerBlockRecord, explorerBlocksView, explorerSeriesView } from "../node-api/explorer.mjs";
+import { notesScanView } from "../node-api/views.mjs";
 import config from "../config.json" with { type: "json" };
 import { replayMarketBlocks } from "../src/market-chain-replay.mjs";
 import { computeNoteTreeRoot } from "../src/note-tree.mjs";
@@ -331,4 +332,79 @@ test("volume series sums every block in a fixed bucket while other metrics use i
   assert.deepEqual(explorerSeriesView(snapshot, { metric: "issued", from: 144, to: 287, points: 500 }).points, [
     { height: 144, value: "300" },
   ]);
+});
+
+// Fable full review 12-11 (2) H-1: request walks are bounded by the recorded heights, not by the request's numbers.
+function recordedSnapshot({ firstRecordedHeight, tip }) {
+  const blockRecords = new Map();
+  for (let height = firstRecordedHeight; height <= tip; height += 1) {
+    blockRecords.set(height, {
+      height,
+      hash: height.toString(16).padStart(64, "0"),
+      explorer: {
+        height,
+        blockHash: height.toString(16).padStart(64, "0"),
+        timestamp: 1_700_000_000 + height,
+        stateRoot: "bb".repeat(32),
+        counts: {},
+        stats: { tradeVolumeSats: "1", issuedAtomic: String(height) },
+      },
+    });
+  }
+  return { height: tip, stateRoot: "bb".repeat(32), firstRecordedHeight, blockRecords, explorerSeriesCache: new Map() };
+}
+
+test("explorer blocks: a cursor far above the tip answers at once, as the tip", () => {
+  const snapshot = recordedSnapshot({ firstRecordedHeight: 330_000, tip: 334_600 });
+  const fromTip = explorerBlocksView(snapshot, { cursor: null, limit: 50 });
+  for (const cursor of ["9999999999", "4294967296", "334601", "334700"]) {
+    const started = process.hrtime.bigint();
+    const view = explorerBlocksView(snapshot, { cursor, limit: 50 });
+    const elapsedMs = Number(process.hrtime.bigint() - started) / 1e6;
+    assert.ok(elapsedMs < 200, `cursor ${cursor} took ${elapsedMs} ms`);
+    assert.deepEqual(view, fromTip, `cursor ${cursor}`);
+  }
+  assert.deepEqual(
+    explorerBlocksView(snapshot, { cursor: "334600", limit: 2 }).blocks.map((block) => block.height),
+    [334_599, 334_598],
+  );
+});
+
+test("explorer blocks: a cursor at or below the first recorded height gives an empty page, no walk to 0", () => {
+  const snapshot = recordedSnapshot({ firstRecordedHeight: 330_000, tip: 330_010 });
+  for (const cursor of ["330000", "1", "0"]) {
+    const view = explorerBlocksView(snapshot, { cursor, limit: 50 });
+    assert.deepEqual(view.blocks, []);
+    assert.equal(view.nextCursor, null);
+  }
+  const last = explorerBlocksView(snapshot, { cursor: "330002", limit: 50 });
+  assert.deepEqual(
+    last.blocks.map((block) => block.height),
+    [330_001, 330_000],
+  );
+  // A snapshot that does not name its first recorded height keeps the old floor, 0.
+  const { firstRecordedHeight, ...unnamed } = snapshot;
+  assert.equal(firstRecordedHeight, 330_000);
+  assert.deepEqual(explorerBlocksView(unnamed, { cursor: "330002", limit: 50 }), last);
+});
+
+test("explorer series and notes scan start at the first recorded height with the same answer", () => {
+  const snapshot = recordedSnapshot({ firstRecordedHeight: 330_000, tip: 330_300 });
+  const { firstRecordedHeight, ...unnamed } = snapshot;
+  assert.equal(firstRecordedHeight, 330_000);
+  const series = explorerSeriesView(snapshot, { metric: "volume", from: 0, to: 2 ** 32, points: 500 });
+  const seriesUnnamed = explorerSeriesView(
+    { ...unnamed, explorerSeriesCache: new Map() },
+    { metric: "volume", from: 0, to: 2 ** 32, points: 500 },
+  );
+  assert.deepEqual(series, seriesUnnamed);
+  assert.ok(series.points.length > 0);
+  const scan = notesScanView(snapshot, { fromHeight: 0, limit: 10 });
+  assert.deepEqual(scan, notesScanView(unnamed, { fromHeight: 0, limit: 10 }));
+  assert.equal(scan.fromHeight, 0);
+  assert.deepEqual(
+    scan.blocks.map((block) => block.height),
+    [330_000, 330_001, 330_002, 330_003, 330_004, 330_005, 330_006, 330_007, 330_008, 330_009],
+  );
+  assert.equal(scan.nextHeight, 330_010);
 });

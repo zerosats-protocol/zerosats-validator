@@ -112,6 +112,12 @@ export function createExplorerBlockRecord({ block, events, ledger, nodeLedger, h
   };
 }
 
+// The lowest height a request walk needs to look at: the first height this node holds a block record for (the replay
+// start), or 0 for a snapshot that does not say. Records below it never exist, so starting there changes no answer.
+export function recordedFloor(snapshot) {
+  return Math.max(0, snapshot.firstRecordedHeight ?? 0);
+}
+
 export function explorerMetadata(record, tipHeight) {
   return {
     height: record.height,
@@ -122,10 +128,15 @@ export function explorerMetadata(record, tipHeight) {
   };
 }
 
+// Fable full review 12-11 (2) H-1: the walk is bounded by the heights this node holds records for, never by the cursor
+// alone. A cursor above the tip reads as the tip (a page cursor from a node a block ahead still works); a cursor at or
+// below the first recorded height gives an empty page. Before this, cursor=9999999999 walked ~1e10 heights down to the
+// tip in one synchronous loop and held the event loop for minutes.
 export function explorerBlocksView(snapshot, { cursor = null, limit }) {
-  const beforeHeight = cursor === null ? snapshot.height : Number(cursor) - 1;
+  const beforeHeight = cursor === null ? snapshot.height : Math.min(Number(cursor) - 1, snapshot.height);
+  const lowestHeight = recordedFloor(snapshot);
   const blocks = [];
-  for (let height = beforeHeight; height >= 0 && blocks.length < limit; height -= 1) {
+  for (let height = beforeHeight; height >= lowestHeight && blocks.length < limit; height -= 1) {
     const record = snapshot.blockRecords.get(height);
     if (record?.explorer) blocks.push(record);
   }
@@ -169,7 +180,7 @@ export function explorerSeriesView(snapshot, { metric, from, to, points }) {
   const cached = snapshot.explorerSeriesCache?.get(cacheKey);
   if (cached) return cached;
   const bucketed = new Map();
-  for (let height = Math.max(0, from); height <= Math.min(to, snapshot.height); height += 1) {
+  for (let height = Math.max(recordedFloor(snapshot), from); height <= Math.min(to, snapshot.height); height += 1) {
     const row = snapshot.blockRecords.get(height);
     if (!row?.explorer) continue;
     const bucket = Math.floor(row.height / EXPLORER_BUCKET_BLOCKS) * EXPLORER_BUCKET_BLOCKS;
