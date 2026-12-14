@@ -9,9 +9,10 @@ public; no endpoint accepts credentials.
 blocks. If following stops (a bad block from the source, a reorg below the checkpoint), the API keeps serving the last
 consistent height and `/status` reports `syncStoppedAtHeight`; the cause goes only to the operator log.
 
-The bitcoind block source extracts blocks in batches (`createBitcoindBlockSource({ rpc, genesisHash, batchSize })`,
-default 200): one extractor run per batch, the block list passed in a manifest file. A batched block is used only while its
-hash is still the chain's hash at that height, so a reorg refetches it.
+The bitcoind block source extracts blocks in batches (`createBitcoindBlockSource({ rpc, genesisHash, batchSize, batchBytes })`,
+default 200 blocks, or fewer once their raw bytes reach 8,000,000, which bounds the memory a batch takes): one extractor
+run per batch, the block list passed in a manifest file. A batched block is used only while its hash is still the
+chain's hash at that height, so a reorg refetches it.
 
 `createNodeApiServer({ follower, network, relayTransaction, proofKeySha256 })` returns an `http.Server`; the caller
 chooses the address and port. `proofKeySha256` is computed from the same loaded, pinned verification-key objects used
@@ -399,6 +400,86 @@ For a stuck transaction,
 an operator may construct and sign a child spending the transaction's P2A anchor and submit its raw hex through the
 existing `POST /relay/tx` endpoint; CPFP is outside the quote/submit path.
 
+### Relay losses
+
+One note can be relayed through two nodes at once. Chain replay accepts one of the two reveals, and the other node has
+paid its fees for nothing. A node limits this in two ways.
+
+Before it signs, the node checks every nullifier of the submission against chain replay and against its own bitcoind's
+mempool, scanned again for that submission. A transaction counts as a spend only if its payload's proof verifies and
+binds that transaction's outputs, so nobody can block a note by writing its nullifier into a worthless payload. A spent
+note answers `NULLIFIER_ALREADY_SPENT`; if the check cannot be made (the scan takes over 20 seconds, the RPC fails, or
+the node has not applied bitcoind's newest block) the node signs nothing and answers 503 `NODE_SYNCING`. Quotes are
+checked against the last scan, and refused with `NODE_SYNCING` until the first scan after a start has finished. A
+committed quote's reveal is not sent again once another transaction spends its note: the quote expires and its carrier
+is swept. The check cannot see a transaction that has not reached this node's mempool, so two nodes asked within the
+propagation delay can still both pay.
+
+The rest is bounded by two limits, in sats:
+
+| Variable                            | Default | Meaning                                                                          |
+| ----------------------------------- | ------- | -------------------------------------------------------------------------------- |
+| `ZSAT_RELAY_MAX_OUTSTANDING_SATS`   | 200000  | advances in open quotes and in broadcasts not yet confirmed and credited         |
+| `ZSAT_RELAY_LOSS_BUDGET_SATS`       | 200000  | advances lost in the last 144 blocks plus the outstanding ones                   |
+
+A quote that would pass either limit is refused with the same 503 `INSUFFICIENT_NODE_FUNDS` a wallet gets from a node
+without funds. Quotes already given are still carried out, and `/relay/retry-reveal` and sweeps go on. Vouchers earned
+from other relays never offset a loss. `0` stops new quotes. The operator log says when quoting pauses and resumes, with
+the amounts; `/status` shows only `paused`. Losses are kept in the quote journal (`advanceLosses`), so a restart does
+not refill the budget. An older release reads such a journal but drops the losses when it writes it.
+
+On every poll each broadcast advance is settled against chain replay, by its reveal txid. An advance whose vouchers were
+credited leaves the ledger after 6 confirmations. One that was not is booked as a loss, with an `ALERT` line in the
+log:
+
+| Reason                   | What happened                                                                        | Amount booked             |
+| ------------------------ | ------------------------------------------------------------------------------------ | ------------------------- |
+| `REJECTED_BY_REPLAY`     | the reveal confirmed but replay refused it: usually the note was spent first         | the advance               |
+| `VOUCHERS_NOT_CREDITED`  | accepted, but the node's stake was not valid in that block, so it earned no vouchers | the advance               |
+| `NOT_IN_REPLAY`          | 6 confirmations in bitcoind, and replay of that block found no ZSAT transaction      | the advance               |
+| `REVEAL_CONFLICTED`      | the reveal can no longer confirm, but the commit did                                 | the commit fee            |
+| `REVEAL_MISSING`         | the reveal left the mempool and has not come back for 6 blocks; the commit confirmed | the commit fee            |
+| `REVEAL_NEVER_BROADCAST` | the quote expired with its commit paid; the carrier is swept                         | commit fee and reveal fee |
+
+A block can hold several relays of one node; which of them were credited is worked out from the growth of the stake's
+`vouchersOwed` in that block. If that is ambiguous they are all booked as losses and the log says so. A payload that
+names the node but spends no voucher is left out of this, so a stranger cannot cause it.
+
+An advance whose reveal waits in the mempool stays outstanding. Once the reveal is neither there nor confirmed for
+`RELAY_MISSING_REVEAL_BLOCKS` (6) blocks it no longer counts as outstanding, and only the fee of its commit is booked,
+in the block that took the commit, so an old one is already outside the 144 blocks. bitcoind's wallet may still send the
+reveal again: the row stays in the ledger for `RELAY_MISSING_REVEAL_FORGET_BLOCKS` (1,008) blocks, and a reveal that
+returns is outstanding again and settled as usual. Until it does, the commit's 50,000-sat carrier output is out of the
+wallet's reach: send the reveal again with `sendrawtransaction`, with the `hex` that `gettransaction` gives for it.
+
+Two costs are accepted. While the mempool cannot be scanned, a committed quote's reveal is not sent again: the node
+cannot tell whether the note is spent, and a second spend would cost the whole advance instead of the commit fee and
+the sweep. And a mempool transaction the node's parser rejects is logged and ignored; refusing every submission while
+one is present would let a single odd transaction stop the relay. The parser reads every version and script Bitcoin Core
+relays by default, so this has not been seen.
+
+A row of `advanceLosses` that cannot be read does not stop the node. It is logged with an `ALERT` and counts from the
+current block, as the whole budget when its amount is unreadable, so new quotes pause for up to 144 blocks. To correct
+it, stop the node, edit or remove that row in `ZSAT_RELAY_QUOTES_FILE`, and start the node again.
+
+**Before the first start of a release with this guard** on a node that has relayed: releases before it never settled
+the advance ledger, so the first polls settle every relay since launch. Old ones that replay rejected give one `ALERT`
+line each and do not count if they are older than 144 blocks. Those whose reveal vanished count as outstanding for the
+first 6 blocks, and can pause new quotes that long. `scripts/check-relay-journal.mjs` shows this beforehand. It only
+reads the journal and asks bitcoind's wallet; the old release can keep running. With the node's own settings and user:
+
+```
+sudo -u zsat bash -c 'set -a; . /etc/zsat/node.env; node scripts/check-relay-journal.mjs'
+```
+
+It lists every row with its state (`confirmed`, `mempool`, `missing`, `conflicted`), the sums at the start and after 6
+blocks, and exits with 2 if new quotes would still be paused then. The script needs only itself and
+`node-api/bitcoind-rpc.mjs` in the same layout, so it also runs from a copy outside the release directory.
+
+After the start, `/relay/quote` answers `NODE_SYNCING` until the first mempool scan is done, and `/relay/submit` can take
+up to 20 seconds while the node catches up with a new block. If `ZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX` is to change, wait
+until the ledger is empty: relays under the old script are not recognised as credited and would be booked as losses.
+
 MINT 窗口包含首尾高度：主网和 regtest 的 12,096-block duration 覆盖 12,097 个高度，signet 的 144-block duration 覆盖 145 个高度。提前提交的 MINT commit 仍花费资金，但推荐绑定不生效；带推荐人的提前 BUY commit 会使 BUY 无效并损失买家提交的 BTC。钱包检查 `statusView.height + 1 >= mintStartHeight`；共识只看 commit 交易本身的上链高度，它所花的 UTXO 可以更早或尚未确认，所以不要求载体 UTXO 带确认高度。
 
 # Automatic DIGEST
@@ -542,8 +623,8 @@ the directory fsynced; a 0-byte target, as a power loss could leave, is removed 
 | UNKNOWN | 无 | — | sourceData 不产生 |
 
 `/status` carries `relay.state`: `disabled` (no relay), `unknown` (the wallet query failed or has not run yet),
-`ready`, or `insufficient_funds` (fewer than two confirmed unlocked UTXOs, or the last quote failed for funds and the
-wallet has received nothing since). It never publishes the wallet's balance, UTXO count or addresses. A quote the
+`ready`, `insufficient_funds` (fewer than two confirmed unlocked UTXOs, or the last quote failed for funds and the
+wallet has received nothing since), or `paused` (a relay loss limit refuses new quotes, see "Relay losses"). It never publishes the wallet's balance, UTXO count or addresses. A quote the
 relay wallet cannot fund answers HTTP 503 `INSUFFICIENT_NODE_FUNDS` with a generic message; the detail goes to stderr.
 
 Set `ZSAT_PRESIGN_STATE_FILE` (an absolute path) to keep sellers' anchor presignatures across restarts. The node

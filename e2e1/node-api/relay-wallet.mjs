@@ -429,6 +429,43 @@ export function createBitcoindRelayWallet({ rpc, carrierCommitSats = MARKET_CARR
     return (await getCommitStatus(txid)) !== "absent";
   }
 
+  // The wallet's own count: above 0 in the chain, 0 unconfirmed or unknown, negative when a confirmed transaction
+  // conflicts with this one or with an unconfirmed parent of it (Bitcoin Core marks descendants as well). height is the
+  // confirming block's.
+  async function getConfirmation(txid) {
+    try {
+      const { confirmations, blockheight } = await rpc.call("gettransaction", [txid]);
+      if (!Number.isSafeInteger(confirmations)) throw new TypeError("gettransaction returned no confirmation count");
+      return { confirmations, height: blockheight ?? null };
+    } catch (error) {
+      if (error?.code === -5) return { confirmations: 0, height: null };
+      throw error;
+    }
+  }
+
+  // What became of the commit under a reveal: { status, height, feeSats }, height and feeSats null when the wallet does
+  // not have them. Ledger rows from before the loss guard do not name their commit: it is the transaction the reveal's
+  // last input spends (signAndBroadcast puts the carrier there). status is "unknown" when the wallet lacks that reveal.
+  async function getCommitPayment({ revealTxid, commitTxid }) {
+    let txid = commitTxid;
+    if (!txid) {
+      try {
+        txid = (await rpc.call("gettransaction", [revealTxid, true, true]))?.decoded?.vin?.at(-1)?.txid;
+      } catch (error) {
+        if (error?.code !== -5) throw error;
+      }
+      if (!txid) return { status: "unknown", height: null, feeSats: null };
+    }
+    const status = await getCommitStatus(txid);
+    if (status !== "confirmed") return { status, height: null, feeSats: null };
+    const { blockheight, fee } = await rpc.call("gettransaction", [txid], { exactNumbers: true });
+    return {
+      status,
+      height: Number.isSafeInteger(Number(blockheight)) ? Number(blockheight) : null,
+      feeSats: typeof fee === "string" ? btcAmountToSats(fee.replace(/^-/, "")) : null,
+    };
+  }
+
   async function areCommitInputsUnspent(inputs) {
     for (const input of inputs) {
       if (!(await rpc.call("gettxout", [input.txid, input.vout, true]))) return false;
@@ -508,6 +545,8 @@ export function createBitcoindRelayWallet({ rpc, carrierCommitSats = MARKET_CARR
     signAndBroadcast,
     isTransactionKnown,
     getCommitStatus,
+    getConfirmation,
+    getCommitPayment,
     areCommitInputsUnspent,
     areInputsUnspentOnChain,
     broadcastRawTransaction: (rawHex) => rpc.sendRawTransaction(rawHex),

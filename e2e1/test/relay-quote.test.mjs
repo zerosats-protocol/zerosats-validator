@@ -1343,7 +1343,12 @@ test("relay quote releases wallet locks when its funding plan fails validation",
 
 test("relay submit signs and broadcasts a valid full-private draft", async () => {
   let releasedInputs = 0;
-  const { service, submitted } = createService({ releaseInputs: async () => (releasedInputs += 1) });
+  let journal;
+  const { service, submitted } = createService({
+    releaseInputs: async () => (releasedInputs += 1),
+    saveQuoteJournal: async (value) => (journal = structuredClone(value)),
+    getRevealOutcome: async () => ({ height: 10, accepted: true, creditedVouchers: "1" }),
+  });
   const quote = await service.createQuote(request, "connection-a");
   const result = await service.submit(
     {
@@ -1359,16 +1364,20 @@ test("relay submit signs and broadcasts a valid full-private draft", async () =>
   assert.deepEqual(result, { commitTxid: "44".repeat(32), revealTxid: "55".repeat(32) });
   assert.equal(submitted.length, 1);
   assert.equal(releasedInputs, 0);
-  assert.deepEqual(await service.reconcileAdvanceLedger({ [result.revealTxid]: quote.requiredVouchers }), [
+  assert.deepEqual(journal.advanceLedger, [
     {
       quoteId: quote.quoteId,
       revealTxid: result.revealTxid,
       advanceSats: "840",
       expectedVouchers: quote.requiredVouchers,
-      observedVouchers: quote.requiredVouchers,
-      reconciled: true,
+      commitTxid: result.commitTxid,
+      commitFeeSats: "200",
     },
   ]);
+  // One confirmation: the advance is credited, and its row stays until a reorg can no longer change that.
+  await service.reconcileAdvanceLedger();
+  assert.equal(journal.advanceLedger[0].observed, "credited");
+  assert.equal(service.lossGuardStatus().exposureSats, 0n);
 });
 
 test("relay quote rejects a two-phase advance above the 50,000-sat operational cap", async () => {

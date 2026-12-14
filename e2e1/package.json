@@ -65,6 +65,7 @@
     "test": "node --test --test-force-exit test/*.test.mjs",
     "check:fast": "npm test && npm run lint",
     "check:relay-regtest": "node --test --test-force-exit test/relay-regtest-slow.mjs",
+    "check:relay-loss-guard-regtest": "node --test --test-force-exit test/relay-loss-guard-regtest-slow.mjs",
     "check:cancel-regtest": "node --test --test-force-exit test/cancel-without-presign-regtest-slow.mjs",
     "check:outspend-regtest": "node --test --test-force-exit test/outspend-regtest-slow.mjs",
     "check:cpfp-regtest": "node --test --test-force-exit test/cpfp-regtest-slow.mjs",

@@ -2,13 +2,22 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { payloadHbodyMatches } from "../../packages/zsat-core/src/state/market-payload-validation.mjs";
 import { decodeZsatPayload } from "../src/market-payload.mjs";
-import { verifyListingProof, verifyTransferProof } from "../src/market-proof-verifier.mjs";
+import { verifyListingProof, verifyStakeProof, verifyTransferProof } from "../src/market-proof-verifier.mjs";
 import { relayPayoutScriptFor } from "../wallet-api/relay-rules.mjs";
 
 const DEFAULT_VERIFICATION_KEY_PATH = resolve(
   dirname(fileURLToPath(import.meta.url)),
   "../build/transfer2x2-referral/verification_key.json",
 );
+
+/** The proof check of each payload type that spends notes, for relay-spend-guard.mjs. */
+export function createRelaySpendVerifiers({ config, verificationKeyPath = DEFAULT_VERIFICATION_KEY_PATH } = {}) {
+  return Object.freeze({
+    TRANSFER: (payload) => verifyTransferProof({ payload, config, verificationKeyPath }),
+    LIST: (payload) => verifyListingProof({ payload, config, verificationKeyPath }),
+    STAKE: (payload) => verifyStakeProof({ payload, config, verificationKeyPath }),
+  });
+}
 
 export function createRelayDraftValidator({ config, verificationKeyPath = DEFAULT_VERIFICATION_KEY_PATH } = {}) {
   if (!config?.protocol) throw new TypeError("relay validation requires the node protocol config");

@@ -1,11 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import { setFlagsFromString } from "node:v8";
+import { runInNewContext } from "node:vm";
 import { btcTextToSats, createBitcoindBlockSource } from "../node-api/bitcoind-block-source.mjs";
+import { createBitcoindRpc } from "../node-api/bitcoind-rpc.mjs";
 import { extractMarketBlocks, partitionBlockFiles } from "../src/market-chain-replay.mjs";
 
 const fixture = new URL("../fixtures/m3-strict-mini-final-v10/", import.meta.url);
@@ -279,4 +282,103 @@ test("a range whose blocks stop linking up is retried one block at a time; other
     createBitcoindBlockSource({ rpc: failing, genesisHash, batchSize: 50 }).getMarketBlock(160),
     /RPC unavailable/,
   );
+});
+
+async function fixtureChain(tipHeight) {
+  const files = Array.from({ length: tipHeight + 1 }, (unused, height) => ({
+    height,
+    path: blockPath(height),
+  }));
+  const contiguous = extractMarketBlocks(files, genesisHash);
+  const rawBlocks = new Map();
+  for (const { height, path } of files) rawBlocks.set(height, (await readFile(path)).toString("hex"));
+  return { contiguous, rawBlocks };
+}
+
+test("a batch ends once its raw blocks reach the byte limit, and the blocks stay the same", async () => {
+  const tipHeight = 211;
+  const { contiguous, rawBlocks } = await fixtureChain(tipHeight);
+  const bytes = (height) => rawBlocks.get(height).length / 2;
+  const rpc = fixtureRpc(contiguous, rawBlocks, tipHeight);
+  const source = createBitcoindBlockSource({
+    rpc,
+    genesisHash,
+    batchBytes: bytes(150) + bytes(151) + 1,
+  });
+  const first = await source.getMarketBlock(150);
+  // Two blocks are one byte short of the limit, so a third is read and then the batch ends.
+  assert.equal(rpc.calls.getRawBlock, 3);
+  const rest = [];
+  for (let height = 151; height <= tipHeight; height++) rest.push(await source.getMarketBlock(height));
+  assert.equal(rpc.calls.getRawBlock, tipHeight - 150 + 1);
+  const whole = createBitcoindBlockSource({
+    rpc: fixtureRpc(contiguous, rawBlocks, tipHeight),
+    genesisHash,
+  });
+  for (const block of [first, ...rest]) assert.deepEqual(block, await whole.getMarketBlock(block.height));
+  // A limit below one block's size still returns that block.
+  const single = fixtureRpc(contiguous, rawBlocks, tipHeight);
+  const small = createBitcoindBlockSource({
+    rpc: single,
+    genesisHash,
+    batchBytes: 1,
+  });
+  assert.equal((await small.getMarketBlock(160)).hash, contiguous[160].block_hash);
+  assert.equal(single.calls.getRawBlock, 1);
+  for (const batchBytes of [0, 1.5, "8"]) {
+    assert.throws(() => createBitcoindBlockSource({ rpc, genesisHash, batchBytes }), /batchBytes/);
+  }
+});
+
+// The 2026-12-14 out-of-memory restarts on signet: an amount's text is a slice of the whole RPC answer, so keeping the
+// text until the batch was extracted kept 200 answers in memory.
+test("a batch does not hold the RPC answers of the blocks it has read", async (t) => {
+  setFlagsFromString("--expose-gc");
+  const collect = runInNewContext("gc");
+  const liveBytes = () => {
+    collect();
+    collect();
+    return process.memoryUsage().heapUsed;
+  };
+  const directory = mkdtempSync(join(tmpdir(), "zsat-block-source-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const credentialsPath = join(directory, "credentials");
+  writeFileSync(credentialsPath, "test:test");
+  const answerBytes = 4_000_000;
+  const tipHeight = 229;
+  // Blocks 209 to 229 of the fixture all spend something, so each answer holds an amount.
+  const firstHeight = 209;
+  const { contiguous, rawBlocks } = await fixtureChain(tipHeight);
+  const view = fixtureRpc(contiguous, rawBlocks, tipHeight);
+  const answers = createBitcoindRpc({
+    url: "http://127.0.0.1:1",
+    credentialsPath,
+    fetchImpl: async (url, { body }) => {
+      const [hash] = JSON.parse(body).params;
+      const block = await view.getBlockWithPrevouts(hash);
+      // Every input spends 1,000 BTC, printed as an unquoted 13-character number as Bitcoin Core does.
+      for (const tx of block.tx) for (const vin of tx.vin) if (vin.prevout) vin.prevout.value = "1000.00000000";
+      const tx = JSON.stringify(block).replaceAll('"1000.00000000"', "1000.00000000");
+      return {
+        status: 200,
+        text: async () => `{"error":null,"hex":"${"0".repeat(answerBytes)}","result":${tx}}`,
+      };
+    },
+  });
+  const before = liveBytes();
+  let heldAtLastBlock = null;
+  const rpc = {
+    ...view,
+    getBlockWithPrevouts: answers.getBlockWithPrevouts,
+    getBlockHash: async (height) => {
+      if (height === tipHeight) heldAtLastBlock = liveBytes() - before;
+      return contiguous[height].block_hash;
+    },
+  };
+  const block = await createBitcoindBlockSource({
+    rpc,
+    genesisHash,
+  }).getMarketBlock(firstHeight);
+  assert.equal(block.hash, contiguous[firstHeight].block_hash);
+  assert.ok(heldAtLastBlock !== null && heldAtLastBlock < 2 * answerBytes, `held ${heldAtLastBlock} bytes`);
 });

@@ -26,6 +26,7 @@ import {
   relayAdvanceSats,
   relayError,
 } from "../wallet-api/relay-rules.mjs";
+import { createRelayLossGuard } from "./relay-loss-guard.mjs";
 
 const OPERATIONS = new Set(["TRANSFER", "LIST"]);
 
@@ -140,9 +141,18 @@ export const RELAY_COMMITTED_TIMEOUT_BLOCKS = 6;
 // RB4: a carrier is swept once the quote's nullifiers are spent, so the sweep never publishes a payload and proof
 // someone could still complete; if they stay unspent, it is swept after one week of blocks anyway.
 export const RELAY_CARRIER_SWEEP_DELAY_BLOCKS = 1_008;
+// A broadcast reveal that is neither confirmed nor in the mempool for this many blocks no longer counts as an advance at
+// risk; what its commit cost is booked instead. The wallet may still bring it back, so its ledger row is watched on.
+export const RELAY_MISSING_REVEAL_BLOCKS = 6;
+// Blocks after which such a row is dropped, so that the ledger cannot fill up with reveals that never return.
+export const RELAY_MISSING_REVEAL_FORGET_BLOCKS = 1_008;
 // RB10: an expired entry whose commit never confirmed is deleted only after its inputs have been spent on chain (not
 // just in the mempool) for this many blocks, so a reorg or eviction cannot bring the commit back without its key.
 export const RELAY_DEAD_COMMIT_CONFIRMATIONS = 6;
+
+// An advance's outcome (vouchers credited, lost, or never paid because its commit was double-spent) is final, and its
+// ledger row is dropped, once the deciding block has this many confirmations; until then a reorg can still change it.
+export const RELAY_ADVANCE_FINAL_CONFIRMATIONS = 6;
 
 const BITCOIN_MAINNET_GENESIS_HASH = "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f";
 
@@ -193,6 +203,26 @@ export function createRelayQuoteService({
   isNullifierSpent = async () => false,
   // Whether the chain counts ownPayoutScriptHex as a valid staked node's payout script (relay-own-payout.mjs).
   isOwnPayoutStaked = async () => true,
+  // ({ nullifiers, fresh, ownRevealTxid, waitForTip }) => { code, message } | null: another transaction, confirmed or in
+  // this node's mempool, that spends one of the nullifiers (relay-spend-guard.mjs). fresh: scan again, do not answer from
+  // memory.
+  findSpendConflict = async () => null,
+  // (revealTxid) => what chain replay made of a confirmed reveal, { height, accepted, creditedVouchers, reason }, or
+  // null when no replayed block holds it (relay-voucher-index.mjs).
+  getRevealOutcome = async () => null,
+  // (txid) => { confirmations, height } as bitcoind's wallet counts them: confirmations are negative when a confirmed
+  // transaction conflicts with it, height is the confirming block's.
+  getConfirmation = async () => ({ confirmations: 0, height: null }),
+  // ({ revealTxid, commitTxid }) => { status, height, feeSats } of the commit under a reveal (relay-wallet.mjs);
+  // commitTxid is undefined in ledger rows an older release wrote.
+  getCommitPayment = async ({ commitTxid }) => ({
+    status: commitTxid ? await getCommitStatus(commitTxid) : "unknown",
+    height: null,
+    feeSats: null,
+  }),
+  maxOutstandingSats,
+  lossBudgetSats,
+  logAlert,
   now = Date.now,
   maxQuotes = RELAY_QUOTE_DEFAULT_MAX_CONCURRENT,
   requestsPerMinute = RELAY_QUOTE_RATE_LIMIT_PER_MINUTE,
@@ -221,6 +251,9 @@ export function createRelayQuoteService({
   const rateWindows = new Map();
   const pendingQuoteSlotsByClient = new Map();
   const advanceLedger = [];
+  // Advances of quotes still being created: funded, admitted by the loss guard, not yet in `quotes`.
+  const creatingAdvances = new Map();
+  const lossGuard = createRelayLossGuard({ exposureSats, maxOutstandingSats, lossBudgetSats, logAlert });
   // Inputs the wallet locked for a quote this service did not keep, whose unlock then failed. No quote and no journal
   // row names them, so this list is their only owner; reconcileMempoolReservations retries them on every poll.
   const unreleasedInputs = new Map();
@@ -229,6 +262,29 @@ export function createRelayQuoteService({
   // expiring (RB9) and expired_committed quotes hold no reservation and are not active.
   function isExpiredStatus(status) {
     return status === "expiring" || status === "expired_committed";
+  }
+
+  function quoteAdvanceSats(state) {
+    return relayAdvanceSats(state.quote.commit.feeSats, state.quote.reveal.feeSats, state.requestOutputs);
+  }
+
+  // Every advance that may still turn into a loss: quotes given and not finished, quotes being created, and broadcast
+  // advances whose outcome chain replay has not shown. An expired quote's cost is already booked as a loss.
+  function exposureSats() {
+    let total = 0n;
+    for (const state of quotes.values()) {
+      if (state.status !== "cancelled" && state.status !== "expired_committed") total += quoteAdvanceSats(state);
+    }
+    for (const advanceSats of creatingAdvances.values()) total += advanceSats;
+    for (const entry of advanceLedger) if (!entry.observed) total += BigInt(entry.advanceSats);
+    return total;
+  }
+
+  // Refuses when another transaction already spends one of the quote's notes: replay would accept only one of the two,
+  // and this node would have paid for nothing (H-2). A check that cannot be made refuses as well.
+  async function assertNotesUnspentElsewhere(nullifiers, options) {
+    const conflict = await findSpendConflict({ nullifiers, ...options });
+    if (conflict) throw relayError(conflict.code, conflict.message);
   }
 
   function forgetQuote(quoteId) {
@@ -407,6 +463,7 @@ export function createRelayQuoteService({
       quotes: journalRows(),
       pendingNullifiers,
       advanceLedger: advanceLedger.map((entry) => ({ ...entry })),
+      advanceLosses: lossGuard.journalRows(),
     };
     const write = journalWriteChain.then(() => saveQuoteJournal(snapshot));
     journalWriteChain = write.catch(() => {});
@@ -435,6 +492,8 @@ export function createRelayQuoteService({
     ) {
       throw new TypeError("relay quote journal is malformed");
     }
+    // A journal written before the loss guard has no losses.
+    lossGuard.restore(journal.advanceLosses ?? []);
     advanceLedger.push(...journal.advanceLedger);
     for (const entry of journal.pendingNullifiers) {
       if (
@@ -636,6 +695,18 @@ export function createRelayQuoteService({
     await releaseUnkeptInputs(plan, lockedOnlyByThisPlan);
   }
 
+  // What an expired quote costs: the commit fee, and the fee of the sweep that brings the carrier back. The sweep is
+  // smaller than the reveal, so the quoted reveal fee stands for it (an upper bound at the quoted fee rate).
+  function recordExpiredCommitLoss(state, height) {
+    lossGuard.recordLoss({
+      quoteId: state.quote.quoteId,
+      revealTxid: state.revealTxid,
+      lossSats: BigInt(state.quote.commit.feeSats) + BigInt(state.quote.reveal.feeSats),
+      height,
+      reason: "REVEAL_NEVER_BROADCAST",
+    });
+  }
+
   // The state changes before the first await (RB5): a concurrent poll, retry or submit sees expiring and cannot expire
   // or reuse the quote a second time. The quote stays expiring (RB9) until every unlock has succeeded; a failed unlock
   // RPC is logged and retried on the next poll, and only then does the quote become expired_committed.
@@ -663,6 +734,8 @@ export function createRelayQuoteService({
       const inputKeys = confirmed ? state.plan.reveal.inputs.map(outpointKey) : state.plan.inputKeys;
       await releasePlanInputs(state.plan, inputKeys);
       state.expiredHeight = await getHeight();
+      // A commit that left the mempool has cost nothing so far; settleExpiredCarrier books it if it confirms after all.
+      if (state.expiryCommitStatus !== "absent") recordExpiredCommitLoss(state, state.expiredHeight);
       state.status = "expired_committed";
       await saveJournal();
     } catch (error) {
@@ -681,12 +754,10 @@ export function createRelayQuoteService({
       appendAdvanceLedger({
         quoteId: state.quote.quoteId,
         revealTxid,
-        advanceSats: relayAdvanceSats(
-          state.quote.commit.feeSats,
-          state.quote.reveal.feeSats,
-          state.requestOutputs,
-        ).toString(),
+        advanceSats: quoteAdvanceSats(state).toString(),
         expectedVouchers: state.quote.requiredVouchers,
+        commitTxid,
+        commitFeeSats: state.quote.commit.feeSats,
       });
     for (const nullifier of state.nullifiers) reservedNullifiers.set(nullifier, `mempool:${revealTxid}`);
     pendingDetailsByTxid.set(revealTxid, {
@@ -792,6 +863,7 @@ export function createRelayQuoteService({
 
   async function expireQuotes() {
     const currentHeight = await getHeight();
+    lossGuard.setHeight(currentHeight);
     await expireCommittedQuotes(currentHeight);
     const currentTime = now();
     for (const [quoteId, state] of quotes) {
@@ -848,6 +920,7 @@ export function createRelayQuoteService({
       throw relayError("RELAY_NODE_NOT_STAKED", "this node's relay payout script is not a valid staked node's");
     }
     await expireQuotes();
+    lossGuard.assertRoomFor(0n);
     if (
       [...quotes.values()].filter((state) => !isExpiredStatus(state.status)).length + pendingQuoteSlots >=
       maxQuotes
@@ -908,6 +981,7 @@ export function createRelayQuoteService({
   }
 
   async function createReservedQuote(request, requestedOutputs, nullifiers, reservationId) {
+    await assertNotesUnspentElsewhere(nullifiers, { fresh: false });
     let fundingPlan;
     let plan;
     try {
@@ -936,8 +1010,11 @@ export function createRelayQuoteService({
     }
     let currentHeight;
     try {
+      lossGuard.assertRoomFor(advanceSats);
+      creatingAdvances.set(reservationId, advanceSats);
       currentHeight = await getHeight();
     } catch (error) {
+      creatingAdvances.delete(reservationId);
       for (const ownedKey of ownedInputKeys) reservedInputs.delete(ownedKey);
       await releaseUnkeptInputs(plan, ownedInputKeys);
       throw error;
@@ -974,6 +1051,7 @@ export function createRelayQuoteService({
     }, RELAY_QUOTE_TTL_MILLISECONDS);
     state.expiryTimer.unref?.();
     quotes.set(quoteId, state);
+    creatingAdvances.delete(reservationId);
     for (const key of ownedInputKeys) reservedInputs.set(key, quoteId);
     for (const nullifier of nullifiers) reservedNullifiers.set(nullifier, quoteId);
     try {
@@ -985,6 +1063,7 @@ export function createRelayQuoteService({
       await releaseUnkeptInputs(plan);
       throw error;
     }
+    lossGuard.recordQuoteCreated();
     return quote;
   }
 
@@ -1039,6 +1118,8 @@ export function createRelayQuoteService({
           throw relayError(currentState?.code ?? "STALE_NOTE_STATE", "proof note state is spent or no longer current");
         }
       }
+      // Last before signing: the scan's age is the window in which a second node can still be paid for the same note.
+      await assertNotesUnspentElsewhere(quote.nullifiers, { fresh: true });
       const result = await signAndBroadcast({
         draft,
         quote,
@@ -1126,6 +1207,14 @@ export function createRelayQuoteService({
         await recordRevealBroadcast(state, known);
         return known;
       }
+      // The note may have been spent by another transaction since the commit: neither the commit nor the reveal is worth
+      // sending again then. The quote stays committed, expires, and its carrier is swept. The node's poll runs this and
+      // is also what brings the node to bitcoind's tip, so waiting for the tip here would only stall it.
+      await assertNotesUnspentElsewhere(state.nullifiers, {
+        fresh: true,
+        ownRevealTxid: state.revealTxid ?? null,
+        waitForTip: false,
+      });
       const commitStatus = await getCommitStatus(state.commitTxid);
       if (commitStatus === "absent") {
         if (!(await replayCommit(state))) {
@@ -1210,6 +1299,7 @@ export function createRelayQuoteService({
       state.deadCommitSeenHeight ??= currentHeight;
       if (currentHeight >= state.deadCommitSeenHeight + RELAY_DEAD_COMMIT_CONFIRMATIONS) {
         forgetQuote(state.quote.quoteId);
+        lossGuard.forgetLoss(state.quote.quoteId);
       }
       await saveJournal();
       return;
@@ -1233,7 +1323,89 @@ export function createRelayQuoteService({
       plan: state.plan,
       commitTxid: state.commitTxid,
     });
+    if (state.expiryCommitStatus === "absent") recordExpiredCommitLoss(state, currentHeight);
     await saveJournal();
+  }
+
+  // What became of one broadcast advance: { final, observed, loss?, missingSinceHeight? }, or null while nothing is known.
+  // `observed` ends its exposure, `final` drops its row; a loss is booked as soon as it is seen and withdrawn if a reorg
+  // takes it back, or if the quote was booked as expired, or its reveal as missing, and the reveal landed after all.
+  async function settleAdvance(entry, currentHeight) {
+    const outcome = await getRevealOutcome(entry.revealTxid);
+    if (outcome) {
+      const final = currentHeight - outcome.height + 1 >= RELAY_ADVANCE_FINAL_CONFIRMATIONS;
+      if (outcome.accepted && BigInt(outcome.creditedVouchers) >= BigInt(entry.expectedVouchers)) {
+        return { final, observed: "credited" };
+      }
+      // Rejected: another transaction spent the note first, or the rules refused the payload in that block. Accepted
+      // without credit: this node's stake was not valid in that block (accountVoucherCredits).
+      const reason = outcome.accepted ? "VOUCHERS_NOT_CREDITED" : "REJECTED_BY_REPLAY";
+      const loss = { lossSats: entry.advanceSats, height: outcome.height, reason, detail: outcome.reason };
+      return { final, observed: "lost", loss };
+    }
+    const { confirmations, height } = await getConfirmation(entry.revealTxid);
+    if (confirmations >= RELAY_ADVANCE_FINAL_CONFIRMATIONS) {
+      // This node may still have to replay that block: after a restart, or behind bitcoind. Without the block's height
+      // that cannot be told, so the advance stays undecided.
+      if (!Number.isSafeInteger(height) || currentHeight - height + 1 < RELAY_ADVANCE_FINAL_CONFIRMATIONS) return null;
+      // Paid on Bitcoin, and replay of that block reported no ZSAT transaction for it.
+      return { final: true, observed: "lost", loss: { lossSats: entry.advanceSats, height, reason: "NOT_IN_REPLAY" } };
+    }
+    if (confirmations <= -RELAY_ADVANCE_FINAL_CONFIRMATIONS) {
+      // The reveal can never confirm. Its commit usually cannot either.
+      const loss = await commitLoss(entry, currentHeight, "REVEAL_CONFLICTED");
+      return { final: true, observed: "unpaid", ...(loss ? { loss } : {}) };
+    }
+    if (confirmations > 0 || (await isTransactionKnown(entry.revealTxid))) return null;
+    // Evicted or dropped, and perhaps never to return. Waiting a few blocks covers a bitcoind that just restarted.
+    const missingSinceHeight = entry.missingSinceHeight ?? currentHeight;
+    if (currentHeight < missingSinceHeight + RELAY_MISSING_REVEAL_BLOCKS) return { missingSinceHeight };
+    const loss = await commitLoss(entry, missingSinceHeight, "REVEAL_MISSING");
+    const final = currentHeight >= missingSinceHeight + RELAY_MISSING_REVEAL_FORGET_BLOCKS;
+    return { final, observed: "missing", missingSinceHeight, ...(loss ? { loss } : {}) };
+  }
+
+  // The loss of an advance whose reveal is not going to confirm: the fee of its commit, in the block that took it, or
+  // null when the commit has not confirmed. A row of an older release whose commit cannot be found counts in full.
+  async function commitLoss(entry, fallbackHeight, reason) {
+    const commit = await getCommitPayment({ revealTxid: entry.revealTxid, commitTxid: entry.commitTxid });
+    if (commit.status === "unknown") return { lossSats: entry.advanceSats, height: fallbackHeight, reason };
+    if (commit.status !== "confirmed") return null;
+    const lossSats = entry.commitFeeSats ?? commit.feeSats ?? entry.advanceSats;
+    return { lossSats, height: commit.height ?? fallbackHeight, reason };
+  }
+
+  // Every poll: settles each broadcast advance against chain replay. Credited advances leave the ledger, lost ones move
+  // to the loss budget with an alert; only advances still undecided stay, so the ledger never fills with old relays.
+  async function reconcileAdvanceLedger() {
+    const currentHeight = await getHeight();
+    lossGuard.setHeight(currentHeight);
+    let changed = false;
+    for (const entry of [...advanceLedger]) {
+      let settled;
+      try {
+        settled = await settleAdvance(entry, currentHeight);
+      } catch (error) {
+        process.stderr.write(`zerosats relay: advance ${entry.quoteId} not checked, retrying: ${error.message}\n`);
+        continue;
+      }
+      const row = advanceLedger.indexOf(entry);
+      if (row === -1) continue;
+      // A missing reveal stays in the ledger for longer than the loss window, so its loss is booked once, not on every
+      // poll after it has left the window.
+      const { loss } = settled ?? {};
+      const bookedLoss = loss && `${loss.reason}:${loss.lossSats}:${loss.height}`;
+      if (!loss) {
+        lossGuard.forgetLoss(entry.quoteId);
+      } else if (entry.bookedLoss !== bookedLoss) {
+        lossGuard.recordLoss({ quoteId: entry.quoteId, revealTxid: entry.revealTxid, ...loss });
+      }
+      if (settled?.final) advanceLedger.splice(row, 1);
+      const update = { observed: settled?.observed, missingSinceHeight: settled?.missingSinceHeight, bookedLoss };
+      changed ||= settled?.final === true || Object.keys(update).some((key) => entry[key] !== update[key]);
+      Object.assign(entry, update);
+    }
+    if (changed) await saveJournal();
   }
 
   async function reconcileMempoolReservations() {
@@ -1278,6 +1450,9 @@ export function createRelayQuoteService({
     submit,
     retryReveal,
     reconcileMempoolReservations,
+    reconcileAdvanceLedger,
+    // { paused, exposureSats, lossSats }, for this node's own log and /status state; the amounts are never published.
+    lossGuardStatus: lossGuard.status,
     restoreActiveQuotes,
     activeQuoteCount: () => [...quotes.values()].filter((state) => !isExpiredStatus(state.status)).length,
     async releaseConfirmedNullifiers(spentNullifiers) {
@@ -1290,21 +1465,6 @@ export function createRelayQuoteService({
         if (!stillReserved) pendingDetailsByTxid.delete(revealTxid);
       }
       await saveJournal();
-    },
-    async reconcileAdvanceLedger(observedVouchersByTxid = {}) {
-      const rows = advanceLedger.map((entry) => ({
-        ...entry,
-        observedVouchers: observedVouchersByTxid[entry.revealTxid] ?? null,
-        reconciled: String(observedVouchersByTxid[entry.revealTxid] ?? "") === entry.expectedVouchers,
-      }));
-      const unreconciled = rows.filter((entry) => !entry.reconciled);
-      advanceLedger.splice(
-        0,
-        advanceLedger.length,
-        ...unreconciled.map(({ observedVouchers, reconciled, ...entry }) => entry),
-      );
-      await saveJournal();
-      return rows;
     },
   });
 }

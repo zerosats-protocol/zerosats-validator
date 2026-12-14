@@ -32,17 +32,22 @@ function attachPrevouts(marketBlock, verboseBlock) {
       // Only the coinbase input has no previous output; any other missing prevout is an incomplete RPC answer.
       if (vin.coinbase !== undefined) return;
       if (!vin.prevout) throw new Error(`CHAIN_SYNC_ERROR: prevout missing for ${tx.txid}:${inputIndex}`);
-      input.prevout = { sats: btcTextToSats(vin.prevout.value), scriptHex: String(vin.prevout.scriptPubKey.hex) };
+      input.prevout = vin.prevout;
     });
   });
 }
 
 // Blocks extracted per Python run while catching up; one run per block made a 12,096-block catch-up take minutes.
 export const DEFAULT_BLOCK_BATCH_SIZE = 200;
+// A batch also ends once its raw blocks reach this size: the node holds the whole batch in memory several times over
+// (previous outputs, the extractor's JSON text, the parsed blocks), and a block count says nothing about that.
+export const DEFAULT_BLOCK_BATCH_BYTES = 8_000_000;
 // The extractor's messages when blocks in a range do not link up: the chain changed while the range was read.
 const LINKAGE_ERROR = /raw block linkage mismatch|does not link to the given previous hash/;
 
-// Only what attachPrevouts needs from getblock verbosity 3, so a batch does not hold every full verbose block.
+// Only what attachPrevouts needs from getblock verbosity 3, so a batch does not hold every full verbose block. The
+// amount is converted here, not later: its text is a slice of the RPC answer, and one kept slice keeps the whole
+// answer (several times the block's size) in memory.
 function prevoutView(verboseBlock) {
   return {
     previousblockhash: verboseBlock.previousblockhash,
@@ -54,8 +59,8 @@ function prevoutView(verboseBlock) {
               ? { coinbase: vin.coinbase }
               : {
                   prevout: vin.prevout && {
-                    value: vin.prevout.value,
-                    scriptPubKey: { hex: vin.prevout.scriptPubKey.hex },
+                    sats: btcTextToSats(vin.prevout.value),
+                    scriptHex: String(vin.prevout.scriptPubKey.hex),
                   },
                 },
           )
@@ -64,11 +69,18 @@ function prevoutView(verboseBlock) {
   };
 }
 
-export function createBitcoindBlockSource({ rpc, genesisHash, batchSize = DEFAULT_BLOCK_BATCH_SIZE }) {
+export function createBitcoindBlockSource({
+  rpc,
+  genesisHash,
+  batchSize = DEFAULT_BLOCK_BATCH_SIZE,
+  batchBytes = DEFAULT_BLOCK_BATCH_BYTES,
+}) {
   if (typeof genesisHash !== "string" || !/^[0-9a-f]{64}$/.test(genesisHash)) {
     throw new TypeError("block source needs the network genesis hash");
   }
   if (!Number.isSafeInteger(batchSize) || batchSize < 1) throw new RangeError("batchSize must be a positive integer");
+  if (!Number.isSafeInteger(batchBytes) || batchBytes < 1)
+    throw new RangeError("batchBytes must be a positive integer");
   // Blocks extracted ahead of the follower, by height. An entry is used only while its hash is still the chain's
   // hash at that height, so a reorg between extraction and use refetches instead of applying a stale block.
   const extracted = new Map();
@@ -77,11 +89,14 @@ export function createBitcoindBlockSource({ rpc, genesisHash, batchSize = DEFAUL
     const directory = await mkdtemp(join(tmpdir(), "zsat-block-"));
     try {
       const fetched = [];
-      for (let height = firstHeight; height <= lastHeight; height++) {
+      let fetchedBytes = 0;
+      for (let height = firstHeight; height <= lastHeight && fetchedBytes < batchBytes; height++) {
         const hash = height === firstHeight ? firstHash : await rpc.getBlockHash(height);
         const [rawBlockHex, verboseBlock] = await Promise.all([rpc.getRawBlock(hash), rpc.getBlockWithPrevouts(hash)]);
         const path = join(directory, `${height}.bin`);
-        await writeFile(path, hexToBytes(rawBlockHex));
+        const rawBlock = hexToBytes(rawBlockHex);
+        fetchedBytes += rawBlock.length;
+        await writeFile(path, rawBlock);
         fetched.push({ height, hash, path, prevouts: prevoutView(verboseBlock) });
       }
       const marketBlocks = extractMarketBlocks(

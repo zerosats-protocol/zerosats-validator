@@ -4,9 +4,12 @@
 // - ZSAT_TEST_LISTINGS_JSON adds listings the presignature store and the catch-up see as on-chain lots. They are
 //   an overlay read only by presig-store.mjs and presign-forwarding.mjs, so replay, consensus and state roots are
 //   untouched.
+// - ZSAT_TEST_MARKET_OPEN opens the market in the first replayed block, instead of after the mint, the fallback delay
+//   and the warmup (13,000 blocks).
 // It patches the same source text in this release and in a28947a89 (the "older release" node of the test).
 const CONSENSUS_MODULE_SUFFIX = "/packages/zsat-core/src/params/consensus.mjs";
 const MARKET_CHAIN_STATE_SUFFIX = "/packages/zsat-core/src/state/market-chain-state.mjs";
+const NODE_LEDGER_SUFFIX = "/packages/zsat-core/src/state/node-ledger.mjs";
 const PRESIGN_STORE_SUFFIX = "/e2e1/node-api/presig-store.mjs";
 const FORWARDING_SUFFIX = "/e2e1/node-api/presign-forwarding.mjs";
 const ORIGINAL_REGTEST_START =
@@ -45,6 +48,11 @@ export async function load(url, context, nextLoad) {
 `;
     const marker = "  const { config } = options ?? {};";
     return { ...loaded, source: replaceOrThrow(source, marker, `${injection}${marker}`, "chain state construction") };
+  }
+  if (url.endsWith(NODE_LEDGER_SUFFIX) && process.env.ZSAT_TEST_MARKET_OPEN) {
+    const marker = "  const validNodeCount = countValidMarketNodes(ledger, height);\n  if (ledger.marketOpenedAtHeight";
+    const opened = `  ledger.marketOpenedAtHeight ??= height;\n${marker}`;
+    return { ...loaded, source: replaceOrThrow(source, marker, opened, "the market gate") };
   }
   if (url.endsWith(PRESIGN_STORE_SUFFIX) && process.env.ZSAT_TEST_LISTINGS_JSON) {
     const patched = replaceOrThrow(

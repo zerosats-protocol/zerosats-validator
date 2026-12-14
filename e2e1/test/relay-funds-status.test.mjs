@@ -47,3 +47,15 @@ test("a failed wallet query reports unknown and is logged once", async () => {
   assert.deepEqual(status.state, { state: "unknown" });
   assert.deepEqual(logs, ["zerosats relay: funding check failed: connect ECONNREFUSED"]);
 });
+
+test("the stop-loss is reported as paused, without its amounts", async () => {
+  let paused = false;
+  const status = createRelayFundsStatus({
+    readFunding: async () => ({ utxoCount: 4, totalSats: 400_000n }),
+    isPaused: () => paused,
+  });
+  await status.refresh();
+  assert.deepEqual(status.state, { state: "ready" });
+  paused = true;
+  assert.deepEqual(status.state, { state: "paused" });
+});

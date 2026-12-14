@@ -8,13 +8,15 @@ export const RELAY_FUNDS_STATES = Object.freeze({
   unknown: "unknown",
   ready: "ready",
   insufficientFunds: "insufficient_funds",
+  // The stop-loss (relay-loss-guard.mjs) refuses new quotes; the operator log has the amounts.
+  paused: "paused",
 });
 
 // A relay quote spends one wallet UTXO in the commit phase and at least one in the reveal phase.
 const MINIMUM_RELAY_UTXOS = 2;
 
 /** readFunding() resolves to { utxoCount, totalSats } (totalSats a bigint); null when the relay is disabled. */
-export function createRelayFundsStatus({ readFunding = null, log = () => {} } = {}) {
+export function createRelayFundsStatus({ readFunding = null, isPaused = () => false, log = () => {} } = {}) {
   let snapshot = null;
   let failedAtTotalSats = null;
   let queryFailed = false;
@@ -39,6 +41,7 @@ export function createRelayFundsStatus({ readFunding = null, log = () => {} } = 
     /** The /status relay field. */
     get state() {
       if (readFunding === null) return { state: RELAY_FUNDS_STATES.disabled };
+      if (isPaused()) return { state: RELAY_FUNDS_STATES.paused };
       if (queryFailed || snapshot === null) return { state: RELAY_FUNDS_STATES.unknown };
       const tooFewUtxos = snapshot.utxoCount < MINIMUM_RELAY_UTXOS;
       const stillShort = failedAtTotalSats !== null && snapshot.totalSats <= failedAtTotalSats;

@@ -43,6 +43,7 @@ import {
   quietPeriodRefusal,
   relayRuleRefusal,
 } from "./relay-rule-gate.mjs";
+import { RELAY_LOSS_BUDGET_REACHED, RELAY_OUTSTANDING_LIMIT } from "./relay-loss-guard.mjs";
 import {
   EXPLORER_MAX_BLOCKS,
   EXPLORER_MAX_POINTS,
@@ -567,6 +568,12 @@ function relayServiceError(error, logInternalError, relayLog = {}) {
     logInternalError(`zerosats node: relay wallet cannot fund a quote: ${error.message}`);
     return new RequestError(503, "INSUFFICIENT_NODE_FUNDS", "the relay node cannot fund a transaction right now");
   }
+  // The stop-loss refuses new quotes (relay-loss-guard.mjs, which logs the reason and the amounts once). Wallets get the
+  // answer they already handle as "this node cannot pay now, try another", without the node's limits.
+  if (error.code === RELAY_OUTSTANDING_LIMIT || error.code === RELAY_LOSS_BUDGET_REACHED) {
+    return new RequestError(503, "INSUFFICIENT_NODE_FUNDS", "the relay node cannot fund a transaction right now");
+  }
+  if (error.code === "NODE_SYNCING") return new RequestError(503, "NODE_SYNCING", error.message);
   // The operator's configured payout script is not a valid staked node's: no wallet may pay it. The code tells the
   // wallet this node cannot relay; the log tells the operator what to fix.
   if (error.code === "RELAY_NODE_NOT_STAKED") {

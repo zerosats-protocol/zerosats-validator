@@ -311,6 +311,8 @@ export function createChainFollower({
   checkpointHash = null,
   deferCheckpointHash = false,
   spendIndex = null,
+  // What replay credited to this node's own relays (relay-voucher-index.mjs); only a relay node has one.
+  relayVoucherIndex = null,
   network = null,
   // The node's MINT referral mode (mintReferralModeFor(config)); by default the network's own mode.
   referralMode = null,
@@ -379,6 +381,7 @@ export function createChainFollower({
       }
     }
     spendIndex?.dropAbove(height);
+    relayVoucherIndex?.dropAbove(height);
     const leafCount = chainState.ledger.noteCommitments.length;
     for (const [commitment, leafIndex] of commitmentLeafIndex) {
       if (leafIndex >= leafCount) commitmentLeafIndex.delete(commitment);
@@ -441,6 +444,7 @@ export function createChainFollower({
           })),
       );
       const firstRefundIndex = chainState.ledger.refundLedger.length;
+      relayVoucherIndex?.beforeBlock(chainState.nodeLedger);
       await chainState.apply(block);
       let noteRoot;
       try {
@@ -562,6 +566,11 @@ export function createChainFollower({
         explorerTransactionIndex.set(transaction.txid, { height, transaction });
       }
       spendIndex?.addBlock(height, block.transactions);
+      relayVoucherIndex?.addBlock(height, {
+        events: orderedEvents,
+        transactions: block.transactions,
+        nodeLedger: chainState.nodeLedger,
+      });
       indexNewCommitments(firstLeafIndex);
     });
     return true;

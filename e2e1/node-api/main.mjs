@@ -26,13 +26,19 @@ import {
   DEFAULT_DIGEST_SAFETY_MARGIN_BLOCKS,
   MAX_FEE_RATE_SAT_VB,
 } from "../../packages/zsat-core/src/params/wallet.mjs";
+import {
+  RELAY_DEFAULT_LOSS_BUDGET_SATS,
+  RELAY_DEFAULT_MAX_OUTSTANDING_SATS,
+} from "../../packages/zsat-core/src/params/relay.mjs";
 import { validateNodeApiUrl } from "../../packages/zsat-core/src/rules/node-api-url.mjs";
 import { createRelayQuoteService, assertRelayAllowedOnNetwork } from "./relay-quotes.mjs";
 import { createBitcoindRelayWallet } from "./relay-wallet.mjs";
-import { createRelayDraftValidator } from "./relay-validation.mjs";
+import { createRelayDraftValidator, createRelaySpendVerifiers } from "./relay-validation.mjs";
 import { createRelayCarrierKeyProvider } from "./relay-key-store.mjs";
 import { createRelayQuoteJournal } from "./relay-journal.mjs";
 import { createRelayCurrentStateValidator } from "./relay-state-validation.mjs";
+import { createRelaySpendGuard } from "./relay-spend-guard.mjs";
+import { createRelayVoucherIndex } from "./relay-voucher-index.mjs";
 import { createRelayOwnPayoutCheck } from "./relay-own-payout.mjs";
 import { validateNodeStartupConfiguration } from "./network-safety.mjs";
 import { createStartupSyncController } from "./startup-sync.mjs";
@@ -69,6 +75,8 @@ const E2E_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // sendrawtransaction errors that describe the transaction itself (verify error, already in chain, rejected).
 const RELAY_REJECTION_CODES = new Set([-25, -26, -27]);
+// Upper bound of the two relay limits in sats (1 BTC); 0 stops new quotes and leaves the rest of the node running.
+const MAX_RELAY_LIMIT_SATS = 100_000_000;
 
 function requiredSetting(name) {
   const value = process.env[name];
@@ -223,11 +231,17 @@ async function main() {
       maximum: 10_000,
     }),
   });
+  const relayVoucherIndex = relayEnabled
+    ? createRelayVoucherIndex({
+        payoutScriptHex: requiredSetting("ZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX").toLowerCase(),
+      })
+    : null;
   const follower = createChainFollower({
     chainState,
     blockSource: deferredBlockSource,
     deferCheckpointHash: true,
     spendIndex,
+    relayVoucherIndex,
     network,
     referralMode: mintReferralModeFor(config),
   });
@@ -243,6 +257,7 @@ async function main() {
   };
   let relayQuoteService = null;
   let relayWallet = null;
+  let relaySpendGuard = null;
   let restoreRelayQuotes = async () => {};
   if (relayEnabled) {
     // Reject local relay configuration errors before entering the bitcoind wait loop.
@@ -258,6 +273,7 @@ async function main() {
       carrierCommitSats: config.market?.carrier_commit_sats ?? config.mint?.carrier_commit_sats,
       getCarrierKey,
     });
+    relaySpendGuard = createRelaySpendGuard({ rpc, follower, verifiers: createRelaySpendVerifiers({ config }) });
     relayQuoteService = createRelayQuoteService({
       enabled: true,
       retryPayloadRefusal: async (payloadHex) =>
@@ -280,6 +296,23 @@ async function main() {
       releaseCommitOutputs: relayWallet.releaseCommitOutputs,
       areInputsUnspentOnChain: relayWallet.areInputsUnspentOnChain,
       sweepCarrierOutput: relayWallet.sweepCarrierOutput,
+      isNullifierSpent: (nullifier) => follower.read(({ ledger }) => ledger.spentNullifiers.has(String(nullifier))),
+      findSpendConflict: relaySpendGuard.findSpendConflict,
+      getRevealOutcome: async (revealTxid) => relayVoucherIndex.outcome(revealTxid),
+      getConfirmation: relayWallet.getConfirmation,
+      getCommitPayment: relayWallet.getCommitPayment,
+      maxOutstandingSats: BigInt(
+        optionalIntegerSetting("ZSAT_RELAY_MAX_OUTSTANDING_SATS", Number(RELAY_DEFAULT_MAX_OUTSTANDING_SATS), {
+          minimum: 0,
+          maximum: MAX_RELAY_LIMIT_SATS,
+        }),
+      ),
+      lossBudgetSats: BigInt(
+        optionalIntegerSetting("ZSAT_RELAY_LOSS_BUDGET_SATS", Number(RELAY_DEFAULT_LOSS_BUDGET_SATS), {
+          minimum: 0,
+          maximum: MAX_RELAY_LIMIT_SATS,
+        }),
+      ),
       isOwnPayoutStaked: createRelayOwnPayoutCheck({ follower, ownPayoutScriptHex }),
       validateDraft: createRelayDraftValidator({ config }),
       validateCurrentState: createRelayCurrentStateValidator({
@@ -296,6 +329,7 @@ async function main() {
   // /status reports whether the relay wallet can fund quotes, without its balance (relay-funds-status.mjs).
   const relayFunds = createRelayFundsStatus({
     readFunding: relayWallet ? () => relayWallet.fundingSnapshot() : null,
+    isPaused: () => relayQuoteService?.lossGuardStatus().paused === true,
     log: (message) => process.stderr.write(`${message}\n`),
   });
   const relayQuoteProxy = {
@@ -586,11 +620,14 @@ async function main() {
       await refreshAnchorMempool();
       return;
     }
-    // Two separate attempts: each ends with a journal write, and while the journal cannot be written the first must
-    // not keep the second, which also retries failed unlocks, from running.
+    // Not awaited: the first scan of a full mempool takes a while and must not hold up the bookkeeping below.
+    void relaySpendGuard.refresh();
+    // Separate attempts: each ends with a journal write, and while the journal cannot be written one must not keep the
+    // next (which also retries failed unlocks, or settles the advances) from running.
     const relayBookkeeping = [
       () => follower.read(({ ledger }) => relayQuoteService.releaseConfirmedNullifiers(ledger.spentNullifiers)),
       () => relayQuoteService.reconcileMempoolReservations(),
+      () => relayQuoteService.reconcileAdvanceLedger(),
     ];
     for (const step of relayBookkeeping) {
       try {

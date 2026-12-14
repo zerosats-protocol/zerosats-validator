@@ -619,6 +619,32 @@ test("a relay wallet that cannot fund a quote answers 503 INSUFFICIENT_NODE_FUND
   }
 });
 
+test("a paused relay answers as a node without funds and never shows its limits", async () => {
+  for (const [code, status, answer] of [
+    ["RELAY_OUTSTANDING_LIMIT", 503, "INSUFFICIENT_NODE_FUNDS"],
+    ["RELAY_LOSS_BUDGET_REACHED", 503, "INSUFFICIENT_NODE_FUNDS"],
+    ["NODE_SYNCING", 503, "NODE_SYNCING"],
+    ["NULLIFIER_ALREADY_SPENT", 422, "NULLIFIER_ALREADY_SPENT"],
+  ]) {
+    const relayQuoteService = {
+      enabled: true,
+      createQuote: async () => {
+        throw Object.assign(new Error("internal wording"), { code });
+      },
+    };
+    const node = await startNode(chainOf(1), { relayQuoteService });
+    try {
+      const quote = await node.post("/relay/quote", JSON.stringify({ operation: "TRANSFER" }));
+      assert.deepEqual([quote.status, quote.body.error.code], [status, answer]);
+      if (answer === "INSUFFICIENT_NODE_FUNDS") {
+        assert.equal(quote.body.error.message, "the relay node cannot fund a transaction right now");
+      }
+    } finally {
+      await node.close();
+    }
+  }
+});
+
 test("behind a proxy that names the client, relay limits are counted per client, not per proxy", async () => {
   const connectionKeys = [];
   const relayQuoteService = {

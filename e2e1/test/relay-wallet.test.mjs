@@ -530,3 +530,53 @@ test("RB4: the carrier sweep spends the carrier leaf to a fresh wallet script wi
   assert.ok(feeSats * 4n >= 5n * BigInt(sweep.vsize), `sweep fee ${feeSats} for ${sweep.vsize} vB`);
   assert.ok(feeSats < 1_000n, `sweep fee ${feeSats}`);
 });
+
+test("a transaction's confirmations are the wallet's own count, conflicts included", async () => {
+  const answers = {
+    confirmed: { confirmations: 7, blockheight: 90 },
+    conflicted: { confirmations: -6 },
+    malformed: {},
+  };
+  const wallet = createBitcoindRelayWallet({
+    getCarrierKey: async () => ({ secretKey: carrierSecretKey }),
+    rpc: {
+      async call(method, [txid]) {
+        assert.equal(method, "gettransaction");
+        if (txid === "down") throw new Error("connect ECONNREFUSED");
+        if (answers[txid]) return answers[txid];
+        throw Object.assign(new Error("Invalid or non-wallet transaction id"), { code: -5 });
+      },
+    },
+  });
+  assert.deepEqual(await wallet.getConfirmation("confirmed"), { confirmations: 7, height: 90 });
+  assert.deepEqual(await wallet.getConfirmation("conflicted"), { confirmations: -6, height: null });
+  assert.deepEqual(await wallet.getConfirmation("unknown"), { confirmations: 0, height: null });
+  await assert.rejects(wallet.getConfirmation("malformed"), /no confirmation count/);
+  await assert.rejects(wallet.getConfirmation("down"), /ECONNREFUSED/);
+});
+
+test("the commit under a reveal is the parent of its last input when the ledger row does not name it", async () => {
+  const [revealTxid, commitTxid, fundingTxid] = ["aa", "bb", "cc"].map((byte) => byte.repeat(32));
+  const transactions = {
+    [revealTxid]: { confirmations: 0, decoded: { vin: [{ txid: fundingTxid }, { txid: commitTxid }] } },
+    [commitTxid]: { confirmations: 9, blockheight: 90, fee: -0.000002 },
+  };
+  const wallet = createBitcoindRelayWallet({
+    getCarrierKey: async () => ({ secretKey: carrierSecretKey }),
+    rpc: {
+      async call(method, [txid], { exactNumbers = false } = {}) {
+        const answer = method === "gettransaction" && transactions[txid];
+        if (!answer) throw Object.assign(new Error("not found"), { code: -5 });
+        if (!exactNumbers) return answer;
+        return { confirmations: "9", blockheight: "90", fee: "-0.00000200" };
+      },
+    },
+  });
+  const paid = { status: "confirmed", height: 90, feeSats: "200" };
+  assert.deepEqual(await wallet.getCommitPayment({ revealTxid }), paid);
+  assert.deepEqual(await wallet.getCommitPayment({ revealTxid: "dd".repeat(32), commitTxid }), paid);
+  const unpaid = { height: null, feeSats: null };
+  assert.deepEqual(await wallet.getCommitPayment({ revealTxid: "dd".repeat(32) }), { status: "unknown", ...unpaid });
+  delete transactions[commitTxid];
+  assert.deepEqual(await wallet.getCommitPayment({ revealTxid }), { status: "absent", ...unpaid });
+});

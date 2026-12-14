@@ -13,17 +13,13 @@ import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildPoseidon } from "circomlibjs";
 import { schnorr } from "@noble/curves/secp256k1.js";
 import { p2tr, SigHash, Transaction } from "@scure/btc-signer";
 import { createBitcoindRpc } from "../node-api/bitcoind-rpc.mjs";
-import { buildAndBroadcastStake } from "../scripts/m3_strict_mini_stake_builder.mjs";
-import { finalize, buildAnchorPresignPsbt } from "../wallet-api/psbt.mjs";
-import { buildStake, prepareStake } from "../wallet-api/proof-transactions.mjs";
-import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
-import { signCarrierInput } from "../node-api/relay-wallet.mjs";
+import { buildAnchorPresignPsbt } from "../wallet-api/psbt.mjs";
 import { ATOMIC_PER_SHARE } from "../../packages/zsat-core/src/params/consensus.mjs";
 import { lotSellerPresignSats } from "../../packages/zsat-core/src/rules/anchor-presign.mjs";
+import { createSeedNotes, sendStake } from "./helpers/regtest-stake.mjs";
 import { findBitcoind, freePort, startRegtestBitcoind, stopChild } from "./helpers/regtest-processes.mjs";
 
 const bitcoindPath = await findBitcoind();
@@ -301,89 +297,6 @@ function presign(lotIndex, sighash = SigHash.SINGLE_ANYONECANPAY) {
   const tx = Transaction.fromPSBT(Buffer.from(built.psbt, "base64"));
   tx.sign(sellerSecret, [sighash]);
   return Buffer.from(tx.toPSBT()).toString("base64");
-}
-
-async function createSeedNotes(config, count) {
-  const poseidon = await buildPoseidon();
-  const hashField = (...values) => poseidon.F.toObject(poseidon(values.map(BigInt))).toString();
-  const valueAtomic = (BigInt(config.nodes.stake_atomic_zsat) * 2n).toString();
-  const credits = "2";
-  return Array.from({ length: count }, (unused, index) => {
-    const spendSecret = String(23456 + index);
-    const ownerPk = hashField(spendSecret);
-    const rho = String(888 + index);
-    const commitment = hashField("0", valueAtomic, credits, ownerPk, rho);
-    return {
-      note: { assetId: "0", value: valueAtomic, valueAtomic, credits, ownerPk, rho, s: "0", commitment },
-      spendSecret,
-      commitment,
-      valueAtomic,
-    };
-  });
-}
-
-async function sendStake({
-  minerRpc,
-  walletScriptHex,
-  config,
-  seed,
-  leafCommitments,
-  nodeSecretHex,
-  nodePayoutScriptHex,
-}) {
-  setWalletNetwork("regtest");
-  const build = new URL("../build/transfer2x2-referral/", import.meta.url).pathname;
-  const verificationKeyPath = join(build, "verification_key.json");
-  const verificationKey = JSON.parse(await readFile(verificationKeyPath, "utf8"));
-  const carrierSecretKey = new Uint8Array(32);
-  carrierSecretKey[31] = 19;
-  const fundingCoins = async () => {
-    const rows = await minerRpc.call("listunspent", [1, 9_999_999, [], true], { exactNumbers: true });
-    const selected = rows.filter((row) => row.scriptPubKey === walletScriptHex).slice(0, 2);
-    if (selected.length !== 2) throw new Error(`need two confirmed stake funding coins, found ${selected.length}`);
-    return selected.map((row) => ({
-      txid: row.txid,
-      index: Number(row.vout),
-      scriptHex: row.scriptPubKey,
-      amountSats: btcToSats(row.amount).toString(),
-    }));
-  };
-  const broadcast = async (draft) => {
-    const commitSigned = await minerRpc.call("walletprocesspsbt", [draft.commitPsbt, true, "DEFAULT", true]);
-    const revealSigned = await minerRpc.call("walletprocesspsbt", [draft.revealPsbt, true, "DEFAULT", true]);
-    const commit = finalize(commitSigned.psbt);
-    const reveal = finalize(signCarrierInput(revealSigned.psbt, carrierSecretKey));
-    const commitTxid = await minerRpc.call("sendrawtransaction", [commit.rawTransactionHex]);
-    const revealTxid = await minerRpc.call("sendrawtransaction", [reveal.rawTransactionHex]);
-    return { commitTxid, txid: revealTxid };
-  };
-  return buildAndBroadcastStake({
-    configPath: new URL("../config.json", import.meta.url).pathname,
-    wasmPath: join(build, "transfer2x2-referral_js", "transfer2x2-referral.wasm"),
-    zkeyPath: join(build, "transfer2x2-referral-local-test.zkey"),
-    verificationKeyPath,
-    note: seed.note,
-    spendSecret: seed.spendSecret,
-    leafCommitments,
-    stakeAtomic: config.nodes.stake_atomic_zsat,
-    nodePayoutScriptHex,
-    nodeSecretHex,
-    config,
-    statusView: { config, ruleVersion: 1, proofKeys: { stake: verificationKey } },
-    wallet: { scriptHex: walletScriptHex },
-    fundingCoins,
-    buildStake,
-    prepareStake,
-    pubSchnorr: schnorr.getPublicKey,
-    secret: () => carrierSecretKey,
-    broadcast,
-    label: "presign forwarding regtest stake",
-  });
-}
-
-function btcToSats(value) {
-  const [whole, fractional = ""] = String(value).split(".");
-  return BigInt(whole) * 100_000_000n + BigInt(fractional.padEnd(8, "0"));
 }
 
 const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
