@@ -29,6 +29,7 @@ export {
   buildDerivationMessage,
   isOfficialOrigin,
   deriveSpendKeys,
+  deriveReferralViewPk,
   estimatePassphraseKdfMs,
   signDerivationMessageTwice,
   verifyDeterministicSignatures,

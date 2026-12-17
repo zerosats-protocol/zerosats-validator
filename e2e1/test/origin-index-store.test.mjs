@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { extractMarketBlocks } from "../src/market-chain-replay.mjs";
-import { verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import { validateListingTerms, validateMultiListingBuyPayment } from "../src/market-listing-verifier.mjs";
 import { verifyMintTransactionForTesting } from "../scripts/helpers/mint-verifier-testing.mjs";
 import {
@@ -57,7 +57,7 @@ function chainOptions(config, testConfiguration, originIndexStore = null) {
     claimAware: true,
     prevoutSource: "block",
     ...(originIndexStore ? { originIndexStore } : {}),
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
     verifyMint: async (context) =>
       verifyMintTransactionForTesting(
         {

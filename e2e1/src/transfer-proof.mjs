@@ -14,6 +14,7 @@ import { mintReportAllocation } from "./mint-report-allocation.mjs";
 import { commitmentsForMintNotes } from "./mint-note-tree.mjs";
 import { encodeMarketPayload } from "./market-payload.mjs";
 import { encodeGroth16Proof, validateGroth16PublicInputs, verifyGroth16 } from "./groth16-proof-binary.mjs";
+import { verificationKeyPathFor } from "./proof-key-files.mjs";
 import { loadVerificationKey } from "./verification-keys.mjs";
 import { deriveTransferOutputRhosForInputs } from "../../packages/zsat-core/src/rules/transfer-rho.mjs";
 import { merklePathsForLeaves, prepareSpendInputs } from "./spend-witness.mjs";
@@ -77,7 +78,8 @@ export async function createKnownNoteSpendProof({
   const proving = await groth16.fullProve(statement.circuitInput, wasmPath, zkeyPath);
   const vkey = await loadVerificationKey(
     "transfer2x2-referral",
-    new URL("../build/transfer2x2-referral/verification_key.json", import.meta.url),
+    verificationKeyPathFor("transfer2x2-referral", config.protocol?.network),
+    config.protocol?.network,
   );
   validateGroth16PublicInputs(proving.publicSignals);
   if (!(await verifyGroth16(vkey, proving.publicSignals, proving.proof)))
@@ -253,7 +255,8 @@ export async function createReferralSpendProof({
   const proving = await groth16.fullProve(input, wasmPath, zkeyPath);
   const vkey = await loadVerificationKey(
     "transfer2x2-referral",
-    new URL("../build/transfer2x2-referral/verification_key.json", import.meta.url),
+    verificationKeyPathFor("transfer2x2-referral", config.protocol?.network),
+    config.protocol?.network,
   );
   validateGroth16PublicInputs(proving.publicSignals);
   if (!(await verifyGroth16(vkey, proving.publicSignals, proving.proof)))

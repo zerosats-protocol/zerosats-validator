@@ -11,7 +11,7 @@ export const { zKey, powersOfTau } = createRequire(import.meta.url)("snarkjs");
 
 // Every circuit in the mainnet launch ceremony. One ceremony covers all of them; each circuit has its own zkey chain,
 // and every participant contributes to every chain in the same round.
-// consensusKey names the entry in VERIFICATION_KEY_SHA256 (packages/zsat-core/src/params/consensus.mjs).
+// consensusKey names the entry in VERIFICATION_KEY_SHA256 (zsat-core params/verification-key-files.mjs).
 // Project decision: hold (the chat holding proof) is not in the launch ceremony. It is not consensus, and private chat
 // stays off until it has its own client, relay, audit and a separate hold-only ceremony (README "Circuits").
 export const CIRCUITS = Object.freeze([

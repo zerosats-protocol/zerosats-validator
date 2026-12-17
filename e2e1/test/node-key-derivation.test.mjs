@@ -27,7 +27,7 @@ const hexBytes = (hex) => Uint8Array.from(hex.match(/../g), (byte) => Number.par
 test("node signing keys match the independent vectors for every network and index", () => {
   assert.equal(NODE_SIGN_KEY_DOMAIN, "ZSAT-NODE-SIGN-v1\0");
   assert.equal(MAX_NODE_SIGN_KEY_INDEX, 2 ** 31 - 1);
-  assert.equal(vectors.vectors.length, 12);
+  assert.equal(vectors.vectors.length, 4 * primitives.NODE_SIGN_KEY_NETWORKS.length);
   assert.ok(vectors.vectors.some((vector) => vector.oddY) && vectors.vectors.some((vector) => !vector.oddY));
   for (const vector of vectors.vectors) {
     const secretHex = deriveNodeSigningSecretFromSeed({
@@ -87,10 +87,10 @@ test("the node signing domain is separate from every seed-keyed wallet domain", 
     BigInt((await deriveVoucherBuySpendSecretFromSeed({ seedHex, keyIndex: 1 })).buyerSpendSecret),
   ];
   for (const other of others) assert.notEqual(nodeSecret, other);
-  const perNetwork = ["mainnet", "signet", "regtest"].map((network) =>
+  const perNetwork = primitives.NODE_SIGN_KEY_NETWORKS.map((network) =>
     deriveNodeSigningSecretFromSeed({ seedHex, network, nodeIndex: 1 }),
   );
-  assert.equal(new Set(perNetwork).size, 3);
+  assert.equal(new Set(perNetwork).size, 4);
 });
 
 test("node signing key derivation rejects bad seeds, networks and indexes", () => {

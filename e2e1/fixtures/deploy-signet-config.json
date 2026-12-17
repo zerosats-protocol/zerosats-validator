@@ -1,0 +1,74 @@
+[
+  {
+    "name": "node 1: official, Tor onion",
+    "settings": {
+      "ROLE": "official",
+      "TOR_MODE": "onion",
+      "ORIGIN_INDEX": "off",
+      "NODE_PAYOUT_SCRIPT": "51201111111111111111111111111111111111111111111111111111111111111111",
+      "PREVIOUS_PUBLIC_API_LINE": "ZSAT_PUBLIC_API_URL=https://192.0.2.1:8443",
+      "PREVIOUS_UPGRADE_SIGNAL_LINE": "",
+      "PREVIOUS_SERVED_STAKES_LINE": ""
+    },
+    "files": {
+      "bitcoin.conf": "# Managed by Zerosats install.sh: changes here are overwritten. Put local additions (addnode=...) in extra.conf.\nsignet=1\nserver=1\ntxindex=0\nprune=10000\n# 300 MB: raising it OOM-killed bitcoind in a 4 GB container (2026-11-03); keep it.\ndbcache=300\n# signet often has no fee estimate; the relay wallet (DIGESTs, relayed txs) then pays 2 sat/vB.\nfallbackfee=0.00002\nmaxconnections=24\nlisten=0\nincludeconf=extra.conf\n\n[signet]\nrpcbind=127.0.0.1\nrpcallowip=127.0.0.1\nrpcport=38332\nrpcauth=zsatnode:salt$hash\n# TOR_MODE=onion: clearnet peers direct, onion peers through Tor. Use TOR_MODE=all to hide the server IP.\nonion=127.0.0.1:9050\n",
+      "bitcoind-signet.service": "[Unit]\nDescription=Bitcoin Core (signet) for the Zerosats internal test\nAfter=network-online.target tor.service\nWants=network-online.target tor.service\n\n[Service]\nUser=bitcoind\nGroup=bitcoind\nType=simple\nExecStart=/usr/local/bin/bitcoind -datadir=/var/lib/bitcoind-signet -conf=/var/lib/bitcoind-signet/bitcoin.conf -printtoconsole=0\nRestart=on-failure\nRestartSec=30\nTimeoutStopSec=600\nPrivateTmp=true\nProtectSystem=full\nNoNewPrivileges=true\nMemoryMax=2G\n\n[Install]\nWantedBy=multi-user.target\n",
+      "node.env": "# Managed by Zerosats install.sh (re-run it to change). The node never logs client addresses.\nZSAT_NETWORK=signet\nZSAT_CONFIG=/opt/zsat/e2e1/config.signet.json\nZSAT_API_HOST=127.0.0.1\nZSAT_API_PORT=8080\nZSAT_BITCOIND_RPC_URL=http://127.0.0.1:38332/wallet/zsat-relay\nZSAT_BITCOIND_CREDENTIALS=/etc/zsat/bitcoind-rpc.credentials\nZSAT_POLL_SECONDS=15\nZSAT_CLIENT_ADDRESS_HEADER=x-real-ip\nZSAT_RELAY_ENABLED=true\nZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX=51201111111111111111111111111111111111111111111111111111111111111111\nZSAT_RELAY_CARRIER_KEY_FILE=/var/lib/zsat/relay-carrier.key\nZSAT_RELAY_CARRIER_INDEX_FILE=/var/lib/zsat/relay-carrier-index.json\nZSAT_RELAY_QUOTES_FILE=/var/lib/zsat/relay-quotes.json\nZSAT_NODE_SIGN_KEY_FILE=/var/lib/zsat/node-sign.key\nZSAT_DIGEST_STATE_FILE=/var/lib/zsat/digest-state.json\nZSAT_PRESIGN_STATE_FILE=/var/lib/zsat/presign-state.json\nZSAT_PAYOUT_BITCOIND_WALLET=zsat-hot\nZSAT_PUBLIC_API_URL=https://192.0.2.1:8443\n",
+      "zsat-node.service": "[Unit]\nDescription=Zerosats node data API (signet internal test)\nAfter=bitcoind-signet.service\nRequires=bitcoind-signet.service\n\n[Service]\nUser=zsat\nGroup=zsat\nType=simple\nWorkingDirectory=/opt/zsat/e2e1\nEnvironmentFile=/etc/zsat/node.env\nEnvironment=PATH=/opt/zsat-venv/bin:/usr/local/bin:/usr/bin:/bin\nEnvironment=NODE_OPTIONS=--max-old-space-size=1600\nExecStart=/usr/local/bin/node node-api/main.mjs\nRestart=on-failure\nRestartSec=30\nPrivateTmp=true\nProtectSystem=full\nProtectHome=true\nNoNewPrivileges=true\nReadWritePaths=/var/lib/zsat\nUMask=0077\nMemoryMax=2400M\n\n[Install]\nWantedBy=multi-user.target\n"
+    }
+  },
+  {
+    "name": "node 2: node only, no Tor",
+    "settings": {
+      "ROLE": "node",
+      "TOR_MODE": "off",
+      "ORIGIN_INDEX": "off",
+      "NODE_PAYOUT_SCRIPT": "51202222222222222222222222222222222222222222222222222222222222222222",
+      "PREVIOUS_PUBLIC_API_LINE": "ZSAT_PUBLIC_API_URL=https://192.0.2.1:8443",
+      "PREVIOUS_UPGRADE_SIGNAL_LINE": "",
+      "PREVIOUS_SERVED_STAKES_LINE": ""
+    },
+    "files": {
+      "bitcoin.conf": "# Managed by Zerosats install.sh: changes here are overwritten. Put local additions (addnode=...) in extra.conf.\nsignet=1\nserver=1\ntxindex=0\nprune=10000\n# 300 MB: raising it OOM-killed bitcoind in a 4 GB container (2026-11-03); keep it.\ndbcache=300\n# signet often has no fee estimate; the relay wallet (DIGESTs, relayed txs) then pays 2 sat/vB.\nfallbackfee=0.00002\nmaxconnections=24\nlisten=0\nincludeconf=extra.conf\n\n[signet]\nrpcbind=127.0.0.1\nrpcallowip=127.0.0.1\nrpcport=38332\nrpcauth=zsatnode:salt$hash\n",
+      "bitcoind-signet.service": "[Unit]\nDescription=Bitcoin Core (signet) for the Zerosats internal test\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nUser=bitcoind\nGroup=bitcoind\nType=simple\nExecStart=/usr/local/bin/bitcoind -datadir=/var/lib/bitcoind-signet -conf=/var/lib/bitcoind-signet/bitcoin.conf -printtoconsole=0\nRestart=on-failure\nRestartSec=30\nTimeoutStopSec=600\nPrivateTmp=true\nProtectSystem=full\nNoNewPrivileges=true\nMemoryMax=2G\n\n[Install]\nWantedBy=multi-user.target\n",
+      "node.env": "# Managed by Zerosats install.sh (re-run it to change). The node never logs client addresses.\nZSAT_NETWORK=signet\nZSAT_CONFIG=/opt/zsat/e2e1/config.signet.json\nZSAT_API_HOST=127.0.0.1\nZSAT_API_PORT=8080\nZSAT_BITCOIND_RPC_URL=http://127.0.0.1:38332/wallet/zsat-relay\nZSAT_BITCOIND_CREDENTIALS=/etc/zsat/bitcoind-rpc.credentials\nZSAT_POLL_SECONDS=15\nZSAT_CLIENT_ADDRESS_HEADER=x-real-ip\nZSAT_RELAY_ENABLED=true\nZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX=51202222222222222222222222222222222222222222222222222222222222222222\nZSAT_RELAY_CARRIER_KEY_FILE=/var/lib/zsat/relay-carrier.key\nZSAT_RELAY_CARRIER_INDEX_FILE=/var/lib/zsat/relay-carrier-index.json\nZSAT_RELAY_QUOTES_FILE=/var/lib/zsat/relay-quotes.json\nZSAT_NODE_SIGN_KEY_FILE=/var/lib/zsat/node-sign.key\nZSAT_DIGEST_STATE_FILE=/var/lib/zsat/digest-state.json\nZSAT_PRESIGN_STATE_FILE=/var/lib/zsat/presign-state.json\nZSAT_PUBLIC_API_URL=https://192.0.2.1:8443\n",
+      "zsat-node.service": "[Unit]\nDescription=Zerosats node data API (signet internal test)\nAfter=bitcoind-signet.service\nRequires=bitcoind-signet.service\n\n[Service]\nUser=zsat\nGroup=zsat\nType=simple\nWorkingDirectory=/opt/zsat/e2e1\nEnvironmentFile=/etc/zsat/node.env\nEnvironment=PATH=/opt/zsat-venv/bin:/usr/local/bin:/usr/bin:/bin\nEnvironment=NODE_OPTIONS=--max-old-space-size=1600\nExecStart=/usr/local/bin/node node-api/main.mjs\nRestart=on-failure\nRestartSec=30\nPrivateTmp=true\nProtectSystem=full\nProtectHome=true\nNoNewPrivileges=true\nReadWritePaths=/var/lib/zsat\nUMask=0077\nMemoryMax=2400M\n\n[Install]\nWantedBy=multi-user.target\n"
+    }
+  },
+  {
+    "name": "every optional line: origin index on disk, Tor for all, signal and stakes",
+    "settings": {
+      "ROLE": "official",
+      "TOR_MODE": "all",
+      "ORIGIN_INDEX": "on",
+      "NODE_PAYOUT_SCRIPT": "51203333333333333333333333333333333333333333333333333333333333333333",
+      "PREVIOUS_PUBLIC_API_LINE": "ZSAT_PUBLIC_API_URL=https://192.0.2.1:8443",
+      "PREVIOUS_UPGRADE_SIGNAL_LINE": "ZSAT_DIGEST_UPGRADE_SIGNAL=normal:3:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "PREVIOUS_SERVED_STAKES_LINE": "ZSAT_NODE_STAKE_TXID=abababababababababababababababababababababababababababababababab"
+    },
+    "files": {
+      "bitcoin.conf": "# Managed by Zerosats install.sh: changes here are overwritten. Put local additions (addnode=...) in extra.conf.\nsignet=1\nserver=1\ntxindex=0\nprune=10000\n# 300 MB: raising it OOM-killed bitcoind in a 4 GB container (2026-11-03); keep it.\ndbcache=300\n# signet often has no fee estimate; the relay wallet (DIGESTs, relayed txs) then pays 2 sat/vB.\nfallbackfee=0.00002\nmaxconnections=24\nlisten=0\nincludeconf=extra.conf\n\n[signet]\nrpcbind=127.0.0.1\nrpcallowip=127.0.0.1\nrpcport=38332\nrpcauth=zsatnode:salt$hash\n# TOR_MODE=all: every peer connection and every broadcast goes through Tor (the server IP is not seen).\nproxy=127.0.0.1:9050\n",
+      "bitcoind-signet.service": "[Unit]\nDescription=Bitcoin Core (signet) for the Zerosats internal test\nAfter=network-online.target tor.service\nWants=network-online.target tor.service\n\n[Service]\nUser=bitcoind\nGroup=bitcoind\nType=simple\nExecStart=/usr/local/bin/bitcoind -datadir=/var/lib/bitcoind-signet -conf=/var/lib/bitcoind-signet/bitcoin.conf -printtoconsole=0\nRestart=on-failure\nRestartSec=30\nTimeoutStopSec=600\nPrivateTmp=true\nProtectSystem=full\nNoNewPrivileges=true\nMemoryMax=2G\n\n[Install]\nWantedBy=multi-user.target\n",
+      "node.env": "# Managed by Zerosats install.sh (re-run it to change). The node never logs client addresses.\nZSAT_NETWORK=signet\nZSAT_CONFIG=/opt/zsat/e2e1/config.signet.json\nZSAT_API_HOST=127.0.0.1\nZSAT_API_PORT=8080\nZSAT_BITCOIND_RPC_URL=http://127.0.0.1:38332/wallet/zsat-relay\nZSAT_BITCOIND_CREDENTIALS=/etc/zsat/bitcoind-rpc.credentials\nZSAT_POLL_SECONDS=15\nZSAT_CLIENT_ADDRESS_HEADER=x-real-ip\nZSAT_RELAY_ENABLED=true\nZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX=51203333333333333333333333333333333333333333333333333333333333333333\nZSAT_RELAY_CARRIER_KEY_FILE=/var/lib/zsat/relay-carrier.key\nZSAT_RELAY_CARRIER_INDEX_FILE=/var/lib/zsat/relay-carrier-index.json\nZSAT_RELAY_QUOTES_FILE=/var/lib/zsat/relay-quotes.json\nZSAT_NODE_SIGN_KEY_FILE=/var/lib/zsat/node-sign.key\nZSAT_DIGEST_STATE_FILE=/var/lib/zsat/digest-state.json\nZSAT_PRESIGN_STATE_FILE=/var/lib/zsat/presign-state.json\nZSAT_ORIGIN_INDEX_FILE=/var/lib/zsat/origin-index.sqlite\nZSAT_PAYOUT_BITCOIND_WALLET=zsat-hot\nZSAT_PUBLIC_API_URL=https://192.0.2.1:8443\nZSAT_DIGEST_UPGRADE_SIGNAL=normal:3:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\nZSAT_NODE_STAKE_TXID=abababababababababababababababababababababababababababababababab\n",
+      "zsat-node.service": "[Unit]\nDescription=Zerosats node data API (signet internal test)\nAfter=bitcoind-signet.service\nRequires=bitcoind-signet.service\n\n[Service]\nUser=zsat\nGroup=zsat\nType=simple\nWorkingDirectory=/opt/zsat/e2e1\nEnvironmentFile=/etc/zsat/node.env\nEnvironment=PATH=/opt/zsat-venv/bin:/usr/local/bin:/usr/bin:/bin\nEnvironment=NODE_OPTIONS=--max-old-space-size=1600\nExecStart=/usr/local/bin/node node-api/main.mjs\nRestart=on-failure\nRestartSec=30\nPrivateTmp=true\nProtectSystem=full\nProtectHome=true\nNoNewPrivileges=true\nReadWritePaths=/var/lib/zsat\nUMask=0077\nMemoryMax=2400M\n\n[Install]\nWantedBy=multi-user.target\n"
+    }
+  },
+  {
+    "name": "first install: nothing to carry over",
+    "settings": {
+      "ROLE": "node",
+      "TOR_MODE": "off",
+      "ORIGIN_INDEX": "off",
+      "NODE_PAYOUT_SCRIPT": "51204444444444444444444444444444444444444444444444444444444444444444",
+      "PREVIOUS_PUBLIC_API_LINE": "",
+      "PREVIOUS_UPGRADE_SIGNAL_LINE": "",
+      "PREVIOUS_SERVED_STAKES_LINE": ""
+    },
+    "files": {
+      "bitcoin.conf": "# Managed by Zerosats install.sh: changes here are overwritten. Put local additions (addnode=...) in extra.conf.\nsignet=1\nserver=1\ntxindex=0\nprune=10000\n# 300 MB: raising it OOM-killed bitcoind in a 4 GB container (2026-11-03); keep it.\ndbcache=300\n# signet often has no fee estimate; the relay wallet (DIGESTs, relayed txs) then pays 2 sat/vB.\nfallbackfee=0.00002\nmaxconnections=24\nlisten=0\nincludeconf=extra.conf\n\n[signet]\nrpcbind=127.0.0.1\nrpcallowip=127.0.0.1\nrpcport=38332\nrpcauth=zsatnode:salt$hash\n",
+      "bitcoind-signet.service": "[Unit]\nDescription=Bitcoin Core (signet) for the Zerosats internal test\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nUser=bitcoind\nGroup=bitcoind\nType=simple\nExecStart=/usr/local/bin/bitcoind -datadir=/var/lib/bitcoind-signet -conf=/var/lib/bitcoind-signet/bitcoin.conf -printtoconsole=0\nRestart=on-failure\nRestartSec=30\nTimeoutStopSec=600\nPrivateTmp=true\nProtectSystem=full\nNoNewPrivileges=true\nMemoryMax=2G\n\n[Install]\nWantedBy=multi-user.target\n",
+      "node.env": "# Managed by Zerosats install.sh (re-run it to change). The node never logs client addresses.\nZSAT_NETWORK=signet\nZSAT_CONFIG=/opt/zsat/e2e1/config.signet.json\nZSAT_API_HOST=127.0.0.1\nZSAT_API_PORT=8080\nZSAT_BITCOIND_RPC_URL=http://127.0.0.1:38332/wallet/zsat-relay\nZSAT_BITCOIND_CREDENTIALS=/etc/zsat/bitcoind-rpc.credentials\nZSAT_POLL_SECONDS=15\nZSAT_CLIENT_ADDRESS_HEADER=x-real-ip\nZSAT_RELAY_ENABLED=true\nZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX=51204444444444444444444444444444444444444444444444444444444444444444\nZSAT_RELAY_CARRIER_KEY_FILE=/var/lib/zsat/relay-carrier.key\nZSAT_RELAY_CARRIER_INDEX_FILE=/var/lib/zsat/relay-carrier-index.json\nZSAT_RELAY_QUOTES_FILE=/var/lib/zsat/relay-quotes.json\nZSAT_NODE_SIGN_KEY_FILE=/var/lib/zsat/node-sign.key\nZSAT_DIGEST_STATE_FILE=/var/lib/zsat/digest-state.json\nZSAT_PRESIGN_STATE_FILE=/var/lib/zsat/presign-state.json\n",
+      "zsat-node.service": "[Unit]\nDescription=Zerosats node data API (signet internal test)\nAfter=bitcoind-signet.service\nRequires=bitcoind-signet.service\n\n[Service]\nUser=zsat\nGroup=zsat\nType=simple\nWorkingDirectory=/opt/zsat/e2e1\nEnvironmentFile=/etc/zsat/node.env\nEnvironment=PATH=/opt/zsat-venv/bin:/usr/local/bin:/usr/bin:/bin\nEnvironment=NODE_OPTIONS=--max-old-space-size=1600\nExecStart=/usr/local/bin/node node-api/main.mjs\nRestart=on-failure\nRestartSec=30\nPrivateTmp=true\nProtectSystem=full\nProtectHome=true\nNoNewPrivileges=true\nReadWritePaths=/var/lib/zsat\nUMask=0077\nMemoryMax=2400M\n\n[Install]\nWantedBy=multi-user.target\n"
+    }
+  }
+]

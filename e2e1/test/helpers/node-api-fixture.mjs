@@ -151,7 +151,7 @@ export async function startNode(
     relayQuoteService,
     feeEstimates,
     ...(clientAddress ? { clientAddress } : {}),
-    proofKeySha256: await loadFormalReplayProofKeySha256(),
+    proofKeySha256: await loadFormalReplayProofKeySha256("regtest"),
     logInternalError: (message) => internalErrors.push(message),
     ...serverOptions,
   });

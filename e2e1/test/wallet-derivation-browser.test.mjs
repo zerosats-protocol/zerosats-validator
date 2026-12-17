@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { deriveMintSpendSecretFromSeed, seedHexFromSignature } from "../src/market-key-derivation-browser.mjs";
+import {
+  deriveMintSpendSecretFromSeed,
+  deriveSeedFromSignature,
+  seedHexFromSignature,
+} from "../src/market-key-derivation-browser.mjs";
 import {
   deriveOperationalViewSecretFromSeed,
   deriveViewSecretFromSeed,
@@ -106,13 +110,15 @@ test("signature vectors derive stable no-passphrase and scrypt keys and addresse
     const signature = Uint8Array.from(vector.signatureHex.match(/.{2}/g), (byte) => Number.parseInt(byte, 16));
     const actual = await deriveSpendKeys({ signature, passphrase: vector.passphrase });
     assert.deepEqual(actual, {
-      sigKey: vector.sigKey,
       seed: vector.seed,
       kdf: vector.kdf,
       spendSecret: vector.spendSecret,
       viewSecret: vector.viewSecret,
       viewPk: vector.viewPk,
     });
+    // The signature key is an intermediate value: the vector pins it, the wallet's keys do not carry it.
+    const { sigKey } = await deriveSeedFromSignature({ signature, passphrase: vector.passphrase });
+    assert.equal(Buffer.from(sigKey).toString("hex"), vector.sigKey);
     const identity = await deriveSpendKeyIdentity({
       spendSecret: actual.spendSecret,
       viewPk: actual.viewPk,
@@ -177,7 +183,7 @@ test("ECDSA repeat signing rejects byte instability and accepts exact repeats", 
   sameRsOtherHeader[0] = 39;
   const signatures = [first, second];
   const rejected = await signDerivationMessageTwice({
-    network: "mainnet",
+    network: "signet",
     signMessage: async (_message, algorithm) => {
       assert.equal(algorithm, "ecdsa");
       return signatures.shift();
@@ -208,7 +214,7 @@ test("a wallet that refuses to sign reports WALLET_SIGNATURE_FAILED", async () =
 
 test("repeat signing refuses wallet responses that are not a 65-byte signature", async () => {
   for (const response of ["not-signature-bytes", btoa(String.fromCharCode(...new Uint8Array(64))), null]) {
-    const result = await signDerivationMessageTwice({ network: "mainnet", signMessage: async () => response });
+    const result = await signDerivationMessageTwice({ network: "signet", signMessage: async () => response });
     assert.deepEqual(result, { ok: false, code: "SIGNATURE_BYTES_INVALID" });
   }
 });

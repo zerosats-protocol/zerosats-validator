@@ -314,7 +314,7 @@ async function runProofBackedTransferRelay({ rpc, walletRpc, wallet, miningAddre
     },
   });
   const server = createNodeApiServer({
-    proofKeySha256: await loadFormalReplayProofKeySha256(),
+    proofKeySha256: await loadFormalReplayProofKeySha256("regtest"),
     follower,
     network: "regtest",
     relayTransaction: (rawTransactionHex) => rpc.sendRawTransaction(rawTransactionHex),
@@ -739,7 +739,7 @@ async function runCancelWithoutPresignScenario({
     follower,
     network: "regtest",
     relayTransaction: (rawTransactionHex) => rpc.call("sendrawtransaction", [rawTransactionHex]),
-    proofKeySha256: await loadFormalReplayProofKeySha256(),
+    proofKeySha256: await loadFormalReplayProofKeySha256("regtest"),
   });
   await new Promise((resolveListen, reject) => {
     apiServer.once("error", reject);

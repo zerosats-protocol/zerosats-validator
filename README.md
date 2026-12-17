@@ -11,12 +11,14 @@ server whose answer has to be trusted.
 ## Status
 
 - **Signet only.** The protocol runs on Bitcoin signet. Mainnet has not launched yet.
-- **Rule versions.** Rule version 2 is active on signet. Rule version 3 has locked in and activates at its scheduled
-  signet height. The rules are in [`docs/rules`](docs/rules), and the upgrade process is in
-  [`docs/UPGRADE-GUARDIAN.md`](docs/UPGRADE-GUARDIAN.md).
+- **Rule versions.** Rule version 3 is active on signet since height 334,966. The rules are in
+  [`docs/rules`](docs/rules), and the upgrade process is in [`docs/UPGRADE-GUARDIAN.md`](docs/UPGRADE-GUARDIAN.md).
 - **Development circuit keys.** Signet runs on development keys made on a single machine. They did **not** come
   from a multi-party trusted-setup ceremony. A public ceremony ([`e2e1/ceremony`](e2e1/ceremony), mainnet
   checklist item M12) will produce the mainnet keys before launch.
+- **Rehearsal of the mainnet launch.** The `rehearsal` network runs mainnet's launch rules on Bitcoin signet. Its tokens
+  are worth nothing, and the project could forge proofs on it. Read
+  [`docs/REHEARSAL-NODE.md`](docs/REHEARSAL-NODE.md) first.
 - **Guardian period.** During the guardian period, a genesis anchor node decides upgrade proposals. After it ends,
   upgrades are decided by stake vote.
 
@@ -36,6 +38,7 @@ This software is experimental and has not been audited. Do not use it with funds
 | `e2e1/fixtures` | Recorded regtest chains and test vectors used by the replay and golden-vector checks. |
 | `e2e1/docs` | Encoding specifications (`ENCODING.md`, `GROTH16-PROOF-ENCODING.md`). |
 | `docs` | State root design, rule versions, upgrade guardian, frontend notes, benchmarks. |
+| `e2e1/keys` | Verification keys of signet and of the rehearsal network. |
 | `deploy` | Signet node setup (`deploy/signet`) and a one-command server deployment (`deploy/vps`). |
 
 ## Requirements
@@ -84,7 +87,7 @@ npm run check                      # everything, including the regtest suites (n
   checkout, these are skipped and print the reason.
 - **Skipped in this repository:** five upgrade differential tests (`upgrade-root-differential.test.mjs` and
   `upgrade-v3-differential.test.mjs`). They compare against code from earlier internal commits, and this repository
-  holds snapshots of internal commits (first `c10d5a6dd`, now `12437a5e2`), so its git history does not include those
+  holds snapshots of internal commits (first `c10d5a6dd`, now `395b3bb08`), so its git history does not include those
   commits.
   `npm test` reports them as skipped and gives the reason.
 
@@ -92,7 +95,11 @@ npm run check                      # everything, including the regtest suites (n
 
 Consensus pins every circuit key by hash. Keys you build yourself with fresh randomness get different hashes, so the
 node and the tests need the published signet keys. The circuits are in `e2e1/circuits`, and
-`npm run build:claim-owner`, `build:referral-transfer` and `build:hold` show how the keys were built.
+`npm run build:claim-owner`, `build:referral-transfer` and `build:hold` show how the signet keys were built. There are two
+TRANSFER circuits: `circuits/development/transfer2x2-referral.circom` is the one of signet and regtest, and
+`circuits/transfer2x2-referral.circom` the one of the rehearsal. It has one constraint more: outside listing mode the
+public amount `vPubOut` must be 0. On signet the node checks that itself. `npm run check:circuit-freeze` compiles the
+circuits and compares the results with their pinned hashes.
 
 The signet keys are **development keys** made on a single machine. They are not the result of a multi-party trusted
 setup. Whoever made them could forge proofs on signet. Mainnet keys will come from a public ceremony
@@ -100,9 +107,9 @@ setup. Whoever made them could forge proofs on signet. Mainnet keys will come fr
 
 ### Verification keys: in this repository
 
-**A node needs only these three files.** They are in `e2e1/keys/signet/`. Copy them into `e2e1/build/`
+**A signet node needs only these three files.** They are in `e2e1/keys/signet/`. Copy them into `e2e1/build/`
 (`mkdir -p e2e1/build && cp -R e2e1/keys/signet/. e2e1/build/`). The node refuses to start if a file differs from its
-pin in `VERIFICATION_KEY_SHA256` (`packages/zsat-core/src/params/consensus.mjs`), and
+pin in `VERIFICATION_KEY_SHA256` (`packages/zsat-core/src/params/verification-key-files.mjs`), and
 `e2e1/test/published-signet-keys.test.mjs` checks the files in this repository against those pins.
 
 | File | SHA-256 (= `VERIFICATION_KEY_SHA256`) |
@@ -114,6 +121,22 @@ pin in `VERIFICATION_KEY_SHA256` (`packages/zsat-core/src/params/consensus.mjs`)
 The same copy also installs `transfer2x2-referral/transfer2x2-referral_js/witness_calculator.js`, the generic
 JavaScript witness calculator that circom generates alongside the wasm. `referral-transfer.test.mjs` loads it, and the
 node does not use it.
+
+### The rehearsal's keys
+
+The `rehearsal` network has its own keys. A rehearsal node needs only these two files, in `e2e1/build/rehearsal/`
+(`mkdir -p e2e1/build/rehearsal && cp -R e2e1/keys/rehearsal/. e2e1/build/rehearsal/`):
+
+| File | SHA-256 (= `REHEARSAL_VERIFICATION_KEY_SHA256`) |
+|---|---|
+| `e2e1/keys/rehearsal/claim-owner/verification_key.json` | `836179b72ef1864c4aaaa3d0a4bec2f81578cab0fc7014eacd1f11528cca0274` |
+| `e2e1/keys/rehearsal/transfer2x2-referral/verification_key.json` | `7136eab76b45b4b12c0a01b3c4e8c4ded2dc2ac0a85ebd89bcdd0ca5c8c9de4d` |
+
+- **The project made these keys alone, so it can forge proofs on the rehearsal network.** Rehearsal tokens are worth
+  nothing. Mainnet refuses these keys.
+- **You can check that they belong to the circuits here**, `e2e1/circuits/claim_owner.circom` and
+  `e2e1/circuits/transfer2x2-referral.circom`: see "Check the keys against the circuits" in
+  [`docs/REHEARSAL-NODE.md`](docs/REHEARSAL-NODE.md#check-the-keys-against-the-circuits).
 
 ### Proving keys and witness wasm: served by the website
 
@@ -136,6 +159,8 @@ proofs. `npm test` needs them because it makes proofs. A node does not need them
 
 - Observer node (no stake), step by step, and how to compare it with the public nodes:
   [`docs/OBSERVER-NODE.md`](docs/OBSERVER-NODE.md).
+- Observer node on the rehearsal network, and what nobody outside the project can check there yet:
+  [`docs/REHEARSAL-NODE.md`](docs/REHEARSAL-NODE.md).
 - Signet node on a Linux server: [`deploy/signet`](deploy/signet) (bitcoind and node systemd units, `node.env.example`).
 - One-command deployment from a workstation: [`deploy/vps/README.md`](deploy/vps/README.md).
 - Publishing a node endpoint: [`deploy/signet/NODE-ENDPOINTS.md`](deploy/signet/NODE-ENDPOINTS.md).

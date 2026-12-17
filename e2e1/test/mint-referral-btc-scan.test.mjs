@@ -9,7 +9,7 @@ import { encodeMintPayloadV5, computeMintV4Hbody } from "../src/mint-payload-v3.
 import { encodeEnvelope, ENVELOPE_TYPES } from "../src/exp2/envelope.mjs";
 import { verifyMarketReplayMint } from "../src/market-chain-replay.mjs";
 import { computeClaimPayloadHash, encodeClaimPayload } from "../src/claim-payload.mjs";
-import { createClaimOwnerProof, verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { createClaimOwnerProof, claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import { deriveMintOneTimeKeyFromSeed, scanNotesForViewKeys } from "../src/market-settlement-browser.mjs";
 import { createChainFollower } from "../node-api/chain-follower.mjs";
 import { notesScanView } from "../node-api/views.mjs";
@@ -79,7 +79,7 @@ async function registrationTx() {
   const claimPayloadHash = computeClaimPayloadHash(payload, { network: "regtest" });
   payload.proofs.push({
     ownerId: A_PK,
-    proof: await createClaimOwnerProof({ ownerId: A_PK, claimPayloadHash, spendSecret: A_SECRET }),
+    proof: await createClaimOwnerProof({ network: "regtest", ownerId: A_PK, claimPayloadHash, spendSecret: A_SECRET }),
   });
   const change = `0014${"cd".repeat(20)}`;
   return {
@@ -101,7 +101,7 @@ async function follow(config, blocks, followerOptions = {}) {
     config,
     claimAware: true,
     verifyMint: verifyMarketReplayMint,
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
   });
   const follower = createChainFollower({
     chainState,

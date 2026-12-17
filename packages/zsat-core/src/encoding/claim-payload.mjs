@@ -42,7 +42,7 @@ function validateReferrerPayoutScript(payload) {
 
 // C5: a v3 statement names its network, so an owner proof made for one network can never be replayed on another.
 function claimDomain(network) {
-  assertSupportedNetwork(network, "CLAIM v3 payload hash requires the network name (mainnet, signet or regtest)");
+  assertSupportedNetwork(network, "CLAIM v3 payload hash requires the network name (a supported network)");
   return `ZSAT-CLAIM-v3:${network}`;
 }
 

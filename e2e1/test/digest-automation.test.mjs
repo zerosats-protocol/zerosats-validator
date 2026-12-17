@@ -43,6 +43,9 @@ import {
 import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
 import { decodeMarketPayloadBrowser, hexBytes } from "../src/market-payload-browser.mjs";
 import { submitStakeDigest } from "../../packages/zsat-core/src/state/node-ledger.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 function harness({
   height = 200,
@@ -63,6 +66,7 @@ function harness({
   const snapshot = {
     height,
     nodeLedger: {
+      ruleVersions: RULE_VERSIONS,
       stakes: new Map(stakes.map((stake) => [stake.stakeTxid, stake])),
       latestDigestHeightByStakeTxid: accepted,
     },
@@ -133,6 +137,7 @@ test("DIGEST RPC failures expose only the method in status and sanitized diagnos
       read({
         height: 200,
         nodeLedger: {
+          ruleVersions: RULE_VERSIONS,
           stakes: new Map([[currentStake.stakeTxid, currentStake]]),
           latestDigestHeightByStakeTxid: new Map(),
         },
@@ -351,6 +356,7 @@ test("digest construction failures are recorded without escaping the poll", asyn
         read({
           height: 200,
           nodeLedger: {
+            ruleVersions: RULE_VERSIONS,
             stakes: new Map([[stake().stakeTxid, stake()]]),
             latestDigestHeightByStakeTxid: new Map(),
           },
@@ -403,6 +409,7 @@ test("fee capped pending DIGEST rejected after the 144-block consensus window re
 test("recovery heights are accepted by core DIGEST consensus at the current tip", () => {
   const stakeTxid = "11".repeat(32);
   const ledger = {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map([[stakeTxid, { stakeTxid, stakedAtHeight: 1 }]]),
     params: { digestIntervalBlocks: 144 },
     latestDigestHeightByStakeTxid: new Map(),
@@ -572,6 +579,7 @@ test("legacy pending DIGEST state is discarded on a new chain and immediately re
     height: 300,
     blockRecords: new Map([[300, { hash: currentTipHash }]]),
     nodeLedger: {
+      ruleVersions: RULE_VERSIONS,
       stakes: new Map([[currentStake.stakeTxid, currentStake]]),
       latestDigestHeightByStakeTxid: new Map(),
     },
@@ -632,6 +640,7 @@ test("pending DIGEST state is discarded when its recorded tip hash is no longer 
     height: 300,
     blockRecords: new Map([[300, { hash: currentTipHash }]]),
     nodeLedger: {
+      ruleVersions: RULE_VERSIONS,
       stakes: new Map([[currentStake.stakeTxid, currentStake]]),
       latestDigestHeightByStakeTxid: new Map(),
     },
@@ -827,6 +836,7 @@ test("pending digest state survives restart in a private file without exposing t
           height: 200,
           blockRecords: new Map([[200, { hash: "bb".repeat(32) }]]),
           nodeLedger: {
+            ruleVersions: RULE_VERSIONS,
             stakes: new Map([[stake().stakeTxid, stake()]]),
             latestDigestHeightByStakeTxid: new Map(),
           },
@@ -1106,7 +1116,7 @@ test("DIGEST fields report running_version 3 and the planned upgrade signal", ()
   const snapshot = {
     stateRoot: "22".repeat(32),
     blockRecords: new Map([[200, { hash: "33".repeat(32) }]]),
-    nodeLedger: { upgradeVoting: { proposals: [] } },
+    nodeLedger: { ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [] } },
   };
   const plain = digestFieldsForTip({ snapshot, stake: { stakeTxid: "11".repeat(32) }, height: 200, apiUrl: "" });
   assert.equal(plain.running_version, 3);
@@ -1125,36 +1135,36 @@ test("DIGEST fields report running_version 3 and the planned upgrade signal", ()
 });
 
 test("the upgrade signal setting names a lane and an implemented version with its implemented rule hash", () => {
-  assert.equal(parseUpgradeSignalSetting(undefined), null);
-  assert.equal(parseUpgradeSignalSetting(""), null);
-  assert.deepEqual(parseUpgradeSignalSetting(`normal:2:${V2_RULE_HASH.toUpperCase()}`), {
+  assert.equal(parseUpgradeSignalSetting(undefined, RULE_VERSIONS), null);
+  assert.equal(parseUpgradeSignalSetting("", RULE_VERSIONS), null);
+  assert.deepEqual(parseUpgradeSignalSetting(`normal:2:${V2_RULE_HASH.toUpperCase()}`, RULE_VERSIONS), {
     lane: "normal",
     V: 2,
     ruleHash: V2_RULE_HASH,
   });
-  assert.deepEqual(parseUpgradeSignalSetting(`Emergency:2:${V2_RULE_HASH}`), {
+  assert.deepEqual(parseUpgradeSignalSetting(`Emergency:2:${V2_RULE_HASH}`, RULE_VERSIONS), {
     lane: "emergency",
     V: 2,
     ruleHash: V2_RULE_HASH,
   });
   // The node chooses H: the former V:H:rule_hash form is refused.
-  assert.throws(() => parseUpgradeSignalSetting(`2:5000:${V2_RULE_HASH}`), { name: "TypeError" });
-  assert.throws(() => parseUpgradeSignalSetting(`fast:2:${V2_RULE_HASH}`), { name: "TypeError" });
-  assert.deepEqual(parseUpgradeSignalSetting(`emergency:3:${V3_RULE_HASH}`), {
+  assert.throws(() => parseUpgradeSignalSetting(`2:5000:${V2_RULE_HASH}`, RULE_VERSIONS), { name: "TypeError" });
+  assert.throws(() => parseUpgradeSignalSetting(`fast:2:${V2_RULE_HASH}`, RULE_VERSIONS), { name: "TypeError" });
+  assert.deepEqual(parseUpgradeSignalSetting(`emergency:3:${V3_RULE_HASH}`, RULE_VERSIONS), {
     lane: "emergency",
     V: 3,
     ruleHash: V3_RULE_HASH,
   });
-  assert.throws(() => parseUpgradeSignalSetting(`normal:3:${V2_RULE_HASH}`), {
+  assert.throws(() => parseUpgradeSignalSetting(`normal:3:${V2_RULE_HASH}`, RULE_VERSIONS), {
     message: "ZSAT_DIGEST_UPGRADE_SIGNAL rule_hash is not the implemented rule hash of version 3",
   });
-  assert.throws(() => parseUpgradeSignalSetting(`normal:4:${V3_RULE_HASH}`), {
+  assert.throws(() => parseUpgradeSignalSetting(`normal:4:${V3_RULE_HASH}`, RULE_VERSIONS), {
     message: "ZSAT_DIGEST_UPGRADE_SIGNAL version 4 is not an upgrade this software implements",
   });
-  assert.throws(() => parseUpgradeSignalSetting(`normal:1:${V2_RULE_HASH}`), {
+  assert.throws(() => parseUpgradeSignalSetting(`normal:1:${V2_RULE_HASH}`, RULE_VERSIONS), {
     message: "ZSAT_DIGEST_UPGRADE_SIGNAL version 1 is not an upgrade this software implements",
   });
-  assert.throws(() => parseUpgradeSignalSetting(`normal:2:${"ab".repeat(32)}`), {
+  assert.throws(() => parseUpgradeSignalSetting(`normal:2:${"ab".repeat(32)}`, RULE_VERSIONS), {
     message: "ZSAT_DIGEST_UPGRADE_SIGNAL rule_hash is not the implemented rule hash of version 2",
   });
 });
@@ -1163,7 +1173,7 @@ test("the planner chooses H per lane, persists the normal H and stops once the t
   const normal = { lane: "normal", V: 2, ruleHash: V2_RULE_HASH };
   const emergency = { lane: "emergency", V: 2, ruleHash: V2_RULE_HASH };
   const own = "a0".repeat(32);
-  const empty = { upgradeVoting: { proposals: [] } };
+  const empty = { ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [] } };
   // Normal: next block 201 + 2,016 + 144 margin; emergency: exactly next block + 288.
   const opening = planUpgradeSignal({ setting: normal, nodeLedger: empty, height: 200, ownStakeTxid: own });
   assert.equal(NORMAL_SIGNAL_H_MARGIN_BLOCKS, 144);
@@ -1217,7 +1227,7 @@ test("the planner chooses H per lane, persists the normal H and stops once the t
     windowEndHeight: 1_208,
     status: "SIGNALING",
   };
-  const withProposal = { upgradeVoting: { proposals: [proposal] } };
+  const withProposal = { ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [proposal] } };
   assert.deepEqual(planUpgradeSignal({ setting: normal, nodeLedger: withProposal, height: 500, ownStakeTxid: own }), {
     lane: "normal",
     V: 2,
@@ -1231,7 +1241,10 @@ test("the planner chooses H per lane, persists the normal H and stops once the t
   for (const status of ["LOCKED_IN", "ACTIVE", "FAILED"]) {
     const stopped = planUpgradeSignal({
       setting: normal,
-      nodeLedger: { upgradeVoting: { proposals: [{ ...proposal, status, proposerStakeTxid: "b0".repeat(32) }] } },
+      nodeLedger: {
+        ruleVersions: RULE_VERSIONS,
+        upgradeVoting: { proposals: [{ ...proposal, status, proposerStakeTxid: "b0".repeat(32) }] },
+      },
       height: 1_300,
       ownStakeTxid: own,
     });
@@ -1243,7 +1256,7 @@ test("the planner chooses H per lane, persists the normal H and stops once the t
   for (const ended of [{ status: "CANCELLED_BY_LOCK" }, { status: "SIGNALING", windowEndHeight: 1_000 }]) {
     const plan = planUpgradeSignal({
       setting: normal,
-      nodeLedger: { upgradeVoting: { proposals: [{ ...proposal, ...ended }] } },
+      nodeLedger: { ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [{ ...proposal, ...ended }] } },
       height: 1_100,
       ownStakeTxid: own,
     });
@@ -1278,11 +1291,12 @@ test("Fable round 2 hostile cases: foreign far H ignored, full lane backs off, o
       firstDigestDivergence: null,
       marketOpenedAtHeight: null,
       marketCandidateSinceHeight: null,
+      ruleVersions: RULE_VERSIONS,
       upgradeVoting: createUpgradeVotingState(),
       network: "signet",
     };
   };
-  const setting = parseUpgradeSignalSetting(`normal:2:${V2_RULE_HASH}`);
+  const setting = parseUpgradeSignalSetting(`normal:2:${V2_RULE_HASH}`, RULE_VERSIONS);
   const h = START + 100;
 
   // 1. A non-anchor stake opens (2, real hash) with H 4,000,000,000: the anchor ignores it, opens its own proposal,
@@ -1383,12 +1397,20 @@ test("the automation sends a signalling DIGEST at once, persists its H and repor
 
 test("a DIGEST header carries the rule version active at the next block", () => {
   const proposal = { status: "LOCKED_IN", version: 2, activationHeight: 300, ruleHash: V2_RULE_HASH };
-  const snapshot = { nodeLedger: { upgradeVoting: { proposals: [proposal] } } };
+  const snapshot = { nodeLedger: { ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [proposal] } } };
   assert.equal(digestPayloadRuleVersion(snapshot, 298), 1);
   assert.equal(digestPayloadRuleVersion(snapshot, 299), 2);
-  assert.equal(digestPayloadRuleVersion({ nodeLedger: { upgradeVoting: { proposals: [] } } }, 299), 1);
+  assert.equal(
+    digestPayloadRuleVersion({ nodeLedger: { ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [] } } }, 299),
+    1,
+  );
   // Another rule set under version 2 is not this software's version 2.
-  const other = { nodeLedger: { upgradeVoting: { proposals: [{ ...proposal, ruleHash: "ab".repeat(32) }] } } };
+  const other = {
+    nodeLedger: {
+      ruleVersions: RULE_VERSIONS,
+      upgradeVoting: { proposals: [{ ...proposal, ruleHash: "ab".repeat(32) }] },
+    },
+  };
   assert.equal(digestPayloadRuleVersion(other, 299), 1);
 });
 
@@ -1425,8 +1447,9 @@ test("R1: a foreign emergency proposal failing mid-window does not stop the anch
   const GUARDIAN = { mintStartHeight: START, mintSoldOutHeight: null };
   const id = (index) => index.toString(16).padStart(64, "0");
   const NO_SIGNAL = { V: 0, H: 0, rule_hash: "00".repeat(32) };
-  const setting = parseUpgradeSignalSetting(`normal:2:${V2_RULE_HASH}`);
+  const setting = parseUpgradeSignalSetting(`normal:2:${V2_RULE_HASH}`, RULE_VERSIONS);
   const ledger = {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map(
       [0, 1].map((index) => [
         id(index),
@@ -1487,7 +1510,7 @@ test("R1: a foreign emergency proposal failing mid-window does not stop the anch
 
 test("R3: emergency retries at once are bounded, and following a foreign proposal is logged as a warning", async () => {
   const emergency = { lane: "emergency", V: 2, ruleHash: V2_RULE_HASH };
-  const empty = { upgradeVoting: { proposals: [] } };
+  const empty = { ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [] } };
   const persisted = (retries) => ({
     lane: "emergency",
     V: 2,
@@ -1565,7 +1588,7 @@ test("round 4: the emergency retry count survives replacement broadcasts and res
   assert.equal(persisted.retries, 6);
   const bounded = planUpgradeSignal({
     setting: { lane: "emergency", V: 2, ruleHash: V2_RULE_HASH },
-    nodeLedger: { upgradeVoting: { proposals: [] } },
+    nodeLedger: { ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [] } },
     height: 240,
     persisted,
     acceptedHeight: 233,

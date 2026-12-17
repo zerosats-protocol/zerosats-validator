@@ -2,7 +2,8 @@
 // accepts only the version active at the transaction's height (upgrade-enforcement.test.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GENESIS_RULE_VERSION, MAX_SUPPORTED_RULE_VERSION } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { GENESIS_RULE_VERSION } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { HIGHEST_PAYLOAD_RULE_VERSION } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 import {
   PAYLOAD_RULE_VERSION,
   currentPayloadRuleVersion,
@@ -11,6 +12,9 @@ import {
   isSupportedPayloadRuleVersion,
   setPayloadRuleVersion,
 } from "../../packages/zsat-core/src/encoding/payload-envelope.mjs";
+import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
+
+setWalletNetwork("regtest");
 
 function header(ruleVersion) {
   const bytes = Buffer.from("5a534154" + "01" + "0000" + "04", "hex");
@@ -19,7 +23,7 @@ function header(ruleVersion) {
 }
 
 test("the header decoder accepts every implemented rule version and nothing outside that range", () => {
-  for (let ruleVersion = GENESIS_RULE_VERSION; ruleVersion <= MAX_SUPPORTED_RULE_VERSION; ruleVersion += 1) {
+  for (let ruleVersion = GENESIS_RULE_VERSION; ruleVersion <= HIGHEST_PAYLOAD_RULE_VERSION; ruleVersion += 1) {
     assert.equal(isSupportedPayloadRuleVersion(ruleVersion), true);
     assert.deepEqual(decodePayloadHeader(header(ruleVersion)), {
       protocol: "ZSAT",
@@ -29,7 +33,7 @@ test("the header decoder accepts every implemented rule version and nothing outs
       typeId: 4,
     });
   }
-  for (const ruleVersion of [0, MAX_SUPPORTED_RULE_VERSION + 1, 0xffff]) {
+  for (const ruleVersion of [0, HIGHEST_PAYLOAD_RULE_VERSION + 1, 0xffff]) {
     assert.equal(isSupportedPayloadRuleVersion(ruleVersion), false);
     assert.throws(() => decodePayloadHeader(header(ruleVersion)), {
       name: "TypeError",
@@ -44,7 +48,7 @@ test("builders write the genesis version until the process switches to the activ
   assert.equal(PAYLOAD_RULE_VERSION, GENESIS_RULE_VERSION);
   assert.equal(currentPayloadRuleVersion(), GENESIS_RULE_VERSION);
   assert.equal(encodePayloadHeader("BUY").toString("hex"), "5a5341540101" + "0004");
-  for (let ruleVersion = GENESIS_RULE_VERSION; ruleVersion <= MAX_SUPPORTED_RULE_VERSION; ruleVersion += 1) {
+  for (let ruleVersion = GENESIS_RULE_VERSION; ruleVersion <= HIGHEST_PAYLOAD_RULE_VERSION; ruleVersion += 1) {
     const previous = setPayloadRuleVersion(ruleVersion);
     try {
       assert.equal(encodePayloadHeader("BUY").readUInt16LE(5), ruleVersion);
@@ -54,7 +58,7 @@ test("builders write the genesis version until the process switches to the activ
     }
   }
   assert.equal(currentPayloadRuleVersion(), GENESIS_RULE_VERSION);
-  for (const ruleVersion of [0, MAX_SUPPORTED_RULE_VERSION + 1, 1.5, "1"]) {
+  for (const ruleVersion of [0, HIGHEST_PAYLOAD_RULE_VERSION + 1, 1.5, "1"]) {
     assert.throws(() => setPayloadRuleVersion(ruleVersion), { name: "RangeError" });
     assert.throws(() => encodePayloadHeader("BUY", { ruleVersion }), { name: "RangeError" });
   }

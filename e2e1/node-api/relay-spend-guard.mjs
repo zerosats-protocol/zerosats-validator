@@ -1,4 +1,4 @@
-// Whether another transaction already spends a note the relay is about to pay for (FIX-NODE-API-20261211 H-2): one that
+// Whether another transaction already spends a note the relay is about to pay for: one that
 // chain replay has accepted, or one waiting in this node's own mempool. Node policy, not consensus. It cannot see a
 // transaction that has not reached this node's mempool, so two nodes asked at the same moment can still both pay; the
 // loss guard (relay-loss-guard.mjs) bounds that.

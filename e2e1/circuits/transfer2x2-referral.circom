@@ -155,6 +155,10 @@ template Transfer2x2(depth) {
     listingAmountBits.in <== listingAmount;
     listingMode * (listingAmount - vPubOut) === 0;
     (1 - listingMode) * listingAmount === 0;
+    // Review L-1: outside listing mode nothing may leave the note tree publicly. Until this line the circuit relied on
+    // the verifier pinning vPubOut = 0 for TRANSFER; with it, listingMode = 0 forces vPubOut = listingAmount = 0 and
+    // listingMode = 1 forces vPubOut = listingAmount, so the two public amounts are equal in every accepted proof.
+    (1 - listingMode) * vPubOut === 0;
 
     valueIn[0] + valueIn[1] === valueOut[0] + valueOut[1] + vPubOut;
     creditsIn[0] + creditsIn[1] === creditsOut[0] + creditsOut[1] + creditsSpent;

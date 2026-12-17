@@ -15,11 +15,14 @@ import {
   relayCarrierWitnessEstimate,
   relayError,
 } from "../wallet-api/relay-rules.mjs";
-import { Transaction } from "@scure/btc-signer";
+import { TaprootControlBlock, Transaction } from "@scure/btc-signer";
+import { tapLeafHash } from "@scure/btc-signer/payment.js";
 
 export { deriveRelayCarrierSecret, signCarrierInput } from "./relay-carrier-crypto.mjs";
 
 const MAX_WALLET_INPUTS_PER_PHASE = 50;
+// A commit or reveal this node signed, read back from the wallet: its outputs include the P2A marker.
+const RAW_TRANSACTION_OPTIONS = { allowUnknownInputs: true, allowUnknownOutputs: true };
 
 function btcAmountToSats(value) {
   if (typeof value !== "string" || !/^(0|[1-9][0-9]*)(?:\.([0-9]{1,8}))?$/.test(value)) {
@@ -181,7 +184,13 @@ function selectPhase({
   throw new Error("relay input selection did not converge to a stable exact vsize");
 }
 
-export function createBitcoindRelayWallet({ rpc, carrierCommitSats = MARKET_CARRIER_COMMIT_SATS, getCarrierKey } = {}) {
+export function createBitcoindRelayWallet({
+  rpc,
+  carrierCommitSats = MARKET_CARRIER_COMMIT_SATS,
+  getCarrierKey,
+  // (x-only public key hex) => the secret of a carrier this node made, or null (relay-key-store.mjs).
+  findCarrierSecret = getCarrierKey?.findSecret ?? (async () => null),
+} = {}) {
   if (!rpc || typeof rpc.call !== "function") throw new TypeError("relay wallet requires a bitcoind RPC client");
   if (typeof getCarrierKey !== "function") throw new TypeError("relay wallet requires a local carrier key provider");
   const carrierValue = BigInt(carrierCommitSats);
@@ -501,27 +510,87 @@ export function createBitcoindRelayWallet({ rpc, carrierCommitSats = MARKET_CARR
       tapLeafScript: carrier.tapLeafScript,
       estimatedWitnessBytes: relayCarrierWitnessEstimate(quote.operation, quote.lotCount),
     };
+    return (await spendToWallet(carrierInput, (psbt) => signCarrierInput(psbt, plan.carrierSecretKey))).txid;
+  }
+
+  // Broadcasts a transaction that returns one output to the node wallet: { txid, feeSats }.
+  async function spendToWallet(input, sign) {
     const walletScriptHex = await freshChangeScript(rpc);
-    // Sized with the whole carrier value as the output; the amount does not change the size.
+    const inputSats = BigInt(input.witnessUtxo.amountSats);
+    // Sized with the whole input value as the output; the amount does not change the size.
     const sized = buildPsbt({
-      inputs: [carrierInput],
-      outputs: [{ scriptHex: walletScriptHex, amountSats: carrierValue.toString() }],
+      inputs: [input],
+      outputs: [{ scriptHex: walletScriptHex, amountSats: inputSats.toString() }],
     });
     const feeSats = BigInt(feeSatsForVsize(await feeRateSatPerVb(), sized.estimatedVsize));
-    const sweepSats = carrierValue - feeSats;
-    if (sweepSats < RELAY_SWEEP_MIN_OUTPUT_SATS) {
-      throw relayError("RELAY_SWEEP_UNECONOMIC", `carrier sweep would leave ${sweepSats} sats after fees`);
+    const outputSats = inputSats - feeSats;
+    if (outputSats < RELAY_SWEEP_MIN_OUTPUT_SATS) {
+      throw relayError("RELAY_SWEEP_UNECONOMIC", `carrier sweep would leave ${outputSats} sats after fees`);
     }
-    const sweep = buildPsbt({
-      inputs: [carrierInput],
-      outputs: [{ scriptHex: walletScriptHex, amountSats: sweepSats.toString() }],
+    const spend = buildPsbt({
+      inputs: [input],
+      outputs: [{ scriptHex: walletScriptHex, amountSats: outputSats.toString() }],
     });
-    const finalized = finalize(signCarrierInput(sweep.psbt, plan.carrierSecretKey));
-    const sweepTxid = await rpc.sendRawTransaction(finalized.rawTransactionHex);
-    if (sweepTxid !== finalized.txid) {
+    const finalized = finalize(await sign(spend.psbt));
+    const txid = await rpc.sendRawTransaction(finalized.rawTransactionHex);
+    if (txid !== finalized.txid) {
       throw relayError("RELAY_SIGNED_TX_MISMATCH", "broadcast sweep txid differs from the signed transaction");
     }
-    return sweepTxid;
+    return { txid, feeSats: feeSats.toString() };
+  }
+
+  // Makes sure an absent reveal can never confirm, by spending an input of it back to this wallet. Over a confirmed
+  // commit that is the carrier output, which would otherwise stay out of the wallet's reach; under an absent commit it is
+  // an input of the commit, so that neither can confirm. Returns { txid, feeSats }, or null while the commit waits in the
+  // mempool or something already spends the output.
+  async function cancelReveal({ revealTxid }) {
+    const reveal = await walletTransaction(revealTxid);
+    const carrierInput = reveal.getInput(reveal.inputsLength - 1);
+    const commitTxid = Buffer.from(carrierInput.txid).toString("hex");
+    const commitStatus = await getCommitStatus(commitTxid);
+    if (commitStatus === "mempool") return null;
+    if (commitStatus === "confirmed") {
+      const utxo = await unspentOutput({ txid: commitTxid, vout: carrierInput.index });
+      if (!utxo) return null;
+      // The reveal's own witness holds the leaf and its control block; the key is found again by its public key.
+      const [, script, controlBlock] = carrierInput.finalScriptWitness;
+      const publicKeyHex = Buffer.from(script.subarray(1, 33)).toString("hex");
+      const secretKey = await findCarrierSecret(publicKeyHex);
+      if (!secretKey) throw new Error(`no carrier key of this node matches ${publicKeyHex}`);
+      const control = TaprootControlBlock.decode(controlBlock);
+      const leafVersion = control.version & 0xfe;
+      const input = {
+        ...walletInput(utxo),
+        tapInternalKey: control.internalKey,
+        tapMerkleRoot: tapLeafHash(script, leafVersion),
+        tapLeafScript: [[control, Uint8Array.from([...script, leafVersion])]],
+        // Every witness item and its length prefix, and the item count.
+        estimatedWitnessBytes: carrierInput.finalScriptWitness.reduce((total, item) => total + item.length + 5, 1),
+      };
+      return spendToWallet(input, (psbt) => signCarrierInput(psbt, secretKey));
+    }
+    const commit = await walletTransaction(commitTxid);
+    const utxos = [];
+    for (let index = 0; index < commit.inputsLength; index += 1) {
+      const input = commit.getInput(index);
+      const utxo = await unspentOutput({ txid: Buffer.from(input.txid).toString("hex"), vout: input.index });
+      // One of them is already spent, so the commit is dead as soon as that spend confirms.
+      if (!utxo) return null;
+      utxos.push(utxo);
+    }
+    return spendToWallet(walletInput(sortWalletUtxos(utxos).at(-1)), signWalletInputs);
+  }
+
+  async function walletTransaction(txid) {
+    const { hex } = await rpc.call("gettransaction", [txid]);
+    return Transaction.fromRaw(Buffer.from(hex, "hex"), RAW_TRANSACTION_OPTIONS);
+  }
+
+  // The output if nothing, not even an unconfirmed transaction, spends it.
+  async function unspentOutput({ txid, vout }) {
+    const output = await rpc.call("gettxout", [txid, vout, true], { exactNumbers: true });
+    if (!output) return null;
+    return { txid, vout, amountSats: btcAmountToSats(String(output.value)), scriptHex: output.scriptPubKey.hex };
   }
 
   const digestWallet = createRelayDigestWallet({
@@ -552,5 +621,6 @@ export function createBitcoindRelayWallet({ rpc, carrierCommitSats = MARKET_CARR
     broadcastRawTransaction: (rawHex) => rpc.sendRawTransaction(rawHex),
     releaseCommitOutputs,
     sweepCarrierOutput,
+    cancelReveal,
   };
 }

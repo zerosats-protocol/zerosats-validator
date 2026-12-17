@@ -11,6 +11,9 @@ import { checkExtractorDependencies, runExtractor } from "../src/extractor-runti
 import { extractMarketBlocks } from "../src/market-chain-replay.mjs";
 import { scanNotesForViewKeys } from "../src/market-settlement-browser.mjs";
 import { decodeMarketPayloadBrowser, decodePayloadHeaderBrowser } from "../src/market-payload-browser.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const fixture = JSON.parse(
   await readFile(new URL("./fixtures/stake-change-ciphertext-public.json", import.meta.url), "utf8"),
@@ -63,6 +66,9 @@ test("frontend STAKE payload creates ciphertext-bearing node commitment records 
     ],
     [],
     [{ txid: fixture.txid, marketPayloadHex: fixture.payloadHex }],
+    null,
+    null,
+    { maxRuleVersion: ruleVersionsFor("regtest").maxSupportedVersion },
   );
 
   assert.deepEqual(
@@ -102,6 +108,9 @@ test("M3 v21 and M4 v28 fixture STAKE outputs retain their mapped ciphertexts", 
           [{ txid: transaction.txid, type: "STAKE", outputCommitments: commitments }],
           [],
           [{ txid: transaction.txid, marketPayloadHex: payloadHex }],
+          null,
+          null,
+          { maxRuleVersion: ruleVersionsFor("regtest").maxSupportedVersion },
         );
         assert.equal(sources.get(commitments[0]).ciphertextHex, decoded.changeCiphertextHex, label);
         assert.equal(sources.get(commitments[1]).ciphertextHex, decoded.unstakeRecognitionCiphertextHex, label);
@@ -184,6 +193,9 @@ test("payload decoder failures are logged by the node and counted by node record
       [{ txid, type: "STAKE", outputCommitments: ["456"], txIndex: 0 }],
       [],
       [{ txid, marketPayloadHex: "not-hex" }],
+      null,
+      null,
+      { maxRuleVersion: ruleVersionsFor("regtest").maxSupportedVersion },
     );
   } finally {
     console.warn = previousWarn;
@@ -374,7 +386,7 @@ function createRetryTestFollower(getMarketBlock) {
       burnedAtomic: 0n,
       spentNullifiers: new Set(),
     },
-    nodeLedger: { stakes: new Map() },
+    nodeLedger: { ruleVersions: RULE_VERSIONS, stakes: new Map() },
     lastBlockEvents: [],
     stateRoot: "state-root",
     async apply(block) {
@@ -579,7 +591,7 @@ test("9-byte MINT decode failure is recorded while the follower advances and the
   const chainState = {
     height: -1,
     ledger,
-    nodeLedger: { stakes: new Map() },
+    nodeLedger: { ruleVersions: RULE_VERSIONS, stakes: new Map() },
     lastBlockEvents: [],
     stateRoot: "state-root",
     async apply(block) {

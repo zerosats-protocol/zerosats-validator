@@ -16,15 +16,20 @@ import {
   selectSpendableNotesByRho,
 } from "../../packages/zsat-core/src/rules/transfer-rho.mjs";
 
-const circuitPath = resolve(import.meta.dirname, "../circuits/transfer2x2-referral.circom");
+// The rehearsal's circuit, and the one of the test networks' development key.
+const circuitPaths = ["transfer2x2-referral.circom", "development/transfer2x2-referral.circom"].map((file) =>
+  resolve(import.meta.dirname, "../circuits", file),
+);
 
 test("circuit constants match the single params definition", async () => {
-  const circuit = await readFile(circuitPath, "utf8");
   assert.equal(TRANSFER_RHO_OUT_DOMAIN, 6508617716810206809n);
   assert.equal(TRANSFER_NULLIFIER_TAG, 7n);
-  assert.match(circuit, new RegExp(`outRhoHash\\[i\\]\\.inputs\\[0\\] <== ${TRANSFER_RHO_OUT_DOMAIN};`));
-  assert.match(circuit, new RegExp(`nullifierHash\\[i\\]\\.inputs\\[2\\] <== ${TRANSFER_NULLIFIER_TAG};`));
-  assert.match(circuit, /outRhoHash\[i\]\.out === rhoOut\[i\];/);
+  for (const path of circuitPaths) {
+    const circuit = await readFile(path, "utf8");
+    assert.match(circuit, new RegExp(`outRhoHash\\[i\\]\\.inputs\\[0\\] <== ${TRANSFER_RHO_OUT_DOMAIN};`));
+    assert.match(circuit, new RegExp(`nullifierHash\\[i\\]\\.inputs\\[2\\] <== ${TRANSFER_NULLIFIER_TAG};`));
+    assert.match(circuit, /outRhoHash\[i\]\.out === rhoOut\[i\];/);
+  }
 });
 
 test("output rhos are Poseidon(domain, nf0, nf1, index) of the input nullifiers", async () => {

@@ -173,10 +173,15 @@ try {
   };
   const mintReplayForClaims = { ...mintReplay, state: mintState };
   const closeHeight = mintState.closeHeight;
-  const claimVk = await loadVerificationKey("claim-owner", join(root, "build/claim-owner/verification_key.json"));
+  const claimVk = await loadVerificationKey(
+    "claim-owner",
+    join(root, "build/claim-owner/verification_key.json"),
+    "regtest",
+  );
   const stakeVk = await loadVerificationKey(
     "transfer2x2-referral",
     join(root, "build/transfer2x2-referral/verification_key.json"),
+    "regtest",
   );
   const tip = await rpc("getblockcount");
   const ownerWallet = await walletScript(19);

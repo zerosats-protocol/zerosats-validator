@@ -5,10 +5,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import {
-  VERIFICATION_KEY_CANONICAL_SHA256,
-  VERIFICATION_KEY_SHA256,
-} from "../../packages/zsat-core/src/params/consensus.mjs";
+import { VERIFICATION_KEY_CANONICAL_SHA256 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { VERIFICATION_KEY_SHA256 } from "../../packages/zsat-core/src/params/verification-key-files.mjs";
 import { canonicalVerificationKeySha256 } from "../../packages/zsat-core/src/rules/protocol-destinations.mjs";
 
 const KEYS = resolve(import.meta.dirname, "../keys/signet");

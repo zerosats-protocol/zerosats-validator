@@ -5,12 +5,12 @@
 import {
   currentPayloadRuleVersion,
   decodePayloadHeader,
-  isSupportedPayloadRuleVersion,
   PAYLOAD_HEADER_LENGTH,
   setPayloadRuleVersion,
 } from "../../packages/zsat-core/src/encoding/payload-envelope.mjs";
 // The package's browser-safe byte class: wallet builders run in the browser, where Buffer does not exist.
 import { Bytes } from "../../packages/zsat-core/src/encoding/bytes.mjs";
+import { areWalletRuleDocuments, isWalletPhaseTwoOpen, isWalletRuleVersion } from "./wallet-network-rules.mjs";
 
 export const QUIET_PERIOD_OPERATIONS = Object.freeze(["LIST", "BUY", "TRANSFER"]);
 // Builders that spend the user's coins on what the nodes report, and so need an agreement that compared enough nodes.
@@ -22,14 +22,23 @@ function ruleError(code, message) {
 }
 
 // The header rule version for `operation` built from `statusView`; throws when the view has no usable rule state or
-// when a trade must wait.
-export function payloadRuleVersionForBuild(statusView, operation) {
+// when a trade must wait. `openInPhaseOne`: the payload is valid before phase two (MINT, registration-only CLAIM).
+export function payloadRuleVersionForBuild(statusView, operation, { openInPhaseOne = operation === "MINT" } = {}) {
   const ruleVersion = statusView?.ruleVersion;
-  if (!isSupportedPayloadRuleVersion(ruleVersion)) {
+  if (!isWalletRuleVersion(ruleVersion)) {
     throw ruleError(
       "STATUS_RULE_VERSION_MISSING",
       `${operation}: statusView.ruleVersion is missing or not a rule version this wallet implements`,
     );
+  }
+  if (!areWalletRuleDocuments(statusView.ruleDocuments)) {
+    throw ruleError(
+      "RULE_DOCUMENTS_MISMATCH",
+      `${operation}: the node runs other rules or network parameters than this wallet`,
+    );
+  }
+  if (!openInPhaseOne && !isWalletPhaseTwoOpen(statusView.launchPhase, ruleVersion)) {
+    throw ruleError("PHASE_TWO_NOT_OPEN", `${operation} is not open before phase two`);
   }
   if (QUIET_PERIOD_OPERATIONS.includes(operation)) {
     const upgrade = statusView.upgrade;
@@ -64,7 +73,7 @@ export function payloadRuleVersionForBuild(statusView, operation) {
 export function withPayloadHeaderRuleVersion(payloadHex, ruleVersion) {
   const bytes = Bytes.from(String(payloadHex), "hex");
   decodePayloadHeader(bytes.subarray(0, PAYLOAD_HEADER_LENGTH));
-  if (!isSupportedPayloadRuleVersion(ruleVersion)) throw new RangeError("unsupported payload rule version");
+  if (!isWalletRuleVersion(ruleVersion)) throw new RangeError("unsupported payload rule version");
   bytes.writeUInt16LE(ruleVersion, 5);
   return bytes.toString("hex");
 }
@@ -95,8 +104,8 @@ export function withAgreement(args) {
 
 // Runs `build` with the payload header rule version taken from `statusView`, then restores the previous version and
 // checks the header of the payload the build returns.
-export function withStatusRuleVersion(statusView, operation, build) {
-  const ruleVersion = payloadRuleVersionForBuild(statusView, operation);
+export function withStatusRuleVersion(statusView, operation, build, phaseOptions = {}) {
+  const ruleVersion = payloadRuleVersionForBuild(statusView, operation, phaseOptions);
   const previous = currentPayloadRuleVersion();
   setPayloadRuleVersion(ruleVersion);
   let result;

@@ -9,6 +9,7 @@ import {
   MIN_REFERRAL_QUALIFYING_BUY_SATS,
   minLotPriceSatsForRuleVersion,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { HIGHEST_PAYLOAD_RULE_VERSION } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 import { quoteCurrentPriceListingBurn } from "../../packages/zsat-core/src/rules/market-policy.mjs";
 import { lotAmountSats } from "../../packages/zsat-core/src/rules/price-ticks.mjs";
 import { qualifyReferrerFromBuy } from "../../packages/zsat-core/src/state/market-referrer-qualification.mjs";
@@ -19,6 +20,9 @@ import { createListingPayload } from "../src/market-payload.mjs";
 import { createRefundRecognition } from "../src/market-settlement.mjs";
 import config from "../config.json" with { type: "json" };
 import { RULE_VERSION_TABLE_ERROR_CODE } from "../../packages/zsat-core/src/params/rule-version-table-error.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 // 500 ZSAT at 200 sats/ZSAT is exactly 100,000 sats; 499.995 ZSAT is 99,999 sats.
 const EXACT_MINIMUM_VALUE_ATOMIC = 50_000_000_000n;
@@ -28,6 +32,7 @@ const UNIT_PRICE_SATS = 200;
 // A v2 upgrade locked in for activation at height 500. v1 software does not know it; the bounds simulate v2 software.
 const V2_ACTIVATION_HEIGHT = 500;
 const nodeLedgerWithV2 = {
+  ruleVersions: RULE_VERSIONS,
   upgradeVoting: {
     proposals: [{ status: "LOCKED_IN", version: 2, activationHeight: V2_ACTIVATION_HEIGHT, ruleHash: "22".repeat(32) }],
   },
@@ -50,7 +55,7 @@ test("the rule version 1, 2 and 3 table entries are 100,000 sats and both export
 });
 
 test("the table has no entry for versions this software does not implement", () => {
-  for (const ruleVersion of [0, 4, 0xffff, 1.5, "1", 1n, undefined, null]) {
+  for (const ruleVersion of [0, 5, 0xffff, 1.5, "1", 1n, undefined, null]) {
     assert.throws(() => minLotPriceSatsForRuleVersion(ruleVersion), {
       name: "RangeError",
       message: `no minimum lot price for rule version ${ruleVersion}`,
@@ -59,8 +64,8 @@ test("the table has no entry for versions this software does not implement", () 
 });
 
 test("the active rule version is the genesis version until a known upgrade activates", () => {
-  assert.equal(activeRuleVersionAt(undefined, 0), 1);
-  assert.equal(activeRuleVersionAt({ upgradeVoting: { proposals: [] } }, 1_000), 1);
+  assert.throws(() => activeRuleVersionAt(undefined, 0), { name: "TypeError" });
+  assert.equal(activeRuleVersionAt({ ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [] } }, 1_000), 1);
   // v1 software: the locked-in v2 upgrade is unknown, so the version stays 1 at and after its activation height.
   assert.equal(activeRuleVersionAt(nodeLedgerWithV2, V2_ACTIVATION_HEIGHT), 1);
   // Simulated v2 software: version 2 applies from the activation block on, never before it.
@@ -120,9 +125,9 @@ test("LIST minimum reads the table with the version active at the LIST's height"
       quoteCurrentPriceListingBurn({
         currentPrice: UNIT_PRICE_SATS,
         lots: [lot(EXACT_MINIMUM_VALUE_ATOMIC)],
-        ruleVersion: 4,
+        ruleVersion: 5,
       }),
-    { name: "RangeError", message: "no minimum lot price for rule version 4" },
+    { name: "RangeError", message: "no minimum lot price for rule version 5" },
   );
 });
 
@@ -157,7 +162,7 @@ test("validateListingTerms passes its rule version to the minimum lot price chec
   assert.equal(atVersion1.quote.vPubOutAtomic, "50000000000");
   // A version without a table entry, or no version at all, is a software defect: replay stops instead of judging
   // this LIST invalid.
-  const unknown = MAX_SUPPORTED_RULE_VERSION + 1;
+  const unknown = HIGHEST_PAYLOAD_RULE_VERSION + 1;
   assert.throws(() => terms(unknown), {
     name: "RangeError",
     code: RULE_VERSION_TABLE_ERROR_CODE,
@@ -181,7 +186,7 @@ test("the formal replay LIST callback passes context.ruleVersion to the minimum 
     ruleVersion,
   });
   // If the callback dropped context.ruleVersion, both would fail with "rule version undefined".
-  const unknown = MAX_SUPPORTED_RULE_VERSION + 1;
+  const unknown = HIGHEST_PAYLOAD_RULE_VERSION + 1;
   await assert.rejects(verifyListing(context(unknown)), {
     code: RULE_VERSION_TABLE_ERROR_CODE,
     message: `no minimum lot price for rule version ${unknown}`,
@@ -214,9 +219,9 @@ test("BUY referral qualification reads the same table with the version active at
     qualifyReferrerFromBuy({ ledger, buyerPk, txid: "bb", grossSats, payerBindingKey: null, ruleVersion: version });
   assert.equal(buy("3003", 99_999n, ruleVersion), false);
   assert.equal(buy("4004", 100_000n, ruleVersion), true);
-  assert.throws(() => buy("5005", 100_000n, 4), {
+  assert.throws(() => buy("5005", 100_000n, 5), {
     name: "RangeError",
-    message: "no minimum lot price for rule version 4",
+    message: "no minimum lot price for rule version 5",
   });
   // The version is required: a missing one is a programming error, not a silent genesis default.
   assert.throws(() => qualifyReferrerFromBuy({ ledger, buyerPk: "3003", txid: "bb", grossSats: 100_000n }), {

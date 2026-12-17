@@ -102,6 +102,7 @@ test("every transfer output, dummy included, needs a nonzero salt (N3)", async (
   const vkey = await loadVerificationKey(
     "transfer2x2-referral",
     new URL("../build/transfer2x2-referral/verification_key.json", import.meta.url).pathname,
+    "regtest",
   );
   assert.equal(await groth16.verify(vkey, proving.publicSignals, proving.proof), true);
 });
@@ -141,6 +142,7 @@ test("nonzero-salt TRANSFER, LIST and STAKE proofs verify with the updated key",
   const ciphertextHex = "00".repeat(176);
 
   const transferResult = await verifyTransferProof({
+    network: "regtest",
     payload: {
       ...transferProofPackage,
       hbody: transferInput.hbody,
@@ -153,6 +155,7 @@ test("nonzero-salt TRANSFER, LIST and STAKE proofs verify with the updated key",
   assert.equal(transferResult.valid, true);
 
   const listingResult = await verifyListingProof({
+    network: "regtest",
     payload: {
       listingProof: proofPackage,
       hbody: input.hbody,
@@ -165,6 +168,7 @@ test("nonzero-salt TRANSFER, LIST and STAKE proofs verify with the updated key",
   assert.equal(listingResult.valid, true);
 
   const stakeResult = await verifyStakeProof({
+    network: "regtest",
     payload: {
       stakeProof: proofPackage,
       hbody: input.hbody,

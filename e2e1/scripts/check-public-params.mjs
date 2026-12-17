@@ -5,6 +5,7 @@ import { isMainModule } from "../node-api/is-main-module.mjs";
 // These parameters support implementation details and are intentionally excluded from the stable frontend API.
 export const INTERNAL_ONLY_CONSENSUS_PARAMS = Object.freeze({
   NODE_ASSIGNMENT_DOMAIN: "The core LIST assignment rule owns this hash domain; frontend callers use the rule.",
+  CIRCUIT_ASSET_ID: "The launch guard compares each network's asset id with it; nothing outside the core needs it.",
   POSEIDON_FULL_ROUNDS: "The frontend consumes the generated Poseidon implementation, not its circuit tuning.",
   POSEIDON_SBOX_POWER: "The frontend consumes the generated Poseidon implementation, not its circuit tuning.",
   POSEIDON_PARTIAL_ROUNDS_BY_INPUT_COUNT:
@@ -56,7 +57,12 @@ export const INTERNAL_ONLY_CONSENSUS_PARAMS = Object.freeze({
   UNSTAKE_RHO_DOMAIN: "Unstake return rho derivation is encapsulated by the core node-ledger rule.",
   VERIFICATION_KEY_CANONICAL_SHA256: "Canonical key integrity pins are consumed by validator verification code.",
   P2A_MARKER_SCRIPT_HEX: "The carrier encoder owns this internal output script.",
-  VERIFICATION_KEY_SHA256: "Verification key integrity pins are consumed by validator and prover loaders.",
+  MAINNET_VERIFICATION_KEY_CANONICAL_SHA256: "Canonical key pins are read through verificationKeyCanonicalSha256For.",
+  REHEARSAL_VERIFICATION_KEY_CANONICAL_SHA256: "Canonical key pins are read through verificationKeyCanonicalSha256For.",
+  NETWORK_PROOF_KEY_SET:
+    "The per-network key and proving file lookups apply it; callers name a network, not a key set.",
+  MINT_RHO_DOMAIN: "MINT note rho derivation is encapsulated by the core mint-note rule.",
+  CLAIM_RHO_DOMAIN: "CLAIM note rho derivation is encapsulated by the core claim rule.",
   NOTE_TREE_DEPTH: "The note tree API owns its fixed depth and exposes paths and roots directly.",
   TRANSFER_NULLIFIER_TAG: "The transfer circuit and core transfer rule own this derivation domain.",
   TRANSFER_DUMMY_INPUT_SECRET_DOMAIN: "This circuit-only domain separates dummy input secret derivation.",

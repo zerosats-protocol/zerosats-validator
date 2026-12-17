@@ -218,6 +218,7 @@ export async function runClaims({
       prepared.owners.map(async (ownerId) => ({
         ownerId,
         proof: await createClaimOwnerProof({
+          network: "regtest",
           ownerId,
           claimPayloadHash: prepared.claimPayloadHash,
           spendSecret: ownerSecrets.get(ownerId),

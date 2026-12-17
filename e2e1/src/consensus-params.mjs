@@ -3,7 +3,7 @@
 import * as coreConsensusParameters from "../../packages/zsat-core/src/params/consensus.mjs";
 import { encodeZsatAddress } from "../../packages/zsat-core/src/encoding/address.mjs";
 import { getNoReferrerPayoutAddress } from "../../packages/zsat-core/src/params/network-address.mjs";
-export { PROOF_ARTIFACTS } from "../../packages/zsat-core/src/params/proof-artifacts.mjs";
+export { PROOF_ARTIFACTS, proofArtifactsFor } from "../../packages/zsat-core/src/params/proof-artifacts.mjs";
 export { getNoReferrerPayoutAddress };
 
 export {

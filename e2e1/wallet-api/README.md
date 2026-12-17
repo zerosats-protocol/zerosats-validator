@@ -25,6 +25,8 @@ This signature creates your ZSAT private keys. Any other website asking you to s
 network: signet - key-v1
 ```
 
+The rehearsal signs the same text with `network: rehearsal - key-v1`.
+
 Mainnet begins with key-v1. Any future change to the signing message must use key-v2.
 
 This browser ESM entry point builds protocol transactions from user intent and a normalized `statusView`. It owns payload encoding, output calculation, carrier/reveal assembly, payload decoding, and local proof verification. It never accepts a spend secret. Wallet signing remains with the connected wallet; the API does not broadcast.
@@ -50,6 +52,15 @@ payout script conflict before a proof is generated. `role` is `"referrer"` (CLAI
   `nodes.stakes` (an older node), so no conflict was checked. It is not an approval.
 
 The CLAIM and STAKE builders apply the same rule and throw the same codes.
+
+On mainnet and the rehearsal every builder except `buildMint`, `buildReferrerRegistration(s)` and a `buildClaim`
+without records throws `PHASE_TWO_NOT_OPEN` until phase two opens: the wallet's own opening height must be set, the node's
+`statusView.launchPhase` must name the same height and report `openAtNextBlock`, and `statusView.ruleVersion` must be 5
+or higher. This release implements version 4 only.
+
+On mainnet every builder throws `RULE_DOCUMENTS_MISMATCH` when `statusView.ruleDocuments` (`{ ruleHash, parameterHash }`)
+is missing or has another hash than this release: the node runs other rules or other network parameters. The node
+agreement check counts such a node as `OUTDATED`.
 
 `submitAnchorPresigns` takes an optional `maxRounds` (a positive integer, default seven: one submission plus
 `PRESIGN_RETRY_LIMIT` retries ten minutes apart). With `maxRounds: 1` it submits once and returns at once; a node that

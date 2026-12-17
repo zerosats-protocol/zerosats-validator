@@ -1,8 +1,6 @@
 // The verifier callbacks a validator runs with: listing terms and proof, multi-lot BUY payment, TRANSFER and STAKE
 // proofs, MINT terms, and the claim_owner proof. The chain replay command and the node service both use this set,
-// so there is one definition of what a formal node verifies. Proof keys come from the pinned build directory.
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+// so there is one definition of what a formal node verifies. Proof keys come from the network's build directory.
 import {
   validateListingTerms,
   verifyListingProof,
@@ -11,36 +9,29 @@ import {
   validateMultiListingBuyPayment,
 } from "./market-listing-verifier.mjs";
 import { verifyMintTransaction } from "./mint-verifier.mjs";
-import { verifyClaimOwnerProof } from "./claim-owner-proof.mjs";
-import { loadVerificationKey } from "./verification-keys.mjs";
+import { claimOwnerProofVerifierFor } from "./claim-owner-proof.mjs";
+import { verificationKeyPathFor } from "./proof-key-files.mjs";
+import { isVerificationKeyPinned, loadVerificationKey } from "./verification-keys.mjs";
 import { canonicalVerificationKeySha256 } from "../../packages/zsat-core/src/rules/protocol-destinations.mjs";
 
-const transferKeyPath = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "../build/transfer2x2-referral/verification_key.json",
-);
-const claimOwnerKeyPath = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "../build/claim-owner/verification_key.json",
-);
-
 // Startup checks the same pinned files used by the proof verifiers before following any blocks.
-export async function preloadVerificationKeys(keyPaths = {}) {
-  const paths = {
-    "claim-owner": claimOwnerKeyPath,
-    "transfer2x2-referral": transferKeyPath,
-    hold: resolve(dirname(fileURLToPath(import.meta.url)), "../build/hold/verification_key.json"),
-    ...keyPaths,
-  };
-  const circuits = ["claim-owner", "transfer2x2-referral", "hold"];
-  const keys = await Promise.all(circuits.map((circuit) => loadVerificationKey(circuit, paths[circuit])));
+export async function preloadVerificationKeys(network, keyPaths = {}) {
+  // hold is not a consensus key and mainnet launches without one; the two consensus keys are always required.
+  const circuits = ["claim-owner", "transfer2x2-referral", "hold"].filter(
+    (circuit) => circuit !== "hold" || isVerificationKeyPinned(circuit, network),
+  );
+  const keys = await Promise.all(
+    circuits.map((circuit) =>
+      loadVerificationKey(circuit, keyPaths[circuit] ?? verificationKeyPathFor(circuit, network), network),
+    ),
+  );
   return Object.fromEntries(circuits.map((circuit, index) => [circuit, keys[index]]));
 }
 
-export async function loadFormalReplayProofKeySha256() {
+export async function loadFormalReplayProofKeySha256(network) {
   const [claimOwnerKey, transferKey] = await Promise.all([
-    loadVerificationKey("claim-owner", claimOwnerKeyPath),
-    loadVerificationKey("transfer2x2-referral", transferKeyPath),
+    loadVerificationKey("claim-owner", verificationKeyPathFor("claim-owner", network), network),
+    loadVerificationKey("transfer2x2-referral", verificationKeyPathFor("transfer2x2-referral", network), network),
   ]);
   return {
     claimOwner: canonicalVerificationKeySha256(claimOwnerKey),
@@ -50,8 +41,9 @@ export async function loadFormalReplayProofKeySha256() {
 
 export function createFormalReplayCallbacks(config) {
   if (!config?.protocol) throw new TypeError("formal replay callbacks need the validator config");
+  const transferKeyPath = verificationKeyPathFor("transfer2x2-referral", config.protocol.network);
   return {
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor(config.protocol.network),
     verifyListing: async (context) => {
       const terms = validateListingTerms({
         payload: context.payload,
@@ -81,11 +73,13 @@ export function createFormalReplayCallbacks(config) {
     verifyTransfer: async (context) =>
       verifyTransferProof({
         payload: context.payload,
+        config,
         verificationKeyPath: transferKeyPath,
       }),
     verifyStake: async (context) =>
       verifyStakeProof({
         payload: context.payload,
+        config,
         verificationKeyPath: transferKeyPath,
       }),
     verifyMint: async (context) =>

@@ -1,4 +1,4 @@
-// The relay's stop-loss (FIX-NODE-API-20261211 H-2). One note can be relayed through two nodes at the same moment; chain
+// The relay's stop-loss. One note can be relayed through two nodes at the same moment; chain
 // replay accepts one of the two reveals and the other node has paid the fees for nothing. No node can rule that out
 // alone, so each node bounds it: advances it has promised or broadcast and not yet seen credited (exposure) stay under
 // maxOutstandingSats, and the advances lost in the last RELAY_LOSS_WINDOW_BLOCKS blocks plus that exposure stay under
@@ -95,14 +95,16 @@ export function createRelayLossGuard({
       pauseLogged = false;
       refusedAdvanceSats = 0n;
     },
-    // One loss per quote. A later observation (another confirming block after a reorg) replaces it without a new alert.
+    // One loss per quote. A later observation (another confirming block after a reorg) replaces it, with a new alert only
+    // if it costs more than was reported: a commit fee that has become the whole advance.
     recordLoss({ quoteId, revealTxid, lossSats: lost, height: lossHeight, reason, detail }) {
-      const known = losses.has(quoteId);
+      const known = losses.get(quoteId);
       const bookedHeight = Number.isSafeInteger(lossHeight) ? lossHeight : height;
       losses.set(quoteId, { quoteId, revealTxid, lossSats: String(lost), height: bookedHeight, reason });
-      if (known) return;
+      if (known && BigInt(lost) <= BigInt(known.lossSats)) return;
       logAlert(
-        `zerosats relay ALERT: lost ${lost} sats on quote ${quoteId} (${reason}${detail ? `: ${detail}` : ""}), ` +
+        `zerosats relay ALERT: lost ${lost} sats on quote ${quoteId} (${reason}${detail ? `: ${detail}` : ""}` +
+          `${known ? `; ${known.lossSats} sats were reported before` : ""}), ` +
           `reveal ${revealTxid ?? "unknown"}, height ${bookedHeight}; ${lossSats()} sats lost in ` +
           `${RELAY_LOSS_WINDOW_BLOCKS} blocks, budget ${lossBudgetSats}`,
       );

@@ -40,7 +40,8 @@ export function bitcoinAddressToScriptHex(address, network) {
   }
 
   for (const [otherNetwork, otherHrp] of Object.entries(BITCOIN_ADDRESS_HRP)) {
-    if (otherNetwork === network) continue;
+    // Signet and the rehearsal share a prefix, so an address that is invalid on one is not the other's.
+    if (otherNetwork === network || otherHrp === expectedHrp) continue;
     if (validAddressForNetwork(address, otherNetwork) !== null) {
       throw addressError("ADDRESS_WRONG_NETWORK", `Bitcoin address belongs to ${otherNetwork}`);
     }

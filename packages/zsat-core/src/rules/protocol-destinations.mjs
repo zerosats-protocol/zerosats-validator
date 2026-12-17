@@ -5,12 +5,13 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bitcoinAddressToScriptHex } from "../encoding/bitcoin-address.mjs";
 import { isAllowedPayoutScriptHex } from "../encoding/script-validation.mjs";
 import {
+  CIRCUIT_ASSET_ID,
   NETWORK_MARKET_PARAMETERS,
   NETWORK_MINT_PARAMETERS,
   P2A_MARKER_SCRIPT_HEX,
-  VERIFICATION_KEY_CANONICAL_SHA256,
   REFUND_RHO_DOMAIN,
   assertSupportedNetwork,
+  verificationKeyCanonicalSha256For,
 } from "../params/consensus.mjs";
 
 export const STATUS_VIEW_MISMATCH = "STATUS_VIEW_MISMATCH";
@@ -118,9 +119,9 @@ export function canonicalVerificationKeySha256(key) {
   return hex;
 }
 
-function keyMatchesPin(key, pinnedName) {
+function keyMatchesPin(key, pinnedName, network) {
   try {
-    return canonicalVerificationKeySha256(key) === VERIFICATION_KEY_CANONICAL_SHA256[pinnedName];
+    return canonicalVerificationKeySha256(key) === verificationKeyCanonicalSha256For(network)[pinnedName];
   } catch {
     // A key that cannot be hashed is reported as a mismatch of its field, like any other wrong key.
     return false;
@@ -205,8 +206,9 @@ export function assertStatusViewMatchesProtocol(statusView, network) {
     if (reportedProtocol.refundRhoDomain !== REFUND_RHO_DOMAIN.toString()) {
       throw mismatch("protocol.refundRhoDomain");
     }
-    for (const [name, digest] of Object.entries(VERIFICATION_KEY_CANONICAL_SHA256)) {
-      if (reportedProtocol.proofKeySha256?.[name] !== digest) {
+    for (const [name, digest] of Object.entries(verificationKeyCanonicalSha256For(network))) {
+      // An empty digest is not pinned yet, so nothing a node reports can match it.
+      if (digest === "" || reportedProtocol.proofKeySha256?.[name] !== digest) {
         throw mismatch(`protocol.proofKeySha256.${name}`);
       }
     }
@@ -215,6 +217,11 @@ export function assertStatusViewMatchesProtocol(statusView, network) {
   // The network is the caller's own setting; a view describing another network is a mismatch, not a new table.
   const viewNetwork = config?.protocol?.network;
   if (viewNetwork !== undefined && viewNetwork !== network) throw mismatch("config.protocol.network");
+  // A MINT names the asset id of the view's config; with another one it would be invalid and its bitcoin lost.
+  const viewAssetId = config?.protocol?.asset_id;
+  if (viewAssetId !== undefined && viewAssetId !== CIRCUIT_ASSET_ID) {
+    throw mismatch("config.protocol.asset_id");
+  }
   for (const [field, read, protocolField] of SCRIPT_FIELDS) {
     const value = read(config);
     // A value the network has not fixed yet cannot be compared; builders refuse it through requireProtocolDestination.
@@ -224,6 +231,6 @@ export function assertStatusViewMatchesProtocol(statusView, network) {
   for (const [field, read, pinnedName] of KEY_FIELDS) {
     const key = read(statusView ?? {});
     if (key === undefined || key === null) continue;
-    if (!keyMatchesPin(key, pinnedName)) throw mismatch(field);
+    if (!keyMatchesPin(key, pinnedName, network)) throw mismatch(field);
   }
 }

@@ -15,12 +15,17 @@ from embit import bech32, ec
 
 ORDER = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 DOMAIN = b"ZSAT-NODE-SIGN-v1\x00"
-NETWORKS = ["mainnet", "signet", "regtest"]
+NETWORKS = ["mainnet", "signet", "regtest", "rehearsal"]
 INDEXES = [0, 1, 2, 2**31 - 1]
 SEED_HEX = "5a" * 16 + "a5" * 16
 # A BIP-137 compact signature shape: header 31, then r || s = bytes 1..64 (as in scripts/browser-runtime-cases.mjs).
 SIGNATURE = bytes([31] + list(range(1, 65)))
-ACTIVATION_CODE_HRP = {"mainnet": "zsnodesecret", "signet": "tzsnodesecret", "regtest": "rzsnodesecret"}
+ACTIVATION_CODE_HRP = {
+    "mainnet": "zsnodesecret",
+    "signet": "tzsnodesecret",
+    "regtest": "rzsnodesecret",
+    "rehearsal": "pzsnodesecret",
+}
 OUTPUT = os.path.join(os.path.dirname(__file__), "..", "fixtures", "node-sign-key-vectors.json")
 
 

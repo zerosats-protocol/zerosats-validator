@@ -5,7 +5,7 @@
 // state file). ZSAT_NODE_STAKE_TXID lists the stakes to serve instead, at most MAX_SERVED_STAKES: one automation and
 // one state file per listed stake. A listed stake that is not an active stake of this key is logged and skipped.
 // Every listed stake carries the configured upgrade signal, and each pays fees under the same caps.
-import { readFile } from "node:fs/promises";
+import { readFile, readdir, rm } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 
 export const MAX_SERVED_STAKES = 8;
@@ -32,6 +32,26 @@ export function stakeStateFile(baseStateFile, stakeTxid) {
   const name = basename(baseStateFile);
   const stem = name.endsWith(".json") ? name.slice(0, -".json".length) : name;
   return join(dirname(baseStateFile), `${stem}-${stakeTxid}.json`);
+}
+
+/**
+ * Removes the configured state file and every listed stake's: a saved DIGEST carries a state root of the ledger it was
+ * signed with. One that was broadcast may still confirm.
+ */
+export async function discardDigestStateFiles(baseStateFile) {
+  const directory = dirname(baseStateFile);
+  const prefix = basename(stakeStateFile(baseStateFile, "")).slice(0, -".json".length);
+  const isStateFile = (name) =>
+    name === basename(baseStateFile) ||
+    (name.startsWith(prefix) && /^[0-9a-f]{64}\.json$/.test(name.slice(prefix.length)));
+  let names;
+  try {
+    names = await readdir(directory);
+  } catch (error) {
+    if (error?.code === "ENOENT") return;
+    throw error;
+  }
+  for (const name of names.filter(isStateFile)) await rm(join(directory, name));
 }
 
 // The stake the existing state file belongs to: the one its pending or accepted DIGEST names, if any.

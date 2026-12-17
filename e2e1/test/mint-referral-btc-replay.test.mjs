@@ -8,7 +8,7 @@ import { encodeMintPayloadV5, computeMintV4Hbody } from "../src/mint-payload-v3.
 import { encodeEnvelope, ENVELOPE_TYPES } from "../src/exp2/envelope.mjs";
 import { verifyMarketReplayMint } from "../src/market-chain-replay.mjs";
 import { computeClaimPayloadHash, encodeClaimPayload } from "../src/claim-payload.mjs";
-import { createClaimOwnerProof, verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { createClaimOwnerProof, claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import { replayMarketBlocks, rollbackMarketBlocks } from "./helpers/market-replay-testing.mjs";
 import { poseidonHash } from "../../packages/zsat-core/src/rules/note-primitives.mjs";
 import { quoteMintAtomicPayment } from "../../packages/zsat-core/src/rules/mint-pricing.mjs";
@@ -19,6 +19,11 @@ import {
   NETWORK_MINT_PARAMETERS,
   mintReferralSats,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { VERIFICATION_KEY_CANONICAL_SHA256 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { protocolDestinations } from "../../packages/zsat-core/src/rules/protocol-destinations.mjs";
+import { buildMint } from "../wallet-api/mint.mjs";
+import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
+import mintKeyFixture from "../fixtures/mint-key-derivation.json" with { type: "json" };
 import { ATOMIC_PER_BTC_SHARE, REFERRER_NOW, REFERRER_OLD, btcConfig } from "./helpers/mint-referral-btc-fixture.mjs";
 
 const config = await btcConfig();
@@ -91,7 +96,7 @@ async function registrationTx({ secret, ownerPk, script, payoutSeq = "0" }) {
   const claimPayloadHash = computeClaimPayloadHash(payload, { network: "regtest" });
   payload.proofs.push({
     ownerId: ownerPk,
-    proof: await createClaimOwnerProof({ ownerId: ownerPk, claimPayloadHash, spendSecret: secret }),
+    proof: await createClaimOwnerProof({ network: "regtest", ownerId: ownerPk, claimPayloadHash, spendSecret: secret }),
   });
   return claimTx(payload);
 }
@@ -112,7 +117,7 @@ function replay(blocks, base = null) {
     config,
     claimAware: true,
     verifyMint: verifyMarketReplayMint,
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
     ...(base ? { initialLedger: base.ledger, initialNodeLedger: base.nodeLedger } : {}),
   });
 }
@@ -120,10 +125,11 @@ function replay(blocks, base = null) {
 const eventFor = (result, tx) => result.events.find((event) => event.txid === tx.txid);
 const paidToScript = (script, sats = R1) => ({ treasurySats: P1 - sats, extraOutputs: [[script, sats]] });
 
-function assertFullAllocation(event, reason) {
+// One share's price with the treasury at P - r: the whole share if the referral is established, else 0.9 of it.
+function assertAllocation(event, reason) {
   assert.equal(event.accepted, true, event.reason);
-  assert.equal(event.mintedShares, 1);
-  assert.equal(event.allocatedAtomic, ATOMIC_PER_BTC_SHARE.toString());
+  assert.equal(event.mintedShares, reason === null ? 1 : 0);
+  assert.equal(event.allocatedAtomic, reason === null ? ATOMIC_PER_BTC_SHARE.toString() : "900000000000");
   assert.equal(event.referralIgnoredReason, reason);
 }
 
@@ -148,7 +154,7 @@ test("case 3: self-referral by key, by payment address, or by the payer's own pa
   const ownScript = mintTx({ payer: REFERRER_NOW, referrerPk: A_PK, ...paidToScript(REFERRER_NOW) });
   for (const tx of [sameKey, sameAddress, ownScript]) {
     const result = await replay([{ height: 3, transactions: [tx] }], registered);
-    assertFullAllocation(eventFor(result, tx), "SELF");
+    assertAllocation(eventFor(result, tx), "SELF");
     assert.equal(eventFor(result, tx).referralPaidSats, "0");
     assert.equal(result.ledger.referralBindings.size, 0);
   }
@@ -166,7 +172,7 @@ test("case 3: self-referral by key, by payment address, or by the payer's own pa
   assert.equal(eventFor(changed, changeToNow).accepted, true, eventFor(changed, changeToNow).reason);
   const oldScript = mintTx({ payer: REFERRER_OLD, referrerPk: A_PK, ...paidToScript(REFERRER_NOW) });
   const result = await replay([{ height: 147, transactions: [oldScript] }], changed);
-  assertFullAllocation(eventFor(result, oldScript), "SELF");
+  assertAllocation(eventFor(result, oldScript), "SELF");
   assert.equal(result.ledger.referralBindings.size, 0);
 });
 
@@ -175,7 +181,7 @@ test("case 6: a payer bound to A pays A whatever the payload names; paying B is 
   const bindToA = mintTx({ referrerPk: A_PK, ...paidToScript(REFERRER_NOW) });
   const bound = await replay([{ height: 3, transactions: [registerB, bindToA] }], registered);
   assert.equal(eventFor(bound, registerB).accepted, true, eventFor(bound, registerB).reason);
-  assertFullAllocation(eventFor(bound, bindToA), null);
+  assertAllocation(eventFor(bound, bindToA), null);
   assert.equal(eventFor(bound, bindToA).referralPaidSats, R1.toString());
   assert.equal(bound.ledger.referralBindings.get(bindingKey(PAYER)), A_PK);
 
@@ -187,11 +193,54 @@ test("case 6: a payer bound to A pays A whatever the payload names; paying B is 
   for (const [tx, reason] of cases) {
     const result = await replay([{ height: 4, transactions: [tx] }], bound);
     const event = eventFor(result, tx);
-    assertFullAllocation(event, reason);
+    assertAllocation(event, reason);
     assert.equal(event.referrerPk, A_PK);
     assert.equal(event.referralPaidSats, reason === null ? R1.toString() : "0");
     assert.equal(result.ledger.referralBindings.get(bindingKey(PAYER)), A_PK);
   }
+});
+
+test("a bound payer can mint without a referral: the whole P is allocated and the binding stays", async () => {
+  const bindToA = mintTx({ referrerPk: A_PK, ...paidToScript(REFERRER_NOW) });
+  const bound = await replay([{ height: 3, transactions: [bindToA] }], registered);
+  assert.equal(bound.ledger.referralBindings.get(bindingKey(PAYER)), A_PK);
+  setWalletNetwork("regtest");
+  const draft = await buildMint({
+    requestedShares: 1,
+    fundingUtxos: [{ txid: "a1".repeat(32), index: 0, scriptHex: PAYER, amountSats: "9000000" }],
+    carrierFundingUtxo: { txid: "a2".repeat(32), index: 0, scriptHex: PAYER, amountSats: "100000", confirmedHeight: 0 },
+    carrierSigningPubKeyHex: "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    feeRateSatVb: 1,
+    statusView: {
+      ruleVersion: 1,
+      upgrade: { status: "CURRENT", quietPeriod: false },
+      protocol: {
+        ...protocolDestinations("regtest"),
+        refundRhoDomain: "6508617716810206805",
+        proofKeySha256: { ...VERIFICATION_KEY_CANONICAL_SHA256 },
+      },
+      height: 3,
+      config,
+      mint: { mintSoldAtomic: bound.ledger.mintSoldAtomic.toString(), referralMode: "btc-10pct" },
+      referrers: bound.ledger.referrers,
+      referralBindings: bound.ledger.referralBindings,
+    },
+    walletSeedHex: mintKeyFixture.seedHex,
+    mintKeyIndex: 900,
+    withoutReferral: true,
+  });
+  const tx = {
+    txid: nextTxid(),
+    inputs: [{ txid: nextTxid(), vout: 0, prevout: { sats: 50_000_000_000, scriptHex: PAYER } }],
+    outputs: draft.outputs,
+    zsat_payload_hex: draft.payloadHex,
+  };
+  const result = await replay([{ height: 4, transactions: [tx] }], bound);
+  const event = eventFor(result, tx);
+  assert.equal(event.payerScriptHex, PAYER);
+  assertAllocation(event, null);
+  assert.equal(event.referralPaidSats, "0");
+  assert.deepEqual([...result.ledger.referralBindings], [...bound.ledger.referralBindings]);
 });
 
 test("case 7: the old script is payable for 143 blocks after a change, a mismatch from the 144th", async () => {
@@ -214,25 +263,25 @@ test("case 7: the old script is payable for 143 blocks after a change, a mismatc
   ]) {
     const tx = mintTx({ referrerPk: A_PK, ...paidToScript(REFERRER_OLD) });
     const result = await replay([{ height, transactions: [tx] }], changed);
-    assertFullAllocation(eventFor(result, tx), reason);
+    assertAllocation(eventFor(result, tx), reason);
     assert.equal(result.ledger.referralBindings.size, reason === null ? 1 : 0);
   }
   // The current script is payable throughout.
   const current = mintTx({ referrerPk: A_PK, ...paidToScript(REFERRER_NOW) });
   const result = await replay([{ height: 146 + 1, transactions: [current] }], changed);
-  assertFullAllocation(eventFor(result, current), null);
+  assertAllocation(eventFor(result, current), null);
 });
 
 test("case 8: registration then MINT in one block pays; MINT then registration is NO_PAYOUT_SCRIPT", async () => {
   const register = await registrationTx({ secret: A_SECRET, ownerPk: A_PK, script: REFERRER_NOW });
   const mintAfter = mintTx({ referrerPk: A_PK, ...paidToScript(REFERRER_NOW) });
   const established = await replay([{ height: 2, transactions: [register, mintAfter] }], qualified);
-  assertFullAllocation(eventFor(established, mintAfter), null);
+  assertAllocation(eventFor(established, mintAfter), null);
   assert.equal(established.ledger.referralBindings.get(bindingKey(PAYER)), A_PK);
 
   const mintBefore = mintTx({ referrerPk: A_PK, ...paidToScript(REFERRER_NOW) });
   const refused = await replay([{ height: 2, transactions: [mintBefore, register] }], qualified);
-  assertFullAllocation(eventFor(refused, mintBefore), "NO_PAYOUT_SCRIPT");
+  assertAllocation(eventFor(refused, mintBefore), "NO_PAYOUT_SCRIPT");
   assert.equal(eventFor(refused, register).accepted, true);
   assert.equal(refused.ledger.referralBindings.size, 0);
 });
@@ -250,8 +299,10 @@ test(
     };
     const quote = (shares, sold) => quoteMintAtomicPayment(BigInt(shares) * ATOMIC_PER_BTC_SHARE, sold, pricing);
     const blocks = [];
-    let sold = 0n;
-    let height = 1;
+    // After the setup's two shares.
+    let sold = registered.ledger.mintSoldAtomic;
+    assert.equal(sold, 2n * ATOMIC_PER_BTC_SHARE);
+    let height = 3;
     let transactions = [];
     const push = (tx) => {
       transactions.push(tx);
@@ -260,19 +311,17 @@ test(
         transactions = [];
       }
     };
-    // A 10-share MINT first, so every later 20-share MINT straddles a 100-share stage boundary every fifth time.
-    const opening = mintTx({ shares: 10, paymentSats: quote(10, sold) });
+    // An 8-share MINT first, so every later 20-share MINT straddles a 100-share stage boundary every fifth time.
+    const opening = mintTx({ shares: 8, paymentSats: quote(8, sold) });
     push(opening);
-    sold += 10n * ATOMIC_PER_BTC_SHARE;
-    // 103 full 20-share MINTs, alternately referred to an unknown key (UNKNOWN, treasury P - r) and unreferred.
+    sold += 8n * ATOMIC_PER_BTC_SHARE;
+    // 103 full 20-share MINTs, alternately referred to A (treasury P - r) and unreferred.
     const crossings = [];
     for (let index = 0; index < 103; index += 1) {
       const paymentSats = quote(20, sold);
-      const { effectiveReferralSats } = mintReferralSats(paymentSats);
-      const tx =
-        index % 2 === 0
-          ? mintTx({ shares: 20, paymentSats, referrerPk: "777", treasurySats: paymentSats - effectiveReferralSats })
-          : mintTx({ shares: 20, paymentSats });
+      const { referralSats } = mintReferralSats(paymentSats);
+      const toA = { treasurySats: paymentSats - referralSats, extraOutputs: [[REFERRER_NOW, referralSats]] };
+      const tx = mintTx({ shares: 20, paymentSats, ...(index % 2 === 0 ? { referrerPk: A_PK, ...toA } : {}) });
       push(tx);
       if (sold % (100n * ATOMIC_PER_BTC_SHARE) === 90n * ATOMIC_PER_BTC_SHARE)
         crossings.push({ tx, sold, paymentSats });
@@ -288,7 +337,7 @@ test(
     push(afterSellout);
     blocks.push({ height: height++, transactions });
 
-    const result = await replay(blocks);
+    const result = await replay(blocks, registered);
     const mints = result.events.filter((event) => event.type === "MINT");
     assert.equal(mints.length, 107);
     const accepted = mints.filter((event) => event.accepted);
@@ -298,11 +347,11 @@ test(
       mints.find((event) => !event.accepted && event.txid !== afterSellout.txid)?.reason,
     );
     const allocated = accepted.reduce((sum, event) => sum + BigInt(event.allocatedAtomic), 0n);
-    assert.equal(allocated, 2_100_000_000_000_000n);
+    assert.equal(allocated, 2_098n * ATOMIC_PER_BTC_SHARE);
     assert.equal(result.ledger.mintSoldAtomic, 2_100_000_000_000_000n);
     const charged = accepted.reduce((sum, event) => sum + BigInt(event.totalPriceSats ?? event.chargedSats), 0n);
-    // 4.75 BTC for the whole sale, to the sat.
-    assert.equal(charged, 475_000_000n);
+    // 4.75 BTC for the whole sale, to the sat, less the setup's two shares.
+    assert.equal(charged, 475_000_000n - 2n * P1);
     // The first stage crossing (90 -> 110 shares): 10 shares at 10 sats/ZSAT and 10 at 11.
     assert.equal(crossings.length, 20);
     assert.equal(crossings[0].sold, 90n * ATOMIC_PER_BTC_SHARE);
@@ -320,7 +369,9 @@ test(
     const selloutEvent = eventFor(result, sellout);
     assert.ok(BigInt(selloutEvent.allocatedAtomic) < 16n * ATOMIC_PER_BTC_SHARE);
     assert.ok(selloutEvent.overpaymentSats > 50_000, `overpayment ${selloutEvent.overpaymentSats}`);
-    const referredEvents = mints.filter((event) => event.referralIgnoredReason === "UNKNOWN");
+    const referredEvents = mints.filter(
+      (event) => event.referralPaidSats !== undefined && event.referralPaidSats !== "0",
+    );
     assert.equal(referredEvents.length, 52);
     assert.equal(eventFor(result, afterSellout).accepted, false);
     assert.match(eventFor(result, afterSellout).reason, /exceeds remaining supply/);
@@ -358,6 +409,7 @@ test("case 11: registration CLAIM in the MINT: qualification, R3, records, proto
   withRecords.proofs.push({
     ownerId: A_PK,
     proof: await createClaimOwnerProof({
+      network: "regtest",
       ownerId: A_PK,
       claimPayloadHash: computeClaimPayloadHash(withRecords, { network: "regtest" }),
       spendSecret: A_SECRET,
@@ -434,7 +486,7 @@ test("case 12: rollback of a referred MINT and a script change restores the refe
     { height: 147, transactions: [referred] },
   ];
   const tip = await replay(blocks);
-  assertFullAllocation(eventFor(tip, referred), null);
+  assertAllocation(eventFor(tip, referred), null);
   assert.equal(tip.ledger.referralBindings.get(bindingKey(PAYER)), A_PK);
   assert.equal(tip.ledger.referrers.get(A_PK).previousPayoutScriptHex, REFERRER_OLD);
 
@@ -446,7 +498,7 @@ test("case 12: rollback of a referred MINT and a script change restores the refe
       config,
       claimAware: true,
       verifyMint: verifyMarketReplayMint,
-      verifyClaimOwnerProof,
+      verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
       initialLedger: tip.ledger,
       initialNodeLedger: tip.nodeLedger,
     });

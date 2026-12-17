@@ -15,14 +15,10 @@ test("claim_owner proves the owner secret and binds the exact claim payload hash
     ownerId: await ownerId(spendSecret),
     claimPayloadHash: "987654321",
   };
-  const proof = await createClaimOwnerProof({ ...publicInputs, spendSecret });
-  assert.equal(await verifyClaimOwnerProof({ ...publicInputs, proof }), true);
+  const proof = await createClaimOwnerProof({ network: "regtest", ...publicInputs, spendSecret });
+  assert.equal(await verifyClaimOwnerProof({ network: "regtest", ...publicInputs, proof }), true);
   assert.equal(
-    await verifyClaimOwnerProof({
-      ...publicInputs,
-      claimPayloadHash: "987654322",
-      proof,
-    }),
+    await verifyClaimOwnerProof({ network: "regtest", ...publicInputs, claimPayloadHash: "987654322", proof }),
     false,
   );
 });
@@ -32,6 +28,7 @@ test("claim_owner rejects an attacker secret for another owner id", async () => 
   const attackerSecret = "987654321987654321";
   await assert.rejects(
     createClaimOwnerProof({
+      network: "regtest",
       ownerId: await ownerId(victimSecret),
       claimPayloadHash: "24680",
       spendSecret: attackerSecret,
@@ -45,7 +42,7 @@ test("verification key loader rejects a one-byte change to the pinned claim-owne
   const changedBytes = Buffer.from(originalBytes);
   changedBytes[0] ^= 1;
 
-  assert.throws(() => parseVerifiedVerificationKey("claim-owner", changedBytes), {
+  assert.throws(() => parseVerifiedVerificationKey("claim-owner", changedBytes, "regtest"), {
     code: "ERR_VERIFICATION_KEY_HASH_MISMATCH",
   });
 });
@@ -63,6 +60,6 @@ test("claim_owner public signals must match the circuit order exactly", async ()
   assert.equal(claimOwnerSignalsMatch(swapped, statement), false);
   assert.equal(claimOwnerSignalsMatch([...signals, "0"], statement), false);
 
-  const created = await createClaimOwnerProof({ ...statement, spendSecret });
+  const created = await createClaimOwnerProof({ network: "regtest", ...statement, spendSecret });
   assert.deepEqual(created.publicSignals, signals);
 });

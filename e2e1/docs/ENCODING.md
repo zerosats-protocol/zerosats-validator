@@ -2,6 +2,18 @@
 
 ## Revision record
 
+- 2026-12-13, the `rehearsal` network: the public rehearsal of the mainnet launch, on Bitcoin signet. See "The rehearsal
+  network". Regtest, signet and mainnet keep every value.
+- 2026-12-13, the asset id is a parameter of each network (`NETWORK_MINT_PARAMETERS.<network>.assetId`), and a node,
+  a replay and a wallet refuse a config with another one. It is 0 on every network, because the TRANSFER and hold circuits
+  fix it. No payload, event or state root changes.
+- 2026-12-13, launch phases (`packages/zsat-core/src/params/launch-phase.mjs`). Mainnet launches with MINT and the
+  registration-only CLAIM alone; every other type is refused until phase two opens. Regtest and signet have no phases,
+  so no test-network payload, event or state root changes. See "Launch phases (mainnet and its rehearsal)".
+- 2026-12-13, the genesis rule version is per network (`packages/zsat-core/src/params/rule-versions.mjs`). Regtest and
+  signet still start at version 1 and support versions 1 to 3; they read a version 4 header as undecodable, exactly as
+  before. Mainnet starts at version 4, which contains every rule of version 3, so the version 3 proposal checks apply
+  there from the first block. No test-network payload, event or state root changes.
 - 2026-11-23, rule version 3 implemented (project decision: "v3修"; mainnet checklist M1). The validator supports
   rule versions 1 to 3 (`MAX_SUPPORTED_RULE_VERSION = 3`); every per-version table repeats the version 1 values.
   Version 3 is `docs/rules/zsat-rules-v3.md`; it changes only who can open an upgrade proposal, from its H on (see
@@ -62,8 +74,8 @@ All multibyte integers are fixed-width little-endian. Encodings are canonical: f
 |      5 |     2 | rule version, u16 LE | active version      |
 |      7 |     1 | type id              | table below         |
 
-The rule version must equal the rule version active at the transaction's height: `1` until an implemented upgrade
-activates, then that upgrade's version (`2` for `docs/rules/zsat-rules-v2.md`, `3` for `docs/rules/zsat-rules-v3.md`).
+The rule version must equal the rule version active at the transaction's height: the network's genesis version (`1` on
+regtest and signet, `4` on mainnet and the rehearsal) until an implemented upgrade activates, then that upgrade's version (`2` for `docs/rules/zsat-rules-v2.md`, `3` for `docs/rules/zsat-rules-v3.md`).
 The decoder rejects versions the software does not implement; replay rejects an implemented version that is not the
 active one.
 
@@ -119,7 +131,7 @@ through truncation or modulo conversion. Transaction-specific lot limits still a
 
 A ZSAT receiving address is bech32m (BIP-350 checksum constant `0x2bc830a3`) with no 90-character limit.
 
-- HRP: `zsat` (mainnet), `tzsat` (signet), `rzsat` (regtest). Defined once as `ADDRESS_HRP` in
+- HRP: `zsat` (mainnet), `tzsat` (signet), `rzsat` (regtest), `pzsat` (rehearsal). Defined once as `ADDRESS_HRP` in
   `packages/zsat-core/src/params/address.mjs`.
 - Data (65 bytes, converted to 5-bit words with zero padding): `version` (1 byte, `ADDRESS_VERSION_V1 = 0x00`) ‖
   `ownerPk` (32 bytes) ‖ `viewPk` (32 bytes).
@@ -129,7 +141,7 @@ A ZSAT receiving address is bech32m (BIP-350 checksum constant `0x2bc830a3`) wit
 - `viewPk` is the X25519 note-encryption public key (`deriveViewPublicKey`), 32 raw bytes. It must be a canonical
   u-coordinate (below 2^255 − 19) of a point on Curve25519, not its twist, in the prime-order subgroup; the identity
   and every small-order or mixed-order point are rejected.
-- Length: 115 characters on mainnet, 116 on signet and regtest. The BIP-173 90-character limit does not apply; a decoder
+- Length: 115 characters on mainnet, 116 on the other networks. The BIP-173 90-character limit does not apply; a decoder
   refuses any input longer than 116 characters (longest HRP + separator + longest payload + checksum) before parsing.
 - Decoding rejects, each with its own error code: a non-string; mixed case; a Bitcoin address (`bc1`, `tb1`, `bcrt1`,
   or a leading `1`/`3`) as `ADDRESS_IS_BITCOIN_ADDRESS`; a missing separator, invalid character or short checksum;
@@ -179,6 +191,19 @@ This signature creates your ZSAT private keys. Any other website asking you to s
 network: signet - key-v1
 ```
 
+The rehearsal signs the same text with `network: rehearsal - key-v1`, so its keys differ from every other network's.
+
+**Whose signature it is (2026-12-13, mainnet and rehearsal).** `signDerivationMessageTwice` takes the connected
+account's Taproot address and 33-byte public key Q. Before it asks for a signature, the address's output key must be the
+BIP-341 key-path key of Q without a script tree, `lift_x(Q.x) + tagged_hash("TapTweak", Q.x)·G`. The signature must then
+be a valid ECDSA signature by Q, with r and s in [1, n - 1], of
+`SHA256(SHA256(0x18 || "Bitcoin Signed Message:\n" || len || text))`. Refusals are `WALLET_PUBLIC_KEY_UNAVAILABLE`,
+`WALLET_PUBLIC_KEY_NOT_FOR_ADDRESS` and `WALLET_SIGNATURE_NOT_BY_ACCOUNT`. Before the two signatures are compared and
+`sigKey` is computed, an s above (n - 1) / 2 is replaced by n - s (low-S), so both valid signatures of one key and text
+give one wallet. On signet and regtest a failed check is only named in `accountWarning` and s is used as it came: wallets
+already in use there keep their keys. Vectors of an independent RFC 6979 signer are in
+`fixtures/wallet-root-signature-v1.json`.
+
 The frozen signing domains are mainnet `zerosats.com`, signet `zerosats.com`, and regtest `localhost`. The message
 purpose and text are wallet recovery rules: changing them changes every signature-derived key. Any later change to
 the mainnet message must use key-v2. `sigKey` is
@@ -193,7 +218,10 @@ The wallet key derivation golden vectors, including intermediate values, are in
 it): the long-term spend secret is `HMAC-SHA-256(seed, "ZSAT-WALLET-IDENTITY-v1\0" || u64le(0))` reduced into
 [1, p-1] like the MINT and BUY one-time keys, which use their own domains at each index; the viewing secret at index
 i is `HMAC-SHA-256(seed, "ZSAT-VIEW-v1" || u32le(i))`. This wallet derivation does not change consensus state or the
-state root. MINT notes are found by scanning the MINT one-time keys (`scanMintKeys`), each with its own viewing key, so
+state root. A referral code on a network with mint referral mode `btc-10pct` (mainnet, rehearsal) carries its own viewing
+key, the X25519 public key of `HMAC-SHA-256(seed, "ZSAT-REFERRAL-VIEW-v1\0" || source || u64le(i))`: source 0x01 for the
+MINT key and 0x02 for the BUY key at index i. Nothing is encrypted to it there. On `zsat-note-v1` networks the referrer's
+note is, so their codes carry the identity viewing key. MINT notes are found by scanning the MINT one-time keys (`scanMintKeys`), each with its own viewing key, so
 the identity viewing key does not need to decrypt them.
 
 ## Revision log
@@ -208,10 +236,13 @@ the identity viewing key does not need to decrypt them.
   only. The referrer earns no note, so there is nothing to encrypt to it. The original rule accepts only body v4,
   `btc-10pct` only body v5; the other body is an invalid MINT (`MINT body vN is not accepted under mint referral mode
   ...`), never a decoder error. Signet payloads, golden vectors and replay roots are unchanged.
-- **Verdict.** The treasury output alone decides validity: exactly P, or exactly P - r when r >= 546. Either way the
-  buyer is allocated for the full P. The referral is established only when the resolved referrer is valid and exactly
-  one output pays one of its accepted payout scripts (current, or the previous one within 144 blocks of a change) for
-  exactly r; only then is the payer address bound (design section 1.2).
+- **Verdict.** The treasury output alone decides validity: exactly P, or exactly P - r when r >= 546. The
+  referral is established only when the resolved referrer is valid and the outputs to its accepted payout scripts
+  (current, or the previous one within 144 blocks of a change) are exactly one, of exactly r; only then is the payer
+  address bound (design section 1.2).
+- **Allocation (changed 2026-12-13).** The buyer is allocated for P when the treasury received P or the
+  referral is established. Otherwise it is allocated for the P - r the treasury received; until then it was the full
+  P. This changes no chain: no network that runs uses `btc-10pct`.
 
 ### Market minimums by rule version (2026-11-21, no rule change)
 
@@ -720,6 +751,51 @@ Locks cancel other signaling proposals in the same channel; emergency locks also
 proposals. At a shared settlement height, emergency proposals settle before normal proposals, then proposal ids
 are ordered by UTF-8 bytes. Proposer, proposal status, latest vote, and cooldown state are state-rooted for replay.
 
+### Launch phases (mainnet and its rehearsal)
+
+In block `h` a decodable payload that is neither a MINT nor a registration-only CLAIM (no records) is refused with
+`<TYPE>: not open before phase two` unless the rule version active at `h` is 5 or higher, the opening height is set, `h`
+is at or above it, and `h` is above the mint close height. The last mint block, by sell-out or by timeout, therefore
+never holds an accepted phase two payload. The check runs before the rule version check and every proof check. A refused
+payload changes no state.
+
+The opening height is a parameter of each of the two networks (`phaseTwoOpeningHeight`, unset at launch: phase two never
+opens). It is not in the state root; nodes report it in `/status` and `/status-view` as `launchPhase`. Rule version 5
+(`phaseTwoRuleVersion`) is not implemented yet. Version 4 is phase one alone and refuses every phase two type, whatever
+the opening height.
+
+### The rehearsal network
+
+`rehearsal` runs mainnet's launch rules on Bitcoin signet, where coins have no value: genesis rule version 4, the launch
+phases, the `btc-10pct` mint referral and every amount. Its parameter tables are mainnet's with these differences, and no
+others (`test/rehearsal-network.test.mjs`):
+
+- the MINT lasts 1,008 blocks (about 7 days) instead of 12,096;
+- its MINT start height (336,130), treasury, voucher pool, voucher hot payout, no-referrer payout and anchor signing key
+  are its own. Mainnet and the rehearsal each refuse a value that belongs to any other network;
+- its proof keys are its own. The project made them alone and could forge proofs with them; mainnet refuses them;
+- its HRPs are `pzsat`, `pzref` and `pzsnodesecret`, and its Bitcoin addresses start with `tb1`.
+
+The rehearsal and the signet network read the same Bitcoin blocks. A transaction made for one is refused on the other:
+
+| Type                       | What ties it to its network                                     |
+| -------------------------- | --------------------------------------------------------------- |
+| MINT                       | the treasury script, and the MINT body version                  |
+| CLAIM                      | the network name in the statement hash the owner proof is for   |
+| VOUCHER_BUY                | the voucher pool and hot payout scripts, and nothing else       |
+| TRANSFER, LIST, STAKE      | the note root, and the proof keys                               |
+| BUY, CANCEL                | the spent listing anchor                                        |
+| DIGEST, UNSTAKE            | the stake's transaction id                                      |
+
+None of this relies on the two networks' rule versions being different (`test/rehearsal-isolation.test.mjs`). For
+VOUCHER_BUY the two networks must therefore never share a payout script.
+
+### Proposal version floor (rule version 4)
+
+From rule version 4 on, a DIGEST opens a new proposal only when its V is above the rule version active at the confirming
+block. A DIGEST with a lower or equal V stays valid, removes the stake's previous vote and opens nothing. Voting for a
+proposal that is already signalling is not affected. Versions 1 to 3 have no such check.
+
 ### Upgrade proposal opening under rule version 3
 
 From the H of rule version 3 (`docs/rules/zsat-rules-v3.md`; project decision), a DIGEST whose signal matches
@@ -1144,9 +1220,9 @@ heights. Archived V3 records used `ZSAT-DIGEST-v3` plus the block hash; older V2
 ### CLAIM statement domain names the network (08d C5, v1 pre-launch)
 
 The CLAIM v3 statement hash uses the domain `ZSAT-CLAIM-v3:<network>` with `<network>` one of `mainnet`, `signet`,
-`regtest` (the keys of the network parameter table), taken from `config.protocol.network`. An owner proof made for a
+`regtest`, `rehearsal` (the keys of the network parameter table), taken from `config.protocol.network`. An owner proof made for a
 statement on one network therefore never verifies on another; in particular a registration-only CLAIM from signet
-cannot register a referrer on mainnet. CLAIM v2 and its `ZSAT-CLAIM-v2` domain are archive-only and rejected by current code.
+cannot register a referrer on mainnet or on the rehearsal. CLAIM v2 and its `ZSAT-CLAIM-v2` domain are archive-only and rejected by current code.
 
 ### CLAIM payout registration sequence (v1 pre-launch audit repair)
 
@@ -1317,9 +1393,9 @@ start with `ZSAT-VIEW-v1`, which is followed directly by an index. A v2 derivati
 activation code version `0x02`; v1 indexes keep deriving as before.
 
 **Activation code.** `packages/zsat-core/src/encoding/node-activation-code.mjs`; how a wallet hands `d_i` to
-`install.sh`. One bech32m (BIP-350) line: HRP `zsnodesecret` (mainnet), `tzsnodesecret` (signet) or `rzsnodesecret`
-(regtest); data 37 bytes `0x01 || u32le(i) || d_i` (32 bytes big-endian); 79 characters on mainnet, 80 on signet and
-regtest. A reader drops a UTF-8 BOM, trims every line (with `\r`), ignores empty lines and lines starting with `#`,
+`install.sh`. One bech32m (BIP-350) line: HRP `zsnodesecret` (mainnet), `tzsnodesecret` (signet), `pzsnodesecret` (rehearsal) or `rzsnodesecret`
+(regtest); data 37 bytes `0x01 || u32le(i) || d_i` (32 bytes big-endian); 79 characters on mainnet, 80 on the
+other networks. A reader drops a UTF-8 BOM, trims every line (with `\r`), ignores empty lines and lines starting with `#`,
 and requires exactly one remaining line; that line is all lower or all upper case, at most 90 characters, has exactly
 this network's HRP, a valid bech32m checksum, zero padding bits, 37 data bytes, version `0x01`, an index up to
 2^31 - 1 and `d_i` in [1, n - 1]. The code is not encrypted (see the M6 design, decision 3).

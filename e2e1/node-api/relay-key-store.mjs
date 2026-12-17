@@ -1,5 +1,6 @@
 import * as fs from "node:fs/promises";
 import { readFile, stat } from "node:fs/promises";
+import { schnorr } from "@noble/curves/secp256k1.js";
 import { writeFileAtomically } from "./atomic-file-write.mjs";
 import { deriveRelayCarrierSecret } from "./relay-carrier-crypto.mjs";
 import { validateRelayCarrierIndexFilePath } from "./node-persistence-paths.mjs";
@@ -30,7 +31,7 @@ export async function createRelayCarrierKeyProvider({ keyFilePath, seedHex, inde
   }
 
   let queue = Promise.resolve();
-  return async function getCarrierKey() {
+  async function getCarrierKey() {
     const task = queue.then(async () => {
       if (nextIndex > MAX_INDEX) throw new RangeError("relay carrier key index exceeds u64");
       const keyIndex = nextIndex;
@@ -43,7 +44,19 @@ export async function createRelayCarrierKeyProvider({ keyFilePath, seedHex, inde
       () => undefined,
     );
     return task;
+  }
+  // The secret behind a carrier this node made, by its x-only public key, or null. Ledger rows do not keep the key or
+  // its index; a search through every index used so far takes well under a second per thousand.
+  getCarrierKey.findSecret = async (publicKeyHex) => {
+    for (let keyIndex = nextIndex - 1n; keyIndex >= 0n; keyIndex -= 1n) {
+      const secretKey = deriveRelayCarrierSecret(seed, keyIndex);
+      if (Buffer.from(schnorr.getPublicKey(secretKey)).toString("hex") === publicKeyHex) return secretKey;
+      // Let the node answer requests in between.
+      if (keyIndex % 64n === 0n) await new Promise((resolve) => setImmediate(resolve));
+    }
+    return null;
   };
+  return getCarrierKey;
 }
 
 export function formatRelayCarrierKeyFile(seed) {

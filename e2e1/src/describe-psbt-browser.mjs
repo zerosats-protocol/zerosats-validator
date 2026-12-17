@@ -7,6 +7,7 @@ import { P2A_MARKER_SCRIPT_HEX } from "../../packages/zsat-core/src/params/conse
 const NETWORKS = Object.freeze({
   mainnet: NETWORK,
   signet: TEST_NETWORK,
+  rehearsal: TEST_NETWORK,
   regtest: Object.freeze({ ...TEST_NETWORK, bech32: "bcrt" }),
 });
 

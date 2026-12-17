@@ -47,6 +47,9 @@ import {
 } from "./helpers/node-api-fixture.mjs";
 import { allowedListRefHeights, predictListingHeight } from "../../packages/zsat-core/src/rules/list-ref-heights.mjs";
 import { listRefHeight, prepareList } from "../wallet-api/listing.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 function getThroughAgent(base, path, agent) {
   return new Promise((resolve, reject) => {
@@ -77,7 +80,7 @@ test("node API serves status, mint, note scan, merkle path, nullifier and digest
     assert.equal(status.body.market.open, false);
     assert.equal(status.body.protocol.treasuryScriptHex, protocolDestinations("regtest").treasuryScriptHex);
     assert.deepEqual(Object.keys(status.body.protocol.proofKeySha256).sort(), ["claimOwner", "transfer2x2Referral"]);
-    assert.deepEqual(status.body.protocol.proofKeySha256, await loadFormalReplayProofKeySha256());
+    assert.deepEqual(status.body.protocol.proofKeySha256, await loadFormalReplayProofKeySha256("regtest"));
     assert.equal(status.body.stats.validNodeCount, 0);
     assert.equal(status.body.stats.mintedShares, 3);
     assert.equal(status.body.stats.mintSoldAtomic, (3n * ATOMIC_PER_SHARE).toString());
@@ -882,7 +885,7 @@ test("notes scan refund events preserve refunds MMR append order across independ
     const chainState = {
       height: -1,
       ledger: { ...createStateRootV2FixtureState(), listings: new Map() },
-      nodeLedger: {},
+      nodeLedger: { ruleVersions: RULE_VERSIONS },
       get stateRoot() {
         return hashStateV2(this.ledger);
       },
@@ -906,7 +909,7 @@ test("notes scan refund events preserve refunds MMR append order across independ
       follower,
       network: "regtest",
       relayTransaction: async () => "00".repeat(32),
-      proofKeySha256: await loadFormalReplayProofKeySha256(),
+      proofKeySha256: await loadFormalReplayProofKeySha256("regtest"),
     });
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     const response = await fetch(`http://127.0.0.1:${server.address().port}/notes/scan?fromHeight=0&limit=1`);
@@ -1019,7 +1022,7 @@ test("notes scan nullifiers, MINTs, and CLAIMs are replaced with the forked bloc
   const chainState = {
     height: -1,
     ledger: { ...createStateRootV2FixtureState(), listings: new Map() },
-    nodeLedger: {},
+    nodeLedger: { ruleVersions: RULE_VERSIONS },
     lastBlockEvents: [],
     get stateRoot() {
       return hashStateV2(this.ledger);

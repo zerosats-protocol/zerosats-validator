@@ -19,7 +19,10 @@ export function testMintStartHeight(config, network) {
   return configured;
 }
 
-export function createValidatedTestConfiguration(config, { marketGateEnabled = true } = {}) {
+export function createValidatedTestConfiguration(
+  config,
+  { marketGateEnabled = true, ruleVersions = undefined, launchPhase = undefined } = {},
+) {
   if (typeof marketGateEnabled !== "boolean") throw new TypeError("test marketGateEnabled must be a boolean");
   const network = assertSupportedNetwork(config?.protocol?.network);
   const mint = {
@@ -63,5 +66,9 @@ export function createValidatedTestConfiguration(config, { marketGateEnabled = t
     market: Object.freeze(market),
     nodes: Object.freeze({ minimumStakeAtomic }),
     marketGateEnabled,
+    // Replays the test network with another network's rule versions (ruleVersionsFor); its own by default.
+    ...(ruleVersions === undefined ? {} : { ruleVersions }),
+    // Likewise its launch phases (as launchPhaseFor returns them).
+    ...(launchPhase === undefined ? {} : { launchPhase }),
   });
 }

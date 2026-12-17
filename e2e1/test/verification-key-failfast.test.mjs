@@ -17,7 +17,7 @@ const missingPath = new URL("./fixtures/nonexistent-vk/verification_key.json", i
 const keyError = Object.assign(new Error("verification key is unreadable"), { code });
 
 test("missing VK preserves the filesystem failure as cause", async () => {
-  await assert.rejects(loadVerificationKey("hold", missingPath), (error) => {
+  await assert.rejects(loadVerificationKey("hold", missingPath, "regtest"), (error) => {
     assert.equal(error.code, code);
     assert.equal(error.cause.code, "ENOENT");
     return true;
@@ -41,9 +41,9 @@ test("VK deployment errors override transient causes and never retry", () => {
 
 test("startup preload rejects when any of the three key files is missing", async () => {
   for (const circuit of ["claim-owner", "transfer2x2-referral", "hold"]) {
-    await assert.rejects(formal.preloadVerificationKeys({ [circuit]: missingPath }), { code });
+    await assert.rejects(formal.preloadVerificationKeys("regtest", { [circuit]: missingPath }), { code });
   }
-  const keys = await formal.preloadVerificationKeys();
+  const keys = await formal.preloadVerificationKeys("regtest");
   assert.deepEqual(Object.keys(keys), ["claim-owner", "transfer2x2-referral", "hold"]);
 });
 

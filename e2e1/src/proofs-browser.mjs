@@ -1,14 +1,14 @@
 // Browser provers for TRANSFER and the chat holding proof. They take the proving files as URLs or bytes, check
-// them against PROOF_ARTIFACTS, build the circuit input with the same functions the Node provers use, and verify
-// the proof locally against the pinned verification key before returning it.
+// them against the wallet network's pins, build the circuit input with the same functions the Node provers use, and
+// verify the proof locally against the pinned verification key before returning it.
 import {
   NETWORK_MARKET_PARAMETERS,
   P2A_MARKER_SATS,
   P2A_MARKER_SCRIPT_HEX,
-  VERIFICATION_KEY_CANONICAL_SHA256,
+  verificationKeyCanonicalSha256For,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
 import { canonicalVerificationKeySha256 } from "../../packages/zsat-core/src/rules/protocol-destinations.mjs";
-import { PROOF_ARTIFACTS } from "../../packages/zsat-core/src/params/proof-artifacts.mjs";
+import { proofArtifactsFor } from "../../packages/zsat-core/src/params/proof-artifacts.mjs";
 import { x25519 } from "@noble/curves/ed25519.js";
 import { VIEW_KEY_PURPOSES } from "./view-key-purposes.mjs";
 import { walletNetworkSetting } from "../wallet-api/wallet-network.mjs";
@@ -19,9 +19,10 @@ const listingWitnesses = new WeakMap();
 const hexToBytes = (hex) => Uint8Array.from(hex.match(/.{2}/g), (byte) => Number.parseInt(byte, 16));
 const bytesToHex = (bytes) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 
-function requirePinnedVerificationKey(verificationKey, pinnedName) {
+function requirePinnedVerificationKey(verificationKey, pinnedName, network) {
   const pinned =
-    VERIFICATION_KEY_CANONICAL_SHA256[pinnedName] ?? PROOF_ARTIFACTS[pinnedName]?.verificationKeyCanonicalSha256;
+    verificationKeyCanonicalSha256For(network)[pinnedName] ??
+    proofArtifactsFor(network)[pinnedName]?.verificationKeyCanonicalSha256;
   if (!pinned || canonicalVerificationKeySha256(verificationKey) !== pinned) {
     throw Object.assign(new Error(`${pinnedName} verification key differs from the pinned key`), {
       code: "VERIFICATION_KEY_MISMATCH",
@@ -30,13 +31,14 @@ function requirePinnedVerificationKey(verificationKey, pinnedName) {
 }
 
 async function proveAndVerify(circuit, pinnedKeyName, circuitInput, { wasm, zkey, verificationKey }) {
-  requirePinnedVerificationKey(verificationKey, pinnedKeyName);
+  const network = walletNetworkSetting();
+  requirePinnedVerificationKey(verificationKey, pinnedKeyName, network);
   const { groth16 } = await import("./groth16-browser.mjs");
   const { loadPinnedProofArtifact } = await import("./proof-artifacts-browser.mjs");
   const { encodeGroth16Proof, validateGroth16PublicInputs, verifyGroth16 } = await import("./groth16-proof-binary.mjs");
   const [wasmFile, zkeyFile] = await Promise.all([
-    loadPinnedProofArtifact(circuit, "wasm", wasm),
-    loadPinnedProofArtifact(circuit, "zkey", zkey),
+    loadPinnedProofArtifact(circuit, "wasm", wasm, network),
+    loadPinnedProofArtifact(circuit, "zkey", zkey, network),
   ]);
   const proving = await groth16.fullProve(circuitInput, wasmFile, zkeyFile);
   const publicSignals = proving.publicSignals.map(String);

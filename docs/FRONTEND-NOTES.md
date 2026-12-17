@@ -78,6 +78,9 @@ Import `buildDerivationMessage`, `isOfficialOrigin`, `deriveSpendKeys`, `estimat
 text verbatim and request ECDSA signatures twice. Continue only when the signature bytes match exactly. A mismatch
 returns `WALLET_SIGNATURE_NOT_DETERMINISTIC`, because those wallet signatures cannot reliably recover a key.
 
+Pass `account: { address, publicKeyHex }`, the connected account. Mainnet and the rehearsal refuse without it; signet and
+regtest go on and name a failed check in `accountWarning`.
+
 Mainnet key-v1 signs these exact ASCII lines joined by `\n`, without a trailing newline:
 
 ```text
@@ -589,6 +592,15 @@ MINT 载荷必须位于规范的 inline-leaf tapscript 载体。放在 annex、w
 - **scanAcc 不覆盖页级字段**（Fable L-3）：`height`、`nextHeight` 都不在哈希里。说谎节点可以提前回 `nextHeight: null`，让钱包停在一个较低的高度，而在那个高度上 scanAcc 完全一致。所以钱包仍然要把自己扫到的高度和其他节点报的链尖高度比较；落后时按现有的"未核对"逻辑处理，余额只算到各节点都确认过的高度。
 - **必须用线路原始 JSON 计算**（Fable L-4）：网站现在的 `validateNotes` 会挑字段，挑过以后再算，结果会对不上。要么先在原始解析结果上算 scanAcc 再校验，要么让校验保留 `normalizeNoteScanBlocks` 用到的全部字段。
 - 哈希不含 `payloadDecodeFailureCount`、`newCommitments[].payloadDecodeFailure`（Fable M-2），也不含 `stateRootGroupRoots`、`frontier`、`previousNoteRoot` 和展示用的 `sourceData.unitPriceSats`，这些字段可以按需丢掉。
+
+**发版清单：改动 `/params` 时（12-13）**
+- 网站拿节点的 `/params` 和自己编译进去的那份逐项比对，多一项、少一项或值不同都会把节点排除。所以 `/params` 的形状是对网站的兼容面，不是内部细节。
+- 新增、删除或修改字段之前，先用网站自己的比对函数跑一遍。线上网站和候选网站都要跑：
+  `npm run check:website-params -- <线上网站的检出> <候选网站的检出>`
+- 这条命令拿两份 `/params` 给每个网站比对：这一版验证器的，和线上节点的（`e2e1/test/fixtures/params-published-signet.json`）。全部接受才能发。升级期间新旧节点、新旧网站会同时在线，所以四种组合都要成立。
+- 网站检出的 `node_modules/zerosats-validator` 必须指向那一版网站实际使用的验证器版本。
+- `npm test` 里有一项把 signet 的 `/params` 和那份录下的回答逐项比对。它变红，说明动了兼容面：先跑上面的命令，节点升级完成后再更新录下的回答。
+- 只给节点和规则用的值，放进 `check-public-params.mjs` 的内部名单，不要加到按网络分的公开表里。
 
 **发版顺序（升级 SCAN_ACC_VERSION、LOTS_DIGEST_VERSION 时，12-01）**
 - 网站遇到不认识的 scanAcc 版本号（scan-commitment 的 `version`、扫描页上的 `scanAccVersion`），按"未核对"处理。配置了 2 个及以上节点的构建（signet、主网）会因此拦住花费和 MINT；只读显示照常，标"仅来自 1 个节点"。

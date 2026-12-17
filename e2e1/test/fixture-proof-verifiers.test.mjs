@@ -13,7 +13,7 @@ test("fixture proof verifiers use the current build key and let a missing key th
   );
   const empty = await mkdtemp(join(tmpdir(), "zsat-fixture-key-"));
   await assert.rejects(
-    verifyTransferProof({ payload: {}, verificationKeyPath: join(empty, "verification_key.json") }),
+    verifyTransferProof({ network: "regtest", payload: {}, verificationKeyPath: join(empty, "verification_key.json") }),
     (error) => {
       assert.equal(error.code, "ERR_VERIFICATION_KEY_UNREADABLE");
       assert.equal(error.cause.code, "ENOENT");

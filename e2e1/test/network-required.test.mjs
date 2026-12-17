@@ -11,6 +11,9 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { replayMintBlocks as replayRawMintBlocks } from "../src/mint-replay.mjs";
+import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
+
+setWalletNetwork("regtest");
 // Rule state a node reports for the next block (statusView.ruleVersion / upgrade), required by every wallet builder.
 const RULE_STATE = { ruleVersion: 1, upgrade: { status: "CURRENT", quietPeriod: false } };
 

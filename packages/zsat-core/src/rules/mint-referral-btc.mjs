@@ -82,9 +82,11 @@ function lower(scriptHex) {
  * - referral: the referrer resolved at this MINT's position, `{ ownerPk, acceptedScripts }`, or null when there is no
  *   referrer or it was refused; `ignoredReason` carries the refusal reason in that case.
  *
- * The treasury output alone decides validity: exactly P, or exactly P - rEff when rEff > 0. Either way the buyer is
- * allocated for the full P. The referral is established only when the referrer is valid and exactly one output pays
- * one of its accepted scripts, for exactly r.
+ * The treasury output alone decides validity: exactly P, or exactly P - rEff when rEff > 0. The referral is established
+ * only when the referrer is valid and exactly one output pays one of its accepted scripts, for exactly r.
+ *
+ * allocationSats is what the buyer is allocated for: P when the referral is established, else what the treasury
+ * received, so that leaving out the referrer's part never buys more than it pays for (project decision).
  */
 export function judgeMintReferralOutputs({ paymentSats, outputs, treasuryScriptHex, referral, ignoredReason = null }) {
   const payment = BigInt(paymentSats);
@@ -102,6 +104,7 @@ export function judgeMintReferralOutputs({ paymentSats, outputs, treasuryScriptH
   if (treasurySats === payment) {
     return {
       ok: true,
+      allocationSats: treasurySats.toString(),
       referralEstablished: false,
       referralSats: referralSats.toString(),
       referralPaidSats: "0",
@@ -115,6 +118,7 @@ export function judgeMintReferralOutputs({ paymentSats, outputs, treasuryScriptH
   if (!referrerCandidate || ignoredReason !== null) {
     return {
       ok: true,
+      allocationSats: treasurySats.toString(),
       referralEstablished: false,
       referralSats: referralSats.toString(),
       referralPaidSats: "0",
@@ -130,6 +134,7 @@ export function judgeMintReferralOutputs({ paymentSats, outputs, treasuryScriptH
   if (paying.length !== 1 || BigInt(outputs[paying[0]].sats) !== referralSats) {
     return {
       ok: true,
+      allocationSats: treasurySats.toString(),
       referralEstablished: false,
       referralSats: referralSats.toString(),
       referralPaidSats: "0",
@@ -139,6 +144,7 @@ export function judgeMintReferralOutputs({ paymentSats, outputs, treasuryScriptH
   }
   return {
     ok: true,
+    allocationSats: payment.toString(),
     referralEstablished: true,
     referralSats: referralSats.toString(),
     referralPaidSats: referralSats.toString(),

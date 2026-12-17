@@ -1,3 +1,4 @@
+import type { ZsatNetwork } from "./consensus-params.mjs";
 import type { ProofArtifactSource } from "./wallet-browser.mjs";
 
 /** Browser-side claim_owner Groth16 proof for one CLAIM owner; the proof is verified locally before it is returned. */
@@ -9,4 +10,6 @@ export function createClaimOwnerProofInBrowser(params: {
   readonly wasmUrl: ProofArtifactSource;
   readonly zkeyUrl: ProofArtifactSource;
   readonly verificationKey: unknown;
+  /** Defaults to the wallet network (setWalletNetwork). */
+  readonly network?: ZsatNetwork;
 }): Promise<{ readonly proof: Uint8Array; readonly publicSignals: readonly string[] }>;

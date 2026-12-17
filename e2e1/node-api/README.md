@@ -250,7 +250,8 @@ trust their built-in protocol constants and pinned verification-key hashes.
 the consensus parameters; it is not needed for normal operation),
 `ZSAT_API_HOST`, `ZSAT_API_PORT`, `ZSAT_BITCOIND_RPC_URL` (must be this machine), `ZSAT_BITCOIND_CREDENTIALS` (a file
 holding `user:password` for an rpcauth account, or bitcoind's `.cookie`),
-`ZSAT_POLL_SECONDS`. Blocks come from Bitcoin Core: the raw block goes through the chain extractor, and every
+`ZSAT_POLL_SECONDS`. On bitcoind's first answer the node compares its chain name and genesis block with the ones of
+`ZSAT_NETWORK` (`bitcoin-chain.mjs`) and exits with `BITCOIN_CHAIN_MISMATCH` when either differs. Blocks come from Bitcoin Core: the raw block goes through the chain extractor, and every
 input's previous output comes from `getblock` verbosity 3 (amounts converted from Bitcoin Core's decimal text
 exactly). Verifiers are the formal set in `src/formal-replay-callbacks.mjs`, the same one the replay command uses.
 Install the Python extractor dependency before starting the service, in a venv whose `bin` comes first on the node's
@@ -260,9 +261,9 @@ Debian and Ubuntu refuses a plain `pip install`); startup runs an extractor depe
 for a node without stake, and for comparing its state roots with public nodes: `docs/OBSERVER-NODE.md`.
 
 To print the frozen replay start height for a network, run
-`node node-api/print-mint-start-height.mjs --network <regtest|signet|mainnet>`. It prints only the decimal height;
+`node node-api/print-mint-start-height.mjs --network <regtest|signet|rehearsal|mainnet>`. It prints only the decimal height;
 mainnet, whose MINT start height is not frozen, exits with `MINT_START_HEIGHT_NOT_FROZEN` on stderr. Signet is frozen
-at height 330980 (second signet reset, 2026-11-12).
+at height 330980 (second signet reset, 2026-11-12), the rehearsal at 336130.
 
 Not in v0.1: persistence of the block records (a restart replays from the start height) and `/referrers/:zref`
 (after 08c step 4). The replay ledger also keeps every output it has seen, so memory grows with the chain; trimming
@@ -270,7 +271,7 @@ that set to protocol-relevant outputs is a consensus-adjacent change and is list
 
 ## Carrier origin index on disk
 
-`ZSAT_ORIGIN_INDEX_FILE` (an absolute path, required on mainnet) keeps the carrier origin index in a SQLite database
+`ZSAT_ORIGIN_INDEX_FILE` (an absolute path, required on mainnet and the rehearsal) keeps the carrier origin index in a SQLite database
 (`origin-index-store.mjs`, `node:sqlite`) instead of memory: every Taproot output created since the start height,
 with the first input script of the transaction that created it. It is not part of the state root. Each block is one
 transaction; its undo rows stay on disk for the market undo window (2016 blocks), so rollbacks and failed blocks
@@ -285,6 +286,33 @@ take more), so plan for about 5 GB in addition to the live index. The node recre
 because it replays from its start height; a snapshot restore can instead copy a backup taken between blocks
 (`backupTo`). Without the setting (signet and regtest) the index stays in memory.
 
+## A changed phase two opening height
+
+The opening height is part of the release and is in no state root, so a node cannot see from the chain that it ran with
+another one. On mainnet and its rehearsal the node therefore keeps `<ZSAT_ORIGIN_INDEX_FILE>.opening-height.json` with the opening height
+it runs with and the highest block it has processed (`opening-height-record.mjs`). A release with another opening height
+starts normally as long as neither the old nor the new height has been reached. Once one has, the node refuses to start
+with `OPENING_HEIGHT_CHANGED`: it was upgraded too late and judged blocks by the old height.
+
+After checking that this is the right release, the operator sets `ZSAT_REPLAY_FOR_OPENING_HEIGHT` to its opening height;
+any other value is refused, and so is the setting on a network without launch phases. The node then deletes its saved
+DIGEST state (those DIGESTs carry state roots of the old ledger; one that was already broadcast may still confirm) and
+replays from the mint start, as at every start. Until the replay is complete the log and `/status`
+(`progress.openingHeightReplay`: `reason`, `from`, `to`) name the reason, every other route answers `NODE_SYNCING`, no
+DIGEST is sent, and the record keeps the old height, so a node stopped halfway still needs the setting. Afterwards the
+setting has no effect and can be removed.
+
+If such an old DIGEST confirms during or after the replay, every node judges it alike: it is refused when its stake does
+not exist, phase two is not open at that block, or the stake has a DIGEST at the same or a higher height. Otherwise it
+counts, and where its root differs from the ledger's the stake is DEVIANT: it loses nothing, but it is no valid node and
+has no vote in upgrade proposals until its next DIGEST, which the node sends when the DIGEST interval is due.
+
+The record is not a cache: deployment and clean-up scripts must leave it alone. A node without one (a new node, a
+deleted file, another index path or machine) starts with this release's opening height, discards any saved DIGEST state
+and replays, so its ledger is right, but nothing warns the operator that the height changed. A damaged or incomplete
+record stops the node with `OPENING_HEIGHT_RECORD_INVALID`. After checking that this is the right release, delete the
+file and start the node. Do not restore an older copy: the highest block it names may be too low to notice a change.
+
 ## Node.js release
 
 The node runs only on Node.js v22.23.5 exactly (`REQUIRED_NODE_VERSION` in `node-version.mjs`): it refuses to start on
@@ -294,7 +322,9 @@ the node uses for its on-disk indexes; the warning is expected.
 
 ## Optional node-funded private relay
 
-The relay is disabled unless `ZSAT_RELAY_ENABLED=true`. When enabled, configure
+The relay is disabled unless `ZSAT_RELAY_ENABLED=true`. On mainnet and the rehearsal the node refuses to start with it enabled, judged by
+both `ZSAT_NETWORK` and the genesis block of the connected bitcoind (`RELAY_MAINNET_BLOCKERS` in `relay-quotes.mjs`
+lists why). When enabled, configure
 `ZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX` to the node's stable canonical payout script,
 `ZSAT_RELAY_CARRIER_KEY_FILE` to a local 0600 key file, and `ZSAT_RELAY_QUOTES_FILE` to a local 0600 quote journal.
 `ZSAT_RELAY_CARRIER_SEED_HEX` may supply a 32-byte seed instead of a key file. Both seed sources require
@@ -437,20 +467,23 @@ log:
 | `REJECTED_BY_REPLAY`     | the reveal confirmed but replay refused it: usually the note was spent first         | the advance               |
 | `VOUCHERS_NOT_CREDITED`  | accepted, but the node's stake was not valid in that block, so it earned no vouchers | the advance               |
 | `NOT_IN_REPLAY`          | 6 confirmations in bitcoind, and replay of that block found no ZSAT transaction      | the advance               |
-| `REVEAL_CONFLICTED`      | the reveal can no longer confirm, but the commit did                                 | the commit fee            |
-| `REVEAL_MISSING`         | the reveal left the mempool and has not come back for 6 blocks; the commit confirmed | the commit fee            |
+| `REVEAL_CONFLICTED`      | the reveal can no longer confirm, usually because the node cancelled it (below)      | commit and cancelling fee |
+| `REVEAL_MISSING`         | the reveal vanished from the mempool and the wallet does not have it either          | the advance               |
+| `STATUS_UNREADABLE`      | its status could not be read for 6 blocks; corrected once it can be                  | the advance               |
 | `REVEAL_NEVER_BROADCAST` | the quote expired with its commit paid; the carrier is swept                         | commit fee and reveal fee |
 
 A block can hold several relays of one node; which of them were credited is worked out from the growth of the stake's
 `vouchersOwed` in that block. If that is ambiguous they are all booked as losses and the log says so. A payload that
 names the node but spends no voucher is left out of this, so a stranger cannot cause it.
 
-An advance whose reveal waits in the mempool stays outstanding. Once the reveal is neither there nor confirmed for
-`RELAY_MISSING_REVEAL_BLOCKS` (6) blocks it no longer counts as outstanding, and only the fee of its commit is booked,
-in the block that took the commit, so an old one is already outside the 144 blocks. bitcoind's wallet may still send the
-reveal again: the row stays in the ledger for `RELAY_MISSING_REVEAL_FORGET_BLOCKS` (1,008) blocks, and a reveal that
-returns is outstanding again and settled as usual. Until it does, the commit's 50,000-sat carrier output is out of the
-wallet's reach: send the reveal again with `sendrawtransaction`, with the `hex` that `gettransaction` gives for it.
+An advance stays outstanding until its reveal is settled or can no longer confirm. A reveal that has left the mempool
+can come back, because bitcoind's wallet sends it again by itself and so can anyone who kept it, so the node ends that
+itself. Once the reveal has been gone for `RELAY_MISSING_REVEAL_BLOCKS` (6) blocks and its note was spent elsewhere, or
+for `RELAY_CANCEL_REVEAL_BLOCKS` (144) blocks in any case, it spends an input of it back to its own wallet: the
+50,000-sat carrier output if the commit confirmed, otherwise an input of the commit, which makes both impossible. The
+advance stops counting when that transaction has 6 confirmations. It costs the fee of that transaction and, if it was
+paid, the commit's. If the node cannot do it (the log says `not cancelled, retrying`), the advance stays outstanding;
+send the reveal again with `sendrawtransaction` and the `hex` that `gettransaction` gives for it.
 
 Two costs are accepted. While the mempool cannot be scanned, a committed quote's reveal is not sent again: the node
 cannot tell whether the note is spent, and a second spend would cost the whole advance instead of the commit fee and
@@ -464,17 +497,17 @@ it, stop the node, edit or remove that row in `ZSAT_RELAY_QUOTES_FILE`, and star
 
 **Before the first start of a release with this guard** on a node that has relayed: releases before it never settled
 the advance ledger, so the first polls settle every relay since launch. Old ones that replay rejected give one `ALERT`
-line each and do not count if they are older than 144 blocks. Those whose reveal vanished count as outstanding for the
-first 6 blocks, and can pause new quotes that long. `scripts/check-relay-journal.mjs` shows this beforehand. It only
-reads the journal and asks bitcoind's wallet; the old release can keep running. With the node's own settings and user:
+line each and do not count if they are older than 144 blocks. Those whose reveal vanished count as outstanding until
+the node has cancelled them, about 150 blocks, and can pause new quotes that long.
+`scripts/check-relay-journal.mjs` shows this beforehand. It only reads the journal and asks bitcoind's wallet; the old release can keep running. With the node's own settings and user:
 
 ```
 sudo -u zsat bash -c 'set -a; . /etc/zsat/node.env; node scripts/check-relay-journal.mjs'
 ```
 
-It lists every row with its state (`confirmed`, `mempool`, `missing`, `conflicted`), the sums at the start and after 6
-blocks, and exits with 2 if new quotes would still be paused then. The script needs only itself and
-`node-api/bitcoind-rpc.mjs` in the same layout, so it also runs from a copy outside the release directory.
+It lists every row with its state (`confirmed`, `mempool`, `missing`, `conflicted`), the sums at the start and once
+the missing reveals are settled, and exits with 2 if new quotes would still be paused then. The script needs only itself
+and `node-api/bitcoind-rpc.mjs` in the same layout, so it also runs from a copy outside the release directory.
 
 After the start, `/relay/quote` answers `NODE_SYNCING` until the first mempool scan is done, and `/relay/submit` can take
 up to 20 seconds while the node catches up with a new block. If `ZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX` is to change, wait
@@ -499,13 +532,36 @@ The file must have mode `0600` or stricter. It contains the carrier commitment p
 funding information required to replace an unconfirmed DIGEST, the network and Bitcoin genesis hash, and the last
 persisted tip height and hash, so keep it private.
 On restart, pending state from a different network/genesis or a tip no longer on the current chain is discarded.
-DIGEST signs `ZSAT_PUBLIC_API_URL`, the same value published as `/status.publicApiUrl`. The node must also have relay
-enabled and a funded relay hot wallet.
+DIGEST signs `ZSAT_PUBLIC_API_URL`, the same value published as `/status.publicApiUrl`.
+
+DIGESTs are paid by the bitcoind wallet named in `ZSAT_BITCOIND_RPC_URL`, the same wallet the relay advances fees from,
+and work with the relay on or off. They need a carrier key (`ZSAT_RELAY_CARRIER_KEY_FILE` or
+`ZSAT_RELAY_CARRIER_SEED_HEX`, with `ZSAT_RELAY_CARRIER_INDEX_FILE`); without one the node runs, reports
+`digest.state: "unavailable"` and sends none. When the wallet cannot pay, the node keeps running and serving, reports
+`digest.lastError: "DIGEST_INSUFFICIENT_FUNDS"`, and tries again at every new block; its stake stops counting as valid
+144 blocks after its last accepted DIGEST.
+
+## Launch phases
+
+On mainnet and the rehearsal `/status` and `/status-view` carry `launchPhase`: `phase` (1: only MINT and the registration-only CLAIM are
+accepted; 2: every type), `phaseTwoOpeningHeight` (`null` while phase two has no opening height) and `openAtNextBlock`
+(whether a phase two payload is valid in block `height + 1`). Other networks do not send the field. A node whose release
+has another opening height reports another `phaseTwoOpeningHeight`; wallets treat it as outdated.
+
+## Rule documents
+
+A network that starts with rule version 4 is identified by two hashes: the SHA-256 of `docs/rules/zsat-rules-v4.md`,
+which names that of the encoding document, and the SHA-256 of the network's parameter document
+`docs/rules/zsat-params-v4-<network>.md`. At start the node reads these files and stops when one has an open value
+(`RULE_DOCUMENT_UNSET`), does not fit the others or the parameters in the code (`RULE_DOCUMENT_MISMATCH`), or is not
+the pinned text (`RULE_DOCUMENT_HASH_MISMATCH`), so `docs/rules` must be installed with the code. `/status` and
+`/status-view` report both as `ruleDocuments`: `ruleHash` and `parameterHash`. The test networks have no such documents
+and do not send the field.
 
 ## Upgrade signal
 
-Every DIGEST reports `running_version` = the highest rule version this software implements (`3` since rule version 3)
-and is built with the rule version active at the next block. `ZSAT_DIGEST_UPGRADE_SIGNAL=<lane>:<V>:<rule_hash>`
+Every DIGEST reports `running_version` = the highest rule version this software implements on its network (`3` on the
+test networks, `4` on mainnet and the rehearsal) and is built with the rule version active at the next block. `ZSAT_DIGEST_UPGRADE_SIGNAL=<lane>:<V>:<rule_hash>`
 (optional; lane `normal` or `emergency`) makes the node signal that upgrade in its DIGESTs; it needs
 `ZSAT_NODE_SIGN_KEY_FILE`, and startup fails unless `V` is an upgrade this software implements and `rule_hash` is its
 implemented hash (rule version 2: `normal:2:ab340f2857215892d8563613ef12e88f242587e9836cd880d20c3e9d9a851bda`). The
@@ -580,7 +636,7 @@ UNSTAKE signature, run `node node-api/node-sign-key.mjs unstake --in <file> --st
 prints only the signature. A browser client should receive that signature, never the private key.
 
 M6: a node key derived from the wallet (ENCODING.md "Wallet-derived node signing keys") arrives as an activation code.
-`node node-api/node-sign-key.mjs import --network <mainnet|signet|regtest> --out <file>` reads the code from stdin only
+`node node-api/node-sign-key.mjs import --network <mainnet|signet|regtest|rehearsal> --out <file>` reads the code from stdin only
 (a code given as an argument is a usage error, a terminal is refused), writes the key file like `generate` and prints
 only the public key. `inspect --network <network>` reads a code from stdin and prints `<index> <public key>`. Errors
 are printed as codes only (`NODE_ACTIVATION_CODE_INVALID`, `_LINES`, `_NETWORK`, `_VERSION`, `NODE_SIGN_KEY_EXISTS`).

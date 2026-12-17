@@ -25,6 +25,7 @@ test("referral codes share the address payload and use distinct network HRPs", (
     ["mainnet", "zref"],
     ["signet", "tzref"],
     ["regtest", "rzref"],
+    ["rehearsal", "pzref"],
   ]) {
     const code = encodeReferralCode({ network, ownerPk: "77", viewPk });
     assert.equal(code.startsWith(`${hrp}1`), true);
@@ -111,7 +112,7 @@ function assertRejects(address, network, code) {
 }
 
 test("address constants have one definition and the agreed values", () => {
-  assert.deepEqual(ADDRESS_HRP, { mainnet: "zsat", signet: "tzsat", regtest: "rzsat" });
+  assert.deepEqual(ADDRESS_HRP, { mainnet: "zsat", signet: "tzsat", regtest: "rzsat", rehearsal: "pzsat" });
   assert.equal(ADDRESS_VERSION_V1, 0);
 });
 

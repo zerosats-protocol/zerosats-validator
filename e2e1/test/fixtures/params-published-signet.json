@@ -1,0 +1,311 @@
+{
+  "ADDRESS_HRP": {
+    "mainnet": "zsat",
+    "signet": "tzsat",
+    "regtest": "rzsat"
+  },
+  "ADDRESS_VERSION_V1": 0,
+  "ANCHOR_REFUND_SATS_PER_SHARE": "330",
+  "ATOMIC_PER_SHARE": "900000000000",
+  "ATOMIC_PER_ZSAT": "100000000",
+  "BITCOIN_ADDRESS_HRP": {
+    "mainnet": "bc",
+    "signet": "tb",
+    "regtest": "bcrt"
+  },
+  "BN254_BASE_MODULUS": "21888242871839275222246405745257275088696311157297823662689037894645226208583",
+  "BN254_SCALAR_MODULUS": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+  "BTC_REFERRAL_ZSAT_PER_SHARE": "10000",
+  "BUYER_FIXED_FEE_SATS": "2500",
+  "CONSENSUS_MINT_ECONOMICS": {
+    "stageShares": 100,
+    "stageUnitPricesSatsPerZsat": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40],
+    "stageUnitPricesSatsPerShare": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
+  },
+  "EMERGENCY_ACTIVATION_DELAY": 144,
+  "EMERGENCY_SIGNAL_BLOCKS": 144,
+  "EMERGENCY_THRESHOLD_BPS": 7500,
+  "GENESIS_RULE_VERSION": 1,
+  "MARKET_BPS_DENOMINATOR": "10000",
+  "MARKET_DUST_THRESHOLD_SATS": "546",
+  "MARKET_OPEN_FALLBACK_DELAY_BLOCKS": 1008,
+  "MAX_BUY_LOTS": 20,
+  "MAX_CLAIM_OWNERS": 4,
+  "MAX_CLAIM_RECORDS": 50,
+  "MAX_LISTING_BURN_BPS": 5000,
+  "MAX_LIST_LOTS": 20,
+  "MAX_MINT_SHARES_PER_TX": 20,
+  "MAX_PRICE_DOWN_TICKS_PER_WINDOW": 6,
+  "MAX_VOUCHERS_PER_BUY": 100,
+  "MINT_BASE_SATS_PER_SHARE": "90000",
+  "MINT_DURATION_BLOCKS": 12096,
+  "MINT_ECONOMICS_BY_REFERRAL_MODE": {
+    "zsat-note-v1": {
+      "mode": "zsat-note-v1",
+      "zsatPerShare": "9000",
+      "atomicPerShare": "900000000000",
+      "baseSatsPerShare": "90000",
+      "referralRewardAtomicPerShare": "100000000000"
+    },
+    "btc-10pct": {
+      "mode": "btc-10pct",
+      "zsatPerShare": "10000",
+      "atomicPerShare": "1000000000000",
+      "baseSatsPerShare": "100000",
+      "referralRewardAtomicPerShare": "0"
+    }
+  },
+  "MINT_REFERRAL_BPS": "1000",
+  "MINT_REFERRAL_MIN_SATS": "546",
+  "MINT_REFERRAL_MODES": {
+    "ZSAT_NOTE_V1": "zsat-note-v1",
+    "BTC_10PCT": "btc-10pct"
+  },
+  "MINT_STAGE_SHARES": 100,
+  "MINT_TOTAL_SHARES": 2100,
+  "MINT_TOTAL_SUPPLY_ATOMIC": "2100000000000000",
+  "MIN_ACTIVE_STAKES_FOR_DIVERGENCE_PAUSE": 4,
+  "MIN_BUY_TOTAL_SATS": "12500",
+  "MIN_LOT_PRICE_SATS": "100000",
+  "MIN_MINT_SHARES_PER_TX": 1,
+  "MIN_STAKE_ATOMIC": "10000000000000",
+  "MIN_VALID_NODES_TO_LOCK_IN": 10,
+  "MIN_VALID_NODES_TO_OPEN": 10,
+  "MIN_VALID_NODES_TO_OPEN_AFTER_FALLBACK": 1,
+  "NETWORK_MARKET_PARAMETERS": {
+    "regtest": {
+      "noReferrerPayoutScriptHex": "51209e3da9e7034f292933c7d6f69d3fb2d11a6804675fe07b348fe73359f7818b60",
+      "minimumStakeAtomic": "10000000000000",
+      "minimumNodes": 10,
+      "openFallbackDelayBlocks": 1008,
+      "fallbackMinimumNodes": 1,
+      "marketWarmupBlocks": 144,
+      "noReferrerPayoutAddress": "bcrt1pnc76necrfu5jjv786mmf60aj6ydxspr8tls8kdy0uue4naup3dsqrm5ccz"
+    },
+    "signet": {
+      "noReferrerPayoutScriptHex": "5120b0980e4568144e25d8d9482b8e6c742972ae026719d8b837b148afc9cc1ad240",
+      "minimumStakeAtomic": "100000000000",
+      "minimumNodes": 10,
+      "openFallbackDelayBlocks": 144,
+      "fallbackMinimumNodes": 1,
+      "marketWarmupBlocks": 36,
+      "noReferrerPayoutAddress": "tb1pkzvqu3tgz38ztkxefq4cumr599e2uqn8r8vtsda3fzhunnq66fqqv0c30u"
+    },
+    "mainnet": {
+      "noReferrerPayoutScriptHex": "",
+      "minimumStakeAtomic": "10000000000000",
+      "minimumNodes": 10,
+      "openFallbackDelayBlocks": 1008,
+      "fallbackMinimumNodes": 1,
+      "marketWarmupBlocks": 144,
+      "noReferrerPayoutAddress": ""
+    }
+  },
+  "NETWORK_MINT_PARAMETERS": {
+    "regtest": {
+      "stageShares": 100,
+      "stageUnitPricesSatsPerZsat": [
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40
+      ],
+      "stageUnitPricesSatsPerShare": [
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40
+      ],
+      "mintStartHeight": 0,
+      "durationBlocks": 12096,
+      "totalShares": 2100,
+      "treasuryAddress": "bcrt1qpkjxjtcx3tuufzu38d8sffnldmx55pav74u2jd",
+      "voucherPoolAddress": "bcrt1q0npz79flyaq4s5pgny9r0al3vhm4c7zftvar8r",
+      "voucherHotPayoutAddress": "bcrt1pet7ep3czdu9k4wvdlz2fp5p8x2yp7t6ttyqg2c6cmh0lgeuu9laspse7la",
+      "noReferrerRewardOwnerId": "6275082065951062693025191952844771393149331252390508022719638233339590493096",
+      "noReferrerRewardViewPkHex": "e15a069ba7da814ea39d2372312dde31459f0d974a32123864bb96a1b3e20b6d",
+      "mintReferralMode": "zsat-note-v1",
+      "mintReferralModeSelectable": true,
+      "noReferrerRewardAddress": "rzsat1qz5y8dn3zhlhfrnw5s7aquxmgz9yvkyf7n3ryz4p7n8hpuc3jt0smc26q6d60k5pf63e6gmjxykauv29nuxewj3jzguxfwuk5xe7yzmdyty09e"
+    },
+    "signet": {
+      "stageShares": 2,
+      "stageUnitPricesSatsPerZsat": [
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40
+      ],
+      "stageUnitPricesSatsPerShare": [
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40
+      ],
+      "mintStartHeight": 330980,
+      "durationBlocks": 144,
+      "totalShares": 42,
+      "treasuryAddress": "tb1qusn37ft7ska48vrjzu4h8vlzqu906qjdjwakut",
+      "voucherPoolAddress": "tb1q4cem8nq7dpd00txr8u54q69ne3jgayeh33zy9slhxscgzwxwu5vsm6nlk0",
+      "voucherHotPayoutAddress": "tb1p95ptah39fcxtmms6d0hh56akpjlllr7zhr5km96da54vuuddwztsu9vm3l",
+      "noReferrerRewardOwnerId": "6275082065951062693025191952844771393149331252390508022719638233339590493096",
+      "noReferrerRewardViewPkHex": "e15a069ba7da814ea39d2372312dde31459f0d974a32123864bb96a1b3e20b6d",
+      "mintReferralMode": "zsat-note-v1",
+      "mintReferralModeSelectable": false,
+      "noReferrerRewardAddress": "tzsat1qz5y8dn3zhlhfrnw5s7aquxmgz9yvkyf7n3ryz4p7n8hpuc3jt0smc26q6d60k5pf63e6gmjxykauv29nuxewj3jzguxfwuk5xe7yzmdl3njjy"
+    },
+    "mainnet": {
+      "stageShares": 100,
+      "stageUnitPricesSatsPerZsat": [
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40
+      ],
+      "stageUnitPricesSatsPerShare": [
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40
+      ],
+      "mintStartHeight": null,
+      "durationBlocks": 12096,
+      "totalShares": 2100,
+      "treasuryAddress": "",
+      "voucherPoolAddress": "",
+      "voucherHotPayoutAddress": "",
+      "noReferrerRewardOwnerId": "",
+      "noReferrerRewardViewPkHex": "",
+      "mintReferralMode": "btc-10pct",
+      "mintReferralModeSelectable": false,
+      "noReferrerRewardAddress": null
+    }
+  },
+  "NETWORK_UPGRADE_PARAMETERS": {
+    "regtest": {
+      "guardianEnabled": false,
+      "anchorNodeSignPkHex": null,
+      "guardianBlocksAfterSoldOut": 0,
+      "guardianMaxBlocksFromStart": 0,
+      "minValidNodesToLockIn": 0
+    },
+    "signet": {
+      "guardianEnabled": true,
+      "anchorNodeSignPkHex": "24fbbac81b1550b91f3928140b0da887f8b8752e96c86f10e53e5177d5c7318d",
+      "guardianBlocksAfterSoldOut": 26280,
+      "guardianMaxBlocksFromStart": 78840,
+      "minValidNodesToLockIn": 10
+    },
+    "mainnet": {
+      "guardianEnabled": true,
+      "anchorNodeSignPkHex": "",
+      "guardianBlocksAfterSoldOut": 26280,
+      "guardianMaxBlocksFromStart": 78840,
+      "minValidNodesToLockIn": 10
+    }
+  },
+  "NODE_FEE_BPS": 300,
+  "NORMAL_ACTIVATION_DELAY": 1008,
+  "NORMAL_SIGNAL_BLOCKS": 1008,
+  "NORMAL_THRESHOLD_BPS": 9000,
+  "OFFICIAL_ORIGINS": {
+    "mainnet": ["https://zerosats.com", "https://www.zerosats.com"],
+    "signet": ["https://zerosats.com", "https://www.zerosats.com"],
+    "regtest": []
+  },
+  "OPENING_PRICE_FALLBACK_SATS_PER_ZSAT": 10,
+  "OPENING_PRICE_POLICY": "last_minted_stage_unit_price",
+  "OPEN_WARMUP_BLOCKS": 144,
+  "PASSPHRASE_KDF_PARAMS": {
+    "N": 32768,
+    "r": 8,
+    "p": 4,
+    "dkLen": 32,
+    "name": "scrypt-v1"
+  },
+  "PRICE_DOWN_WINDOW_BLOCKS": 144,
+  "PRICE_EVAL_INTERVAL_BLOCKS": 6,
+  "PRICE_MIN_SALES_FOR_ADJUSTMENT": 3,
+  "PRICE_NO_BUYER_TIMEOUT_BLOCKS": 36,
+  "PRICE_TICK_FIXED_INTERVALS": [
+    {
+      "start": 1,
+      "end": 20,
+      "step": 1
+    },
+    {
+      "start": 20,
+      "end": 50,
+      "step": 2
+    },
+    {
+      "start": 50,
+      "end": 100,
+      "step": 5
+    },
+    {
+      "start": 100,
+      "end": 200,
+      "step": 10
+    },
+    {
+      "start": 200,
+      "end": 500,
+      "step": 25
+    },
+    {
+      "start": 500,
+      "end": 1000,
+      "step": 50
+    }
+  ],
+  "PROOF_ARTIFACTS": {
+    "transfer2x2Referral": {
+      "wasm": {
+        "file": "transfer2x2-referral.wasm",
+        "bytes": 4819016,
+        "sha256": "d7766f64495306fe5b92c65018ffba3f4d9e481259247ddf10609f41f4ea1be3"
+      },
+      "zkey": {
+        "file": "transfer2x2-referral-local-test.zkey",
+        "bytes": 15073316,
+        "sha256": "c8a85fcfffb94e1f9d26fc03a2252964a92a8a0d8d3852cecde1bf7d17d2cc4f"
+      }
+    },
+    "claimOwner": {
+      "wasm": {
+        "file": "claim_owner.wasm",
+        "bytes": 1633194,
+        "sha256": "dd43fc7e499d8c2f7ab03928d2b06a6dc3afb245bea163d8dd9b472e15f35edc"
+      },
+      "zkey": {
+        "file": "claim_owner-local-test.zkey",
+        "bytes": 115976,
+        "sha256": "06ae4746bdb5ecac70c7f6a3aaccc37994c2f0e51d048f8c4e78a3b819ad0bf2"
+      }
+    },
+    "hold": {
+      "verificationKeyCanonicalSha256": "c3d55202592642dea7fadd0a99f227290c37b5f4f1cbcef247812438cb6a6c40",
+      "wasm": {
+        "file": "hold.wasm",
+        "bytes": 4459004,
+        "sha256": "cddf79d3f598df562afe29b02c483fc27a9f2d62d1b5be00d2701c7b06c439ce"
+      },
+      "zkey": {
+        "file": "hold-local-test.zkey",
+        "bytes": 52581726,
+        "sha256": "e540eb15f0c2b64302fc5deccce49f67d973842d28f34a6b62d24ecb9987388b"
+      }
+    }
+  },
+  "QUIET_PERIOD_BLOCKS": 12,
+  "RECIPIENT_OUTPUT_INDEX": 0,
+  "REFERRAL_CODE_HRP": {
+    "mainnet": "zref",
+    "signet": "tzref",
+    "regtest": "rzref"
+  },
+  "REFERRAL_REWARD_ATOMIC_PER_SHARE": "100000000000",
+  "REFERRER_FEE_BPS": 500,
+  "REFERRER_REGISTRATION_GRACE_BLOCKS": 144,
+  "REFUND_RHO_DOMAIN": "6508617716810206805",
+  "SELLER_PAYOUT_BPS": 9200,
+  "SIGNET_MINT_STAGE_SHARES": 2,
+  "SIGNING_DOMAIN": {
+    "mainnet": "zerosats.com",
+    "signet": "zerosats.com",
+    "regtest": "localhost"
+  },
+  "STATUS_DIGEST_INTERVAL_BLOCKS": 144,
+  "TAPROOT_NUMS_KEY": "50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+  "UPGRADE_GUARDIAN_BLOCKS_AFTER_SOLD_OUT": 26280,
+  "UPGRADE_GUARDIAN_MAX_BLOCKS_FROM_START": 78840,
+  "VOUCHERS_PER_MINT": 5,
+  "VOUCHER_FEE_COVER_SATS": "4000",
+  "VOUCHER_PRICE_SATS": "5000",
+  "VOUCHER_SETTLEMENT_NODE_FEE_SATS": "300",
+  "VOUCHER_SETTLEMENT_PERIOD_BLOCKS": 1008,
+  "ZSAT_PER_SHARE": "9000"
+}

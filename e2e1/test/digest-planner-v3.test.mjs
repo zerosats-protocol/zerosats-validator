@@ -24,6 +24,9 @@ import {
   createUpgradeVotingState,
   observeUpgradeDigest,
 } from "../../packages/zsat-core/src/state/upgrade-voting.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const V2_HASH = implementedUpgradeRuleHash(2);
 const V3_HASH = implementedUpgradeRuleHash(3);
@@ -65,6 +68,7 @@ function ledgerWith(stakeCount) {
     firstDigestDivergence: null,
     marketOpenedAtHeight: null,
     marketCandidateSinceHeight: null,
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: createUpgradeVotingState(),
     network: "signet",
   };
@@ -270,8 +274,8 @@ test("switching the setting to v3 while the node's v2 vote is live holds the vot
   for (const lane of ["emergency", "normal"]) {
     const ledger = ledgerWith(3);
     const h = START + 100;
-    const v2Setting = parseUpgradeSignalSetting(`emergency:2:${V2_HASH}`);
-    const v3Setting = parseUpgradeSignalSetting(`${lane}:3:${V3_HASH}`);
+    const v2Setting = parseUpgradeSignalSetting(`emergency:2:${V2_HASH}`, RULE_VERSIONS);
+    const v3Setting = parseUpgradeSignalSetting(`${lane}:3:${V3_HASH}`, RULE_VERSIONS);
     let persisted = null;
     const states = [];
     for (let x = h; x <= h + 2_400; x += 1) {
@@ -301,7 +305,7 @@ test("switching the setting to v3 while the node's v2 vote is live holds the vot
 
 test("a setting for V waits until V - 1 is LOCKED_IN or ACTIVE, and sends no signal meanwhile", () => {
   const ledger = ledgerWith(3);
-  const setting = parseUpgradeSignalSetting(`emergency:3:${V3_HASH}`);
+  const setting = parseUpgradeSignalSetting(`emergency:3:${V3_HASH}`, RULE_VERSIONS);
   const waiting = planUpgradeSignal({ setting, nodeLedger: ledger, height: START + 100, ownStakeTxid: id(0) });
   assert.equal(waiting.state, "waiting");
   assert.equal(waiting.signal, null);
@@ -325,7 +329,7 @@ test("switching lanes for the same (V, rule_hash) is not held: the live normal-t
   observe(ledger, 0, h, { V: 2, H: h + 2_158, rule_hash: V2_HASH });
   advance(ledger, h, h + 10);
   const plan = planUpgradeSignal({
-    setting: parseUpgradeSignalSetting(`emergency:2:${V2_HASH}`),
+    setting: parseUpgradeSignalSetting(`emergency:2:${V2_HASH}`, RULE_VERSIONS),
     nodeLedger: ledger,
     height: h + 10,
     ownStakeTxid: id(0),
@@ -380,7 +384,7 @@ test("under version 3 the planner stops after 3 consecutive failed proposals of 
 test("a v3 setting stops when v2 FAILED and can no longer be proposed, and waits while a v2 proposal is live", () => {
   const ledger = ledgerWith(3);
   const h = START + 100;
-  const setting = parseUpgradeSignalSetting(`emergency:3:${V3_HASH}`);
+  const setting = parseUpgradeSignalSetting(`emergency:3:${V3_HASH}`, RULE_VERSIONS);
   // Stake 1 opens a v2 emergency proposal; the anchor never votes, so it fails.
   observe(ledger, 1, h, { V: 2, H: h + 288, rule_hash: V2_HASH });
   advance(ledger, h, h + 143);
@@ -400,7 +404,7 @@ test("a v3 setting stops when v2 FAILED and can no longer be proposed, and waits
 // Fable v3 review round 2, N2: the node's vote already backs a live proposal for the setting's own (V, rule_hash), for
 // example one opened by other software or kept across a reorg, while V - 1 is not decided. The plan keeps that vote.
 test("a waiting or stopped v3 setting keeps this node's live vote for its own (V, rule_hash)", () => {
-  const setting = parseUpgradeSignalSetting(`emergency:3:${V3_HASH}`);
+  const setting = parseUpgradeSignalSetting(`emergency:3:${V3_HASH}`, RULE_VERSIONS);
   const h = START + 100;
   const v3 = { V: 3, H: h + 2 + 288, rule_hash: V3_HASH };
   // v2 undecided (nothing proposed): the anchor's vote for a live v3 proposal is repeated, not withdrawn.

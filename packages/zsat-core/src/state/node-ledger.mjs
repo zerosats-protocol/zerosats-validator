@@ -16,6 +16,7 @@ import {
   UNSTAKE_RHO_DOMAIN,
   VOUCHER_SETTLEMENT_PERIOD_BLOCKS,
 } from "../params/consensus.mjs";
+import { ruleVersionsFor } from "../params/rule-versions.mjs";
 import { assertMarketConfigMatchesConsensus, assertNodeConfigMatchesConsensus } from "../params/market-config.mjs";
 import { isAllowedPayoutScriptHex } from "../encoding/script-validation.mjs";
 import { appendStateMmrValue } from "./state-root-v2.mjs";
@@ -81,6 +82,7 @@ export function createNodeLedger(config, { testConfiguration = null } = {}) {
     upgradeStatus: "CURRENT",
     marketOpenedAtHeight: null,
     marketCandidateSinceHeight: null,
+    ruleVersions: testConfiguration?.ruleVersions ?? ruleVersionsFor(network),
     params: {
       minimumStakeAtomic: strictParameters
         ? networkParameters.minimumStakeAtomic

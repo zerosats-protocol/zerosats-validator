@@ -28,13 +28,18 @@ export const rollbackMarketBlocks = rollbackFormalBlocks;
 
 // Testing replays run on config.json's regtest values overlaid with the test's own sections. The market-open gate is
 // off unless a test passes marketGateEnabled: true, because most market tests start from an empty node set.
-function prepareTestingOptions({ marketGateEnabled = false, ...options }) {
+function prepareTestingOptions({
+  marketGateEnabled = false,
+  ruleVersions = undefined,
+  launchPhase = undefined,
+  ...options
+}) {
   const config = structuredClone(configDefaults);
   for (const section of ["protocol", "mint", "market", "nodes", "referral"]) {
     if (options?.config?.[section]) config[section] = { ...config[section], ...options.config[section] };
   }
   config.protocol.network = options?.config?.protocol?.network ?? "regtest";
-  const testConfiguration = createValidatedTestConfiguration(config, { marketGateEnabled });
+  const testConfiguration = createValidatedTestConfiguration(config, { marketGateEnabled, ruleVersions, launchPhase });
   return { options, config, testConfiguration };
 }
 

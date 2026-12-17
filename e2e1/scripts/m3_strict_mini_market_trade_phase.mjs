@@ -164,7 +164,7 @@ try {
     postOpenStakeNotes,
     payer50Referrer,
   } = prepareBuyResult;
-  const stakeVerificationKey = await loadVerificationKey("transfer2x2-referral", listingVkPath);
+  const stakeVerificationKey = await loadVerificationKey("transfer2x2-referral", listingVkPath, "regtest");
   let stakeReplay = await currentReplay();
   traceMemory?.("trade-phase:post-open-stakes-start", stakeReplay);
   for (let nodeIndex = 0; nodeIndex < 2; nodeIndex += 1) {

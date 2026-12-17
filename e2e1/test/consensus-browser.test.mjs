@@ -263,7 +263,7 @@ test("./consensus/browser type declarations name exactly its runtime exports", a
     runtime.filter((name) => !declared.has(name)),
     [],
   );
-  assert.equal(runtime.length, 146);
+  assert.equal(runtime.length, 148);
 });
 
 test("browser quote and view functions return the value types their declarations promise", async () => {

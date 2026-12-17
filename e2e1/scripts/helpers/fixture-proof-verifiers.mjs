@@ -10,13 +10,13 @@ export const FIXTURE_VERIFICATION_KEY_PATH = resolve(
 );
 
 export function verifyFixtureListingProof(options) {
-  return verifyListingProof({ ...options, verificationKeyPath: FIXTURE_VERIFICATION_KEY_PATH });
+  return verifyListingProof({ network: "regtest", ...options, verificationKeyPath: FIXTURE_VERIFICATION_KEY_PATH });
 }
 
 export function verifyFixtureStakeProof(options) {
-  return verifyStakeProof({ ...options, verificationKeyPath: FIXTURE_VERIFICATION_KEY_PATH });
+  return verifyStakeProof({ network: "regtest", ...options, verificationKeyPath: FIXTURE_VERIFICATION_KEY_PATH });
 }
 
 export function verifyFixtureTransferProof(options) {
-  return verifyTransferProof({ ...options, verificationKeyPath: FIXTURE_VERIFICATION_KEY_PATH });
+  return verifyTransferProof({ network: "regtest", ...options, verificationKeyPath: FIXTURE_VERIFICATION_KEY_PATH });
 }

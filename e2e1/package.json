@@ -28,6 +28,10 @@
       "types": "./src/consensus-browser.d.mts",
       "import": "./src/consensus-browser.mjs"
     },
+    "./proof-key-files": {
+      "types": "./src/proof-key-files.d.mts",
+      "import": "./src/proof-key-files.mjs"
+    },
     "./claim-owner-browser": {
       "types": "./src/claim-owner-browser.d.mts",
       "import": "./src/claim-owner-browser.mjs"
@@ -72,16 +76,20 @@
     "check:forwarding-regtest": "node --test --test-force-exit test/presign-forwarding-regtest-slow.mjs",
     "check:node-key-regtest": "node --test --test-force-exit test/node-key-wallet-regtest-slow.mjs",
     "check:mint-referral-btc-regtest": "node --test --test-force-exit test/mint-referral-btc-regtest-slow.mjs",
+    "check:rehearsal-launch-regtest": "node --test --test-force-exit test/rehearsal-launch-regtest-slow.mjs",
+    "check:rule-documents-regtest": "node --test --test-force-exit test/rule-documents-regtest-slow.mjs",
     "check:mixed-node-versions-regtest": "node --test --test-force-exit test/mixed-node-versions-regtest-slow.mjs",
     "check:node-startup": "node --test --test-force-exit --test-concurrency=1 test/node-startup-regtest-slow.mjs test/node-digest-regtest-slow.mjs",
     "check:core-constants": "node ../scripts/check-core-constants.mjs",
     "check:core-dependencies": "node scripts/check-core-dependencies.mjs",
     "check:frontend-imports": "node ../scripts/check-frontend-imports.mjs",
+    "check:website-params": "node scripts/check-website-params.mjs",
     "check:public-params": "node scripts/check-public-params.mjs",
     "check:browser-entry": "node scripts/check-browser-entry.mjs",
     "check:browser-runtime": "node scripts/check-browser-runtime.mjs",
     "check:poseidon-constants": "node scripts/generate-poseidon-constants.mjs --check",
     "check:build-artifacts": "node scripts/check-build-artifacts.mjs",
+    "check:circuit-freeze": "node --test --test-force-exit test/circuit-freeze.test.mjs",
     "lint": "npm run check:core-constants && npm run check:core-dependencies && node scripts/check-code-quality.mjs && node scripts/check-public-types.mjs && node scripts/check-declaration-syntax.mjs && node scripts/check-browser-entry.mjs && node ../scripts/check-no-formal-testing-exports.mjs",
     "format:check": "prettier --check --print-width 120 \"src/**/*.mjs\" \"wallet-api/**/*.mjs\" \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"ceremony/**/*.mjs\" \"../packages/zsat-core/src/**/*.mjs\" \"../scripts/**/*.mjs\"",
     "check:node-version": "node scripts/check-node-version.mjs",
@@ -98,7 +106,7 @@
     "build:hold": "mkdir -p build/hold && ./node_modules/.bin/circom2 circuits/hold.circom --O2 --r1cs --wasm --sym --inspect -l node_modules -o build/hold && node scripts/setup-hold.mjs",
     "e2e:mint": "npm test && python3 scripts/mint_regtest.py",
     "fresh-chain:schedule": "node scripts/generate_fresh_chain.mjs",
-    "build:referral-transfer": "mkdir -p build/transfer2x2-referral && ./node_modules/.bin/circom2 circuits/transfer2x2-referral.circom --O2 --r1cs --wasm --sym --inspect -l node_modules -o build/transfer2x2-referral && node scripts/setup-referral-transfer.mjs",
+    "build:referral-transfer": "mkdir -p build/transfer2x2-referral && ./node_modules/.bin/circom2 circuits/development/transfer2x2-referral.circom --O2 --r1cs --wasm --sym --inspect -l node_modules -l circuits -o build/transfer2x2-referral && node scripts/setup-referral-transfer.mjs",
     "check:production-secrets": "node scripts/check-production-secrets.mjs",
     "check:archive-imports": "node scripts/check-archive-imports.mjs",
     "bench:market-apply-scaling": "node scripts/bench-market-apply-scaling.mjs",

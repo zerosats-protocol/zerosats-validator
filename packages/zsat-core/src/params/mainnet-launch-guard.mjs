@@ -1,7 +1,18 @@
 import { bitcoinAddressToScriptHex, scriptHexToBitcoinAddress } from "../encoding/bitcoin-address.mjs";
 import { encodeZsatAddress } from "../encoding/address.mjs";
 import { BITCOIN_ADDRESS_HRP } from "./address.mjs";
-import { NETWORK_MARKET_PARAMETERS, NETWORK_MINT_PARAMETERS, NETWORK_UPGRADE_PARAMETERS } from "./consensus.mjs";
+import {
+  NETWORK_MARKET_PARAMETERS,
+  NETWORK_MINT_PARAMETERS,
+  NETWORK_PROOF_KEY_SET,
+  NETWORK_UPGRADE_PARAMETERS,
+  hasMainnetRules,
+} from "./consensus.mjs";
+import { assertMainnetLaunchPhase, launchPhaseFor } from "./launch-phase.mjs";
+import { assertMainnetProofKeys } from "./launch-proof-keys.mjs";
+import { GENESIS_PARAMETER_HASHES, MAINNET_GENESIS_RULE_HASH } from "./upgrade-rule-hashes.mjs";
+
+export { assertMainnetProofKeys } from "./launch-proof-keys.mjs";
 
 const TEST_NETWORKS = Object.freeze(["regtest", "signet"]);
 const PUBLIC_FIXTURE_SCRIPTS = Object.freeze([
@@ -97,13 +108,13 @@ function normalized(value) {
   return value === null || value === undefined ? "" : String(value).trim().toLowerCase();
 }
 
-function scriptFromMainnetCandidate(value, field) {
+function scriptFromCandidate(value, field, network) {
   const candidate = normalized(value);
   if (!candidate) return null;
 
   if (/^(?:[0-9a-f]{2})+$/.test(candidate)) {
     try {
-      scriptHexToBitcoinAddress(candidate, "mainnet");
+      scriptHexToBitcoinAddress(candidate, network);
       return candidate;
     } catch {
       throw new TypeError(`MAINNET_PARAMETER_FORMAT_INVALID: ${field}`);
@@ -111,23 +122,46 @@ function scriptFromMainnetCandidate(value, field) {
   }
 
   try {
-    return bitcoinAddressToScriptHex(candidate, "mainnet");
+    return bitcoinAddressToScriptHex(candidate, network);
   } catch {
     throw new TypeError(`MAINNET_PARAMETER_FORMAT_INVALID: ${field}`);
   }
 }
 
-/** Refuse mainnet launch/replay/wallet setup until pinned values are fixed and contain no public test destinations. */
-// `tables` are the mainnet parameter tables; only tests pass others, to check a fully configured mainnet.
-export function assertMainnetLaunchParameters(
-  config,
-  tables = {
-    mint: NETWORK_MINT_PARAMETERS.mainnet,
-    market: NETWORK_MARKET_PARAMETERS.mainnet,
-    upgrade: NETWORK_UPGRADE_PARAMETERS.mainnet,
-  },
-) {
-  if (config?.protocol?.network !== "mainnet") return true;
+function parameterTablesOf(network) {
+  return {
+    mint: NETWORK_MINT_PARAMETERS[network],
+    market: NETWORK_MARKET_PARAMETERS[network],
+    upgrade: NETWORK_UPGRADE_PARAMETERS[network],
+  };
+}
+
+// Every script and signing key that belongs to the networks other than `network`. Mainnet and its rehearsal must share
+// none: the rehearsal's keys are kept on servers, and a payment to a shared address would count on both networks.
+function valuesOfOtherNetworks(network, tablesOf) {
+  const scripts = new Set(KNOWN_TEST_PARAMETER_VALUES.bitcoinScripts);
+  const anchorKeys = new Set();
+  for (const other of Object.keys(NETWORK_MINT_PARAMETERS)) {
+    if (other === network) continue;
+    const { mint, market, upgrade } = tablesOf(other);
+    for (const address of [mint.treasuryAddress, mint.voucherPoolAddress, mint.voucherHotPayoutAddress]) {
+      if (address) scripts.add(bitcoinAddressToScriptHex(address, other));
+    }
+    scripts.add(normalized(market.noReferrerPayoutScriptHex));
+    anchorKeys.add(normalized(upgrade.anchorNodeSignPkHex));
+  }
+  return { scripts, anchorKeys };
+}
+
+/**
+ * Refuse launch, replay and wallet setup of a network with mainnet's rules (mainnet and its rehearsal) until its pinned
+ * values are fixed and none of them belongs to another network. The error codes say MAINNET on both.
+ * `tables` are the network's parameter tables; only tests pass others, to check a fully configured network.
+ */
+export function assertMainnetLaunchParameters(config, tables = parameterTablesOf(config?.protocol?.network)) {
+  const network = config?.protocol?.network;
+  if (!Object.hasOwn(NETWORK_MINT_PARAMETERS, network ?? "") || !hasMainnetRules(network)) return true;
+  const otherNetworks = valuesOfOtherNetworks(network, tables.tablesOf ?? parameterTablesOf);
 
   const mint = config.mint ?? {};
   const referral = config.referral ?? {};
@@ -162,8 +196,8 @@ export function assertMainnetLaunchParameters(
   for (const [field, values] of Object.entries(candidateValues)) {
     if (field === "noReferrerRewardOwnerId" || field === "noReferrerRewardViewPkHex") continue;
     for (const value of values) {
-      const scriptHex = scriptFromMainnetCandidate(value, field);
-      if (scriptHex && TEST_VALUES_BY_FIELD[field].has(scriptHex)) {
+      const scriptHex = scriptFromCandidate(value, field, network);
+      if (scriptHex && (TEST_VALUES_BY_FIELD[field].has(scriptHex) || otherNetworks.scripts.has(scriptHex))) {
         throw new RangeError(`MAINNET_TEST_PARAMETER_REJECTED: ${field}`);
       }
     }
@@ -180,6 +214,20 @@ export function assertMainnetLaunchParameters(
   const anchorNodeSignPkHex = normalized(tables.upgrade.anchorNodeSignPkHex);
   if (!tables.upgrade.guardianEnabled || !/^[0-9a-f]{64}$/.test(anchorNodeSignPkHex)) {
     throw new TypeError("MAINNET_LAUNCH_PARAMETER_UNSET: anchorNodeSignPkHex");
+  }
+  if (otherNetworks.anchorKeys.has(anchorNodeSignPkHex)) {
+    throw new RangeError("MAINNET_TEST_PARAMETER_REJECTED: anchorNodeSignPkHex");
+  }
+  assertMainnetLaunchPhase(tables.launchPhase ?? launchPhaseFor(network), {
+    mintStartHeight: tables.mint.mintStartHeight,
+    blockers: tables.phaseTwoBlockers,
+  });
+  assertMainnetProofKeys(tables.proofKeys, NETWORK_PROOF_KEY_SET[network]);
+  if (!/^[0-9a-f]{64}$/.test(tables.genesisRuleHash ?? MAINNET_GENESIS_RULE_HASH)) {
+    throw new TypeError("MAINNET_LAUNCH_PARAMETER_UNSET: genesisRuleHash");
+  }
+  if (!/^[0-9a-f]{64}$/.test(tables.genesisParameterHash ?? GENESIS_PARAMETER_HASHES[network])) {
+    throw new TypeError("MAINNET_LAUNCH_PARAMETER_UNSET: genesisParameterHash");
   }
   return true;
 }

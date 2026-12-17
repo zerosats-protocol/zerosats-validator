@@ -118,6 +118,7 @@ try {
   };
   const prepared = await prepareClaim(args);
   const proof = await createClaimOwnerProof({
+    network: "regtest",
     ownerId,
     claimPayloadHash: prepared.claimPayloadHash,
     spendSecret: mint.keys.buyerSpendSecret,

@@ -9,10 +9,17 @@ import {
 import { estimateTxFeeSats } from "../wallet-api/tx-estimates.mjs";
 import {
   compactSignatureRs,
+  deriveReferralViewSecretFromSeed,
   deriveSeedFromSignature,
   deriveViewSecretFromSeed,
   deriveWalletIdentitySpendSecret,
 } from "./market-key-derivation-primitives-browser.mjs";
+import {
+  ACCOUNT_CHECKED_NETWORKS,
+  derivationAccountError,
+  isSignatureByAccount,
+  lowSSignature,
+} from "./wallet-root-signature-browser.mjs";
 
 export function buildDerivationMessage({ network, purpose }) {
   if (purpose !== "spend-key-v1") throw new RangeError("unsupported derivation signing purpose");
@@ -61,7 +68,7 @@ export function isOfficialOrigin(origin, network, { extraSignetOrigins = Object.
   const parsed = isCanonicalOrigin(origin);
   if (!parsed) return false;
   if (OFFICIAL_ORIGINS[network].includes(parsed.origin)) return true;
-  if (network === "signet" && Array.isArray(extraSignetOrigins)) {
+  if ((network === "signet" || network === "rehearsal") && Array.isArray(extraSignetOrigins)) {
     const frozenExtras = Object.freeze([...extraSignetOrigins]);
     return frozenExtras.some((extraOrigin) => {
       const normalizedExtra = isCanonicalOrigin(extraOrigin, { httpsOnly: true });
@@ -75,11 +82,19 @@ export function isOfficialOrigin(origin, network, { extraSignetOrigins = Object.
 // need Poseidon, which this entry may not load; deriveSpendKeyIdentity (market-settlement-browser) adds them.
 export async function deriveSpendKeys({ signature, passphrase = "" }) {
   const { sigKey, seed, kdf } = await deriveSeedFromSignature({ signature, passphrase });
+  // sigKey gives the seed of every passphrase. Nothing after this step needs it, so it does not leave this function.
+  sigKey.fill(0);
   const seedHex = bytesToHex(seed);
   const { spendSecret } = await deriveWalletIdentitySpendSecret({ seedHex });
   const viewSecret = deriveViewSecretFromSeed({ seedHex, keyIndex: 0 });
   const viewPk = x25519.getPublicKey(hexToBytes(viewSecret));
-  return { sigKey: bytesToHex(sigKey), seed: seedHex, kdf, spendSecret, viewSecret, viewPk: bytesToHex(viewPk) };
+  return { seed: seedHex, kdf, spendSecret, viewSecret, viewPk: bytesToHex(viewPk) };
+}
+
+/** The public viewing key a referral code carries on networks that pay referrals in bitcoin; one per code. */
+export function deriveReferralViewPk({ seedHex, keySource, keyIndex }) {
+  const secret = hexToBytes(deriveReferralViewSecretFromSeed({ seedHex, keySource, keyIndex }));
+  return bytesToHex(x25519.getPublicKey(secret));
 }
 
 export async function estimatePassphraseKdfMs() {
@@ -105,9 +120,18 @@ export function verifyDeterministicSignatures(firstSignature, secondSignature) {
   return { ok: true };
 }
 
-export async function signDerivationMessageTwice({ signMessage, network, purpose = "spend-key-v1" }) {
+/**
+ * Two signatures of the derivation text, and the one to derive from. `account` is the connected account's Taproot
+ * address and public key. On ACCOUNT_CHECKED_NETWORKS the key must be the address's, the signature must be by it, and
+ * its low-S form is returned; on the other networks a failure is only named in `accountWarning`, and the signature
+ * returned is the wallet's own, unchanged.
+ */
+export async function signDerivationMessageTwice({ signMessage, network, purpose = "spend-key-v1", account }) {
   if (typeof signMessage !== "function") throw new TypeError("signMessage callback is required");
   const message = buildDerivationMessage({ network, purpose });
+  const checked = ACCOUNT_CHECKED_NETWORKS.includes(network);
+  let accountWarning = checked || account !== undefined ? derivationAccountError(account, network) : null;
+  if (checked && accountWarning) return { ok: false, code: accountWarning };
   let first;
   let second;
   try {
@@ -116,9 +140,22 @@ export async function signDerivationMessageTwice({ signMessage, network, purpose
   } catch {
     return { ok: false, code: "WALLET_SIGNATURE_FAILED" };
   }
+  if (checked) {
+    try {
+      first = lowSSignature(first);
+      second = lowSSignature(second);
+    } catch {
+      return { ok: false, code: "SIGNATURE_BYTES_INVALID" };
+    }
+  }
   const verification = verifyDeterministicSignatures(first, second);
   if (!verification.ok) return verification;
-  return { ok: true, message, signature: first };
+  if (account !== undefined && !accountWarning) {
+    const byAccount = isSignatureByAccount({ message, signature: first, publicKeyHex: account.publicKeyHex });
+    if (!byAccount) accountWarning = "WALLET_SIGNATURE_NOT_BY_ACCOUNT";
+  }
+  if (checked && accountWarning) return { ok: false, code: accountWarning };
+  return { ok: true, message, signature: first, ...(accountWarning ? { accountWarning } : {}) };
 }
 
 // W2: a MINT's buyerPk is the seed's MINT one-time key at that MINT's index (deriveMintOneTimeKeyFromSeed in

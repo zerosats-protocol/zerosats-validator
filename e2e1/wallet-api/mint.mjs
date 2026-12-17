@@ -166,6 +166,24 @@ function assertMintReferralConfirmed(statusView, confirmed, factsOptions) {
   }
 }
 
+// The user's choice to mint without a referral (buildMint's withoutReferral). It may not be combined with anything that
+// names a referrer, so it never drops one silently.
+function assertWithoutReferral({ withoutReferral, referrerAddress, economics }) {
+  const refuse = (code, message) => {
+    throw Object.assign(new TypeError(message), { code });
+  };
+  if (typeof withoutReferral !== "boolean") {
+    refuse("MINT_WITHOUT_REFERRAL_INVALID", "withoutReferral must be a boolean");
+  }
+  if (!withoutReferral) return;
+  if (economics.mode !== MINT_REFERRAL_MODES.BTC_10PCT) {
+    refuse("MINT_WITHOUT_REFERRAL_UNSUPPORTED", `withoutReferral is not available under ${economics.mode}`);
+  }
+  if (referrerAddress !== null) {
+    refuse("MINT_WITHOUT_REFERRAL_CONFLICT", "withoutReferral cannot be combined with a referrerAddress");
+  }
+}
+
 // Header rule version from statusView.ruleVersion; refused on an agreement that is not tradeable
 // (payload-rule-guard.mjs).
 export async function buildMint(args) {
@@ -215,6 +233,10 @@ async function buildMintFromAddress({
   useNextStageBuffer = false,
   // "btc-10pct": readAgreedMintReferral's result for this payer and referral code (review 23 M-1).
   confirmedMintReferral = null,
+  // "btc-10pct": true pays the treasury the whole P and no referrer, also when the payer is bound to one. The status
+  // view's referrers and bindings are then not read and need no confirmation: they cannot change this MINT, whose
+  // treasury output alone makes it valid and allocated for P (rules v4 section 5.4).
+  withoutReferral = false,
 }) {
   const config = statusView?.config;
   if (!config?.mint || !config?.protocol)
@@ -232,6 +254,7 @@ async function buildMintFromAddress({
   // payload (body v5) names only its key. The original rule pays a referrer note encrypted to its view key.
   const economics = mintEconomicsFor(config);
   const btcReferral = economics.mode === MINT_REFERRAL_MODES.BTC_10PCT;
+  assertWithoutReferral({ withoutReferral, referrerAddress, economics });
   // Nodes report the mode they replay with (status view mint.referralMode). Under "btc-10pct" it is required: a view
   // from a node on the original rule would price shares and the referral wrongly. A view without the field is only
   // accepted under the original rule (nodes before review 23 M-2 did not report it).
@@ -293,7 +316,20 @@ async function buildMintFromAddress({
   let mintReferral = null;
   let referrerOutput = null;
   let referralAcceptedScripts = new Set();
-  if (btcReferral) {
+  if (withoutReferral) {
+    mintReferral = {
+      mode: economics.mode,
+      paymentSats: paymentSats.toString(),
+      referralSats: mintReferralSats(paymentSats).referralSats.toString(),
+      referralPaidSats: "0",
+      referrerPk: "0",
+      referrerPayoutScriptHex: null,
+      requestedReferrerPk: null,
+      boundReferrerPk: null,
+      ignoredReason: null,
+      withoutReferral: true,
+    };
+  } else if (btcReferral) {
     const payerScriptHex = carrierFunding.witnessUtxo.scriptHex.toLowerCase();
     assertMintReferralConfirmed(statusView, confirmedMintReferral, {
       payerScriptHex,

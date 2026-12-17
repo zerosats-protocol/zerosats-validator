@@ -342,12 +342,16 @@ test(
         };
         const prepared = await prepareClaim(intent);
         const proof = await createClaimOwnerProof({
+          network: "regtest",
           ownerId: owner.pk,
           claimPayloadHash: prepared.claimPayloadHash,
           spendSecret: owner.secret,
         });
         return buildReferrerRegistration({ ...intent, proofResults: [{ ownerId: owner.pk, proof }] });
       };
+      // One share's price in stage 1, without the referrer's part for the treasury and without an established referral:
+      // it buys what the treasury received.
+      const SHORT = { shares: 0, allocatedAtomic: "900000000000" };
       // The node's verdict on a confirmed MINT: valid or not, shares allocated, referral paid or the reason not.
       const assertMint = async (txid, height, expected) => {
         const record = await explorerTx(txid);
@@ -358,6 +362,7 @@ test(
           return null;
         }
         assert.equal(row.shares, String(expected.shares ?? 1), JSON.stringify(row));
+        if (expected.allocatedAtomic !== undefined) assert.equal(row.allocatedAtomic, expected.allocatedAtomic);
         assert.equal(row.referralIgnoredReason, expected.reason ?? null, JSON.stringify(row));
         assert.equal(row.referralPaidSats, String(expected.paidSats ?? "0"), JSON.stringify(row));
         if (expected.referrerPk !== undefined) assert.equal(row.referrerPk, expected.referrerPk);
@@ -511,7 +516,7 @@ test(
           script: A_PAYOUT,
         });
         const sent = await confirm(draft);
-        await assertMint(sent.txid, sent.height, { reason: "SELF" });
+        await assertMint(sent.txid, sent.height, { ...SHORT, reason: "SELF" });
         view = await statusViewAt(sent.height);
         assert.equal(bindingOf(view, selfCase.payer), undefined);
       }
@@ -533,7 +538,7 @@ test(
         await assertMint(sent.txid, sent.height, {
           reason: expected,
           paidSats: expected === null ? r : "0",
-          ...(expected === null ? { referrerPk: A.pk } : {}),
+          ...(expected === null ? { referrerPk: A.pk } : SHORT),
         });
         view = await statusViewAt(sent.height);
         assert.equal(bindingOf(view, "B"), A.pk);
@@ -549,7 +554,10 @@ test(
         for (const [outputs, expected] of [
           [{ treasurySats: P - r + 1n, extraOutputs: [[A_PAYOUT, r]] }, { valid: false }],
           [{ treasurySats: P - r - 1n, extraOutputs: [[A_PAYOUT, r]] }, { valid: false }],
-          [{ treasurySats: P - r, extraOutputs: [[A_PAYOUT, r - 1n]] }, { reason: "PAYOUT_OUTPUT_MISMATCH" }],
+          [
+            { treasurySats: P - r, extraOutputs: [[A_PAYOUT, r - 1n]] },
+            { ...SHORT, reason: "PAYOUT_OUTPUT_MISMATCH" },
+          ],
           [
             {
               treasurySats: P - r,
@@ -558,7 +566,7 @@ test(
                 [A_PAYOUT, r],
               ],
             },
-            { reason: "PAYOUT_OUTPUT_MISMATCH" },
+            { ...SHORT, reason: "PAYOUT_OUTPUT_MISMATCH" },
           ],
         ]) {
           const draft = await craftedMint({
@@ -608,7 +616,7 @@ test(
           await registrationDraft({ party: "J", owner: owners.J, script: J_PAYOUT, statusView: view }),
         );
         const mintedFirst = await mineInOrder([signedM, registerJ]);
-        await assertMint(await txidOf(signedM.revealHex), mintedFirst, { reason: "NO_PAYOUT_SCRIPT" });
+        await assertMint(await txidOf(signedM.revealHex), mintedFirst, { ...SHORT, reason: "NO_PAYOUT_SCRIPT" });
         assert.equal((await explorerTx(await txidOf(registerJ.revealHex))).valid, true);
         view = await statusViewAt(mintedFirst);
         assert.equal(bindingOf(view, "M"), undefined);
@@ -657,7 +665,7 @@ test(
       await assertMint(lastGraceBlock.txid, lastGraceBlock.height, { paidSats: lastGraceBlock.r, referrerPk: A.pk });
       const afterGrace = await payOldScript();
       assert.equal(afterGrace.height, change.height + REFERRER_REGISTRATION_GRACE_BLOCKS);
-      await assertMint(afterGrace.txid, afterGrace.height, { reason: "PAYOUT_OUTPUT_MISMATCH" });
+      await assertMint(afterGrace.txid, afterGrace.height, { ...SHORT, reason: "PAYOUT_OUTPUT_MISMATCH" });
 
       // ---- Case 10: stage crossings with the buffer (one referred), an overpaid partial sellout, then sold out. ----
       step("Case 10");

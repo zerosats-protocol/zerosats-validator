@@ -80,18 +80,19 @@ export const NODE_ACTIVATION_CODE_HRP: Readonly<{
   mainnet: "zsnodesecret";
   signet: "tzsnodesecret";
   regtest: "rzsnodesecret";
+  rehearsal: "pzsnodesecret";
 }>;
 /** M6: the activation code (lowercase bech32m, version 0x01) that carries a derived node signing key to install.sh. */
 export function encodeNodeActivationCode(params: {
-  network: "mainnet" | "signet" | "regtest";
+  network: "mainnet" | "signet" | "regtest" | "rehearsal";
   nodeIndex: number;
   secretHex: string;
 }): string;
 /** Parses activation code text (one code line; # comments, blank lines, BOM and CRLF allowed). Errors carry a code. */
 export function parseNodeActivationCode(
   text: string,
-  network: "mainnet" | "signet" | "regtest",
-): { network: "mainnet" | "signet" | "regtest"; nodeIndex: number; secretHex: string };
+  network: "mainnet" | "signet" | "regtest" | "rehearsal",
+): { network: "mainnet" | "signet" | "regtest" | "rehearsal"; nodeIndex: number; secretHex: string };
 /** Returns the x-only public key for a 32-byte node signing secret encoded as hex. */
 export function nodeSignPublicKey(secretHex: string): string;
 /** Signs the canonical DIGEST fields with a 32-byte node signing secret encoded as hex. */

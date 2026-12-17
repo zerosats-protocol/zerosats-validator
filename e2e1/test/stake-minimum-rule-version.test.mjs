@@ -15,6 +15,9 @@ import {
 } from "../../packages/zsat-core/src/params/consensus.mjs";
 import { createNodeLedger, registerStakedNode } from "../../packages/zsat-core/src/state/node-ledger.mjs";
 import { activeRuleVersionAt } from "../../packages/zsat-core/src/state/upgrade-enforcement.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const MAINNET_MINIMUM_ATOMIC = 100_000n * ATOMIC_PER_ZSAT;
 const SIGNET_MINIMUM_ATOMIC = 1_000n * ATOMIC_PER_ZSAT;
@@ -22,6 +25,7 @@ const SIGNET_MINIMUM_ATOMIC = 1_000n * ATOMIC_PER_ZSAT;
 // A v2 upgrade locked in for activation at height 500. v1 software does not know it; the bounds simulate v2 software.
 const V2_ACTIVATION_HEIGHT = 500;
 const nodeLedgerWithV2 = {
+  ruleVersions: RULE_VERSIONS,
   upgradeVoting: {
     proposals: [{ status: "LOCKED_IN", version: 2, activationHeight: V2_ACTIVATION_HEIGHT, ruleHash: "22".repeat(32) }],
   },
@@ -87,7 +91,7 @@ test("rule versions 1, 2 and 3 keep 100,000 ZSAT on mainnet and regtest and 1,00
 });
 
 test("the table has no entry for an unknown network or a version this software does not implement", () => {
-  for (const ruleVersion of [0, 4, 0xffff, 1.5, "1", 1n, undefined, null]) {
+  for (const ruleVersion of [0, 5, 0xffff, 1.5, "1", 1n, undefined, null]) {
     assert.throws(() => minimumStakeAtomicForRuleVersion("mainnet", ruleVersion), {
       name: "RangeError",
       message: `no mainnet minimum stake for rule version ${ruleVersion}`,
@@ -144,9 +148,9 @@ test("STAKE reads the table with the version active at its height", () => {
     message: "stake is below minimum stake",
   });
   // A version without an entry fails instead of silently reusing the genesis amount.
-  assert.throws(() => stake(ledger, 8, MAINNET_MINIMUM_ATOMIC, { ruleVersion: 4, network: "regtest" }), {
+  assert.throws(() => stake(ledger, 8, MAINNET_MINIMUM_ATOMIC, { ruleVersion: 5, network: "regtest" }), {
     name: "RangeError",
-    message: "no regtest minimum stake for rule version 4",
+    message: "no regtest minimum stake for rule version 5",
   });
   assert.equal(ledger.stakes.size, 2);
 });

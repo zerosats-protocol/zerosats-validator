@@ -10,6 +10,9 @@ import { accountVoucherCredits } from "../../packages/zsat-core/src/state/market
 import { createMarketLedger } from "../../packages/zsat-core/src/state/market-ledger.mjs";
 import { statusView } from "../node-api/views.mjs";
 import config from "../config.json" with { type: "json" };
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const height = 100;
 const payoutScriptHex = `0014${"aa".repeat(20)}`;
@@ -26,6 +29,7 @@ function nodeLedger(changes = {}) {
     ...changes.stake,
   };
   return {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map([[stakeTxid, stake]]),
     digests: [{ stakeTxid, height: changes.digestHeight ?? height }],
     deviantStakeTxids: changes.deviantStakeTxids ?? [],
@@ -107,7 +111,7 @@ test("digest and upgrade activation boundaries include the passing block", () =>
   assert.equal(
     accountVoucherCredits({
       ledger: createMarketLedger(),
-      nodeLedger: { ...nodes, upgradeRequired: statusView.nodes.upgradeRequired },
+      nodeLedger: { ruleVersions: RULE_VERSIONS, ...nodes, upgradeRequired: statusView.nodes.upgradeRequired },
       payoutScriptHex,
       height,
       creditsSpent: 1n,

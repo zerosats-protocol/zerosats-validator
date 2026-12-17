@@ -4,7 +4,7 @@ import { createValidatedTestConfiguration } from "../../../packages/zsat-core/sr
 import { replayMarketBlocksWithTestConfiguration } from "../../../packages/zsat-core/src/testing/market-replay.mjs";
 import { verifyMintTransactionForTesting } from "../../../packages/zsat-core/src/testing/mint-verifier.mjs";
 import { extractMarketBlocks } from "../../src/market-chain-replay.mjs";
-import { verifyClaimOwnerProof } from "../../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "../../src/claim-owner-proof.mjs";
 import {
   validateListingTerms,
   validateMultiListingBuyPayment,
@@ -16,6 +16,7 @@ import { buildCommitmentSources } from "../../node-api/chain-follower.mjs";
 import { notesScanView } from "../../node-api/views.mjs";
 import { NOTE_TREE_DEPTH } from "../../../packages/zsat-core/src/params/consensus.mjs";
 import { appendNoteTreeLeaves, noteTreeFrontierRoot } from "../../../packages/zsat-core/src/rules/note-tree.mjs";
+import { ruleVersionsFor } from "../../../packages/zsat-core/src/params/rule-versions.mjs";
 
 const defaultFixtureDirectory = resolve("fixtures/m4-one-fifth-v28");
 
@@ -62,7 +63,7 @@ export function m4ReplayCallbacks(config, testConfiguration) {
   const verificationKeyPath = resolve("build/transfer2x2-referral/verification_key.json");
   return {
     claimAware: true,
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
     verifyMint: async (context) =>
       verifyMintTransactionForTesting(
         {
@@ -77,8 +78,10 @@ export function m4ReplayCallbacks(config, testConfiguration) {
         },
         testConfiguration,
       ),
-    verifyStake: async (context) => verifyStakeProof({ payload: context.payload, verificationKeyPath }),
-    verifyTransfer: async (context) => verifyTransferProof({ payload: context.payload, verificationKeyPath }),
+    verifyStake: async (context) =>
+      verifyStakeProof({ network: "regtest", payload: context.payload, verificationKeyPath }),
+    verifyTransfer: async (context) =>
+      verifyTransferProof({ network: "regtest", payload: context.payload, verificationKeyPath }),
     verifyListing: async (context) => {
       const terms = validateListingTerms({
         payload: context.payload,
@@ -139,6 +142,7 @@ async function buildPublicBlockRecord({ blocks, replay }) {
     transactions,
     replay.nodeLedger.stakes,
     replay.ledger.listings,
+    { maxRuleVersion: ruleVersionsFor("regtest").maxSupportedVersion },
   );
   const leaves = replay.ledger.noteCommitments.map(String);
   const payloads = blocks.flatMap((block) =>

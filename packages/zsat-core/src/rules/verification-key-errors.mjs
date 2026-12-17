@@ -5,6 +5,7 @@ import { RULE_VERSION_TABLE_ERROR_CODE } from "../params/rule-version-table-erro
 // missing rule-version table entry (params/rule-version-table-error.mjs) is a software defect of the same kind.
 export const VERIFICATION_KEY_ERROR_CODES = Object.freeze({
   UNREADABLE: "ERR_VERIFICATION_KEY_UNREADABLE",
+  NOT_PINNED: "ERR_VERIFICATION_KEY_NOT_PINNED",
   HASH_MISMATCH: "ERR_VERIFICATION_KEY_HASH_MISMATCH",
   JSON_INVALID: "ERR_VERIFICATION_KEY_JSON_INVALID",
 });

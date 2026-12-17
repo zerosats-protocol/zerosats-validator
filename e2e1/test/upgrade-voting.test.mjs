@@ -25,6 +25,9 @@ import {
   observeUpgradeDigest,
 } from "../../packages/zsat-core/src/state/upgrade-voting.mjs";
 import { adjudicateDigestHeight } from "../../packages/zsat-core/src/state/digest-consensus.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const RULE_HASH_A = "11".repeat(32);
 const RULE_HASH_B = "22".repeat(32);
@@ -48,6 +51,7 @@ function makeLedger(nodeCount) {
     firstDigestDivergence: null,
     marketOpenedAtHeight: null,
     marketCandidateSinceHeight: null,
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: createUpgradeVotingState(),
     network: "regtest",
   };

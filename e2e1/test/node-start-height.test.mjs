@@ -143,6 +143,29 @@ test("startup sync waits through IBD and a low tip, then binds checkpoint and re
   assert.equal(controller.isReady, true);
 });
 
+test("the node is ready only after the end of its replay has been recorded", async () => {
+  const steps = [];
+  let recordFailure = new Error("disk full");
+  const controller = createStartupSyncController({
+    rpc: {
+      getBlockchainInfo: async () => ({ initialblockdownload: false, blocks: 9, headers: 9, verificationprogress: 1 }),
+      getBlockHash: async () => "a".repeat(64),
+    },
+    follower: { height: 9, setCheckpointHash() {}, sync: async () => steps.push("sync") },
+    replayStartHeight: 5,
+    onSynced: async (height) => {
+      steps.push(["record", height, controller.isReady]);
+      if (recordFailure) throw recordFailure;
+    },
+  });
+  await assert.rejects(controller.poll(), /disk full/);
+  assert.equal(controller.isReady, false);
+  recordFailure = null;
+  assert.equal(await controller.poll(), null);
+  assert.equal(controller.isReady, true);
+  assert.deepEqual(steps, ["sync", ["record", 9, false], "sync", ["record", 9, false]]);
+});
+
 test("startup sync reports retrying when bitcoind is unavailable", async () => {
   const controller = createStartupSyncController({
     rpc: {

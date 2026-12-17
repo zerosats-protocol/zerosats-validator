@@ -271,7 +271,9 @@ export async function prepareClaim(args) {
 }
 // Header rule version from statusView.ruleVersion (payload-rule-guard.mjs).
 export async function buildClaim(args) {
-  return withStatusRuleVersion(args?.statusView, "CLAIM", () => buildClaimUnchecked(args));
+  return withStatusRuleVersion(args?.statusView, "CLAIM", () => buildClaimUnchecked(args), {
+    openInPhaseOne: args?.recordIds?.length === 0,
+  });
 }
 
 async function buildClaimUnchecked(args) {
@@ -367,7 +369,9 @@ async function buildClaimUnchecked(args) {
 
 // Header rule version from statusView.ruleVersion (payload-rule-guard.mjs).
 export async function buildReferrerRegistration(args) {
-  return withStatusRuleVersion(args?.statusView, "CLAIM", () => buildReferrerRegistrationUnchecked(args));
+  return withStatusRuleVersion(args?.statusView, "CLAIM", () => buildReferrerRegistrationUnchecked(args), {
+    openInPhaseOne: true,
+  });
 }
 
 async function buildReferrerRegistrationUnchecked(args) {

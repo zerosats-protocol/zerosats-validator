@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { extractMarketBlocks } from "../src/market-chain-replay.mjs";
-import { verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import { validateListingTerms, validateMultiListingBuyPayment } from "../src/market-listing-verifier.mjs";
 import { verifyMintTransactionForTesting } from "../scripts/helpers/mint-verifier-testing.mjs";
 import {
@@ -45,7 +45,7 @@ function replayOptions(config, testConfiguration) {
   return {
     config,
     claimAware: true,
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
     verifyMint: async (context) =>
       verifyMintTransactionForTesting(
         {

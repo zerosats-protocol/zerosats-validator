@@ -3,12 +3,14 @@ export const ADDRESS_HRP = Object.freeze({
   mainnet: "zsat",
   signet: "tzsat",
   regtest: "rzsat",
+  rehearsal: "pzsat",
 });
 
 export const REFERRAL_CODE_HRP = Object.freeze({
   mainnet: "zref",
   signet: "tzref",
   regtest: "rzref",
+  rehearsal: "pzref",
 });
 
 export const ADDRESS_VERSION_V1 = 0x00;
@@ -18,6 +20,7 @@ export const BITCOIN_ADDRESS_HRP = Object.freeze({
   mainnet: "bc",
   signet: "tb",
   regtest: "bcrt",
+  rehearsal: "tb", // It runs on Bitcoin signet.
 });
 
 // Payload length in bytes per address version: version byte, ownerPk, viewPk.
@@ -30,6 +33,7 @@ export const SIGNING_DOMAIN = Object.freeze({
   mainnet: "zerosats.com",
   signet: "zerosats.com",
   regtest: "localhost",
+  rehearsal: "zerosats.com",
 });
 
 // FROZEN_BEFORE_MINT: changing a message changes every wallet's signature-derived keys. Mainnet starts at key-v1;
@@ -50,12 +54,19 @@ export const DERIVATION_SIGNING_MESSAGE_V1 = Object.freeze({
     "This signature creates your ZSAT private keys. Any other website asking you to sign this text is phishing.",
     "network: regtest - key-v1",
   ].join("\n"),
+  rehearsal: [
+    `Zerosats - sign only on ${SIGNING_DOMAIN.rehearsal}`,
+    "This signature creates your ZSAT private keys. Any other website asking you to sign this text is phishing.",
+    "network: rehearsal - key-v1",
+  ].join("\n"),
 });
 
 export const OFFICIAL_ORIGINS = Object.freeze({
   mainnet: Object.freeze(["https://zerosats.com", "https://www.zerosats.com"]),
   signet: Object.freeze(["https://zerosats.com", "https://www.zerosats.com"]),
   regtest: Object.freeze([]),
+  // The rehearsal site never takes a main domain: its origin is named at build time (isOfficialOrigin).
+  rehearsal: Object.freeze([]),
 });
 
 // FROZEN_BEFORE_MINT: changing scrypt settings makes passphrase protected wallets unrecoverable.

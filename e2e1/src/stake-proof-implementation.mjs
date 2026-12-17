@@ -69,7 +69,11 @@ export async function createKnownNoteStakeProofImplementation({
     outputs: request.outputs,
   });
   const proving = await groth16.fullProve(statement.circuitInput, wasmPath, zkeyPath);
-  const verificationKey = await loadVerificationKey("transfer2x2-referral", verificationKeyPath);
+  const verificationKey = await loadVerificationKey(
+    "transfer2x2-referral",
+    verificationKeyPath,
+    config.protocol?.network,
+  );
   validateGroth16PublicInputs(proving.publicSignals);
   if (!(await verifyGroth16(verificationKey, proving.publicSignals, proving.proof)))
     throw new Error("STAKE Groth16 proof failed local verification");

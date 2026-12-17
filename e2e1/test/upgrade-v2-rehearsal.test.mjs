@@ -28,6 +28,9 @@ import {
   isInWalletQuietPeriod,
   observeUpgradeDigest,
 } from "../../packages/zsat-core/src/state/upgrade-voting.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const V2_RULE_HASH = implementedUpgradeRuleHash(2);
 const V1_SOFTWARE = { genesisVersion: 1, maxSupportedVersion: 1, ruleHashes: new Map() };
@@ -60,6 +63,7 @@ function makeNodeLedger(network, nodeCount, { anchorPk = null, startHeight = 0, 
     firstDigestDivergence: null,
     marketOpenedAtHeight: null,
     marketCandidateSinceHeight: null,
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: createUpgradeVotingState(),
     network,
   };

@@ -3,6 +3,7 @@ import test from "node:test";
 import { addMarketLotAndDigest, chainOf, commitmentFor, mintTxid, startNode } from "./helpers/node-api-fixture.mjs";
 import { buildCommitmentSources } from "../node-api/chain-follower.mjs";
 import { MAX_BUY_LOTS, MAX_LIST_LOTS } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 
 // Numeric leaves are listed per endpoint so adding a JSON number requires an explicit contract decision.
 const NUMBER_FIELDS = {
@@ -442,7 +443,9 @@ test("/notes/scan sourceData matches the documented per-record shape", () => {
     },
   ];
   const stakes = new Map([["03", { unstakeRefundPk: "456", stakeAtomic: "8" }]]);
-  const sources = buildCommitmentSources(events, refunds, [], stakes, listings);
+  const sources = buildCommitmentSources(events, refunds, [], stakes, listings, {
+    maxRuleVersion: ruleVersionsFor("regtest").maxSupportedVersion,
+  });
   const expectedFields = {
     MINT: ["role"],
     BUY: ["listingTxid", "lotIndex"],

@@ -10,6 +10,9 @@ import {
   relayRuleRefusal,
 } from "../node-api/relay-rule-gate.mjs";
 import { implementedUpgradeRuleHash } from "../../packages/zsat-core/src/params/upgrade-rule-hashes.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const H = 1_000;
 
@@ -76,6 +79,7 @@ function snapshotAt(height) {
   return {
     height,
     nodeLedger: {
+      ruleVersions: RULE_VERSIONS,
       upgradeVoting: {
         proposals: [{ status: "LOCKED_IN", version: 2, activationHeight: H, ruleHash: implementedUpgradeRuleHash(2) }],
       },

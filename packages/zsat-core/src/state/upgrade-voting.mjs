@@ -5,7 +5,6 @@ import {
   EMERGENCY_SIGNAL_BLOCKS,
   EMERGENCY_THRESHOLD_BPS,
   MAX_CONCURRENT_PROPOSALS_PER_LANE,
-  GENESIS_RULE_VERSION,
   MIN_VALID_NODES_TO_OPEN,
   NORMAL_ACTIVATION_DELAY,
   NORMAL_SIGNAL_BLOCKS,
@@ -16,6 +15,7 @@ import {
   assertSupportedNetwork,
   isInUpgradeGuardianPeriod,
 } from "../params/consensus.mjs";
+import { ruleVersionsOf } from "../params/rule-versions.mjs";
 import { compareCodePoints } from "../encoding/canonical-order.mjs";
 import { ledgerForNodeRootCache, markNodeLedgerStateKeyDirty } from "./state-root-v2-cache.mjs";
 import { captureMarketUndoField } from "./market-undo.mjs";
@@ -27,6 +27,10 @@ import { activeRuleVersionAt } from "./upgrade-enforcement.mjs";
 // does not apply to the anchor. The version active at the height of the block that confirms the opening DIGEST
 // decides.
 export const PROPOSAL_OPENING_RULE_VERSION = 3;
+// From rule version 4 a new proposal must name a version above the one active at that height. A proposal for the active
+// version or a lower one can never activate, but it would take a lane slot and, once locked in under another rule hash,
+// make every node report itself OUTDATED.
+export const PROPOSAL_VERSION_FLOOR_RULE_VERSION = 4;
 
 const ZERO_HASH = "0".repeat(64);
 
@@ -53,7 +57,8 @@ export function observeUpgradeDigest(nodeLedger, { stakeTxid, height, signal }, 
   // mint context, and must not leave the previous vote removed (Fable v3 review, item 8). Under versions 1 and 2 it is
   // never evaluated.
   const openerStake = nodeLedger.stakes?.get(String(stakeTxid).toLowerCase()) ?? null;
-  const tripleRules = activeRuleVersionAt(nodeLedger, height) >= PROPOSAL_OPENING_RULE_VERSION;
+  const activeVersion = activeRuleVersionAt(nodeLedger, height);
+  const tripleRules = activeVersion >= PROPOSAL_OPENING_RULE_VERSION;
   const guardianAnchor =
     tripleRules &&
     openerStake !== null &&
@@ -85,6 +90,7 @@ export function observeUpgradeDigest(nodeLedger, { stakeTxid, height, signal }, 
   }
   let proposal = existingProposal ?? findProposal(state, channel, normalized);
   if (!proposal) {
+    if (activeVersion >= PROPOSAL_VERSION_FLOOR_RULE_VERSION && normalized.V <= activeVersion) return;
     const opening = { txid, channel, signal: normalized, height, tripleRules, guardianAnchor, mintContext };
     if (!openingAllowed(nodeLedger, state, opening)) return;
     proposal = createProposal(channel, normalized, height, txid);
@@ -146,8 +152,9 @@ export function updateUpgradeStatus(nodeLedger, height) {
 // the earliest H), so a later, higher upgrade replaces the record of an active one. The switch depends only on chain
 // heights (Fable review 2026-11-22, finding 1).
 function updateUpgradeRequirement(nodeLedger, height) {
+  const { genesisVersion } = ruleVersionsOf(nodeLedger);
   const candidates = nodeLedger.upgradeVoting.proposals.filter(
-    (proposal) => proposal.version > GENESIS_RULE_VERSION && ["LOCKED_IN", "ACTIVE"].includes(proposal.status),
+    (proposal) => proposal.version > genesisVersion && ["LOCKED_IN", "ACTIVE"].includes(proposal.status),
   );
   const someLockedUpgradeReachedH = candidates.some((proposal) => height >= proposal.activationHeight);
   candidates.sort((left, right) =>

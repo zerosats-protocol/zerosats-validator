@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { replayMintBlocks } from "../../packages/zsat-core/src/state/mint-replay.mjs";
-import { verifyClaimOwnerProof } from "./claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "./claim-owner-proof.mjs";
 import { runExtractor } from "./extractor-runtime.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -52,7 +52,7 @@ export async function replayMintChain({
     blocks,
     config: selectedConfig,
     ...options,
-    verifyClaimOwnerProof: options.verifyClaimOwnerProof ?? verifyClaimOwnerProof,
+    verifyClaimOwnerProof: options.verifyClaimOwnerProof ?? claimOwnerProofVerifierFor(selectedConfig.protocol.network),
   });
 }
 

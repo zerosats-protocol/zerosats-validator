@@ -2,11 +2,14 @@ import {
   ANCHOR_REFUND_SATS_PER_SHARE,
   BUY_RHO_DOMAIN,
   BUYER_FIXED_FEE_SATS,
+  CIRCUIT_ASSET_ID,
+  CLAIM_RHO_DOMAIN,
   CONSENSUS_MINT_ECONOMICS,
   MAX_MINT_SHARES_PER_TX,
   MARKET_DUST_THRESHOLD_SATS,
   MIN_BUY_TOTAL_SATS,
   MIN_LOT_PRICE_SATS,
+  MINT_RHO_DOMAIN,
   VOUCHER_SETTLEMENT_PERIOD_BLOCKS,
   NODE_FEE_BPS,
   OPENING_PRICE_FALLBACK_SATS_PER_ZSAT,
@@ -113,10 +116,41 @@ export function assertNodeConfigMatchesConsensus(nodes, { strict = false, networ
   }
 }
 
+// The MINT and CLAIM rules derive note rho from these config values, so a wrong one would give this node other notes
+// than the rest of the network.
+export function assertMintRhoDomainsMatchConsensus(mint, { strict = false } = {}) {
+  for (const [key, expected] of [
+    ["rho_domain", MINT_RHO_DOMAIN],
+    ["claim_rho_domain", CLAIM_RHO_DOMAIN],
+  ]) {
+    const actual = mint?.[key];
+    if (actual === undefined) {
+      if (strict) throw new TypeError(`mint.${key} is required by formal consensus parameters`);
+      continue;
+    }
+    // Compared as text: the values are beyond a JSON number's exact range.
+    if (String(actual) !== expected.toString()) {
+      throw new RangeError(`mint.${key} does not match its formal consensus parameter`);
+    }
+  }
+}
+
+/** The config's asset id must be the one the circuits fix. */
+export function assertAssetIdMatchesConsensus(config, { strict = false } = {}) {
+  const actual = config?.protocol?.asset_id;
+  if (actual === undefined) {
+    if (strict) throw new TypeError("protocol.asset_id is required by formal consensus parameters");
+    return;
+  }
+  if (actual !== CIRCUIT_ASSET_ID)
+    throw new RangeError("protocol.asset_id does not match its formal consensus parameter");
+}
+
 export function assertMintConfigMatchesConsensus(config, { strict = false } = {}) {
   const network = config?.protocol?.network;
   assertSupportedNetwork(network);
   assertMainnetLaunchParameters(config);
+  assertAssetIdMatchesConsensus(config, { strict });
   const mintNetworkParameters = NETWORK_MINT_PARAMETERS[network];
   // Validates mint.referral_mode as well: only regtest may select a mode other than its network's.
   const economics = mintEconomicsFor(config);
@@ -145,6 +179,7 @@ export function assertMintConfigMatchesConsensus(config, { strict = false } = {}
     if (BigInt(actual) !== BigInt(expected))
       throw new RangeError(`mint.${key} does not match its formal consensus parameter`);
   }
+  assertMintRhoDomainsMatchConsensus(mint, { strict });
   assertMintDestinationsMatchProtocol(config);
   const prices = mint.stage_unit_prices;
   if (prices === undefined) {

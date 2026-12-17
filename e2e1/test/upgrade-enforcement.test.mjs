@@ -28,6 +28,9 @@ import {
   createUpgradeVotingState,
   observeUpgradeDigest,
 } from "../../packages/zsat-core/src/state/upgrade-voting.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const RULE_HASH = "11".repeat(32);
 const ROOT_A = "aa".repeat(32);
@@ -54,6 +57,7 @@ function makeNodeLedger(nodeCount) {
     firstDigestDivergence: null,
     marketOpenedAtHeight: null,
     marketCandidateSinceHeight: null,
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: createUpgradeVotingState(),
     network: "regtest",
   };
@@ -138,6 +142,7 @@ test("raw replay accepts a v1 payload at H for an unknown upgrade", async () => 
   listing.lots[0].confirmedHeight = 2_000;
   initialLedger.rawUtxos.set(`${listingId}:0`, { sats: 330n, scriptHex: "51" });
   const initialNodeLedger = {
+    ruleVersions: RULE_VERSIONS,
     ...makeNodeLedger(0),
     upgradeRequired: { V: 2, H: 2_116 },
     upgradeStatus: "OUTDATED",
@@ -193,8 +198,14 @@ test("an unknown activated upgrade leaves v1 listings open and sellable", async 
   });
   listing.lots[0].confirmedHeight = 2_115;
 
-  assert.equal(expirePreUpgradeListings(ledger, { upgradeRequired: { V: 2, H: 2_116 } }, 2_115), 0);
-  assert.equal(expirePreUpgradeListings(ledger, { upgradeRequired: { V: 2, H: 2_116 } }, 2_116), 0);
+  assert.equal(
+    expirePreUpgradeListings(ledger, { ruleVersions: RULE_VERSIONS, upgradeRequired: { V: 2, H: 2_116 } }, 2_115),
+    0,
+  );
+  assert.equal(
+    expirePreUpgradeListings(ledger, { ruleVersions: RULE_VERSIONS, upgradeRequired: { V: 2, H: 2_116 } }, 2_116),
+    0,
+  );
   assert.equal(listing.lots[0].status, "open");
 
   const result = await settleMarketAnchorSpend(ledger, {
@@ -393,6 +404,7 @@ test("the active version is the highest activated known version and never falls 
   ]);
   const software = { genesisVersion: 1, maxSupportedVersion: 3, ruleHashes };
   const nodeLedger = {
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: {
       proposals: [
         { status: "ACTIVE", version: 3, activationHeight: 100, ruleHash: "33".repeat(32) },
@@ -414,7 +426,7 @@ test("a known version counts only with the implemented rule hash", () => {
   assert.equal(isImplementedUpgrade(proposal("23".repeat(32)), software), false);
   assert.equal(isImplementedUpgrade(proposal(undefined), software), false);
   assert.equal(isImplementedUpgrade({ ...proposal("22".repeat(32)), version: 3 }, software), false);
-  const withHash = (ruleHash) => ({ upgradeVoting: { proposals: [proposal(ruleHash)] } });
+  const withHash = (ruleHash) => ({ ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [proposal(ruleHash)] } });
   assert.equal(activeRuleVersionAt(withHash("22".repeat(32)), 50, software), 2);
   // Same version, different rule set: this software keeps running its own active version.
   assert.equal(activeRuleVersionAt(withHash("23".repeat(32)), 50, software), 1);

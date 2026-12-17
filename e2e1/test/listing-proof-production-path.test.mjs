@@ -6,6 +6,7 @@ import { verifyListingProof } from "../src/market-listing-verifier.mjs";
 test("production LIST proof verifier rejects a forged proof package", async () => {
   const root = resolve(new URL("..", import.meta.url).pathname);
   const result = await verifyListingProof({
+    network: "regtest",
     payload: {
       listingProof: {
         proof: {

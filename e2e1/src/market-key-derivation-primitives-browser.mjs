@@ -30,7 +30,11 @@ export const REFUND_SPEND_KEY_DOMAIN = "ZSAT-REFUND-SPEND-v1\0";
 // later variant) and the reduction mod (n - 1) + 1. Activation code version 0x01 means exactly this derivation.
 export const NODE_SIGN_KEY_DOMAIN = "ZSAT-NODE-SIGN-v1\0";
 export const MAX_NODE_SIGN_KEY_INDEX = 0x7fffffff;
-export const NODE_SIGN_KEY_NETWORKS = Object.freeze(["mainnet", "signet", "regtest"]);
+export const NODE_SIGN_KEY_NETWORKS = Object.freeze(["mainnet", "signet", "regtest", "rehearsal"]);
+
+// FROZEN_BEFORE_MINT: the viewing key inside a referral code, one per code.
+export const REFERRAL_VIEW_KEY_DOMAIN = "ZSAT-REFERRAL-VIEW-v1\0";
+const REFERRAL_KEY_SOURCE_BYTES = Object.freeze({ mint: 1, buy: 2 });
 
 const COMPACT_SIGNATURE_BYTES = 65;
 // 65 bytes in canonical padded base64 are exactly 88 characters ending in one "=".
@@ -149,7 +153,7 @@ export function deriveNodeSigningSecretFromSeed({ seedHex, network, nodeIndex })
     throw new RangeError("node signing key derivation needs the 32-byte wallet seed in hex");
   }
   if (!NODE_SIGN_KEY_NETWORKS.includes(network)) {
-    throw new RangeError("node signing key network must be mainnet, signet or regtest");
+    throw new RangeError("node signing key network must be mainnet, signet, regtest or rehearsal");
   }
   if (!Number.isSafeInteger(nodeIndex) || nodeIndex < 0 || nodeIndex > MAX_NODE_SIGN_KEY_INDEX) {
     throw new RangeError(`node index must be an integer from 0 through ${MAX_NODE_SIGN_KEY_INDEX}`);
@@ -160,6 +164,22 @@ export function deriveNodeSigningSecretFromSeed({ seedHex, network, nodeIndex })
   const order = secp256k1.Point.Fn.ORDER;
   const secret = (BigInt(`0x${bytesToHex(hmac(sha256, hexToSeedBytes(seedHex), message))}`) % (order - 1n)) + 1n;
   return secret.toString(16).padStart(64, "0");
+}
+
+/**
+ * The viewing secret of the referral code for the MINT or BUY one-time key at `keyIndex`:
+ * HMAC-SHA256(seed, REFERRAL_VIEW_KEY_DOMAIN || source byte || u64le(keyIndex)), an X25519 secret. A code with the
+ * wallet's own viewing key would let anyone match it to the wallet's address. Only for networks that pay referrals in
+ * bitcoin: where a referral is a private note ("zsat-note-v1"), that note is encrypted to the key in the code, and
+ * wallet scans read it with the wallet's viewing key.
+ */
+export function deriveReferralViewSecretFromSeed({ seedHex, keySource, keyIndex }) {
+  if (!Object.hasOwn(REFERRAL_KEY_SOURCE_BYTES, keySource)) {
+    throw new RangeError("referral key source must be mint or buy");
+  }
+  const source = Uint8Array.of(REFERRAL_KEY_SOURCE_BYTES[keySource]);
+  const message = concatBytes(encoder.encode(REFERRAL_VIEW_KEY_DOMAIN), source, u64IndexBytes(keyIndex));
+  return bytesToHex(hmac(sha256, hexToSeedBytes(seedHex), message));
 }
 
 function hexToSeedBytes(seedHex) {
@@ -193,8 +213,7 @@ export async function deriveMintViewSecretFromSpendSecret({ buyerSpendSecret }) 
   return bytesToHex(sha256(encoder.encode(`${MINT_VIEW_KEY_DOMAIN}${spendSecret.toString()}`)));
 }
 
-async function deriveSpendSecretFromSeed({ seedHex, keyIndex, domainLabel }) {
-  const seed = hexToSeedBytes(seedHex);
+function u64IndexBytes(keyIndex) {
   let indexValue;
   try {
     indexValue = BigInt(keyIndex);
@@ -204,9 +223,15 @@ async function deriveSpendSecretFromSeed({ seedHex, keyIndex, domainLabel }) {
   if (indexValue < 0n || indexValue > MAX_BUYER_KEY_INDEX) throw new RangeError("buyer key index must fit u64");
   const index = new Uint8Array(8);
   new DataView(index.buffer).setBigUint64(0, indexValue, true);
+  return index;
+}
+
+async function deriveSpendSecretFromSeed({ seedHex, keyIndex, domainLabel }) {
+  const seed = hexToSeedBytes(seedHex);
+  const index = u64IndexBytes(keyIndex);
   const digest = bytesToHex(hmac(sha256, seed, concatBytes(encoder.encode(domainLabel), index)));
   return {
-    buyerKeyIndex: indexValue.toString(),
+    buyerKeyIndex: BigInt(keyIndex).toString(),
     buyerSpendSecret: ((BigInt(`0x${digest}`) % (FIELD - 1n)) + 1n).toString(),
   };
 }

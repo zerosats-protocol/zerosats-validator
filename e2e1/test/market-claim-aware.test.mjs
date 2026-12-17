@@ -14,7 +14,7 @@ const replayMarketBlocks = (options) =>
   replayMarketBlocksWithoutFixture({ ...options, blocks: withSyntheticPayloadCarriers(options.blocks ?? []) });
 import { createMintPayloadV4 } from "../src/mint-builder.mjs";
 import { createClaimOwnerProof } from "../src/claim-owner-proof.mjs";
-import { verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor, verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
 import {
   computeClaimPayloadHash as computeClaimPayloadHashForNetwork,
   encodeClaimPayload,
@@ -27,6 +27,9 @@ import { validateReferralPayment } from "../../packages/zsat-core/src/rules/mark
 import { validateMultiListingBuyPayment } from "../../packages/zsat-core/src/rules/market-multi-buy-verifier.mjs";
 import { createStatusViewRaw } from "../../packages/zsat-core/src/status-view-raw.mjs";
 import { readAgreedReferrerPayoutSeq } from "../wallet-api/node-discovery.mjs";
+import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
+
+setWalletNetwork("regtest");
 
 // These tests run on regtest (config.json); C5 puts the network name in every v3 statement hash.
 const computeClaimPayloadHash = (payload) => computeClaimPayloadHashForNetwork(payload, { network: "regtest" });
@@ -78,6 +81,7 @@ test(
     payload.proofs.push({
       ownerId: mint.buyerPk,
       proof: await createClaimOwnerProof({
+        network: "regtest",
         ownerId: mint.buyerPk,
         claimPayloadHash,
         spendSecret: mint.keys.buyerSpendSecret,
@@ -98,6 +102,7 @@ test(
     registrationPayload.proofs.push({
       ownerId: mint.buyerPk,
       proof: await createClaimOwnerProof({
+        network: "regtest",
         ownerId: mint.buyerPk,
         claimPayloadHash: registrationHash,
         spendSecret: mint.keys.buyerSpendSecret,
@@ -187,7 +192,7 @@ test(
       claimAware: true,
       verifyClaimOwnerProof: async (options) => {
         proofCheckOptions.push(Object.keys(options).sort().join(","));
-        return verifyClaimOwnerProof(options);
+        return verifyClaimOwnerProof({ ...options, network: "regtest" });
       },
       initialLedger: first.ledger,
       initialNodeLedger: first.nodeLedger,
@@ -234,6 +239,7 @@ test(
     replacementPayload.proofs.push({
       ownerId: mint.buyerPk,
       proof: await createClaimOwnerProof({
+        network: "regtest",
         ownerId: mint.buyerPk,
         claimPayloadHash: computeClaimPayloadHash(replacementPayload),
         spendSecret: mint.keys.buyerSpendSecret,
@@ -381,7 +387,7 @@ test(
         claimAware: true,
         initialLedger,
         initialNodeLedger: first.nodeLedger,
-        verifyClaimOwnerProof,
+        verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
         verifyMultiBuy: (context) =>
           validateMultiListingBuyPayment({
             payload: context.payload,
@@ -607,6 +613,7 @@ test("MINT referral binding becomes SELF after the referrer registers the payer 
   registrationPayload.proofs.push({
     ownerId: referrerPk,
     proof: await createClaimOwnerProof({
+      network: "regtest",
       ownerId: referrerPk,
       claimPayloadHash: registrationHash,
       spendSecret: "456",
@@ -633,7 +640,7 @@ test("MINT referral binding becomes SELF after the referrer registers the payer 
     claimAware: true,
     initialLedger: first.ledger,
     initialNodeLedger: first.nodeLedger,
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
     verifyMint: async (context) => {
       nextRewardOwner = context.referralRewardOwnerPk;
       return {

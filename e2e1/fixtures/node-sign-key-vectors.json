@@ -98,6 +98,38 @@
       "publicKeyHex": "f1f5af705d2ac1400c7ab8d71ca96a180f34ef80656d616c6b1bf59fd5e508e0",
       "oddY": true,
       "activationCode": "rzsnodesecret1q8llllml6tqjc3x3cdfrqqdtuvfhr93xxl4euuq53u8f6c2f4dh2tlfx8m6sn5j329"
+    },
+    {
+      "network": "rehearsal",
+      "nodeIndex": 0,
+      "secretHex": "84734243e27845c191961c71daf16da6274d0cc0420a3983162d298b600332c7",
+      "publicKeyHex": "31a8154730920c5d5c280ae1808b56f98d0af96604741927b10fed05c3a06ecb",
+      "oddY": false,
+      "activationCode": "pzsnodesecret1qyqqqqqqs3e5yslz0pzuryvkr3ca4utd5cn56rxqgg9rnqck955ckcqrxtrs87pk9t"
+    },
+    {
+      "network": "rehearsal",
+      "nodeIndex": 1,
+      "secretHex": "dd7a17ba49c10fb741baae382a2333b0b9bbde7e892e6a633a442570c6c4d2bb",
+      "publicKeyHex": "25ac23b17c335882807a626aa5792b44cbb9c06c6cfd19320fe9da419ad02c05",
+      "oddY": false,
+      "activationCode": "pzsnodesecret1qyqsqqqqm4ap0wjfcy8mwsd64cuz5genkzumhhn73yhx5ce6gsjhp3ky62as5hut8l"
+    },
+    {
+      "network": "rehearsal",
+      "nodeIndex": 2,
+      "secretHex": "69fe60690f57b4de233a8e60a5a3ec024fdebf25aabfb166060918ffc8edf705",
+      "publicKeyHex": "b4edb1b0690276f90d8ee19fb130e21cb421834121428249d91159152af921de",
+      "oddY": false,
+      "activationCode": "pzsnodesecret1qypqqqqqd8lxq6g0276duge63es2tglvqf8aa0e942lmzesxpyv0lj8d7uzsjfe3z7"
+    },
+    {
+      "network": "rehearsal",
+      "nodeIndex": 2147483647,
+      "secretHex": "c78985d2ecee02ba739b1a31b6299877b2a9d88e4a3241aca0398e25b60cf4f1",
+      "publicKeyHex": "9b1ff777266e2f8479ee0256aa6c107b000da37ae8ee3102f29066731c82c04c",
+      "oddY": true,
+      "activationCode": "pzsnodesecret1q8llllmlc7yct5hvacpt5uumrgcmv2vcw7e2nkywfgeyrt9q8x8ztdsv7ncs6s2gyg"
     }
   ],
   "signatureHex": "1f0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",

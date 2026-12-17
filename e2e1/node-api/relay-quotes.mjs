@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { schnorr } from "@noble/curves/secp256k1.js";
+import { BITCOIN_MAINNET_GENESIS_HASH } from "./bitcoin-chain.mjs";
 import {
   FULL_PRIVACY_LIST_ENABLED,
   MAX_LIST_LOTS,
@@ -133,19 +134,26 @@ function normalizePlan(request, plan) {
   };
 }
 
-// Every listed mainnet blocker is resolved (Fable RB1–RB10, 2026-11-12); the guard below stays for any future entry.
-export const RELAY_MAINNET_BLOCKERS = Object.freeze([]);
+// Reasons the relay may not run on mainnet. Mainnet launches with the relay off: two nodes asked to relay one note can
+// both pay while only one is credited, and that loss can be capped but not ruled out.
+export const RELAY_MAINNET_BLOCKERS = Object.freeze([
+  "one note relayed through two nodes costs one of them the advance (double relay)",
+]);
 
 // Six blocks bound an unrevealable commit's wallet lock without depending on wall time or mempool eviction policy.
 export const RELAY_COMMITTED_TIMEOUT_BLOCKS = 6;
 // RB4: a carrier is swept once the quote's nullifiers are spent, so the sweep never publishes a payload and proof
 // someone could still complete; if they stay unspent, it is swept after one week of blocks anyway.
 export const RELAY_CARRIER_SWEEP_DELAY_BLOCKS = 1_008;
-// A broadcast reveal that is neither confirmed nor in the mempool for this many blocks no longer counts as an advance at
-// risk; what its commit cost is booked instead. The wallet may still bring it back, so its ledger row is watched on.
+// A broadcast reveal that is neither confirmed nor in the mempool can come back for as long as its inputs are unspent:
+// bitcoind's wallet sends it again by itself, and so can anyone who kept it. It stays at risk until it no longer can.
+// After RELAY_MISSING_REVEAL_BLOCKS (a bitcoind that just restarted gets that long) the node makes sure of that by
+// spending an input of it, at once if the note was spent elsewhere, else after RELAY_CANCEL_REVEAL_BLOCKS: about a day,
+// in which the reveal may still return and earn its vouchers.
 export const RELAY_MISSING_REVEAL_BLOCKS = 6;
-// Blocks after which such a row is dropped, so that the ledger cannot fill up with reveals that never return.
-export const RELAY_MISSING_REVEAL_FORGET_BLOCKS = 1_008;
+export const RELAY_CANCEL_REVEAL_BLOCKS = 144;
+// An advance whose status could not be read for this many blocks is booked as lost in full until it can.
+export const RELAY_UNREADABLE_STATUS_BLOCKS = 6;
 // RB10: an expired entry whose commit never confirmed is deleted only after its inputs have been spent on chain (not
 // just in the mempool) for this many blocks, so a reorg or eviction cannot bring the commit back without its key.
 export const RELAY_DEAD_COMMIT_CONFIRMATIONS = 6;
@@ -153,8 +161,6 @@ export const RELAY_DEAD_COMMIT_CONFIRMATIONS = 6;
 // An advance's outcome (vouchers credited, lost, or never paid because its commit was double-spent) is final, and its
 // ledger row is dropped, once the deciding block has this many confirmations; until then a reorg can still change it.
 export const RELAY_ADVANCE_FINAL_CONFIRMATIONS = 6;
-
-const BITCOIN_MAINNET_GENESIS_HASH = "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f";
 
 /**
  * While RELAY_MAINNET_BLOCKERS is not empty the relay runs only on signet or regtest, judged by both the configured
@@ -164,7 +170,9 @@ export function assertRelayAllowedOnNetwork(network, genesisHash) {
   if (RELAY_MAINNET_BLOCKERS.length === 0) return;
   const onMainnetChain = String(genesisHash ?? "").toLowerCase() === BITCOIN_MAINNET_GENESIS_HASH;
   if (onMainnetChain || (network !== "signet" && network !== "regtest")) {
-    throw new Error(`ZSAT_RELAY_ENABLED is refused on mainnet until fixed: ${RELAY_MAINNET_BLOCKERS.join("; ")}`);
+    throw new Error(
+      `ZSAT_RELAY_ENABLED is refused on ${onMainnetChain ? "mainnet" : network}: ${RELAY_MAINNET_BLOCKERS.join("; ")}`,
+    );
   }
 }
 
@@ -220,6 +228,9 @@ export function createRelayQuoteService({
     height: null,
     feeSats: null,
   }),
+  // ({ revealTxid }) => { txid, feeSats } of a transaction, now broadcast, that spends an input of that absent reveal so
+  // that it can never confirm; null while that is not possible or already under way (relay-wallet.mjs).
+  cancelReveal = async () => null,
   maxOutstandingSats,
   lossBudgetSats,
   logAlert,
@@ -494,7 +505,12 @@ export function createRelayQuoteService({
     }
     // A journal written before the loss guard has no losses.
     lossGuard.restore(journal.advanceLosses ?? []);
-    advanceLedger.push(...journal.advanceLedger);
+    // "missing" is how 51b69856d marked a vanished reveal it no longer counted; here such a reveal is still at risk.
+    advanceLedger.push(
+      ...journal.advanceLedger.map((entry) =>
+        entry.observed === "missing" ? { ...entry, observed: undefined } : entry,
+      ),
+    );
     for (const entry of journal.pendingNullifiers) {
       if (
         typeof entry?.nullifier !== "string" ||
@@ -758,6 +774,7 @@ export function createRelayQuoteService({
         expectedVouchers: state.quote.requiredVouchers,
         commitTxid,
         commitFeeSats: state.quote.commit.feeSats,
+        nullifiers: state.nullifiers,
       });
     for (const nullifier of state.nullifiers) reservedNullifiers.set(nullifier, `mempool:${revealTxid}`);
     pendingDetailsByTxid.set(revealTxid, {
@@ -1327,9 +1344,9 @@ export function createRelayQuoteService({
     await saveJournal();
   }
 
-  // What became of one broadcast advance: { final, observed, loss?, missingSinceHeight? }, or null while nothing is known.
-  // `observed` ends its exposure, `final` drops its row; a loss is booked as soon as it is seen and withdrawn if a reorg
-  // takes it back, or if the quote was booked as expired, or its reveal as missing, and the reveal landed after all.
+  // What became of one broadcast advance: { observed, final, loss, ...fields to keep on its row }, or null while there is
+  // nothing to note. `observed` ends its exposure, `final` drops its row; a loss is booked as soon as it is seen and
+  // withdrawn if a reorg takes it back, or if the quote was booked as expired and its reveal landed after all.
   async function settleAdvance(entry, currentHeight) {
     const outcome = await getRevealOutcome(entry.revealTxid);
     if (outcome) {
@@ -1345,34 +1362,92 @@ export function createRelayQuoteService({
     }
     const { confirmations, height } = await getConfirmation(entry.revealTxid);
     if (confirmations >= RELAY_ADVANCE_FINAL_CONFIRMATIONS) {
-      // This node may still have to replay that block: after a restart, or behind bitcoind. Without the block's height
-      // that cannot be told, so the advance stays undecided.
-      if (!Number.isSafeInteger(height) || currentHeight - height + 1 < RELAY_ADVANCE_FINAL_CONFIRMATIONS) return null;
+      if (!Number.isSafeInteger(height)) throw new Error("bitcoind gives no block height for the confirmed reveal");
+      // This node may still have to replay that block: after a restart, or behind bitcoind.
+      if (currentHeight - height + 1 < RELAY_ADVANCE_FINAL_CONFIRMATIONS) return null;
       // Paid on Bitcoin, and replay of that block reported no ZSAT transaction for it.
       return { final: true, observed: "lost", loss: { lossSats: entry.advanceSats, height, reason: "NOT_IN_REPLAY" } };
     }
     if (confirmations <= -RELAY_ADVANCE_FINAL_CONFIRMATIONS) {
-      // The reveal can never confirm. Its commit usually cannot either.
-      const loss = await commitLoss(entry, currentHeight, "REVEAL_CONFLICTED");
-      return { final: true, observed: "unpaid", ...(loss ? { loss } : {}) };
+      const loss = await conflictedLoss(entry, currentHeight);
+      return { final: true, observed: "unpaid", loss };
     }
-    if (confirmations > 0 || (await isTransactionKnown(entry.revealTxid))) return null;
-    // Evicted or dropped, and perhaps never to return. Waiting a few blocks covers a bitcoind that just restarted.
-    const missingSinceHeight = entry.missingSinceHeight ?? currentHeight;
-    if (currentHeight < missingSinceHeight + RELAY_MISSING_REVEAL_BLOCKS) return { missingSinceHeight };
-    const loss = await commitLoss(entry, missingSinceHeight, "REVEAL_MISSING");
-    const final = currentHeight >= missingSinceHeight + RELAY_MISSING_REVEAL_FORGET_BLOCKS;
-    return { final, observed: "missing", missingSinceHeight, ...(loss ? { loss } : {}) };
+    if (confirmations > 0) return null;
+    // A confirmed transaction spends one of its inputs, but a reorg can still take that back.
+    if (confirmations < 0) return missingFields(entry, currentHeight);
+    if (await isTransactionKnown(entry.revealTxid)) return null;
+    return settleMissingReveal(entry, currentHeight);
   }
 
-  // The loss of an advance whose reveal is not going to confirm: the fee of its commit, in the block that took it, or
-  // null when the commit has not confirmed. A row of an older release whose commit cannot be found counts in full.
-  async function commitLoss(entry, fallbackHeight, reason) {
+  function missingFields({ missingSinceHeight, cancelTxid, cancelFeeSats }, currentHeight) {
+    return { missingSinceHeight: missingSinceHeight ?? currentHeight, cancelTxid, cancelFeeSats };
+  }
+
+  // A reveal that left the mempool. It stays at risk, so this only ends in one of the branches above: it returns, or the
+  // transaction that cancels it confirms and bitcoind's wallet reports the conflict.
+  async function settleMissingReveal(entry, currentHeight) {
+    const fields = missingFields(entry, currentHeight);
+    const missingBlocks = currentHeight - fields.missingSinceHeight;
+    if (missingBlocks < RELAY_MISSING_REVEAL_BLOCKS) return fields;
+    if (entry.cancelTxid && (await getCommitStatus(entry.cancelTxid)) !== "absent") return fields;
     const commit = await getCommitPayment({ revealTxid: entry.revealTxid, commitTxid: entry.commitTxid });
-    if (commit.status === "unknown") return { lossSats: entry.advanceSats, height: fallbackHeight, reason };
-    if (commit.status !== "confirmed") return null;
-    const lossSats = entry.commitFeeSats ?? commit.feeSats ?? entry.advanceSats;
-    return { lossSats, height: commit.height ?? fallbackHeight, reason };
+    if (commit.status === "unknown") {
+      // The wallet does not have this transaction, so nothing can be told or done about it: it counts in full.
+      const loss = { lossSats: entry.advanceSats, height: fields.missingSinceHeight, reason: "REVEAL_MISSING" };
+      return { final: true, observed: "lost", loss };
+    }
+    if (missingBlocks < RELAY_CANCEL_REVEAL_BLOCKS && !(await isAnyNullifierSpent(entry.nullifiers ?? [])))
+      return fields;
+    try {
+      const cancel = await cancelReveal({ revealTxid: entry.revealTxid });
+      return { ...fields, cancelTxid: cancel?.txid, cancelFeeSats: cancel?.feeSats };
+    } catch (error) {
+      process.stderr.write(`zerosats relay: reveal ${entry.revealTxid} not cancelled, retrying: ${error.message}\n`);
+      return fields;
+    }
+  }
+
+  async function isAnyNullifierSpent(nullifiers) {
+    for (const nullifier of nullifiers) if (await isNullifierSpent(nullifier)) return true;
+    return false;
+  }
+
+  // What an advance whose reveal can never confirm cost: the fee of its commit, unless that is dead as well, and the fee
+  // of the transaction that cancelled it. undefined when nothing was paid. A commit the wallet lacks counts in full.
+  async function conflictedLoss(entry, currentHeight) {
+    const commit = await getCommitPayment({ revealTxid: entry.revealTxid, commitTxid: entry.commitTxid });
+    const reason = "REVEAL_CONFLICTED";
+    if (commit.status === "unknown") return { lossSats: entry.advanceSats, height: currentHeight, reason };
+    const isCommitPaid = commit.status === "confirmed";
+    const isCancelPaid = entry.cancelTxid !== undefined && (await getCommitStatus(entry.cancelTxid)) === "confirmed";
+    const commitSats = isCommitPaid ? BigInt(entry.commitFeeSats ?? commit.feeSats ?? entry.advanceSats) : 0n;
+    const lossSats = commitSats + (isCancelPaid ? BigInt(entry.cancelFeeSats) : 0n);
+    if (lossSats === 0n) return undefined;
+    const height = isCancelPaid ? currentHeight : (commit.height ?? currentHeight);
+    return { lossSats: lossSats.toString(), height, reason };
+  }
+
+  // An advance whose status cannot be read: it stays as it was, and after RELAY_UNREADABLE_STATUS_BLOCKS it is booked as
+  // lost in full instead of being outstanding without end. The row stays, and the first answer corrects it.
+  function unreadableStatus(entry, currentHeight, error) {
+    const { uncheckedSinceHeight = currentHeight } = entry;
+    if (entry.uncheckedSinceHeight === undefined) {
+      process.stderr.write(`zerosats relay: advance ${entry.quoteId} not checked, retrying: ${error.message}\n`);
+    }
+    const { observed, missingSinceHeight, cancelTxid, cancelFeeSats } = entry;
+    const kept = { observed, missingSinceHeight, cancelTxid, cancelFeeSats, uncheckedSinceHeight };
+    const height = uncheckedSinceHeight + RELAY_UNREADABLE_STATUS_BLOCKS;
+    if (currentHeight < height) return kept;
+    const loss = { lossSats: entry.advanceSats, height, reason: "STATUS_UNREADABLE", detail: error.message };
+    return { ...kept, observed: "unreadable", loss };
+  }
+
+  // Rows waiting for a reveal to return, or for bitcoind to answer, are checked once per block: nothing about them has to
+  // be known sooner, and each check takes several RPC calls.
+  const lastCheckedHeight = new WeakMap();
+  function isCheckedThisBlock(entry, currentHeight) {
+    const isWaiting = entry.missingSinceHeight !== undefined || entry.uncheckedSinceHeight !== undefined;
+    return isWaiting && lastCheckedHeight.get(entry) === currentHeight;
   }
 
   // Every poll: settles each broadcast advance against chain replay. Credited advances leave the ledger, lost ones move
@@ -1382,30 +1457,50 @@ export function createRelayQuoteService({
     lossGuard.setHeight(currentHeight);
     let changed = false;
     for (const entry of [...advanceLedger]) {
+      if (isCheckedThisBlock(entry, currentHeight)) continue;
+      lastCheckedHeight.set(entry, currentHeight);
       let settled;
       try {
         settled = await settleAdvance(entry, currentHeight);
       } catch (error) {
-        process.stderr.write(`zerosats relay: advance ${entry.quoteId} not checked, retrying: ${error.message}\n`);
-        continue;
+        settled = unreadableStatus(entry, currentHeight, error);
       }
       const row = advanceLedger.indexOf(entry);
       if (row === -1) continue;
-      // A missing reveal stays in the ledger for longer than the loss window, so its loss is booked once, not on every
-      // poll after it has left the window.
-      const { loss } = settled ?? {};
+      const { final = false, loss, ...fields } = settled ?? {};
+      // Rows may stay longer than the loss window, so a loss is booked once and not again after it has left the window.
       const bookedLoss = loss && `${loss.reason}:${loss.lossSats}:${loss.height}`;
-      if (!loss) {
-        lossGuard.forgetLoss(entry.quoteId);
-      } else if (entry.bookedLoss !== bookedLoss) {
+      // While the status cannot be read, what was booked before stands.
+      if (loss && entry.bookedLoss !== bookedLoss) {
         lossGuard.recordLoss({ quoteId: entry.quoteId, revealTxid: entry.revealTxid, ...loss });
+      } else if (!loss && fields.uncheckedSinceHeight === undefined) {
+        lossGuard.forgetLoss(entry.quoteId);
       }
-      if (settled?.final) advanceLedger.splice(row, 1);
-      const update = { observed: settled?.observed, missingSinceHeight: settled?.missingSinceHeight, bookedLoss };
-      changed ||= settled?.final === true || Object.keys(update).some((key) => entry[key] !== update[key]);
+      if (final) {
+        advanceLedger.splice(row, 1);
+        releaseRevealReservations(entry.revealTxid);
+      }
+      const update = {
+        observed: undefined,
+        missingSinceHeight: undefined,
+        cancelTxid: undefined,
+        cancelFeeSats: undefined,
+        uncheckedSinceHeight: undefined,
+        ...fields,
+        bookedLoss: bookedLoss ?? (fields.uncheckedSinceHeight === undefined ? undefined : entry.bookedLoss),
+      };
+      changed ||= final || Object.keys(update).some((key) => entry[key] !== update[key]);
       Object.assign(entry, update);
     }
     if (changed) await saveJournal();
+  }
+
+  // A decided reveal holds its notes no longer: spent ones are refused by the chain, and the others may be relayed again.
+  function releaseRevealReservations(revealTxid) {
+    for (const [nullifier, reservation] of reservedNullifiers) {
+      if (reservation === `mempool:${revealTxid}`) reservedNullifiers.delete(nullifier);
+    }
+    pendingDetailsByTxid.delete(revealTxid);
   }
 
   async function reconcileMempoolReservations() {

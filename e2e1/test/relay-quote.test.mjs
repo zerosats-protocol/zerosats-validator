@@ -1372,6 +1372,7 @@ test("relay submit signs and broadcasts a valid full-private draft", async () =>
       expectedVouchers: quote.requiredVouchers,
       commitTxid: result.commitTxid,
       commitFeeSats: "200",
+      nullifiers: quote.nullifiers,
     },
   ]);
   // One confirmation: the advance is credited, and its row stays until a reorg can no longer change that.
@@ -1696,15 +1697,31 @@ test("wallet rejects expired relay quotes and does not send client vsize estimat
   assert.equal("estimatedRevealVsize" in quoteRequest, false);
 });
 
-test("the relay network guard allows mainnet once no blocker is listed", () => {
+test("the relay is refused on mainnet, by network name or by genesis block, and allowed on signet and regtest", () => {
   const mainnetGenesis = "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f";
   const signetGenesis = "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6";
-  assert.deepEqual(RELAY_MAINNET_BLOCKERS, []);
-  assert.doesNotThrow(() => assertRelayAllowedOnNetwork("mainnet", mainnetGenesis));
-  assert.doesNotThrow(() => assertRelayAllowedOnNetwork("signet", signetGenesis));
-  assert.doesNotThrow(() =>
-    assertRelayAllowedOnNetwork("regtest", "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"),
-  );
+  const regtestGenesis = "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206";
+  assert.equal(RELAY_MAINNET_BLOCKERS.filter((reason) => reason.includes("double relay")).length, 1);
+  for (const [network, genesisHash] of [
+    ["mainnet", null],
+    ["mainnet", mainnetGenesis],
+    ["mainnet", signetGenesis],
+    ["signet", mainnetGenesis],
+    ["regtest", mainnetGenesis],
+  ]) {
+    assert.throws(
+      () => assertRelayAllowedOnNetwork(network, genesisHash),
+      /ZSAT_RELAY_ENABLED is refused on mainnet: .*double relay/,
+    );
+  }
+  for (const [network, genesisHash] of [
+    ["signet", null],
+    ["signet", signetGenesis],
+    ["regtest", null],
+    ["regtest", regtestGenesis],
+  ]) {
+    assert.doesNotThrow(() => assertRelayAllowedOnNetwork(network, genesisHash));
+  }
 });
 
 test("previewFees gives the voucher count the node quote charges, quoted and as a pre-quote estimate", async () => {

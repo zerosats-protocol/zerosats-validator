@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import regtestConfig from "../config.json" with { type: "json" };
 import signetConfig from "../config.signet.json" with { type: "json" };
 import {
@@ -8,10 +9,14 @@ import {
   requiredMainnetLaunchValues,
 } from "../../packages/zsat-core/src/params/mainnet-launch-guard.mjs";
 import {
+  CIRCUIT_ASSET_ID,
   NETWORK_MARKET_PARAMETERS,
   NETWORK_MINT_PARAMETERS,
   NETWORK_UPGRADE_PARAMETERS,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { GENESIS_PARAMETER_HASHES } from "../../packages/zsat-core/src/params/upgrade-rule-hashes.mjs";
+import { VERIFICATION_KEY_SHA256 } from "../../packages/zsat-core/src/params/verification-key-files.mjs";
+import { assertStatusViewMatchesProtocol } from "../../packages/zsat-core/src/rules/protocol-destinations.mjs";
 import { replayMarketBlocks } from "../../packages/zsat-core/src/state/market-replay.mjs";
 import { checkedProtocol } from "../src/wallet-preview-browser.mjs";
 import { validateNodeStartupConfiguration, SIGNET_TEST_OWNER_WARNING } from "../node-api/network-safety.mjs";
@@ -161,6 +166,19 @@ test("mainnet rejects malformed payout destinations with a field-specific format
 
 // Review 22 M-1: mainnet runs "btc-10pct", which has no no-referrer reward owner, so a fully configured mainnet
 // without one passes, and a mainnet table on any other MINT referral mode is refused.
+function ceremonyProofKeys() {
+  const file = (byte) => ({ file: "ceremony", bytes: 1, sha256: byte.repeat(32) });
+  return {
+    verificationKeySha256: { claimOwner: "a1".repeat(32), transfer2x2Referral: "a2".repeat(32), hold: "" },
+    verificationKeyCanonicalSha256: { claimOwner: "a3".repeat(32), transfer2x2Referral: "a4".repeat(32) },
+    artifacts: {
+      claimOwner: { wasm: file("a5"), zkey: file("a6") },
+      transfer2x2Referral: { wasm: file("a7"), zkey: file("a8") },
+      hold: { verificationKeyCanonicalSha256: "", wasm: { sha256: "" }, zkey: { sha256: "" } },
+    },
+  };
+}
+
 function configuredMainnetTables(config) {
   return {
     mint: {
@@ -174,6 +192,9 @@ function configuredMainnetTables(config) {
       noReferrerPayoutScriptHex: config.market.no_referrer_payout_script,
     },
     upgrade: { ...NETWORK_UPGRADE_PARAMETERS.mainnet, guardianEnabled: true, anchorNodeSignPkHex: "05".repeat(32) },
+    proofKeys: ceremonyProofKeys(),
+    genesisRuleHash: "b1".repeat(32),
+    genesisParameterHash: "b2".repeat(32),
   };
 }
 
@@ -185,6 +206,30 @@ test("a fully configured btc-10pct mainnet passes the launch guard without a no-
   assert.equal(tables.mint.noReferrerRewardOwnerId, "");
   assert.equal(tables.mint.noReferrerRewardViewPkHex, "");
   assert.equal(assertMainnetLaunchParameters(config, tables), true);
+  // The proof keys are part of the same guard: the node, the replay and the wallet all run it.
+  assert.throws(() => assertMainnetLaunchParameters(config, { ...tables, proofKeys: undefined }), {
+    message: "MAINNET_LAUNCH_PARAMETER_UNSET: verificationKeySha256.claimOwner",
+  });
+  const developmentKeys = ceremonyProofKeys();
+  developmentKeys.verificationKeySha256.claimOwner = VERIFICATION_KEY_SHA256.claimOwner;
+  assert.throws(() => assertMainnetLaunchParameters(config, { ...tables, proofKeys: developmentKeys }), {
+    message: "MAINNET_TEST_PARAMETER_REJECTED: verificationKeySha256.claimOwner",
+  });
+  for (const field of ["genesisRuleHash", "genesisParameterHash"]) {
+    for (const hash of ["", "b1".repeat(31)]) {
+      assert.throws(() => assertMainnetLaunchParameters(config, { ...tables, [field]: hash }), {
+        message: `MAINNET_LAUNCH_PARAMETER_UNSET: ${field}`,
+      });
+    }
+  }
+  // The release's own hashes: the rules are pinned, the parameters are not before they are decided.
+  const { genesisRuleHash, genesisParameterHash, ...withoutHashes } = tables;
+  assert.equal(assertMainnetLaunchParameters(config, { ...withoutHashes, genesisParameterHash }), true);
+  if (GENESIS_PARAMETER_HASHES.mainnet === "") {
+    assert.throws(() => assertMainnetLaunchParameters(config, { ...withoutHashes, genesisRuleHash }), {
+      message: "MAINNET_LAUNCH_PARAMETER_UNSET: genesisParameterHash",
+    });
+  }
   assert.deepEqual(
     requiredMainnetLaunchValues().map(([field]) => field),
     ["treasuryAddress", "voucherPoolAddress", "voucherHotPayoutAddress", "noReferrerPayoutScriptHex"],
@@ -200,4 +245,30 @@ test("a fully configured btc-10pct mainnet passes the launch guard without a no-
       message: "MAINNET_LAUNCH_PARAMETER_UNSET: treasuryAddress",
     },
   );
+});
+
+test("a config with another asset id than the circuits' is refused", async () => {
+  for (const circuit of ["transfer2x2-referral", "hold"]) {
+    const source = await readFile(new URL(`../circuits/${circuit}.circom`, import.meta.url), "utf8");
+    assert.equal(source.split(`assetId === ${CIRCUIT_ASSET_ID};`).length, 2, circuit);
+  }
+
+  // Node start, replay and the wallet compare the config with it.
+  const mismatch = { name: "RangeError", message: "protocol.asset_id does not match its formal consensus parameter" };
+  for (const network of [regtestConfig, signetConfig]) {
+    for (const assetId of [1, "0", null]) {
+      const wrong = structuredClone(network);
+      wrong.protocol.asset_id = assetId;
+      assert.throws(() => validateNodeStartupConfiguration(wrong, { writeWarning() {} }), mismatch);
+      await assert.rejects(replayMarketBlocks({ blocks: [], config: wrong }), mismatch);
+      assert.throws(() => assertStatusViewMatchesProtocol({ config: wrong }, wrong.protocol.network), {
+        field: "config.protocol.asset_id",
+      });
+    }
+    const missing = structuredClone(network);
+    delete missing.protocol.asset_id;
+    assert.throws(() => validateNodeStartupConfiguration(missing, { writeWarning() {} }), {
+      message: "protocol.asset_id is required by formal consensus parameters",
+    });
+  }
 });

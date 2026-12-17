@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { CIRCUITS, E2E1_ROOT, parseArgs, readJson, sha256File } from "./lib.mjs";
-import { VERIFICATION_KEY_SHA256 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { VERIFICATION_KEY_SHA256 } from "../../packages/zsat-core/src/params/verification-key-files.mjs";
 import { verifyFinalKey } from "./audit.mjs";
 
 const args = parseArgs(process.argv.slice(2), ["ceremony", "ptau"]);

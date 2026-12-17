@@ -13,14 +13,15 @@ import { pathToFileURL } from "node:url";
 import { createBitcoindRpc } from "../node-api/bitcoind-rpc.mjs";
 
 // The relay's own values (relay-quotes.mjs, relay-loss-guard.mjs, params/relay.mjs); the script's test compares them.
-export const CHECK_VALUES = { finalConfirmations: 6, missingBlocks: 6, windowBlocks: 144, limitSats: 200_000n };
+export const CHECK_VALUES = { finalConfirmations: 6, cancelBlocks: 144, windowBlocks: 144, limitSats: 200_000n };
 const NOT_FOUND = -5;
-// Quotes in these states carry no advance any more.
+// Quotes in these states carry no advance once the node has started: it finishes a cancellation before anything else.
 const FINISHED_QUOTES = new Set(["cancelled", "cancelling", "expired_committed"]);
 
+const CANONICAL_SATS = /^(0|[1-9][0-9]*)$/;
+
 function satsOf(value, label) {
-  if (typeof value !== "string" || !/^(0|[1-9][0-9]*)$/.test(value))
-    throw new TypeError(`${label} is not a sat amount`);
+  if (typeof value !== "string" || !CANONICAL_SATS.test(value)) throw new TypeError(`${label} is not a sat amount`);
   return BigInt(value);
 }
 
@@ -51,8 +52,30 @@ async function describeAdvance(rpc, entry) {
   if (!commitTxid) return { ...row, state, commit: "unknown", costSats: advanceSats, height: null };
   const commit = await orNull(rpc.call("gettransaction", [commitTxid], { exactNumbers: true }));
   if (!(Number(commit?.confirmations) > 0)) return { ...row, state, commit: "unconfirmed", costSats: 0n };
-  const costSats = entry.commitFeeSats ? satsOf(entry.commitFeeSats, "commit fee") : btcToSats(commit.fee);
-  return { ...row, state, commit: "confirmed", costSats, height: Number(commit.blockheight) };
+  return {
+    ...row,
+    state,
+    commit: "confirmed",
+    costSats: commitCost(entry, commit),
+    height: Number(commit.blockheight),
+  };
+}
+
+// Like the node, the whole advance when neither the row nor bitcoind has the commit's fee.
+function commitCost(entry, commit) {
+  if (entry.commitFeeSats) return satsOf(entry.commitFeeSats, "commit fee");
+  return commit.fee === undefined ? BigInt(entry.advanceSats) : btcToSats(commit.fee);
+}
+
+// Like the node, a loss whose amount cannot be read counts as the whole budget, and one without a height as recent.
+function describeLoss(loss, lossBudgetSats) {
+  const isAmountReadable = typeof loss?.lossSats === "string" && CANONICAL_SATS.test(loss.lossSats);
+  const height = Number.isSafeInteger(loss?.height) ? loss.height : null;
+  return {
+    lossSats: isAmountReadable ? BigInt(loss.lossSats) : lossBudgetSats,
+    height,
+    isReadable: isAmountReadable && height !== null && typeof loss.quoteId === "string",
+  };
 }
 
 function quoteAdvanceSats(entry) {
@@ -71,9 +94,12 @@ export async function inspectRelayJournal({ journal, rpc, maxOutstandingSats, lo
   const openQuoteSats = journal.quotes
     .filter((entry) => !FINISHED_QUOTES.has(entry.status))
     .reduce((total, entry) => total + quoteAdvanceSats(entry), 0n);
-  const bookedLossSats = (journal.advanceLosses ?? [])
-    .filter((loss) => isRecent(loss.height))
-    .reduce((total, loss) => total + satsOf(loss.lossSats, `loss ${loss.quoteId}`), 0n);
+  const lossRecords = [journal.advanceLosses ?? []].flat();
+  const losses = lossRecords.map((loss) => describeLoss(loss, lossBudgetSats));
+  const bookedLossSats = sum(
+    losses.filter((loss) => isRecent(loss.height)),
+    "lossSats",
+  );
   const missingSats = sum(inState("missing"), "advanceSats");
   const pendingSats = openQuoteSats + sum(inState("mempool"), "advanceSats");
   const deadCostSats = sum(
@@ -93,8 +119,9 @@ export async function inspectRelayJournal({ journal, rpc, maxOutstandingSats, lo
     tip,
     advances,
     openQuoteSats,
+    unreadableLosses: losses.filter((loss) => !loss.isReadable).length,
     atStart: { ...atStart, paused: isPaused(atStart) },
-    afterMissingBlocks: { ...afterwards, paused: isPaused(afterwards) },
+    afterMissingReveals: { ...afterwards, paused: isPaused(afterwards) },
     recentConfirmedSats,
   };
 }
@@ -108,10 +135,12 @@ function describeReport(report) {
   }
   const state = ({ exposureSats, lossSats, paused }) =>
     `${exposureSats} sats outstanding, ${lossSats} sats lost: new quotes ${paused ? "PAUSED" : "open"}`;
+  if (report.unreadableLosses > 0) lines.push(`unreadable loss records: ${report.unreadableLosses}, counted in full`);
+  const settledWithin = CHECK_VALUES.cancelBlocks + CHECK_VALUES.finalConfirmations + 1;
   lines.push(
     `open quotes: ${report.openQuoteSats} sats`,
     `when the node starts: ${state(report.atStart)}`,
-    `${CHECK_VALUES.missingBlocks} blocks later: ${state(report.afterMissingBlocks)}`,
+    `once the missing reveals are settled, up to ${settledWithin} blocks later: ${state(report.afterMissingReveals)}`,
     `confirmed in the last ${CHECK_VALUES.windowBlocks} blocks: ${report.recentConfirmedSats} sats; those ` +
       "that replay did not credit are added to the losses",
   );
@@ -138,7 +167,7 @@ async function main() {
     `${process.argv.includes("--json") ? JSON.stringify(report, toJson, 2) : describeReport(report)}\n`,
   );
   // 2: new quotes would still be paused after the missing reveals have been settled.
-  if (report.afterMissingBlocks.paused) process.exitCode = 2;
+  if (report.afterMissingReveals.paused) process.exitCode = 2;
 }
 
 // The release directory may be a symbolic link, which import.meta.url has already followed.

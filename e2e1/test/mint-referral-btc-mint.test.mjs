@@ -37,6 +37,7 @@ test("H-2 verdict: the treasury output alone decides validity, the referrer outp
   assert.equal(paid.referralEstablished, true);
   assert.equal(paid.referralPaidSats, "20000");
   assert.equal(paid.referralOutputIndex, 1);
+  assert.equal(paid.allocationSats, "200000");
   // A script still inside its change grace is accepted.
   assert.equal(judge(180_000, [{ scriptHex: REFERRER_OLD, sats: 20_000 }]).referralEstablished, true);
   // Treasury takes everything: valid, no referral, even with a valid referrer.
@@ -44,8 +45,10 @@ test("H-2 verdict: the treasury output alone decides validity, the referrer outp
   assert.equal(full.ok, true);
   assert.equal(full.referralEstablished, false);
   assert.equal(full.referralIgnoredReason, null);
+  assert.equal(full.allocationSats, "200000");
   assert.equal(judge(200_000, [], { referral: null }).referralIgnoredReason, null);
-  // Treasury P - r: valid whatever happens to the other 10%; the referral needs exactly one exact output.
+  // Treasury P - r: valid whatever happens to the other 10%; the referral needs exactly one exact output. Without it
+  // only what the treasury received is allocated.
   for (const others of [
     [],
     [{ scriptHex: REFERRER_NOW, sats: 19_999 }],
@@ -60,12 +63,14 @@ test("H-2 verdict: the treasury output alone decides validity, the referrer outp
     assert.equal(verdict.ok, true);
     assert.equal(verdict.referralEstablished, false);
     assert.equal(verdict.referralIgnoredReason, MINT_REFERRAL_IGNORED_REASONS.PAYOUT_OUTPUT_MISMATCH);
+    assert.equal(verdict.allocationSats, "180000");
   }
   // An invalid referrer keeps its own reason, and the MINT stays valid at P - r.
   const self = judge(180_000, [{ scriptHex: REFERRER_NOW, sats: 20_000 }], { referral: null, ignoredReason: "SELF" });
   assert.equal(self.ok, true);
   assert.equal(self.referralEstablished, false);
   assert.equal(self.referralIgnoredReason, "SELF");
+  assert.equal(self.allocationSats, "180000");
   // Any other treasury amount is invalid.
   for (const sats of [179_999, 180_001, 199_999, 200_001]) assert.equal(judge(sats).ok, false);
   // Below the dust minimum rEff is 0, so only the full payment is valid.
@@ -131,7 +136,7 @@ async function btcMintCase({
   });
 }
 
-test("btc-10pct MINT allocates the full payment, makes only the buyer note and reports the referral", async () => {
+test("btc-10pct MINT allocates P or what the treasury got and makes only the buyer note", async () => {
   const referral = { ownerPk: "789", acceptedScripts: [REFERRER_NOW] };
   const paid = await btcMintCase({
     treasurySats: 180_000,
@@ -150,7 +155,7 @@ test("btc-10pct MINT allocates the full payment, makes only the buyer note and r
   assert.equal(paid.referralVerdict.referralPaidSats, "20000");
   assert.equal(paid.chargedSats, "200000");
 
-  // Unreferred, or a referrer refused by the replay: still the full payment's shares.
+  // Unreferred: the full payment's shares. A referrer refused by the replay: only what the treasury received.
   const full = await btcMintCase({ treasurySats: 200_000, mintReferral: { referral: null, ignoredReason: null } });
   assert.equal(full.ok, true, full.reason);
   assert.equal(full.shares, 2);
@@ -161,7 +166,10 @@ test("btc-10pct MINT allocates the full payment, makes only the buyer note and r
     mintReferral: { referral: null, ignoredReason: "NO_PAYOUT_SCRIPT" },
   });
   assert.equal(refused.ok, true, refused.reason);
-  assert.equal(refused.shares, 2);
+  assert.equal(refused.shares, 1);
+  assert.equal(refused.allocatedAtomic, "1800000000000");
+  assert.equal(refused.chargedSats, "180000");
+  assert.equal(refused.overpaymentSats, 0);
   assert.equal(refused.hasReferrer, false);
   assert.equal(refused.referralVerdict.referralIgnoredReason, "NO_PAYOUT_SCRIPT");
 

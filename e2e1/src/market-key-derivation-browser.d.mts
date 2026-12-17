@@ -43,15 +43,22 @@ export const MINT_ONE_TIME_KEY_DOMAIN: string;
 export const MINT_VIEW_KEY_DOMAIN: string;
 export const VOUCHER_BUY_ONE_TIME_KEY_DOMAIN: string;
 export const REFUND_SPEND_KEY_DOMAIN: string;
+export const REFERRAL_VIEW_KEY_DOMAIN: string;
+/** The X25519 viewing secret (hex) of one MINT or BUY key's referral code; for networks paying referrals in BTC. */
+export function deriveReferralViewSecretFromSeed(params: {
+  readonly seedHex: string;
+  readonly keySource: "mint" | "buy";
+  readonly keyIndex: number | bigint | string;
+}): string;
 /** M6: node signing key domain, FROZEN_BEFORE_MINT (activation code version 0x01). */
 export const NODE_SIGN_KEY_DOMAIN: "ZSAT-NODE-SIGN-v1\0";
 /** Highest node index (2^31 - 1). */
 export const MAX_NODE_SIGN_KEY_INDEX: 2147483647;
-export const NODE_SIGN_KEY_NETWORKS: readonly ["mainnet", "signet", "regtest"];
+export const NODE_SIGN_KEY_NETWORKS: readonly ["mainnet", "signet", "regtest", "rehearsal"];
 /** M6: the node signing secret at an index, 64 lowercase hex (node-sign.key format); its public key is the STAKE nodeSignPk. */
 export function deriveNodeSigningSecretFromSeed(params: {
   seedHex: string;
-  network: "mainnet" | "signet" | "regtest";
+  network: "mainnet" | "signet" | "regtest" | "rehearsal";
   nodeIndex: number;
 }): string;
 export function validateOperationalViewKeyIndex(keyIndex: number, purpose?: string): number;

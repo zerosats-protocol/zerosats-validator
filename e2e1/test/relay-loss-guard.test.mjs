@@ -1,4 +1,4 @@
-// The relay's loss guard (FIX-NODE-API-20261211 H-2): caps on unrecovered advances, the nullifier check before signing,
+// The relay's loss guard: caps on unrecovered advances, the nullifier check before signing,
 // and the advance ledger reconciled against what chain replay credited.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -7,8 +7,9 @@ import {
   createRelayQuoteService,
   RELAY_ADVANCE_FINAL_CONFIRMATIONS,
   RELAY_COMMITTED_TIMEOUT_BLOCKS,
+  RELAY_CANCEL_REVEAL_BLOCKS,
   RELAY_MISSING_REVEAL_BLOCKS,
-  RELAY_MISSING_REVEAL_FORGET_BLOCKS,
+  RELAY_UNREADABLE_STATUS_BLOCKS,
 } from "../node-api/relay-quotes.mjs";
 import { createRelayLossGuard, RELAY_LOSS_WINDOW_BLOCKS } from "../node-api/relay-loss-guard.mjs";
 
@@ -199,86 +200,200 @@ const oldRow = (number) => ({
 });
 const journalWith = (fields) => ({ version: 1, quotes: [], pendingNullifiers: [], advanceLedger: [], ...fields });
 
-test("after an upgrade, old advances whose reveals vanished cost what was paid and stop pausing", async () => {
-  // 300 advances (252,000 sats) an older release never settled. Row 0's commit confirmed lately, row 1's long ago, the
-  // others' never.
-  const commits = new Map([
-    [hex32(5000), { status: "confirmed", height: 990, feeSats: "200" }],
-    [hex32(5001), { status: "confirmed", height: 500, feeSats: "200" }],
-  ]);
-  const { state, service, quote } = fixture({
-    loadQuoteJournal: async () =>
-      state.journal ?? journalWith({ advanceLedger: Array.from({ length: 300 }, (unused, index) => oldRow(index)) }),
-    isTransactionKnown: async () => false,
+// bitcoind as the missing-reveal tests need it: every reveal vanished, commits as in `commits` (default: absent), and
+// the cancelling transactions the node sends.
+function vanishedReveals({
+  commits = new Map(),
+  cancelTxid = (revealTxid) => `cancel-${revealTxid}`,
+  ...overrides
+} = {}) {
+  const node = { cancelled: [], known: new Set(), conflicted: new Set(), spent: new Set(), checks: 0 };
+  const made = fixture({
+    isTransactionKnown: async (txid) => node.known.has(txid),
+    getConfirmation: async (txid) => {
+      node.checks += 1;
+      return { confirmations: node.conflicted.has(txid) ? -RELAY_ADVANCE_FINAL_CONFIRMATIONS : 0, height: null };
+    },
+    getCommitStatus: async (txid) => (node.known.has(txid) ? "confirmed" : "absent"),
     getCommitPayment: async ({ revealTxid }) =>
       commits.get(revealTxid) ?? { status: "absent", height: null, feeSats: null },
+    isNullifierSpent: async (nullifier) => node.spent.has(nullifier),
+    cancelReveal: async ({ revealTxid }) => {
+      node.cancelled.push(revealTxid);
+      node.known.add(cancelTxid(revealTxid));
+      return { txid: cancelTxid(revealTxid), feeSats: "90" };
+    },
+    ...overrides,
   });
+  return { ...made, node };
+}
+const reconcileAt = async ({ state, service }, height) => {
+  state.height = height;
+  await service.reconcileAdvanceLedger();
+};
+
+test("after an upgrade, old advances whose reveals vanished stay at risk until cancelled", async () => {
+  // 300 advances (252,000 sats) an older release never settled. Row 0's commit confirmed, the others' never did.
+  const made = vanishedReveals({
+    commits: new Map([[hex32(5000), { status: "confirmed", height: 990, feeSats: "200" }]]),
+    loadQuoteJournal: async () =>
+      made.state.journal ??
+      journalWith({ advanceLedger: Array.from({ length: 300 }, (unused, index) => oldRow(index)) }),
+  });
+  const { state, service, quote, node } = made;
   state.height = 1_000;
   await service.restoreActiveQuotes();
   await service.reconcileAdvanceLedger();
+  // An older release did not note the notes of these, so the node waits the whole time before it cancels them.
+  await reconcileAt(made, 1_000 + RELAY_CANCEL_REVEAL_BLOCKS - 1);
   assert.deepEqual(service.lossGuardStatus(), { paused: true, exposureSats: 252_000n, lossSats: 0n });
+  assert.deepEqual(node.cancelled, []);
   await assert.rejects(quote(), { code: "RELAY_OUTSTANDING_LIMIT" });
-  state.height = 1_000 + RELAY_MISSING_REVEAL_BLOCKS - 1;
-  await service.reconcileAdvanceLedger();
+
+  await reconcileAt(made, 1_000 + RELAY_CANCEL_REVEAL_BLOCKS);
+  assert.equal(node.cancelled.length, 300);
+  // Sent, not confirmed: the reveals can still win.
   assert.equal(service.lossGuardStatus().exposureSats, 252_000n);
+  await reconcileAt(made, 1_000 + RELAY_CANCEL_REVEAL_BLOCKS + 1);
+  assert.equal(node.cancelled.length, 300);
 
-  state.height += 1;
-  await service.reconcileAdvanceLedger();
-  assert.deepEqual(service.lossGuardStatus(), { paused: false, exposureSats: 0n, lossSats: 200n });
-  assert.deepEqual(state.journal.advanceLosses.map(({ reason, height }) => [reason, height]).at(0), [
-    "REVEAL_MISSING",
-    990,
-  ]);
-  await quote();
-  const lossAlerts = () => state.alerts.filter((message) => message.includes("lost 200 sats"));
-  assert.equal(lossAlerts().length, 2);
-
-  // Later polls, also past the loss window, neither book nor report them again; at last the rows go.
-  for (const height of [1_010, 990 + RELAY_LOSS_WINDOW_BLOCKS, 1_500]) {
-    state.height = height;
-    await service.reconcileAdvanceLedger();
-  }
-  assert.equal(service.lossGuardStatus().lossSats, 0n);
-  assert.equal(lossAlerts().length, 2);
-  assert.equal(state.journal.advanceLedger.length, 300);
-  state.height = 1_000 + RELAY_MISSING_REVEAL_FORGET_BLOCKS;
-  await service.reconcileAdvanceLedger();
+  for (const revealTxid of node.cancelled) node.conflicted.add(revealTxid);
+  await reconcileAt(made, 1_000 + RELAY_CANCEL_REVEAL_BLOCKS + 7);
+  // 300 cancelling fees of 90 sats and one commit fee.
+  assert.deepEqual(service.lossGuardStatus(), { paused: false, exposureSats: 0n, lossSats: 27_200n });
   assert.deepEqual(state.journal.advanceLedger, []);
+  await quote();
 });
 
-test("the wait for a vanished reveal goes on over a restart", async () => {
-  const overrides = { isTransactionKnown: async () => false, getCommitStatus: async () => "confirmed" };
-  const before = fixture(overrides);
-  await before.relay();
-  await before.service.reconcileAdvanceLedger();
-  const after = fixture({ ...overrides, loadQuoteJournal: async () => before.state.journal });
-  after.state.height = before.state.height + RELAY_MISSING_REVEAL_BLOCKS;
-  await after.service.restoreActiveQuotes();
-  await after.service.reconcileAdvanceLedger();
-  assert.deepEqual(after.service.lossGuardStatus(), { paused: false, exposureSats: 0n, lossSats: 200n });
+test("reveals that vanish and return together never cost more than the budget", async () => {
+  // N1 of the second review: reveals leave the mempool for good-looking stretches, and the node went on quoting.
+  for (const commit of [{ status: "confirmed", height: 100, feeSats: "200" }, undefined]) {
+    const commits = new Map();
+    const limits = { maxOutstandingSats: 4n * ADVANCE_SATS, lossBudgetSats: 4n * ADVANCE_SATS };
+    const made = vanishedReveals({ ...limits, commits, cancelReveal: async () => null });
+    const { state, service, relay } = made;
+    let admitted = 0;
+    for (let round = 0; round < 8; round += 1) {
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        try {
+          await relay();
+          admitted += 1;
+          if (commit) commits.set(hex32(2000 + admitted), commit);
+        } catch (error) {
+          assert.equal(error.code, "RELAY_OUTSTANDING_LIMIT");
+        }
+      }
+      await service.reconcileAdvanceLedger();
+      await reconcileAt(made, state.height + RELAY_MISSING_REVEAL_BLOCKS);
+    }
+    assert.equal(admitted, 4);
+    // All return, and replay rejects them.
+    for (let index = 1; index <= admitted; index += 1) state.outcomes.set(hex32(2000 + index), rejected(state.height));
+    await reconcileAt(made, state.height + 1);
+    assert.deepEqual(service.lossGuardStatus(), { paused: true, exposureSats: 0n, lossSats: 4n * ADVANCE_SATS });
+  }
 });
 
-test("a vanished reveal that comes back is at risk again, and no loss once it is credited", async () => {
-  const node = { known: false };
-  const { state, service, relay } = fixture({
-    isTransactionKnown: async () => node.known,
-    getCommitStatus: async () => "confirmed",
+test("a vanished reveal whose note was spent elsewhere is cancelled as soon as it counts as missing", async () => {
+  const commits = new Map([[hex32(2001), { status: "confirmed", height: 100, feeSats: "200" }]]);
+  const made = vanishedReveals({ commits });
+  const { state, service, relay, node } = made;
+  await relay();
+  node.spent.add("101");
+  await service.reconcileAdvanceLedger();
+  await reconcileAt(made, 100 + RELAY_MISSING_REVEAL_BLOCKS - 1);
+  assert.deepEqual(node.cancelled, []);
+  await reconcileAt(made, 100 + RELAY_MISSING_REVEAL_BLOCKS);
+  assert.deepEqual(node.cancelled, [hex32(2001)]);
+  assert.equal(state.journal.advanceLedger[0].cancelTxid, `cancel-${hex32(2001)}`);
+  // The cancelling transaction is dropped as well: another one is sent.
+  node.known.clear();
+  await reconcileAt(made, 100 + RELAY_MISSING_REVEAL_BLOCKS + 1);
+  assert.equal(node.cancelled.length, 2);
+  node.conflicted.add(hex32(2001));
+  await reconcileAt(made, 120);
+  const [{ reason, lossSats, height }] = state.journal.advanceLosses;
+  assert.deepEqual([reason, lossSats, height], ["REVEAL_CONFLICTED", "290", 120]);
+  // The note is free to be relayed again.
+  assert.deepEqual(state.journal.pendingNullifiers, []);
+});
+
+test("a vanished reveal that cannot be cancelled stays at risk, and the others are settled", async () => {
+  const made = vanishedReveals({
+    cancelReveal: async ({ revealTxid }) => {
+      if (revealTxid === hex32(2001)) throw new Error("no carrier key");
+      return { txid: "cancel", feeSats: "90" };
+    },
   });
+  await made.relay();
+  await made.relay();
+  await made.service.reconcileAdvanceLedger();
+  await reconcileAt(made, 100 + RELAY_CANCEL_REVEAL_BLOCKS);
+  assert.deepEqual(
+    made.state.journal.advanceLedger.map(({ cancelTxid }) => cancelTxid),
+    [undefined, "cancel"],
+  );
+  await reconcileAt(made, 5_000);
+  assert.equal(made.service.lossGuardStatus().exposureSats, 2n * ADVANCE_SATS);
+  // However late it returns, it is settled (N2 of the second review).
+  made.state.outcomes.set(hex32(2001), rejected(5_001));
+  await reconcileAt(made, 5_001);
+  assert.equal(made.service.lossGuardStatus().lossSats, ADVANCE_SATS);
+});
+
+test("the wait for a vanished reveal and its cancellation go on over a restart", async () => {
+  const first = vanishedReveals();
+  await first.relay();
+  await first.service.reconcileAdvanceLedger();
+  const second = vanishedReveals({ loadQuoteJournal: async () => first.state.journal });
+  await second.service.restoreActiveQuotes();
+  await reconcileAt(second, 100 + RELAY_CANCEL_REVEAL_BLOCKS);
+  assert.deepEqual(second.node.cancelled, [hex32(2001)]);
+  const third = vanishedReveals({ loadQuoteJournal: async () => second.state.journal });
+  third.node.known.add(`cancel-${hex32(2001)}`);
+  await third.service.restoreActiveQuotes();
+  await reconcileAt(third, 101 + RELAY_CANCEL_REVEAL_BLOCKS);
+  assert.deepEqual(third.node.cancelled, []);
+  assert.equal(third.service.lossGuardStatus().exposureSats, ADVANCE_SATS);
+});
+
+test("a vanished advance the previous release no longer counted is at risk again from the start", async () => {
+  const row = { ...oldRow(1), observed: "missing", missingSinceHeight: 90, bookedLoss: "REVEAL_MISSING:200:80" };
+  const booked = { quoteId: "old-1", lossSats: "200", height: 80, reason: "REVEAL_MISSING" };
+  const made = vanishedReveals({
+    loadQuoteJournal: async () => journalWith({ advanceLedger: [row], advanceLosses: [booked] }),
+  });
+  await made.service.restoreActiveQuotes();
+  assert.equal(made.service.lossGuardStatus().exposureSats, ADVANCE_SATS);
+  await made.service.reconcileAdvanceLedger();
+  assert.deepEqual(made.service.lossGuardStatus(), { paused: false, exposureSats: ADVANCE_SATS, lossSats: 0n });
+});
+
+test("a vanished reveal that comes back is no longer missing, and no loss once it is credited", async () => {
+  const made = vanishedReveals();
+  const { state, service, relay, node } = made;
   await relay();
   await service.reconcileAdvanceLedger();
-  state.height += RELAY_MISSING_REVEAL_BLOCKS;
-  await service.reconcileAdvanceLedger();
-  assert.deepEqual(service.lossGuardStatus(), { paused: false, exposureSats: 0n, lossSats: 200n });
-  node.known = true;
-  await service.reconcileAdvanceLedger();
-  assert.deepEqual(service.lossGuardStatus(), { paused: false, exposureSats: ADVANCE_SATS, lossSats: 0n });
+  node.known.add(hex32(2001));
+  await reconcileAt(made, 100 + RELAY_CANCEL_REVEAL_BLOCKS - 1);
   // Gone once more: the wait starts again.
-  node.known = false;
-  await service.reconcileAdvanceLedger();
+  node.known.clear();
+  await reconcileAt(made, 100 + RELAY_CANCEL_REVEAL_BLOCKS);
+  await reconcileAt(made, 101 + RELAY_CANCEL_REVEAL_BLOCKS);
+  assert.deepEqual(node.cancelled, []);
   assert.equal(service.lossGuardStatus().exposureSats, ADVANCE_SATS);
   state.outcomes.set(hex32(2001), credited(state.height));
-  await service.reconcileAdvanceLedger();
+  await reconcileAt(made, 102 + RELAY_CANCEL_REVEAL_BLOCKS);
   assert.deepEqual(service.lossGuardStatus(), { paused: false, exposureSats: 0n, lossSats: 0n });
+});
+
+test("a missing reveal is checked once per block, not on every poll", async () => {
+  const made = vanishedReveals();
+  await made.relay();
+  for (let poll = 0; poll < 5; poll += 1) await made.service.reconcileAdvanceLedger();
+  assert.equal(made.node.checks, 1);
+  await reconcileAt(made, 101);
+  assert.equal(made.node.checks, 2);
 });
 
 test("a reveal that waits in the mempool stays at risk however long it takes", async () => {
@@ -327,12 +442,17 @@ test("an unreadable loss record pauses new quotes for one window and does not st
   await quote();
 });
 
-test("a confirmed reveal without a block height stays undecided, and no loss is written without one", async () => {
-  const { state, service, relay } = fixture({ getConfirmation: async () => ({ confirmations: 50, height: null }) });
-  await relay();
-  await service.reconcileAdvanceLedger();
-  assert.equal(service.lossGuardStatus().exposureSats, ADVANCE_SATS);
-  assert.deepEqual(state.journal.advanceLosses, []);
+test("a confirmed reveal without a block height is undecided at first, and no loss lacks one", async () => {
+  const made = fixture({ getConfirmation: async () => ({ confirmations: 50, height: null }) });
+  await made.relay();
+  await made.service.reconcileAdvanceLedger();
+  assert.equal(made.service.lossGuardStatus().exposureSats, ADVANCE_SATS);
+  assert.deepEqual(made.state.journal.advanceLosses, []);
+  await reconcileAt(made, 100 + RELAY_UNREADABLE_STATUS_BLOCKS);
+  assert.deepEqual(
+    made.state.journal.advanceLosses.map(({ reason, height }) => [reason, height]),
+    [["STATUS_UNREADABLE", 100 + RELAY_UNREADABLE_STATUS_BLOCKS]],
+  );
 
   const guard = createRelayLossGuard({ exposureSats: () => 0n, logAlert: () => {} });
   guard.setHeight(300);
@@ -396,6 +516,7 @@ test("an advance whose commit was double-spent for good cost nothing and is drop
   await service.reconcileAdvanceLedger();
   assert.equal(state.journal.advanceLedger.length, 1);
   confirmations -= 1;
+  state.height += 1;
   await service.reconcileAdvanceLedger();
   assert.deepEqual(state.journal.advanceLedger, []);
   assert.deepEqual(state.journal.advanceLosses, []);
@@ -427,6 +548,84 @@ test("one advance whose status cannot be read does not stop the others from sett
     state.journal.advanceLedger.map((row) => row.revealTxid),
     [hex32(2001)],
   );
+});
+
+test("an advance whose status stays unreadable counts as lost in full, until it can be read", async () => {
+  // N4 of the second review: bitcoind refuses the lookup for good, and the advance was outstanding without end.
+  const node = { broken: true };
+  const made = fixture({
+    getConfirmation: async () => {
+      if (node.broken) throw new Error("bitcoind refuses");
+      return { confirmations: 0, height: null };
+    },
+    isTransactionKnown: async () => true,
+  });
+  const { state, service, relay } = made;
+  await relay();
+  await service.reconcileAdvanceLedger();
+  await reconcileAt(made, 100 + RELAY_UNREADABLE_STATUS_BLOCKS - 1);
+  assert.deepEqual(service.lossGuardStatus(), { paused: false, exposureSats: ADVANCE_SATS, lossSats: 0n });
+  await reconcileAt(made, 100 + RELAY_UNREADABLE_STATUS_BLOCKS);
+  await reconcileAt(made, 110);
+  assert.deepEqual(service.lossGuardStatus(), { paused: false, exposureSats: 0n, lossSats: ADVANCE_SATS });
+  assert.equal(state.alerts.length, 1);
+  assert.match(state.alerts[0], /STATUS_UNREADABLE: bitcoind refuses/);
+  // Booked once: it leaves the budget with the window, and is not booked again.
+  await reconcileAt(made, 100 + RELAY_UNREADABLE_STATUS_BLOCKS + RELAY_LOSS_WINDOW_BLOCKS);
+  await reconcileAt(made, 400);
+  assert.equal(service.lossGuardStatus().lossSats, 0n);
+  node.broken = false;
+  await reconcileAt(made, 401);
+  assert.deepEqual(service.lossGuardStatus(), { paused: false, exposureSats: ADVANCE_SATS, lossSats: 0n });
+});
+
+test("an advance that stays unreadable is reported once, also after its loss has left the window", async () => {
+  const made = fixture({
+    getConfirmation: async () => {
+      throw new Error("bitcoind refuses");
+    },
+  });
+  await made.relay();
+  await made.service.reconcileAdvanceLedger();
+  const booked = 100 + RELAY_UNREADABLE_STATUS_BLOCKS;
+  for (const height of [booked, booked + 1, booked + RELAY_LOSS_WINDOW_BLOCKS, booked + RELAY_LOSS_WINDOW_BLOCKS + 1]) {
+    await reconcileAt(made, height);
+  }
+  assert.equal(made.state.journal.advanceLedger.length, 1);
+  assert.equal(made.service.lossGuardStatus().lossSats, 0n);
+  assert.equal(made.state.alerts.length, 1);
+});
+
+test("a status that cannot be read for a while does not take back a loss already booked", async () => {
+  const outcomes = [rejected(100), new Error("blocks 7 are not indexed"), rejected(100)];
+  const made = fixture({
+    getRevealOutcome: async () => {
+      const outcome = outcomes.shift();
+      if (outcome instanceof Error) throw outcome;
+      return outcome;
+    },
+  });
+  await made.relay();
+  for (const height of [100, 101, 102]) {
+    await reconcileAt(made, height);
+    assert.deepEqual(made.service.lossGuardStatus(), { paused: false, exposureSats: 0n, lossSats: ADVANCE_SATS });
+  }
+  assert.equal(made.state.alerts.length, 1);
+});
+
+test("a loss that grows is reported again with what was reported before", async () => {
+  const alerts = [];
+  const guard = createRelayLossGuard({ exposureSats: () => 0n, logAlert: (message) => alerts.push(message) });
+  const loss = { quoteId: "q", revealTxid: hex32(1), height: 10 };
+  guard.recordLoss({ ...loss, lossSats: "200", reason: "REVEAL_CONFLICTED" });
+  guard.recordLoss({ ...loss, lossSats: "200", reason: "REVEAL_CONFLICTED", height: 11 });
+  assert.equal(alerts.length, 1);
+  guard.recordLoss({ ...loss, lossSats: "840", reason: "REJECTED_BY_REPLAY" });
+  assert.equal(alerts.length, 2);
+  assert.match(alerts[1], /lost 840 sats on quote q \(REJECTED_BY_REPLAY; 200 sats were reported before\)/);
+  guard.recordLoss({ ...loss, lossSats: "200", reason: "REVEAL_CONFLICTED" });
+  assert.equal(alerts.length, 2);
+  assert.equal(guard.status().lossSats, 200n);
 });
 
 test("more than 999 settled relays never fill the advance ledger", async () => {

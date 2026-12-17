@@ -11,6 +11,8 @@ be byte-identical to theirs.
 An observer node does not relay transactions, sign DIGESTs, appear in the `/nodes` list or earn fees. To become a
 *valid node*, you also stake. That is a separate step, covered at the end.
 
+For the rehearsal of the mainnet launch, see [`REHEARSAL-NODE.md`](REHEARSAL-NODE.md) instead.
+
 There are three ways to run one:
 
 - **A. From a checkout, on Linux or macOS.** The shortest route. Good for a one-off check.

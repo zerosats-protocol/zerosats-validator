@@ -11,9 +11,11 @@ function uniqueOutput(outputs, scriptHex, label) {
 import { quoteMintPayment } from "./mint-pricing.mjs";
 import { MAX_MINT_SHARES_PER_TX, MIN_MINT_SHARES_PER_TX } from "../params/consensus.mjs";
 
-// paymentSats: in "btc-10pct" the declared payment P covers the price, because the treasury may receive P minus the
-// referrer's share (rules/mint-referral-btc.mjs judges the treasury output).
+// paymentSats: in "btc-10pct" the payment that is allocated covers the price, because the treasury receives less than
+// that when the referrer is paid (allocationSats of rules/mint-referral-btc.mjs, which judges the treasury output).
 // Omitted, the treasury output must cover it.
+// With paymentSats the price check below never refuses a MINT, and the rules have no such condition: the allocation is
+// what paymentSats affords, and the quote is for its whole shares only, from no later a position.
 export function validateMintTerms(
   config,
   shares,

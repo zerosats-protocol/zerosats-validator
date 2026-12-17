@@ -1,0 +1,25 @@
+{
+  "comment": "Public BIP-86 test key (mnemonic abandon x11 about, m/86'/0'/0'/0/0). rs and seed come from an independent RFC 6979 signer, not from this library.",
+  "privateKeyHex": "41f41d69260df4cf277826a9b65a3717e4eeddbeedf637f212ca096576479361",
+  "publicKeyHex": "03cc8a4bc64d897bddc5fbc2f670f7a8ba0b386779106cf1223c6fc5d7cd6fc115",
+  "vectors": [
+    {
+      "network": "mainnet",
+      "address": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+      "rs": "a868a4669ac9182effb604a607644947934e2c44179f6efd9324e3da147c07744ba9092e34dfeed8bb2a1e012fb13e97e60e5cfd1815b9ccbf39aa76d3725b09",
+      "seed": "99681cdd9d0a45d2bb1fdf3c1459f707d649e9ec276763654f282d5ba686eb42"
+    },
+    {
+      "network": "rehearsal",
+      "address": "tb1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqp3mvzv",
+      "rs": "2bae4bdefdcbdc5ea7fb5b18fda612c8a500b427e790bf37f98b37df17fe84d872fa25954cb9d8ba3964b092a10c777fa791132a7626042860b61d22a4936c6c",
+      "seed": "4eef182d1e119b005dc1f0a584ec659ef1d6cdb16954fa345448e8fc72b8bb55"
+    },
+    {
+      "network": "signet",
+      "address": "tb1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqp3mvzv",
+      "rs": "5dfad515228ba349e86a0ee456c3afb2fb3d370cc87d8832c2c9b5a903f4b57f6623bc897b2bd9b3db3a3ccaec04cb1c978a46a743e4aba6fbfe9566c5af9923",
+      "seed": "7a7937ff046e4df0c832bdcf682463117b3219c568678015c81c1ea7b5152cf7"
+    }
+  ]
+}

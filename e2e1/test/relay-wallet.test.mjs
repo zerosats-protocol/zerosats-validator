@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createBitcoindRelayWallet, deriveRelayCarrierSecret, signCarrierInput } from "../node-api/relay-wallet.mjs";
 import { schnorr } from "@noble/curves/secp256k1.js";
-import { Transaction, p2tr } from "@scure/btc-signer";
+import { TaprootControlBlock, Transaction, p2tr } from "@scure/btc-signer";
 import { buildPsbt, finalize } from "../wallet-api/psbt.mjs";
 import { payloadCarrier } from "../wallet-api/shared.mjs";
 
@@ -579,4 +579,140 @@ test("the commit under a reveal is the parent of its last input when the ledger 
   assert.deepEqual(await wallet.getCommitPayment({ revealTxid: "dd".repeat(32) }), { status: "unknown", ...unpaid });
   delete transactions[commitTxid];
   assert.deepEqual(await wallet.getCommitPayment({ revealTxid }), { status: "absent", ...unpaid });
+});
+
+const carrierSecretKey = new Uint8Array(32).fill(3);
+
+// A commit with two wallet inputs and the reveal over its carrier, as the node's bitcoind wallet keeps them after both
+// left the mempool; `unspent` are the outputs gettxout still finds.
+function vanishedRelay({ commitConfirmations = 0, carrierPublicKey = schnorr.getPublicKey(carrierSecretKey) } = {}) {
+  const raw = (inputs, outputs) => {
+    const transaction = new Transaction({ allowUnknownOutputs: true, allowUnknownInputs: true });
+    for (const { txid, index } of inputs) transaction.addInput({ txid, index });
+    for (const [scriptHex, amount] of outputs) {
+      transaction.addOutput({ script: Buffer.from(scriptHex, "hex"), amount });
+    }
+    for (const [index, { finalScriptWitness }] of inputs.entries()) {
+      transaction.updateInput(index, { finalScriptWitness }, true);
+    }
+    return transaction;
+  };
+  const emptyWitness = { finalScriptWitness: [new Uint8Array(64), new Uint8Array(33)] };
+  const funding = [1, 2].map((index) => ({ txid: `0${index}`.repeat(32), index, ...emptyWitness }));
+  const walletScriptHex = `0014${"01".repeat(20)}`;
+  const carrier = payloadCarrier(`5a534154${"ab".repeat(700)}`, Buffer.from(carrierPublicKey).toString("hex"));
+  const commit = raw(funding, [
+    [Buffer.from(carrier.script).toString("hex"), 50_000n],
+    [walletScriptHex, 9_000n],
+  ]);
+  const [[control, leaf]] = carrier.tapLeafScript;
+  const reveal = raw(
+    [
+      { txid: "03".repeat(32), index: 3, ...emptyWitness },
+      {
+        txid: commit.id,
+        index: 0,
+        finalScriptWitness: [new Uint8Array(64), leaf.subarray(0, -1), TaprootControlBlock.encode(control)],
+      },
+    ],
+    [["51024e73", 240n]],
+  );
+  const sats = (amount, scriptHex) => ({ value: amount, scriptPubKey: { hex: scriptHex } });
+  const unspent = new Map([
+    [`${"01".repeat(32)}:1`, sats("0.00040000", walletScriptHex)],
+    [`${"02".repeat(32)}:2`, sats("0.00070000", walletScriptHex)],
+    [`${commit.id}:0`, sats("0.00050000", Buffer.from(carrier.script).toString("hex"))],
+  ]);
+  const transactions = { [commit.id]: commit, [reveal.id]: reveal };
+  const sent = [];
+  const base = createFakeRpc();
+  const mempool = new Set();
+  const rpc = {
+    async call(method, params, options) {
+      if (method === "gettransaction" && transactions[params[0]]) {
+        const confirmations = params[0] === commit.id ? commitConfirmations : 0;
+        return { confirmations, hex: transactions[params[0]].hex };
+      }
+      if (method === "getmempoolentry" && mempool.has(params[0])) return {};
+      if (method === "gettransaction" || method === "getmempoolentry") {
+        throw Object.assign(new Error("not found"), { code: -5 });
+      }
+      if (method === "gettxout") {
+        assert.equal(params[2], true, "spends in the mempool count");
+        return unspent.get(`${params[0]}:${params[1]}`) ?? null;
+      }
+      if (method === "walletprocesspsbt") return { psbt: signWithCarrierKey(params[0]) };
+      return base.call(method, params, options);
+    },
+    sendRawTransaction: async (rawHex) => {
+      const transaction = Transaction.fromRaw(Buffer.from(rawHex, "hex"), { allowUnknownOutputs: true });
+      sent.push(transaction);
+      return transaction.id;
+    },
+  };
+  const found = [];
+  const wallet = createBitcoindRelayWallet({
+    rpc,
+    getCarrierKey: async () => ({ secretKey: carrierSecretKey }),
+    findCarrierSecret: async (publicKeyHex) => {
+      found.push(publicKeyHex);
+      return publicKeyHex === Buffer.from(schnorr.getPublicKey(carrierSecretKey)).toString("hex")
+        ? carrierSecretKey
+        : null;
+    },
+  });
+  return { wallet, sent, unspent, mempool, commit, reveal, found };
+}
+
+// Stands in for bitcoind's wallet: any final witness will do, nothing here checks the signature.
+function signWithCarrierKey(psbt) {
+  const transaction = Transaction.fromPSBT(Buffer.from(psbt, "base64"), { allowUnknownOutputs: true });
+  transaction.updateInput(0, { finalScriptWitness: [new Uint8Array(71), new Uint8Array(33)] }, true);
+  return Buffer.from(transaction.toPSBT()).toString("base64");
+}
+const outpointsOf = (transaction) =>
+  Array.from({ length: transaction.inputsLength }, (unused, index) => {
+    const { txid, index: vout } = transaction.getInput(index);
+    return `${Buffer.from(txid).toString("hex")}:${vout}`;
+  });
+
+test("cancelling a reveal over a confirmed commit returns the carrier to the wallet", async () => {
+  const { wallet, sent, reveal, commit } = vanishedRelay({ commitConfirmations: 3 });
+  const cancel = await wallet.cancelReveal({ revealTxid: reveal.id });
+  assert.deepEqual(outpointsOf(sent[0]), [`${commit.id}:0`]);
+  assert.equal(cancel.txid, sent[0].id);
+  assert.equal(sent[0].outputsLength, 1);
+  assert.equal(sent[0].getOutput(0).amount, 50_000n - BigInt(cancel.feeSats));
+  // At least the node's 1.25 sat/vB on the real size, which holds the whole payload.
+  assert.ok(
+    BigInt(cancel.feeSats) * 4n >= 5n * BigInt(sent[0].vsize) && BigInt(cancel.feeSats) < 1_000n,
+    cancel.feeSats,
+  );
+});
+
+test("cancelling a reveal whose commit vanished too spends the commit's largest input", async () => {
+  const { wallet, sent, reveal } = vanishedRelay();
+  const cancel = await wallet.cancelReveal({ revealTxid: reveal.id });
+  assert.deepEqual(outpointsOf(sent[0]), [`${"02".repeat(32)}:2`]);
+  assert.equal(sent[0].getOutput(0).amount, 70_000n - BigInt(cancel.feeSats));
+});
+
+test("nothing is sent while the commit waits in the mempool or its inputs or carrier are spent already", async () => {
+  const waiting = vanishedRelay();
+  waiting.mempool.add(waiting.commit.id);
+  assert.equal(await waiting.wallet.cancelReveal({ revealTxid: waiting.reveal.id }), null);
+  const dead = vanishedRelay();
+  dead.unspent.delete(`${"01".repeat(32)}:1`);
+  assert.equal(await dead.wallet.cancelReveal({ revealTxid: dead.reveal.id }), null);
+  const swept = vanishedRelay({ commitConfirmations: 3 });
+  swept.unspent.delete(`${swept.commit.id}:0`);
+  assert.equal(await swept.wallet.cancelReveal({ revealTxid: swept.reveal.id }), null);
+  assert.deepEqual([...waiting.sent, ...dead.sent, ...swept.sent], []);
+});
+
+test("a carrier whose key this node does not have is reported, not signed for", async () => {
+  const carrierPublicKey = schnorr.getPublicKey(new Uint8Array(32).fill(5));
+  const { wallet, sent, reveal } = vanishedRelay({ commitConfirmations: 3, carrierPublicKey });
+  await assert.rejects(wallet.cancelReveal({ revealTxid: reveal.id }), /no carrier key of this node matches/);
+  assert.deepEqual(sent, []);
 });

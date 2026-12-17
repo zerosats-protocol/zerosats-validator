@@ -6,7 +6,7 @@ import { createValidatedTestConfiguration } from "../../packages/zsat-core/src/t
 import { replayMarketBlocksWithTestConfiguration } from "../../packages/zsat-core/src/testing/market-replay.mjs";
 import { verifyMintTransactionForTesting } from "../../packages/zsat-core/src/testing/mint-verifier.mjs";
 import { extractMarketBlocks } from "../src/market-chain-replay.mjs";
-import { verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import {
   validateListingTerms,
   validateMultiListingBuyPayment,
@@ -18,6 +18,7 @@ import { computeNullifier, scanNotesForViewKeys } from "../src/market-settlement
 import { buildCommitmentSources } from "../node-api/chain-follower.mjs";
 import { h2TestSecret } from "../scripts/helpers/h2-test-secrets.mjs";
 import { deriveBuyerOneTimeKeyFromSeed } from "../src/market-settlement-browser.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 
 const fixtureDirectory = resolve("fixtures/m4-one-fifth-v28");
 
@@ -53,7 +54,7 @@ test("M4 v28 replay root is stable and every new commitment has a scanner method
       blocks,
       config,
       claimAware: true,
-      verifyClaimOwnerProof,
+      verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
       verifyMint: async (context) =>
         verifyMintTransactionForTesting(
           {
@@ -68,8 +69,10 @@ test("M4 v28 replay root is stable and every new commitment has a scanner method
           },
           testConfiguration,
         ),
-      verifyStake: async (context) => verifyStakeProof({ payload: context.payload, verificationKeyPath }),
-      verifyTransfer: async (context) => verifyTransferProof({ payload: context.payload, verificationKeyPath }),
+      verifyStake: async (context) =>
+        verifyStakeProof({ network: "regtest", payload: context.payload, verificationKeyPath }),
+      verifyTransfer: async (context) =>
+        verifyTransferProof({ network: "regtest", payload: context.payload, verificationKeyPath }),
       verifyListing: async (context) => {
         const terms = validateListingTerms({
           payload: context.payload,
@@ -105,6 +108,7 @@ test("M4 v28 replay root is stable and every new commitment has a scanner method
     transactions,
     replay.nodeLedger.stakes,
     replay.ledger.listings,
+    { maxRuleVersion: ruleVersionsFor("regtest").maxSupportedVersion },
   );
   const leaves = replay.ledger.noteCommitments.map(String);
   const newCommitments = leaves.map((commitment, leafIndex) => ({

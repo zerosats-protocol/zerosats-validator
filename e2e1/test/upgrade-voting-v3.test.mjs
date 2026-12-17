@@ -18,6 +18,9 @@ import {
   isGuardianAnchorStake,
   observeUpgradeDigest,
 } from "../../packages/zsat-core/src/state/upgrade-voting.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const V2_HASH = implementedUpgradeRuleHash(2);
 const V3_HASH = implementedUpgradeRuleHash(3);
@@ -56,6 +59,7 @@ function ledgerWith(stakeCount) {
     firstDigestDivergence: null,
     marketOpenedAtHeight: null,
     marketCandidateSinceHeight: null,
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: createUpgradeVotingState(),
     network: "signet",
   };

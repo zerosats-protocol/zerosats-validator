@@ -17,6 +17,9 @@ import { encodePayloadHeader } from "../src/exp2/payload-envelope.mjs";
 import mintKeys from "./fixtures/wallet-view-scan/listing-source-keys.json" with { type: "json" };
 import { withSyntheticPayloadCarriers } from "./helpers/payload-carrier-fixture.mjs";
 import config from "../config.json" with { type: "json" };
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 async function listingContext() {
   const outputs = [{ sats: 330, scriptHex: `5120${"ab".repeat(32)}` }];
@@ -40,7 +43,7 @@ async function listingContext() {
     txIndex: 0,
     config,
     ledger,
-    nodeLedger: {},
+    nodeLedger: { ruleVersions: RULE_VERSIONS },
     events: [],
     verifyListing: async () => ({ valid: false, reason: "TEST_PROOF_REJECTED" }),
   };

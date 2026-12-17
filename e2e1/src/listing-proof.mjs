@@ -249,7 +249,11 @@ export async function createListingSpendProof({
   const proofStarted = performance.now();
   const proving = await groth16.fullProve(input, wasmPath, zkeyPath);
   const proofTimeMs = performance.now() - proofStarted;
-  const verificationKey = await loadVerificationKey("transfer2x2-referral", verificationKeyPath);
+  const verificationKey = await loadVerificationKey(
+    "transfer2x2-referral",
+    verificationKeyPath,
+    config.protocol?.network,
+  );
   validateGroth16PublicInputs(proving.publicSignals);
   if (!(await verifyGroth16(verificationKey, proving.publicSignals, proving.proof)))
     throw new Error("LIST Groth16 proof failed local verification");

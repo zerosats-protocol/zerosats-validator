@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createMintPayloadV4 } from "../src/mint-builder.mjs";
 import { verifyMarketReplayMint } from "../src/market-chain-replay.mjs";
-import { verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import { deriveMintOneTimeKeyFromSeed, scanNotesForViewKeys } from "../src/market-settlement-browser.mjs";
 import { scanMintKeys } from "../wallet-api/index.mjs";
 import { replayMarketBlocks as replayWithoutCarriers } from "../src/market-chain-replay.mjs";
@@ -59,7 +59,7 @@ async function follow(blocks) {
     config,
     claimAware: true,
     verifyMint: verifyMarketReplayMint,
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
   });
   const follower = createChainFollower({
     chainState,
@@ -125,6 +125,7 @@ async function claimTx(recordIds, sequenceTag) {
   payload.proofs.push({
     ownerId: first.buyerPk,
     proof: await createClaimOwnerProof({
+      network: "regtest",
       ownerId: first.buyerPk,
       claimPayloadHash,
       spendSecret: key0.buyerSpendSecret,
@@ -151,7 +152,7 @@ test("M-2: after the MINT close both entitlements are claimable, in one CLAIM or
       config,
       claimAware: true,
       verifyMint: verifyMarketReplayMint,
-      verifyClaimOwnerProof,
+      verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
     });
   for (const claims of [
     [await claimTx(buyerIds, 0)],

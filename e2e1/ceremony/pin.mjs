@@ -11,7 +11,7 @@ const ceremonyDir = resolve(args.ceremony);
 const transcript = await readJson(resolve(ceremonyDir, "transcript.json"));
 if (!transcript.beacon || !transcript.final) throw new Error("ceremony is not sealed yet");
 
-const consensusPath = resolve(E2E1_ROOT, "../packages/zsat-core/src/params/consensus.mjs");
+const consensusPath = resolve(E2E1_ROOT, "../packages/zsat-core/src/params/verification-key-files.mjs");
 const source = await readFile(consensusPath, "utf8");
 
 // Verify every chain and retain the checked bytes before changing any installed key or consensus source.

@@ -49,7 +49,11 @@ export async function registerReferrerPayoutForTesting({ config, testConfigurati
   if (existing?.payoutScriptHex) {
     throw new Error("referrer 58 already has a payout script without matching v10 registration evidence");
   }
-  const claimVk = await loadVerificationKey("claim-owner", join(root, "build/claim-owner/verification_key.json"));
+  const claimVk = await loadVerificationKey(
+    "claim-owner",
+    join(root, "build/claim-owner/verification_key.json"),
+    "regtest",
+  );
   const claimIntent = {
     registrationOwnerId: ownerId,
     referrerPayoutScriptHex: payoutScriptHex,
@@ -68,6 +72,7 @@ export async function registerReferrerPayoutForTesting({ config, testConfigurati
   };
   const prepared = await prepareClaim({ ...claimIntent, recordIds: [] });
   const proof = await createClaimOwnerProof({
+    network: "regtest",
     ownerId,
     claimPayloadHash: prepared.claimPayloadHash,
     spendSecret: qualificationKey.buyerSpendSecret.toString(),

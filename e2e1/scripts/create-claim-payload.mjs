@@ -35,6 +35,7 @@ const claimPayloadHash = computeClaimPayloadHash(payload);
 payload.proofs.push({
   ownerId: row.ownerId,
   proof: await createClaimOwnerProof({
+    network: "regtest",
     ownerId: row.ownerId,
     claimPayloadHash,
     spendSecret: String(input.spendSecret),

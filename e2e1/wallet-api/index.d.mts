@@ -55,7 +55,7 @@ export { nextViewKeyIndex } from "./view-key-index.mjs";
 export function planProofCarrierCommit(options: {
   carrierFundingUtxo: WalletFundingUtxo;
   feeRateSatVb: number;
-  network: "mainnet" | "signet" | "regtest";
+  network: "mainnet" | "signet" | "regtest" | "rehearsal";
 }): {
   commitChangeSats: string;
   commitChangeScriptHex: string;
@@ -68,7 +68,7 @@ export function estimateProofCarrierRevealFee(options: {
   outputs: ReadonlyArray<{ scriptHex: string; sats?: number | string; amountSats?: string }>;
   feeRateSatVb: number;
   fundingScriptHex: string;
-  network: "mainnet" | "signet" | "regtest";
+  network: "mainnet" | "signet" | "regtest" | "rehearsal";
 }): { estimatedVsize: number; feeSats: string };
 export function finalize(signedPsbt: string | string[]): any;
 export function scanEncryptedNoteFromSeed(options: {
@@ -138,7 +138,37 @@ export function tryDecryptRefundRecognition(options: {
   ciphertext: Uint8Array;
   expectedViewPublicKeyHex: string;
 }): DecryptedNote | null;
-export function buildMint(...args: any[]): any;
+/** Whether and whom a "btc-10pct" MINT pays; the other buildMint options are not typed yet. */
+export interface BuildMintReferralOptions {
+  /** The referrer's referral code, or null. */
+  referrerAddress?: string | null;
+  /** readAgreedMintReferral's result; required under "btc-10pct" unless withoutReferral is true. */
+  confirmedMintReferral?: { readonly facts: string; readonly tradeable: boolean } | null;
+  /**
+   * "btc-10pct" only: the treasury is paid in full and no referrer, also when the payer address is bound to one; the
+   * binding stays. The status view's referrers and bindings are not read. Default false. Errors carry code
+   * MINT_WITHOUT_REFERRAL_INVALID (not a boolean), MINT_WITHOUT_REFERRAL_CONFLICT (with a referrerAddress) or
+   * MINT_WITHOUT_REFERRAL_UNSUPPORTED (under "zsat-note-v1").
+   */
+  withoutReferral?: boolean;
+}
+/** The draft's mintReferral under "btc-10pct" (null under "zsat-note-v1"). Amounts are sats as decimal text. */
+export interface MintDraftReferral {
+  readonly mode: string;
+  readonly paymentSats: string;
+  readonly referralSats: string;
+  readonly referralPaidSats: string;
+  /** "0" when nobody is paid. */
+  readonly referrerPk: string;
+  readonly referrerPayoutScriptHex: string | null;
+  readonly requestedReferrerPk: string | null;
+  /** Always null when withoutReferral is true: the binding was not read. */
+  readonly boundReferrerPk: string | null;
+  readonly ignoredReason: string | null;
+  /** Present, and true, only when the caller passed withoutReferral: true. */
+  readonly withoutReferral?: true;
+}
+export function buildMint(options: BuildMintReferralOptions & { readonly [option: string]: any }): any;
 export function scanMintKeys(options: {
   walletSeedHex: string;
   isMintOwnerPk: (ownerPk: string) => boolean | Promise<boolean>;
@@ -374,7 +404,7 @@ export function prepareTransferQuoteRequest(params: {
   outputs: { sats: number | string; scriptHex: string }[];
 }>;
 export function buildTransfer(params: BuildTransferParams): Promise<TransferDraft>;
-export function getConsensusParameters(network: "mainnet" | "signet" | "regtest"): Readonly<{
+export function getConsensusParameters(network: "mainnet" | "signet" | "regtest" | "rehearsal"): Readonly<{
   ANCHOR_REFUND_SATS_PER_SHARE: bigint;
   ATOMIC_PER_SHARE: bigint;
   ATOMIC_PER_ZSAT: bigint;
@@ -638,7 +668,7 @@ export function planFunding(args: {
   outputs: { scriptHex: string; amountSats?: string; sats?: string | bigint }[];
   changeScriptHex: string;
   feeRateSatVb: number;
-  network?: "mainnet" | "signet" | "regtest";
+  network?: "mainnet" | "signet" | "regtest" | "rehearsal";
   ownScriptHexes?: string[];
 }): FundingPlan;
 
@@ -720,7 +750,7 @@ export function verifyNodeEndpointAgreement(options: {
   }>;
 }>;
 /** Returns the async initial scan cursor immediately before the frozen MINT start height. */
-export function initialScanStart(network: "mainnet" | "signet" | "regtest"): Promise<{
+export function initialScanStart(network: "mainnet" | "signet" | "regtest" | "rehearsal"): Promise<{
   readonly height: number;
   readonly leafCount: 0;
   readonly noteRoot: string;

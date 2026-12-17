@@ -7,12 +7,13 @@ import { verifyMintTransactionForTesting } from "./helpers/mint-verifier-testing
 import { replayMarketBlocksWithTestConfiguration } from "../../packages/zsat-core/src/testing/market-replay.mjs";
 import { createMarketChainStateForTesting } from "../../packages/zsat-core/src/testing/market-chain-state.mjs";
 import { rollbackMarketBlocksForTesting } from "../../packages/zsat-core/src/testing/market-blocks.mjs";
-import { MARKET_UNDO_WINDOW_BLOCKS, VERIFICATION_KEY_SHA256 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { MARKET_UNDO_WINDOW_BLOCKS } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { VERIFICATION_KEY_SHA256 } from "../../packages/zsat-core/src/params/verification-key-files.mjs";
 import { M3_V14_STATE_ROOTS, M3_V21_STATE_ROOTS } from "./replay-root-vectors.mjs";
 import { createValidatedTestConfiguration } from "../../packages/zsat-core/src/testing/test-configuration.mjs";
 import { validateListingTerms, validateMultiListingBuyPayment } from "../src/market-listing-verifier.mjs";
 import { countReplayEvents, FORMAL_TRANSACTION_TYPES } from "../src/replay-summary.mjs";
-import { verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import { hashState } from "../../packages/zsat-core/src/state/state-root.mjs";
 import { hashStateV2 } from "../../packages/zsat-core/src/state/state-root-v2.mjs";
 import { createHash } from "node:crypto";
@@ -193,7 +194,7 @@ for (let offset = 0; offset < blocks.length; ) {
     blocks: blocks.slice(offset, offset + currentChunkSize),
     config,
     claimAware: true,
-    verifyClaimOwnerProof,
+    verifyClaimOwnerProof: claimOwnerProofVerifierFor(config.protocol.network),
     verifyMint: async (context) =>
       verifyMintTransactionForTesting(
         {

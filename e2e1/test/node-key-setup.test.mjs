@@ -26,6 +26,7 @@ const CHECKOUT = resolve(import.meta.dirname, "../..");
 const vector = vectorFile.vectors.find((entry) => entry.network === "signet" && entry.nodeIndex === 2);
 const otherVector = vectorFile.vectors.find((entry) => entry.network === "signet" && entry.nodeIndex === 1);
 const regtestVector = vectorFile.vectors.find((entry) => entry.network === "regtest");
+const rehearsalVector = vectorFile.vectors.find((entry) => entry.network === "rehearsal");
 
 const RUNNER = `
 set -euo pipefail
@@ -34,6 +35,8 @@ note() { printf '   %s\\n' "$1"; }
 . "$SETUP_SCRIPT"
 node_key_preflight
 printf 'PREFLIGHT %s\\n' "$NODE_KEY_MODE"
+node_key_check "$APP"
+printf 'CHECKED\\n'
 cd "\${CD_BEFORE_INSTALL:-.}"
 node_key_install
 printf 'RESULT %s|%s|%s\\n' "$NODE_KEY_ORIGIN" "$NODE_KEY_INDEX" "$NODE_SIGN_PK"
@@ -128,6 +131,23 @@ test("NODE_KEY_FILE imports the code, writes meta, deletes the source file and p
     // A second run keeps the key and reads the origin back from meta.
     const again = runSetup(server);
     assert.deepEqual(again.resultLine, { origin: "wallet-v1", index: "2", pubkey: vector.publicKeyHex });
+  });
+});
+
+test("a rehearsal server takes rehearsal codes only, and no other server takes them", async () => {
+  await withServer(async (server) => {
+    const importCode = async (network, entry) =>
+      runSetup(server, { NETWORK: network, NODE_KEY_FILE: await codeFile(server, `${entry.activationCode}\n`) });
+    for (const refusedCode of [await importCode("signet", rehearsalVector), await importCode("rehearsal", vector)]) {
+      assert.notEqual(refusedCode.status, 0);
+      assert.match(refusedCode.stderr, /for another network/);
+    }
+    const result = await importCode("rehearsal", rehearsalVector);
+    assert.equal(result.status, 0, result.output);
+    assert.equal(await readFile(server.key, "utf8"), `${rehearsalVector.secretHex}\n`);
+    // The origin is read back from node-key.meta, which names the network.
+    assert.deepEqual(runSetup(server, { NETWORK: "rehearsal" }).resultLine, result.resultLine);
+    assert.equal(result.resultLine.origin, "wallet-v1");
   });
 });
 
@@ -484,6 +504,34 @@ test("blank and # lines pasted on the terminal are not counted as attempts", asy
       assert.notEqual(stopped.status, 0, JSON.stringify(text));
       assert.match(stopped.stderr, message);
       await assert.rejects(lstat(server.key), { code: "ENOENT" });
+    }
+  });
+});
+
+test("what would stop the key step is found by the check, before the node is stopped", async () => {
+  await withServer(async (server) => {
+    await writeFile(server.key, "not a key", { mode: 0o600 });
+    const damaged = runSetup(server);
+    assert.equal(damaged.status, 1);
+    assert.match(damaged.stderr, /could not read the node signing key/);
+    assert.doesNotMatch(damaged.stdout, /CHECKED/);
+  });
+  await withServer(async (server) => {
+    const codeFile = join(server.root, "code.txt");
+    await writeFile(codeFile, `${vector.activationCode}\n`, { mode: 0o600 });
+    const tool = join(server.root, "app/e2e1/node-api");
+    await mkdir(tool, { recursive: true });
+    server.app = join(server.root, "app");
+    for (const [source, reason] of [
+      ["process.exit(1);", /cannot import a node activation code/],
+      ['const commands = ["import"]; process.exit(commands.length);', /not accepted by the validator tool/],
+    ]) {
+      await writeFile(join(tool, "node-sign-key.mjs"), source);
+      const refused = runSetup(server, { NODE_KEY_FILE: codeFile });
+      assert.equal(refused.status, 1);
+      assert.match(refused.stderr, reason);
+      assert.doesNotMatch(refused.stdout, /CHECKED/);
+      assert.doesNotMatch(refused.stdout + refused.stderr, new RegExp(vector.activationCode));
     }
   });
 });

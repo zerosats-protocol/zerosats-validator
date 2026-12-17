@@ -226,7 +226,12 @@ test("the network is the wallet's own: a view naming another network, or an unha
       proofKeySha256: { ...VERIFICATION_KEY_CANONICAL_SHA256 },
     },
   };
-  assert.doesNotThrow(() => assertStatusViewMatchesProtocol(mainnetView, "mainnet"));
+  // Its proof keys are not pinned yet either, so no node status can pass until the ceremony's keys are.
+  assert.throws(
+    () => assertStatusViewMatchesProtocol(mainnetView, "mainnet"),
+    mismatchOn("protocol.proofKeySha256.claimOwner"),
+  );
+  assert.doesNotThrow(() => assertStatusViewMatchesProtocol({ config: mainnetView.config }, "mainnet"));
   // Signet has fixed its treasury: a signet view with another treasury is a mismatch.
   const signetView = {
     config: {

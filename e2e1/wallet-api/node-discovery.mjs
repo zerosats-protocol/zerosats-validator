@@ -1,4 +1,5 @@
 import { parseStatusViewMapEntries } from "../../packages/zsat-core/src/status-view-raw.mjs";
+import { areWalletRuleDocuments, isWalletLaunchPhase } from "./wallet-network-rules.mjs";
 import { referrerPayoutSeq } from "../../packages/zsat-core/src/rules/referrer-payout-seq.mjs";
 import { mintReferralFacts } from "../src/wallet-preview-browser.mjs";
 import {
@@ -64,7 +65,9 @@ function chooseEndpoints(endpoints, cryptoApi) {
 // from a release before rule version 2 (PRE_UPGRADE).
 const UPGRADE_STATUSES = new Set(["CURRENT", "UPGRADE_REQUIRED", "OUTDATED"]);
 
+// A node whose rule documents or phase two opening height are not this wallet's counts as OUTDATED.
 function answerUpgradeStatus(body) {
+  if (!areWalletRuleDocuments(body?.ruleDocuments) || !isWalletLaunchPhase(body?.launchPhase)) return "OUTDATED";
   const status = body?.upgrade?.status;
   return UPGRADE_STATUSES.has(status) ? status : "PRE_UPGRADE";
 }

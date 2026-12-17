@@ -2476,6 +2476,7 @@ test(
     assert.equal(differentPaddingEstimate.estimatedVsize, prepared.estimatedVsize);
     assert.equal(differentPaddingEstimate.estimatedPayloadBytes, prepared.estimatedPayloadBytes);
     const proof = await createClaimOwnerProof({
+      network: "regtest",
       ownerId,
       claimPayloadHash: prepared.claimPayloadHash,
       spendSecret: mint.keys.buyerSpendSecret,
@@ -2572,6 +2573,7 @@ test(
     };
     const prepared = await prepareClaim({ ...intent, recordIds: [] });
     const proof = await createClaimOwnerProof({
+      network: "regtest",
       ownerId,
       claimPayloadHash: prepared.claimPayloadHash,
       spendSecret: mint.keys.buyerSpendSecret,
@@ -2666,6 +2668,7 @@ test(
       proofResults.push({
         ownerId,
         proof: await createClaimOwnerProof({
+          network: "regtest",
           ownerId,
           claimPayloadHash: prepared[index].claimPayloadHash,
           spendSecret,
@@ -2711,6 +2714,7 @@ test(
       taprootProofs.push({
         ownerId,
         proof: await createClaimOwnerProof({
+          network: "regtest",
           ownerId,
           claimPayloadHash: taprootPrepared[index].claimPayloadHash,
           spendSecret,

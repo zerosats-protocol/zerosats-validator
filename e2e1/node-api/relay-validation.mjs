@@ -1,17 +1,16 @@
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { payloadHbodyMatches } from "../../packages/zsat-core/src/state/market-payload-validation.mjs";
 import { decodeZsatPayload } from "../src/market-payload.mjs";
 import { verifyListingProof, verifyStakeProof, verifyTransferProof } from "../src/market-proof-verifier.mjs";
+import { verificationKeyPathFor } from "../src/proof-key-files.mjs";
 import { relayPayoutScriptFor } from "../wallet-api/relay-rules.mjs";
 
-const DEFAULT_VERIFICATION_KEY_PATH = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "../build/transfer2x2-referral/verification_key.json",
-);
+const SPEND_CIRCUIT = "transfer2x2-referral";
 
 /** The proof check of each payload type that spends notes, for relay-spend-guard.mjs. */
-export function createRelaySpendVerifiers({ config, verificationKeyPath = DEFAULT_VERIFICATION_KEY_PATH } = {}) {
+export function createRelaySpendVerifiers({
+  config,
+  verificationKeyPath = verificationKeyPathFor(SPEND_CIRCUIT, config.protocol.network),
+} = {}) {
   return Object.freeze({
     TRANSFER: (payload) => verifyTransferProof({ payload, config, verificationKeyPath }),
     LIST: (payload) => verifyListingProof({ payload, config, verificationKeyPath }),
@@ -19,8 +18,9 @@ export function createRelaySpendVerifiers({ config, verificationKeyPath = DEFAUL
   });
 }
 
-export function createRelayDraftValidator({ config, verificationKeyPath = DEFAULT_VERIFICATION_KEY_PATH } = {}) {
+export function createRelayDraftValidator({ config } = {}) {
   if (!config?.protocol) throw new TypeError("relay validation requires the node protocol config");
+  const verificationKeyPath = verificationKeyPathFor(SPEND_CIRCUIT, config.protocol.network);
 
   return async ({ draft, quote }) => {
     let payload;

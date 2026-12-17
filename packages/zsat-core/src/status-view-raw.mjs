@@ -13,6 +13,8 @@ import {
   getMintStartHeight,
   assertSupportedNetwork,
 } from "./params/consensus.mjs";
+import { ruleDocumentsStatusField } from "./rules/rule-documents.mjs";
+import { launchPhaseFor, launchPhaseStatusField } from "./params/launch-phase.mjs";
 import { allowedListRefHeights, predictListingHeight } from "./rules/list-ref-heights.mjs";
 import { activeRuleVersionAt, getNodeUpgradeStatus } from "./state/upgrade-enforcement.mjs";
 import { isInWalletQuietPeriod } from "./state/upgrade-voting.mjs";
@@ -142,7 +144,16 @@ export function publicListing(listing) {
 }
 
 /** The node's GET /status-view: public chain state at the snapshot height, nothing about any client. */
-export function createStatusViewRaw({ ledger, nodeLedger, height, stateRoot, network, referralMode = undefined }) {
+export function createStatusViewRaw({
+  ledger,
+  nodeLedger,
+  height,
+  stateRoot,
+  network,
+  referralMode = undefined,
+  // Only tests pass another network's phases.
+  launchPhase = launchPhaseFor(network),
+}) {
   assertSupportedNetwork(network);
   if (!Number.isSafeInteger(height) || height < 0) throw new TypeError("a nonnegative height is required");
   const mint = createMintStatusView({ state: ledger, height, network, referralMode });
@@ -180,6 +191,12 @@ export function createStatusViewRaw({ ledger, nodeLedger, height, stateRoot, net
     referrers: jsonSafe(ledger.referrers ?? new Map()),
     referralBindings: jsonSafe(ledger.referralBindings ?? new Map()),
     ...statusRuleState(nodeLedger, height),
+    ...ruleDocumentsStatusField(network),
+    ...launchPhaseStatusField(launchPhase, {
+      height,
+      mintCloseHeight: ledger.mintCloseHeight,
+      ruleVersionAt: (blockHeight) => activeRuleVersionAt(nodeLedger, blockHeight),
+    }),
   };
 }
 
@@ -234,6 +251,8 @@ export function buildStatusView(statusRaw, { network, config, proofKeys = {} }) 
     // Taken from the node; wallets check them against other nodes (verifyNodeEndpointAgreement) before trading.
     ...(statusRaw.ruleVersion === undefined ? {} : { ruleVersion: statusRaw.ruleVersion }),
     ...(statusRaw.upgrade === undefined ? {} : { upgrade: { ...statusRaw.upgrade } }),
+    ...(statusRaw.launchPhase === undefined ? {} : { launchPhase: { ...statusRaw.launchPhase } }),
+    ...(statusRaw.ruleDocuments === undefined ? {} : { ruleDocuments: { ...statusRaw.ruleDocuments } }),
   };
 }
 

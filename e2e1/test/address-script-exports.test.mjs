@@ -9,7 +9,7 @@ import { isAllowedPayoutScriptHex } from "../../packages/zsat-core/src/encoding/
 import { createStakePayload } from "../../packages/zsat-core/src/encoding/market-payload-staking.mjs";
 import { encodeSegwitAddress } from "../../packages/zsat-core/src/encoding/bech32.mjs";
 
-const NETWORKS = ["mainnet", "signet", "regtest"];
+const NETWORKS = ["mainnet", "signet", "regtest", "rehearsal"];
 const SCRIPTS = [
   // Official scriptPubKey vectors from https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki.
   // The conversion test applies each network's configured HRP.

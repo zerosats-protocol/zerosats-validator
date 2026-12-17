@@ -15,6 +15,9 @@ import {
 import { createCancelPayload } from "../src/market-payload.mjs";
 import { replayMarketBlocksForTesting } from "./helpers/market-replay-testing.mjs";
 import { statusView } from "../node-api/views.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const H = 2_116;
 const LISTINGS = ["a1", "b2", "c3"].map((byte) => byte.repeat(32));
@@ -30,6 +33,7 @@ function lockedV2Voting() {
     digests.push({ stakeTxid, height: 100 });
   }
   const nodeLedger = {
+    ruleVersions: RULE_VERSIONS,
     stakes,
     params: { digestIntervalBlocks: 100_000 },
     digests,
@@ -73,6 +77,7 @@ function replayOptions() {
     },
     initialLedger,
     initialNodeLedger: {
+      ruleVersions: RULE_VERSIONS,
       stakes: new Map(),
       params: { digestIntervalBlocks: 100_000 },
       digests: [],

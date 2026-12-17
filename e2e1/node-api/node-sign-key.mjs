@@ -8,7 +8,7 @@ import { loadNodeSigningSecret } from "./digest-automation.mjs";
 import { parseNodeActivationCode } from "../../packages/zsat-core/src/encoding/node-activation-code.mjs";
 
 const SECRET_HEX_PATTERN = /^(?:[0-9a-f]{2}){32}$/i;
-const NETWORKS = ["mainnet", "signet", "regtest"];
+const NETWORKS = ["mainnet", "signet", "regtest", "rehearsal"];
 // An activation code file is one line plus a comment; anything far larger is not one.
 const MAX_ACTIVATION_INPUT_BYTES = 4096;
 

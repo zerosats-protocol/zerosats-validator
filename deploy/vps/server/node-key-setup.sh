@@ -29,6 +29,7 @@ _NK_BECH32_CHARSET="qpzry9x8gf2tvdw0s3jn54khce6mua7l"
 case "$NETWORK" in
   mainnet) _NK_HRP=zsnodesecret ;;
   signet) _NK_HRP=tzsnodesecret ;;
+  rehearsal) _NK_HRP=pzsnodesecret ;;
   regtest) _NK_HRP=rzsnodesecret ;;
   *) die "node key setup: unknown network $NETWORK" ;;
 esac
@@ -92,7 +93,7 @@ _nk_code_line() {
   local hrp="${found%1*}" data="${found##*1}"
   if [[ "$hrp" != "$_NK_HRP" ]]; then
     case "$hrp" in
-      zsnodesecret | tzsnodesecret | rzsnodesecret) _NK_REASON="this activation code is for another network (this server runs $NETWORK)" ;;
+      zsnodesecret | tzsnodesecret | rzsnodesecret | pzsnodesecret) _NK_REASON="this activation code is for another network (this server runs $NETWORK)" ;;
       *) _NK_REASON="not a node activation code (it must start with ${_NK_HRP}1)" ;;
     esac
     return 1
@@ -192,7 +193,7 @@ node_key_read_meta() {  # strict line-by-line parse, never sourced; sets _NK_MET
   [[ -f "$NODE_KEY_META" && ! -L "$NODE_KEY_META" ]] || return 1
   while IFS= read -r line || [[ -n "$line" ]]; do
     if [[ "$line" =~ ^source=(wallet-v1|random|unknown)$ ]]; then _NK_META_SOURCE=${BASH_REMATCH[1]}
-    elif [[ "$line" =~ ^network=(mainnet|signet|regtest)$ ]]; then _NK_META_NETWORK=${BASH_REMATCH[1]}
+    elif [[ "$line" =~ ^network=(mainnet|signet|regtest|rehearsal)$ ]]; then _NK_META_NETWORK=${BASH_REMATCH[1]}
     elif [[ "$line" =~ ^index=([0-9]{1,10})?$ ]]; then _NK_META_INDEX=${BASH_REMATCH[1]}
     elif [[ "$line" =~ ^pubkey=([0-9a-f]{64})$ ]]; then _NK_META_PUBKEY=${BASH_REMATCH[1]}
     else return 1
@@ -213,6 +214,24 @@ _nk_write_meta() {  # _nk_write_meta <source> <index or empty> <pubkey>; root-ow
 
 _nk_tool() {  # runs the validator's node-sign-key tool as the node user; stdin passes through
   (cd "$APP/e2e1" && $NODE_KEY_RUN_AS "$NODE_BIN" node-api/node-sign-key.mjs "$@")
+}
+
+# node_key_check <validator directory>: what node_key_install would stop on, asked of the version about to be installed
+# while the old one still runs.
+node_key_check() {
+  local APP=$1 status=0  # _nk_tool runs the tool in APP
+  [[ -e "$APP/e2e1/node-api/node-sign-key.mjs" ]] || return 0
+  case "$NODE_KEY_MODE" in
+    keep) _nk_tool pubkey --in "$STATE/node-sign.key" >/dev/null || die "could not read the node signing key" ;;
+    import)
+      grep -q '"import"' "$APP/e2e1/node-api/node-sign-key.mjs" \
+        || die "this validator package cannot import a node activation code; deploy a newer validator"
+      _nk_quiet
+      printf '%s\n' "$NODE_KEY_CODE" | _nk_tool inspect --network "$NETWORK" >/dev/null || status=1
+      _nk_loud
+      ((status == 0)) || die "the activation code was not accepted by the validator tool (error above)"
+      ;;
+  esac
 }
 
 # A failed replacement puts the old key back where it was (Fable review 18 M-3), unless a new key file appeared anyway.

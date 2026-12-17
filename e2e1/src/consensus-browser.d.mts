@@ -12,7 +12,7 @@ export declare function bitcoinAddressToScriptHex(address: string, network: Zsat
 export declare function scriptHexToBitcoinAddress(scriptHex: string, network: ZsatNetwork): string;
 export function validateNodeApiUrl(
   apiUrl: string | undefined | null,
-  network: "mainnet" | "signet" | "regtest",
+  network: "mainnet" | "signet" | "regtest" | "rehearsal",
 ): string;
 /** Root of the note tree over `leaves` (commitments as decimal field strings, in tree order); depth defaults to
  * NOTE_TREE_DEPTH. It is the function the node's replay uses for the note tree. */
@@ -51,6 +51,7 @@ export {
   buildDerivationMessage,
   isOfficialOrigin,
   deriveSpendKeys,
+  deriveReferralViewPk,
   estimatePassphraseKdfMs,
   verifyDeterministicSignatures,
   signDerivationMessageTwice,
@@ -63,7 +64,7 @@ export {
 } from "./market-key-derivation-primitives-browser.mjs";
 export declare function describePsbt(
   psbtBase64: string,
-  options: { network: "mainnet" | "signet" | "regtest"; ownScriptHexes?: string[] },
+  options: { network: "mainnet" | "signet" | "regtest" | "rehearsal"; ownScriptHexes?: string[] },
 ): Array<{
   index: number;
   address: string | null;

@@ -88,7 +88,7 @@ node ceremony/pin.mjs --ceremony=$C --build=$B --ptau=<ptau>
 node ceremony/pin.mjs --ceremony=ceremony-out --build=ceremony-out/build --ptau=/data/powersOfTau28_hez_final_17.ptau
 ```
 脚本会先核对 R1CS 和 ptau 哈希，验证全部最终 zkey 的贡献链、信标及导出的 VK，全部通过后才安装。
-它会把两个 VK 复制到 `build/<电路>/verification_key.json`，并改写 `packages/zsat-core/src/params/consensus.mjs` 里的 `VERIFICATION_KEY_SHA256`。然后：
+它会把两个 VK 复制到 `build/<电路>/verification_key.json`，并改写 `packages/zsat-core/src/params/verification-key-files.mjs` 里的 `VERIFICATION_KEY_SHA256`。然后：
 - 证明者用的 zkey 换成 `final/*.zkey`，重新打浏览器包；
 - 跑 `npm run check`，按正常流程评审后合入 main。
 

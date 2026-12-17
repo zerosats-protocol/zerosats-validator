@@ -49,7 +49,7 @@ import { buildCommitmentSources } from "../node-api/chain-follower.mjs";
 import { proveWithPlannedChange } from "./helpers/proof-carrier-change.mjs";
 import { h2TestSecret } from "./helpers/h2-test-secrets.mjs";
 import { finishScript, reportScriptError } from "./lib/script-exit.mjs";
-import { createClaimOwnerProof, verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { createClaimOwnerProof, claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import { replayMintChainWithTestConfiguration } from "./lib/replay-mint-chain-testing.mjs";
 import { extractMarketBlocks } from "../src/market-chain-replay.mjs";
 import { replayMarketBlocksWithTestConfiguration } from "../../packages/zsat-core/src/testing/market-replay.mjs";
@@ -117,6 +117,7 @@ import { createValidatedTestConfiguration } from "../../packages/zsat-core/src/t
 import { M4_ONE_FIFTH_TEST_PARAMETERS } from "./m4-one-fifth-test-parameters.mjs";
 import { M4_COVERAGE_SMOKE_PARAMETERS } from "./m4-coverage-test-parameters.mjs";
 import { statusViewReferrer } from "../src/wallet-preview-browser.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TEST_VIEW_SEED_HEX = "08e2c3".padEnd(64, "0");
@@ -737,6 +738,7 @@ try {
       prepared.owners.map(async (ownerId) => ({
         ownerId,
         proof: await createClaimOwnerProof({
+          network: "regtest",
           ownerId,
           claimPayloadHash: prepared.claimPayloadHash,
           spendSecret: keyByOwner.get(ownerId),
@@ -834,6 +836,7 @@ try {
       stakeSeedPrepared.owners.map(async (ownerId) => ({
         ownerId,
         proof: await createClaimOwnerProof({
+          network: "regtest",
           ownerId,
           claimPayloadHash: stakeSeedPrepared.claimPayloadHash,
           spendSecret: keyByOwner.get(ownerId),
@@ -912,6 +915,7 @@ try {
         noRefPrepared.owners.map(async (ownerId) => ({
           ownerId,
           proof: await createClaimOwnerProof({
+            network: "regtest",
             ownerId,
             claimPayloadHash: noRefPrepared.claimPayloadHash,
             spendSecret: "56",
@@ -976,6 +980,7 @@ try {
         prepared.owners.map(async (ownerId) => ({
           ownerId,
           proof: await createClaimOwnerProof({
+            network: "regtest",
             ownerId,
             claimPayloadHash: prepared.claimPayloadHash,
             spendSecret: keyByOwner.get(ownerId),
@@ -1034,6 +1039,7 @@ try {
       tradePrepared.owners.map(async (ownerId) => ({
         ownerId,
         proof: await createClaimOwnerProof({
+          network: "regtest",
           ownerId,
           claimPayloadHash: tradePrepared.claimPayloadHash,
           spendSecret: keyByOwner.get(ownerId),
@@ -1132,7 +1138,7 @@ try {
         blocks: rawBlocks,
         config,
         claimAware: true,
-        verifyClaimOwnerProof,
+        verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
         ...(replayCursorHeight >= 0 && marketReplay
           ? {
               initialLedger: marketReplay.ledger,
@@ -1154,13 +1160,11 @@ try {
             testConfiguration,
           ),
         verifyStake: async (context) => {
-          return verifyStakeProof({
-            payload: context.payload,
-            verificationKeyPath: stakeVkPath,
-          });
+          return verifyStakeProof({ network: "regtest", payload: context.payload, verificationKeyPath: stakeVkPath });
         },
         verifyTransfer: async (context) => {
           return verifyTransferProof({
+            network: "regtest",
             payload: context.payload,
             verificationKeyPath: stakeVkPath,
           });
@@ -2595,6 +2599,7 @@ try {
       e1ClaimPrepared.owners.map(async (ownerId) => ({
         ownerId,
         proof: await createClaimOwnerProof({
+          network: "regtest",
           ownerId,
           claimPayloadHash: e1ClaimPrepared.claimPayloadHash,
           spendSecret: keyByOwner.get(ownerId),
@@ -2929,6 +2934,7 @@ try {
     const proof =
       proofOverride ??
       (await createClaimOwnerProof({
+        network: "regtest",
         ownerId: referralOwnerPk,
         claimPayloadHash: prepared.claimPayloadHash,
         spendSecret: referralKey.buyerSpendSecret.toString(),
@@ -3666,6 +3672,7 @@ function buildStakeScanBlock({ stake, blocks, marketReplay, config }) {
     [transaction],
     marketReplay.nodeLedger.stakes,
     marketReplay.ledger.listings,
+    { maxRuleVersion: ruleVersionsFor("regtest").maxSupportedVersion },
   );
   const records = decoded.stakeProof.outputCommitments.map((commitmentValue) => {
     const commitment = String(commitmentValue);

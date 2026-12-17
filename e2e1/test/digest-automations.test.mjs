@@ -10,10 +10,14 @@ import {
   MAX_SERVED_STAKES,
   assignStakeStateFiles,
   combineDigestAutomations,
+  discardDigestStateFiles,
   parseServedStakeTxids,
   stakeStateFile,
 } from "../node-api/digest-automations.mjs";
 import { implementedUpgradeRuleHash } from "../../packages/zsat-core/src/params/upgrade-rule-hashes.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const NODE_PK = "02".repeat(32);
 const OURS = "11".repeat(32);
@@ -28,6 +32,7 @@ function chain(stakes, height = 200) {
   const snapshot = {
     height,
     nodeLedger: {
+      ruleVersions: RULE_VERSIONS,
       stakes: new Map(stakes.map((entry) => [entry.stakeTxid, entry])),
       latestDigestHeightByStakeTxid: new Map(),
       upgradeVoting: { proposals: [] },
@@ -223,6 +228,20 @@ test("the configured state file stays with the stake it already records, whereve
       join(directory, "absent.json"),
     );
     assert.deepEqual([...(await assignStakeStateFiles(null, [OURS]))], [[OURS, null]]);
+  });
+});
+
+test("discarding the DIGEST state removes every stake's state file and nothing else", async () => {
+  await withDirectory(async (directory) => {
+    const base = join(directory, "digest-state.json");
+    await discardDigestStateFiles(base);
+    await discardDigestStateFiles(join(directory, "missing", "digest-state.json"));
+    const kept = ["digest-state-notes.json", `other-${OURS}.json`, `digest-state-${OURS}.json.bak`, "relay.json"];
+    for (const name of ["digest-state.json", `digest-state-${OURS}.json`, `digest-state-${STRANGER}.json`, ...kept]) {
+      await writeFile(join(directory, name), "{}");
+    }
+    await discardDigestStateFiles(base);
+    assert.deepEqual((await readdir(directory)).sort(), kept.sort());
   });
 });
 

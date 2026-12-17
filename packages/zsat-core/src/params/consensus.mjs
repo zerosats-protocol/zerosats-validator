@@ -35,6 +35,27 @@ const TEST_NO_REFERRER_REWARD_OWNER_ID = "62750820659510626930251919528447713931
 // consensus input. Test networks only; the mainnet key is generated offline at M12.
 const TEST_NO_REFERRER_REWARD_VIEW_PK_HEX = "e15a069ba7da814ea39d2372312dde31459f0d974a32123864bb96a1b3e20b6d";
 
+// The asset id every circuit fixes (transfer2x2-referral.circom and hold.circom: assetId === 0). A note with another
+// one could never be spent, so it is every network's, and not a value of NETWORK_MINT_PARAMETERS: nodes publish that
+// table in /params, and a website refuses a node whose table has a field its own has not.
+export const CIRCUIT_ASSET_ID = 0;
+
+const MAINNET_MINT_PARAMETERS = Object.freeze({
+  ...CONSENSUS_MINT_ECONOMICS,
+  mintStartHeight: null, // FROZEN_BEFORE_MINT: must be set before mainnet release.
+  durationBlocks: 12_096,
+  stageShares: MINT_STAGE_SHARES,
+  totalShares: MINT_TOTAL_SHARES,
+  treasuryAddress: "",
+  voucherPoolAddress: "",
+  voucherHotPayoutAddress: "",
+  // Mainnet genesis rule (project decision 2026-12-07): no referral ZSAT note, so no no-referrer reward owner.
+  noReferrerRewardOwnerId: "",
+  noReferrerRewardViewPkHex: "",
+  mintReferralMode: "btc-10pct",
+  mintReferralModeSelectable: false,
+});
+
 export const NETWORK_MINT_PARAMETERS = Object.freeze({
   regtest: Object.freeze({
     ...CONSENSUS_MINT_ECONOMICS,
@@ -69,20 +90,17 @@ export const NETWORK_MINT_PARAMETERS = Object.freeze({
     mintReferralMode: "zsat-note-v1",
     mintReferralModeSelectable: false,
   }),
-  mainnet: Object.freeze({
-    ...CONSENSUS_MINT_ECONOMICS,
-    mintStartHeight: null, // FROZEN_BEFORE_MINT: must be set before mainnet release.
-    durationBlocks: 12_096,
-    stageShares: MINT_STAGE_SHARES,
-    totalShares: MINT_TOTAL_SHARES,
-    treasuryAddress: "",
-    voucherPoolAddress: "",
-    voucherHotPayoutAddress: "",
-    // Mainnet genesis rule (project decision 2026-12-07): no referral ZSAT note, so no no-referrer reward owner.
-    noReferrerRewardOwnerId: "",
-    noReferrerRewardViewPkHex: "",
-    mintReferralMode: "btc-10pct",
-    mintReferralModeSelectable: false,
+  mainnet: MAINNET_MINT_PARAMETERS,
+  // The public rehearsal of the mainnet launch, on Bitcoin signet: mainnet's rules with a seven-day mint and its own
+  // addresses, so a rule change on mainnet always reaches the rehearsal. Every address is named here, so that filling
+  // in mainnet's can never fill in the rehearsal's (test/rehearsal-network.test.mjs).
+  rehearsal: Object.freeze({
+    ...MAINNET_MINT_PARAMETERS,
+    mintStartHeight: 336_130,
+    durationBlocks: 1_008,
+    treasuryAddress: "tb1pktycv6egzukfctfhggqac764uy7a67fl6szd0l2hge7pv52l6tcqlt044z",
+    voucherPoolAddress: "tb1p7h8haq57weg34vvf05qke5zvk8f3f2d377r9k4x7lrxk66cr4lhqz9vl4m",
+    voucherHotPayoutAddress: "tb1pnlk3k3w4smg9mdyh4elguxf8cfl0drlugnula6t3l08ne6zf9tcqn0459u",
   }),
 });
 
@@ -230,6 +248,7 @@ export const MAX_MINT_SHARES_PER_TX = 20;
 // Rule version 2 (docs/rules/zsat-rules-v2.md, project decision) changes no number: every per-version table repeats
 // the version 1 values. Rule version 3 (docs/rules/zsat-rules-v3.md, project decision) changes no number
 // either; it changes who can open an upgrade proposal (state/upgrade-voting.mjs).
+// Both numbers are those of regtest and signet; params/rule-versions.mjs holds every network's.
 export const GENESIS_RULE_VERSION = 1;
 export const MAX_SUPPORTED_RULE_VERSION = 3;
 export const VOUCHERS_PER_MINT = 5;
@@ -247,6 +266,8 @@ const MIN_LOT_PRICE_SATS_BY_RULE_VERSION = new Map([
   [GENESIS_RULE_VERSION, MIN_LOT_PRICE_SATS],
   [2, MIN_LOT_PRICE_SATS],
   [3, MIN_LOT_PRICE_SATS],
+  // Mainnet's genesis version (params/rule-versions.mjs).
+  [4, MIN_LOT_PRICE_SATS],
 ]);
 for (let ruleVersion = GENESIS_RULE_VERSION; ruleVersion <= MAX_SUPPORTED_RULE_VERSION; ruleVersion += 1) {
   if (!MIN_LOT_PRICE_SATS_BY_RULE_VERSION.has(ruleVersion)) {
@@ -359,12 +380,41 @@ export const VERIFICATION_KEY_CANONICAL_SHA256 = Object.freeze({
 });
 // The pay-to-anchor marker output every protocol carrier transaction includes.
 export const P2A_MARKER_SCRIPT_HEX = "51024e73";
-export const VERIFICATION_KEY_SHA256 = Object.freeze({
-  claimOwner: "de394b7123c289c5104a8ee9ff4b38746d926ba83abec8b706f1b1a8c7537582",
-  transfer2x2Referral: "d4064181ea5a3a04f996b75e7fc416c4607abfc70de23d5cbe190e30d7a20bbe",
-  // chat-01 hold.circom, depth-32 trees, local test ceremony on a 2^17 ptau (not consensus; used by the chat relay).
-  hold: "5c839fc31865cd602c4c14b9323f78b7861ea41e5bd98c4ec1eb2691933f70eb",
+// Mainnet's proof keys come from the launch ceremony, whose pin step (ceremony/pin.mjs) fills in this block and the one
+// in params/verification-key-files.mjs. The table above is for the development keys of regtest and signet and never
+// changes with it. An empty value means not pinned yet: a mainnet node, replay or wallet refuses to run
+// (params/mainnet-launch-guard.mjs).
+export const MAINNET_VERIFICATION_KEY_CANONICAL_SHA256 = Object.freeze({
+  claimOwner: "",
+  transfer2x2Referral: "",
 });
+// The same for the rehearsal's own keys. The project made them alone, so it could forge proofs with them: they are for
+// the rehearsal, whose tokens are worth nothing, and the launch guard refuses them on mainnet.
+export const REHEARSAL_VERIFICATION_KEY_CANONICAL_SHA256 = Object.freeze({
+  claimOwner: "875a4dad4c4234216c7146bd47b729f8a748a1c72ca22e13932f3a12fe98f854",
+  transfer2x2Referral: "da7a2540284dc625cabb4bb64b2dd5e3fd8ca6570c7be9cf553ba7ff48dfcac3",
+});
+// The set of proof keys each network uses.
+export const NETWORK_PROOF_KEY_SET = Object.freeze({
+  mainnet: "mainnet",
+  regtest: "development",
+  signet: "development",
+  rehearsal: "rehearsal",
+});
+const VERIFICATION_KEY_CANONICAL_SHA256_BY_SET = Object.freeze({
+  development: VERIFICATION_KEY_CANONICAL_SHA256,
+  rehearsal: REHEARSAL_VERIFICATION_KEY_CANONICAL_SHA256,
+  mainnet: MAINNET_VERIFICATION_KEY_CANONICAL_SHA256,
+});
+// Networks that launch with mainnet's rules: mainnet and its rehearsal.
+const MAINNET_RULE_NETWORKS = Object.freeze(["mainnet", "rehearsal"]);
+export function hasMainnetRules(network) {
+  return MAINNET_RULE_NETWORKS.includes(assertSupportedNetwork(network));
+}
+/** SHA-256 of each consensus key's canonical JSON, for one network. */
+export function verificationKeyCanonicalSha256For(network) {
+  return VERIFICATION_KEY_CANONICAL_SHA256_BY_SET[NETWORK_PROOF_KEY_SET[assertSupportedNetwork(network)]];
+}
 // Transfer-circuit note derivation. The nullifier tag and output-rho domain are also fixed constants in
 // circuits/transfer2x2-referral.circom; a test asserts that both copies agree.
 // Depth of the unified note tree; transfer2x2-referral.circom fixes the same depth.
@@ -381,7 +431,19 @@ export const REFUND_RHO_DOMAIN = 6508617716810206805n;
 // Market buyer and unstake-return note rho domains are fixed across supported networks.
 export const BUY_RHO_DOMAIN = 6508617716810206806n;
 export const UNSTAKE_RHO_DOMAIN = 6508617716810206807n;
+// MINT and CLAIM note rho domains. The rules read them from the config, which must equal these values
+// (params/market-config.mjs): a node with another value would derive other notes and leave the chain.
+export const MINT_RHO_DOMAIN = 6508617716810206804n;
+export const CLAIM_RHO_DOMAIN = 6508617716810206808n;
 export const MIN_STAKE_ATOMIC = 10_000_000_000_000n;
+const MAINNET_MARKET_PARAMETERS = Object.freeze({
+  noReferrerPayoutScriptHex: "",
+  minimumStakeAtomic: MIN_STAKE_ATOMIC,
+  minimumNodes: 10,
+  openFallbackDelayBlocks: 1_008,
+  fallbackMinimumNodes: 1,
+  marketWarmupBlocks: 144,
+});
 export const NETWORK_MARKET_PARAMETERS = Object.freeze({
   regtest: Object.freeze({
     noReferrerPayoutScriptHex: "51209e3da9e7034f292933c7d6f69d3fb2d11a6804675fe07b348fe73359f7818b60",
@@ -399,13 +461,10 @@ export const NETWORK_MARKET_PARAMETERS = Object.freeze({
     fallbackMinimumNodes: 1,
     marketWarmupBlocks: 36,
   }),
-  mainnet: Object.freeze({
-    noReferrerPayoutScriptHex: "",
-    minimumStakeAtomic: MIN_STAKE_ATOMIC,
-    minimumNodes: 10,
-    openFallbackDelayBlocks: 1_008,
-    fallbackMinimumNodes: 1,
-    marketWarmupBlocks: 144,
+  mainnet: MAINNET_MARKET_PARAMETERS,
+  rehearsal: Object.freeze({
+    ...MAINNET_MARKET_PARAMETERS,
+    noReferrerPayoutScriptHex: "51207c92a1bed2c5748e4d92b448bf42c194e275341c176e41d4bf52a8380de5d09b",
   }),
 });
 // Project decision: the minimum stake is a fixed amount per network and changes only through a protocol upgrade (no
@@ -421,6 +480,7 @@ const MIN_STAKE_ATOMIC_BY_RULE_VERSION = Object.freeze(
         [GENESIS_RULE_VERSION, parameters.minimumStakeAtomic],
         [2, parameters.minimumStakeAtomic],
         [3, parameters.minimumStakeAtomic],
+        [4, parameters.minimumStakeAtomic],
       ]),
     ]),
   ),
@@ -483,6 +543,13 @@ export const EMERGENCY_MAX_CONCURRENT_PROPOSALS = 8;
 export const UPGRADE_GUARDIAN_BLOCKS_AFTER_SOLD_OUT = 26_280;
 export const UPGRADE_GUARDIAN_MAX_BLOCKS_FROM_START = 78_840;
 export const MIN_VALID_NODES_TO_LOCK_IN = 10;
+const MAINNET_UPGRADE_PARAMETERS = Object.freeze({
+  guardianEnabled: true,
+  anchorNodeSignPkHex: "", // FROZEN_BEFORE_MINT: the mainnet launch guard refuses an empty anchor key.
+  guardianBlocksAfterSoldOut: UPGRADE_GUARDIAN_BLOCKS_AFTER_SOLD_OUT,
+  guardianMaxBlocksFromStart: UPGRADE_GUARDIAN_MAX_BLOCKS_FROM_START,
+  minValidNodesToLockIn: MIN_VALID_NODES_TO_LOCK_IN,
+});
 export const NETWORK_UPGRADE_PARAMETERS = Object.freeze({
   // Regtest keeps the v0.4 stake-vote rule so the frozen M3/M4 fixture chains and their roots stay reproducible.
   regtest: Object.freeze({
@@ -501,12 +568,10 @@ export const NETWORK_UPGRADE_PARAMETERS = Object.freeze({
     guardianMaxBlocksFromStart: UPGRADE_GUARDIAN_MAX_BLOCKS_FROM_START,
     minValidNodesToLockIn: MIN_VALID_NODES_TO_LOCK_IN,
   }),
-  mainnet: Object.freeze({
-    guardianEnabled: true,
-    anchorNodeSignPkHex: "", // FROZEN_BEFORE_MINT: the mainnet launch guard refuses an empty anchor key.
-    guardianBlocksAfterSoldOut: UPGRADE_GUARDIAN_BLOCKS_AFTER_SOLD_OUT,
-    guardianMaxBlocksFromStart: UPGRADE_GUARDIAN_MAX_BLOCKS_FROM_START,
-    minValidNodesToLockIn: MIN_VALID_NODES_TO_LOCK_IN,
+  mainnet: MAINNET_UPGRADE_PARAMETERS,
+  rehearsal: Object.freeze({
+    ...MAINNET_UPGRADE_PARAMETERS,
+    anchorNodeSignPkHex: "d7d5f29e5f07bd6aef9b9e0aa3cce7689816e4abcfee1312dfe17fe8da6206e6",
   }),
 });
 

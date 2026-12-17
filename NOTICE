@@ -21,10 +21,28 @@ Third-party material included in or derived for this repository
   Generated from circomlibjs src/poseidon_constants.json (iden3, GPL-3.0-or-later) by
   e2e1/scripts/generate-poseidon-constants.mjs.
 
+Third-party code compiled into the circuits' wasm files and constraint systems
+-----------------------------------------------------------------------------
+
+The wasm files the project's websites serve under /proof-assets/ are compiled from e2e1/circuits and contain:
+
+* circomlib 2.0.5 (https://github.com/iden3/circomlib), unmodified: the templates in poseidon.circom,
+  poseidon_constants.circom, bitify.circom, comparators.circom, mux1.circom, aliascheck.circom, compconstant.circom and
+  binsum.circom. Copyright 2018 0KIMS association. Their file headers say GPL-3.0-or-later; poseidon.circom and
+  poseidon_constants.circom have no header, and the package says GPL-3.0.
+* The MerkleRoot(depth) template from Shielded Ordinals (MIT, see above).
+* Code that the circom compiler 2.2.3 (https://github.com/iden3/circom, GPL-3.0) puts into every wasm file, through the npm
+  package circom2 0.2.23 (https://github.com/antimatter15/circom, GPL-3.0).
+
+Their complete source is this repository together with the versions of those packages that package-lock.json pins. LICENSE
+has the text of the GPL, version 3. e2e1/package.json has the compile commands, and docs/REHEARSAL-NODE.md shows how to
+compare the results with the served files. There is no warranty.
+
 Third-party dependencies (not included; installed by npm)
 ---------------------------------------------------------
 
 * circomlib (circuit templates included at build time), circomlibjs, snarkjs, ffjavascript, r1csfile, fastfile,
   wasmbuilder, wasmcurves, @iden3/binfileutils, @iden3/bigarray: GPL-3.0-or-later (iden3).
+* circom2 (the circom compiler, used at build time): GPL-3.0 (iden3; npm package by antimatter15).
 * @noble/curves, @noble/hashes, @noble/ciphers, @scure/btc-signer: MIT (Paul Miller).
 * Other transitive dependencies are under MIT, ISC, Apache-2.0, BSD-2-Clause or BSD-3-Clause.

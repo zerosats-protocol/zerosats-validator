@@ -1,23 +1,28 @@
 #!/usr/bin/env bash
-# Zerosats server, one-shot install (signet). Run as root on Ubuntu 22.04/24.04 x86_64, from an unpacked bundle:
+# Zerosats server, one-shot install. Run as root on Ubuntu 22.04/24.04 x86_64, from an unpacked bundle:
 #   sudo PUBLIC_IP=<vps ipv4> [ROLE=official|node] [TOR_MODE=off|onion|all] [WEB_ALLOW_IPS="ip ..."] \
 #     [TLS=letsencrypt|selfsigned] [DOMAIN=<name>] [NODE_PAYOUT_ADDRESS=<tb1...>] [NODE_URLS="https://ip:8443,..."] \
-#     [ORIGIN_INDEX=off|on] [HSTS_MAX_AGE=<seconds, 0 = off>] [NODE_KEY_FILE=<activation code file> | NODE_KEY_SOURCE=random] [NODE_KEY_REPLACE=1] \
+#     [NETWORK=signet|rehearsal|mainnet] [ORIGIN_INDEX=off|on] [RELAY=off|on] [HSTS_MAX_AGE=<seconds, 0 = off>] [NODE_KEY_FILE=<activation code file> | NODE_KEY_SOURCE=random] [NODE_KEY_REPLACE=1] [STOP_NODE_FIRST=1] \
 #     bash install.sh <bundle>
-# ORIGIN_INDEX=on keeps the carrier origin index on disk (SQLite under /var/lib/zsat) instead of in memory; default off.
-# ROLE=official (bundle has web/): website + node + voucher hot wallet. ROLE=node (node-only bundle): node + its API.
+# NETWORK: signet unless given; a server never changes network. What differs per network is in render-config.sh.
+# ORIGIN_INDEX=on keeps the carrier origin index on disk (SQLite under /var/lib/zsat) instead of in memory; default off
+# on signet, on and required on mainnet and the rehearsal.
+# RELAY: whether the node advances fees for fully private transactions; default on on signet, off and required on
+# mainnet and the rehearsal (mainnet's rules on Bitcoin signet).
+# ROLE=official (bundle has web/): website + node + voucher hot wallet (on mainnet and the rehearsal from phase two). ROLE=node (node-only bundle): node + its API.
 # Idempotent: every run converges the server to the same state; re-run it to update code or change settings.
 # Every secret (RPC password, relay carrier seed, bitcoind wallet keys) is generated here and never printed. The node
 # signing key of a new node comes from the wallet's activation code (staking page; NODE_KEY_FILE or pasted on the
 # terminal) or, only with NODE_KEY_SOURCE=random, is generated here; an existing key is kept (node-key-setup.sh).
-# Signet only. Before mainnet the OS is reinstalled and a mainnet variant of this script is written.
+# STOP_NODE_FIRST=1: this run stops the node before the build instead of after it, for a server without the memory to
+# build beside it (build_memory_check). It is not remembered.
+# BITCOIN_VERSION=<release>: replace the installed bitcoind by this release (README, 升级 Bitcoin Core). Not remembered;
+# without it an installed bitcoind stays as it is and a new server gets the pinned release.
+# Mainnet and the rehearsal each go on a freshly installed OS, never on another network's server.
 set -euo pipefail
 umask 022
 
 BUNDLE="$(cd "${1:-$(dirname "$0")/..}" && pwd)"
-NETWORK=signet
-DATADIR=/var/lib/bitcoind-signet
-RPC_PORT=38332
 API_LOCAL_PORT=8080
 API_PUBLIC_PORT=8443
 APP=/opt/zsat
@@ -38,6 +43,9 @@ note() { printf '   %s\n' "$1"; }
 die() { printf '\n\033[31mSTOP: %s\033[0m\n' "$1" >&2; exit 1; }
 cli() { sudo -u bitcoind bitcoin-cli -datadir="$DATADIR" -conf="$DATADIR/bitcoin.conf" "$@"; }
 
+# shellcheck source=render-config.sh
+. "$BUNDLE/deploy/render-config.sh"
+
 # ---------------------------------------------------------------------------------------------------- preflight
 step "checks"
 [[ $EUID -eq 0 ]] || die "run as root (sudo)"
@@ -45,9 +53,7 @@ step "checks"
 . /etc/os-release
 [[ "$ID" == ubuntu && ( "$VERSION_ID" == 22.04 || "$VERSION_ID" == 24.04 ) ]] || die "needs Ubuntu 22.04 or 24.04, found $PRETTY_NAME"
 [[ "$(uname -m)" == x86_64 ]] || die "needs x86_64"
-for f in validator/e2e1/node-api/main.mjs validator/e2e1/config.signet.json; do
-  [[ -e "$BUNDLE/$f" ]] || die "bundle is missing $f (run deploy.sh on the Mac)"
-done
+[[ -e "$BUNDLE/validator/e2e1/node-api/main.mjs" ]] || die "bundle is missing the node code (run deploy.sh on the Mac)"
 
 # Settings persist in $SETTINGS; a value given on the command line wins and is saved for the next run.
 # Refuse redirected or writable configuration roots before reading/writing deployment metadata.
@@ -66,11 +72,14 @@ install -d -o root -g root -m 0700 "$DEPLOY_STATE"
 # Serialize deployment so build publication and firewall reconciliation cannot race.
 exec 9>"$DEPLOY_STATE/install.lock"
 flock -n 9 || die "another installation is running"
-SETTING_KEYS="ROLE PUBLIC_IP DOMAIN TOR_MODE WEB_ALLOW_IPS TLS NODE_PAYOUT_ADDRESS NODE_URLS BITCOIN_VERSION NODE_VERSION ONION_SSH ORIGIN_INDEX HSTS_MAX_AGE"
+choose_network "$SETTINGS" "${NETWORK:-}"
+network_profile "$NETWORK"
+[[ -s "$BUNDLE/validator/e2e1/$NODE_CONFIG" ]] || die "bundle is missing e2e1/$NODE_CONFIG: this validator version is not ready for $NETWORK"
+SETTING_KEYS="ROLE PUBLIC_IP DOMAIN TOR_MODE WEB_ALLOW_IPS TLS NODE_PAYOUT_ADDRESS NODE_URLS NODE_VERSION ONION_SSH ORIGIN_INDEX HSTS_MAX_AGE"
 # The protocol start height is a consensus parameter in the validator now (MINT_START_HEIGHT), not a deploy setting.
 [[ -z "${START_HEIGHT:-}" ]] || die "START_HEIGHT is no longer a setting: the start height is frozen in the validator code"
 declare -A CLI_SET=()
-for key in $SETTING_KEYS; do
+for key in $SETTING_KEYS RELAY BITCOIN_VERSION; do
   if [[ -n "${!key+x}" ]]; then CLI_SET[$key]="${!key}"; fi
 done
 # shellcheck disable=SC1090
@@ -78,10 +87,11 @@ if [[ -f "$SETTINGS" ]]; then . "$SETTINGS"; fi
 unset START_HEIGHT  # an older deploy.conf may still carry it
 for key in "${!CLI_SET[@]}"; do printf -v "$key" '%s' "${CLI_SET[$key]}"; done
 PUBLIC_IP="${PUBLIC_IP:-}"; TOR_MODE="${TOR_MODE:-}"
-WEB_ALLOW_IPS="${WEB_ALLOW_IPS:-}"; TLS="${TLS:-letsencrypt}"; BITCOIN_VERSION="${BITCOIN_VERSION:-}"
+WEB_ALLOW_IPS="${WEB_ALLOW_IPS:-}"; TLS="${TLS:-letsencrypt}"
 NODE_VERSION="${NODE_VERSION:-}"; ONION_SSH="${ONION_SSH:-}"; NODE_PAYOUT_ADDRESS="${NODE_PAYOUT_ADDRESS:-}"
-NODE_URLS="${NODE_URLS:-}"; DOMAIN="${DOMAIN:-}"; ORIGIN_INDEX="${ORIGIN_INDEX:-off}"
-[[ "$ORIGIN_INDEX" == off || "$ORIGIN_INDEX" == on ]] || die "ORIGIN_INDEX must be off or on"
+NODE_URLS="${NODE_URLS:-}"; DOMAIN="${DOMAIN:-}"
+network_settings
+bitcoin_version_check "${CLI_SET[BITCOIN_VERSION]-}"  # not the one that older installers saved in deploy.conf
 # HSTS begin: Strict-Transport-Security on the website (443, ROLE=official only), in seconds. Unset: one day. 0 or empty:
 # no header. No includeSubDomains, no preload. Browsers ignore the header on an IP address and on a connection with a
 # certificate error, so it only takes effect behind a trusted certificate for DOMAIN.
@@ -127,6 +137,9 @@ fi
   for key in $SETTING_KEYS; do
     printf '%s=%q\n' "$key" "${!key}"
   done
+  # Written only where they say something: a server without these lines runs signet with the relay on.
+  if [[ "$NETWORK" != signet ]]; then echo "NETWORK=$NETWORK"; fi
+  if [[ -n "${RELAY:-}" ]]; then echo "RELAY=$RELAY"; fi
 } > "$SETTINGS"
 chmod 0644 "$SETTINGS"
 
@@ -137,12 +150,20 @@ chmod 0644 "$SETTINGS"
 node_key_preflight
 # A hand-set ZSAT_NODE_STAKE_TXID in node.env is checked now as the node reads it: a malformed one stops the run here.
 node_served_stakes_preflight
+[[ -z "${STOP_NODE_FIRST:-}" || "$STOP_NODE_FIRST" == 1 ]] || die "STOP_NODE_FIRST must be 1 or unset"
+build_memory_check
+# An installed server without the hot wallet that the new code needs stops here, before any service is restarted.
+if [[ "$ROLE" == official && -e /etc/systemd/system/zsat-node.service ]] && mainnet_rules; then
+  PHASE_TWO_HEIGHT="$(phase_two_height "$BUNDLE/validator")" || exit 1
+  staged_hot_wallet "$BUNDLE/validator" "$PHASE_TWO_HEIGHT"
+fi
 
 # ---------------------------------------------------------------------------------------------------- base system
 step "packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
 apt-get install -y -q ufw curl ca-certificates gnupg git python3 python3-venv rsync nginx openssl jq snapd unattended-upgrades xz-utils
+node_config_check "$BUNDLE/validator/e2e1/$NODE_CONFIG"   # needs jq
 systemctl enable --now unattended-upgrades >/dev/null 2>&1 || true
 
 step "swap (2 GB)"
@@ -248,14 +269,9 @@ fi
 
 # ---------------------------------------------------------------------------------------------------- Bitcoin Core
 step "Bitcoin Core"
-if [[ -z "$BITCOIN_VERSION" ]]; then
-  BITCOIN_VERSION="$(curl -fsS https://bitcoincore.org/bin/ | grep -oE 'bitcoin-core-[0-9]+\.[0-9]+(\.[0-9]+)?/' \
-    | sed -E 's#bitcoin-core-##; s#/##' | sort -V | tail -1)"
-  [[ -n "$BITCOIN_VERSION" ]] || die "could not read the latest version from bitcoincore.org; set BITCOIN_VERSION"
-fi
-# bitcoind prints e.g. "Bitcoin Core daemon version v32.1.0 bitcoind" while the download is named 32.1: accept a trailing ".0" and text after it.
-if [[ -x /usr/local/bin/bitcoind ]] && /usr/local/bin/bitcoind -version | head -1 | grep -qE "version v${BITCOIN_VERSION//./\\.}(\.0)?( |\$)"; then
+if [[ "$(installed_bitcoin_version)" == "$BITCOIN_VERSION" ]]; then
   note "bitcoind v$BITCOIN_VERSION already installed"
+  bitcoin_version_note
 else
   DL="$(mktemp -d)"
   TARBALL="bitcoin-${BITCOIN_VERSION}-x86_64-linux-gnu.tar.gz"
@@ -264,6 +280,9 @@ else
   curl -fsSL -o "$DL/SHA256SUMS" "$BASE/SHA256SUMS"
   curl -fsSL -o "$DL/SHA256SUMS.asc" "$BASE/SHA256SUMS.asc"
   (cd "$DL" && sha256sum --ignore-missing --check SHA256SUMS | grep -q "^$TARBALL: OK\$") || die "bitcoin tarball checksum mismatch"
+  if [[ -n "$PINNED_BITCOIN_SHA256" ]]; then
+    (cd "$DL" && sha256sum --check --quiet <<<"$PINNED_BITCOIN_SHA256  $TARBALL") || die "the bitcoin tarball is not the pinned one"
+  fi
   git clone -q --depth 1 https://github.com/bitcoin-core/guix.sigs.git "$DL/guix.sigs"
   export GNUPGHOME="$DL/gnupg"; install -d -m 0700 "$GNUPGHOME"
   gpg -q --import "$DL"/guix.sigs/builder-keys/*.gpg 2>/dev/null || true
@@ -300,100 +319,38 @@ fi
 
 [[ -f "$DATADIR/extra.conf" ]] || install -o bitcoind -g bitcoind -m 0640 /dev/null "$DATADIR/extra.conf"
 NEW_CONF="$(mktemp)"
-{
-  cat <<EOF
-# Managed by Zerosats install.sh: changes here are overwritten. Put local additions (addnode=...) in extra.conf.
-signet=1
-server=1
-txindex=0
-prune=10000
-# 300 MB: raising it OOM-killed bitcoind in a 4 GB container (2026-11-03); keep it.
-dbcache=300
-# signet often has no fee estimate; the relay wallet (DIGESTs, relayed txs) then pays 2 sat/vB.
-fallbackfee=0.00002
-maxconnections=24
-listen=0
-includeconf=extra.conf
-
-[signet]
-rpcbind=127.0.0.1
-rpcallowip=127.0.0.1
-rpcport=$RPC_PORT
-$(cat "$ETC/bitcoind-rpcauth.line")
-EOF
-  if [[ "$TOR_MODE" == all ]]; then
-    echo "# TOR_MODE=all: every peer connection and every broadcast goes through Tor (the server IP is not seen)."
-    echo "proxy=127.0.0.1:9050"
-  elif [[ "$TOR_MODE" == onion ]]; then
-    echo "# TOR_MODE=onion: clearnet peers direct, onion peers through Tor. Use TOR_MODE=all to hide the server IP."
-    echo "onion=127.0.0.1:9050"
-  fi
-} > "$NEW_CONF"
+render_bitcoin_conf > "$NEW_CONF"
 CONF_CHANGED=0
 if ! cmp -s "$NEW_CONF" "$DATADIR/bitcoin.conf" 2>/dev/null; then
   install -o bitcoind -g bitcoind -m 0640 "$NEW_CONF" "$DATADIR/bitcoin.conf"; CONF_CHANGED=1
 fi
 rm -f "$NEW_CONF"
 
-cat > /etc/systemd/system/bitcoind-signet.service <<EOF
-[Unit]
-Description=Bitcoin Core (signet) for the Zerosats internal test
-After=network-online.target$( [[ "$TOR_MODE" == off ]] || echo " tor.service")
-Wants=network-online.target$( [[ "$TOR_MODE" == off ]] || echo " tor.service")
-
-[Service]
-User=bitcoind
-Group=bitcoind
-Type=simple
-ExecStart=/usr/local/bin/bitcoind -datadir=$DATADIR -conf=$DATADIR/bitcoin.conf -printtoconsole=0
-Restart=on-failure
-RestartSec=30
-TimeoutStopSec=600
-PrivateTmp=true
-ProtectSystem=full
-NoNewPrivileges=true
-MemoryMax=2G
-
-[Install]
-WantedBy=multi-user.target
-EOF
+render_bitcoind_unit > "/etc/systemd/system/$BITCOIND_UNIT.service"
 systemctl daemon-reload
-systemctl enable bitcoind-signet >/dev/null 2>&1
-if [[ $CONF_CHANGED == 1 ]] || ! systemctl is-active --quiet bitcoind-signet; then systemctl restart bitcoind-signet; fi
+systemctl enable "$BITCOIND_UNIT" >/dev/null 2>&1
+if [[ $CONF_CHANGED == 1 ]] || ! systemctl is-active --quiet "$BITCOIND_UNIT"; then systemctl restart "$BITCOIND_UNIT"; fi
 for _ in $(seq 60); do cli getblockchaininfo >/dev/null 2>&1 && break; sleep 3; done
-cli getblockchaininfo >/dev/null || die "bitcoind RPC does not answer; see sudo tail $DATADIR/signet/debug.log"
+cli getblockchaininfo >/dev/null || die "bitcoind RPC does not answer; see sudo tail $DATADIR/$CHAIN_DIR/debug.log"
+RUNNING_CHAIN="$(cli getblockchaininfo | jq -r .chain)"
+[[ "$RUNNING_CHAIN" == "$CORE_CHAIN" ]] || die "bitcoind runs chain '$RUNNING_CHAIN', not $CORE_CHAIN"
+note "bitcoind $(bitcoind_versions)"
 
 step "node wallets (keys generated inside bitcoind on this server)"
 # zsat-relay: the node's own BTC for paying fees of fully private TRANSFER/LIST (M5 3a).
 # zsat-hot:   the small voucher auto-pay hot wallet (M5 3b); topped up monthly from the 2-of-3 voucher wallet.
-ensure_wallet() {
-  local name="$1"
-  if cli listwallets | jq -e --arg n "$name" 'index($n) != null' >/dev/null; then return; fi
-  if cli listwalletdir | jq -e --arg n "$name" '.wallets | map(.name) | index($n) != null' >/dev/null; then
-    cli loadwallet "$name" true >/dev/null
-  else
-    cli -named createwallet wallet_name="$name" descriptors=true load_on_startup=true >/dev/null
-  fi
-}
-wallet_address() {  # one fixed address per role, created once and remembered (addresses are public)
-  local wallet="$1" role="$2" file="$ETC/$2.address"
-  if [[ ! -s "$file" ]]; then cli -rpcwallet="$wallet" getnewaddress "$role" bech32m > "$file"; fi
-  cat "$file"
-}
+#             Not on mainnet and the rehearsal before phase two.
 ensure_wallet "$RELAY_WALLET"
 RELAY_FUND_ADDRESS="$(wallet_address "$RELAY_WALLET" relay-funding)"
 # Where this node's voucher settlements are paid: the operator's own address if given, else one in zsat-relay.
 PAYOUT_ADDRESS="$NODE_PAYOUT_ADDRESS"
 [[ -n "$PAYOUT_ADDRESS" ]] || PAYOUT_ADDRESS="$(wallet_address "$RELAY_WALLET" node-payout)"
 PAYOUT_CHECK="$(cli validateaddress "$PAYOUT_ADDRESS")"
-[[ "$(jq -r .isvalid <<<"$PAYOUT_CHECK")" == true ]] || die "NODE_PAYOUT_ADDRESS is not a valid signet address"
+[[ "$(jq -r .isvalid <<<"$PAYOUT_CHECK")" == true ]] || die "NODE_PAYOUT_ADDRESS is not a valid $NETWORK address"
 NODE_PAYOUT_SCRIPT="$(jq -r .scriptPubKey <<<"$PAYOUT_CHECK")"
 HOT_ADDRESS=""; HOT_SCRIPT=""
-if [[ "$ROLE" == official ]]; then
-  ensure_wallet "$HOT_WALLET"
-  HOT_ADDRESS="$(wallet_address "$HOT_WALLET" voucher-hot)"
-  HOT_SCRIPT="$(cli -rpcwallet="$HOT_WALLET" getaddressinfo "$HOT_ADDRESS" | jq -r .scriptPubKey)"
-fi
+# Mainnet and the rehearsal do it once Node.js is there, which says whether the new code needs it.
+if [[ "$ROLE" == official ]] && ! mainnet_rules; then set_up_hot_wallet "$BUNDLE/validator"; fi
 
 # ---------------------------------------------------------------------------------------------------- Node.js
 step "Node.js 22"
@@ -411,24 +368,43 @@ fi
 for bin in node npm npx; do ln -sfn "$NODE_DIR/bin/$bin" "/usr/local/bin/$bin"; done
 note "node $(/usr/local/bin/node -v)"
 
+if [[ "$ROLE" == official ]] && mainnet_rules; then  # a new server has no node to ask before this
+  PHASE_TWO_HEIGHT="$(phase_two_height "$BUNDLE/validator")" || exit 1
+  staged_hot_wallet "$BUNDLE/validator" "$PHASE_TWO_HEIGHT"
+fi
+
 # ---------------------------------------------------------------------------------------------------- Zerosats node
 step "Zerosats node code"
-# Stop the node first: only one process may use the relay carrier index file, old and new node versions must never
-# run side by side, and a clean stop leaves no half-written files behind.
-if systemctl is-active --quiet zsat-node; then systemctl stop zsat-node; fi
+# The running node is left alone until the new version is built and everything that can be checked has been: downloads
+# and checks are what usually fails. What can still fail after the stop is listed in the README (安装中途失败).
 # Build under a separate identity with no access to node/wallet credentials. A fresh
 # workspace avoids executing a previous deployment's pip/npm files as root. systemd
 # kills the whole build cgroup before root takes ownership of the resulting files.
 id zsat-build >/dev/null 2>&1 || useradd --system --no-create-home --home /nonexistent --shell /usr/sbin/nologin zsat-build
 [[ "$(id -u zsat-build)" != 0 && "$(id -Gn zsat-build)" == zsat-build ]] \
   || die "zsat-build must be an unprivileged account with only its own group"
+# What a killed installation (SIGKILL, power loss) left; the lock above says that no other one is running.
+systemctl stop 'zsat-build.*.service' >/dev/null 2>&1 || true
+find /opt -maxdepth 1 -type d -name 'zsat-build.????????' -exec rm -rf -- {} +
 BUILD="$(mktemp -d /opt/zsat-build.XXXXXXXX)"
 BUILD_UNIT="${BUILD##*/}.service"
 cleanup_build() {
   local status=$?
   trap - EXIT
-  # Stop any remaining build processes before touching their output (also on signals).
+  trap '' HUP INT PIPE TERM  # another signal must not cut this short
+  # Stop any remaining build processes before touching their output (also on signals), and before the old node takes
+  # the memory they use.
   systemctl stop "$BUILD_UNIT" >/dev/null 2>&1 || true
+  if [[ "${NODE_DOWN:-0}" == 1 && $status == 0 ]]; then status=1; fi
+  # Nothing of the old version was replaced yet, so it can run again.
+  if [[ "${NODE_DOWN:-0}" == 1 && "${OLD_VERSION_INTACT:-0}" == 1 ]] && systemctl start zsat-node; then
+    NODE_DOWN=0
+    printf '\n\033[31mSTOP: nothing was installed; the Zerosats node runs the old version again\033[0m\n' >&2 || true
+  fi
+  if [[ "${NODE_DOWN:-0}" == 1 ]]; then
+    # The terminal may be gone (an SSH connection that broke), and the rest must be cleaned up all the same.
+    printf '\n\033[31mSTOP: the Zerosats node is stopped and was not started again. README: 安装中途失败\033[0m\n' >&2 || true
+  fi
   # No trailing slash: rm removes symlinks themselves, never their targets.
   if [[ "$BUILD" == /opt/zsat-build.* && "$BUILD" != /opt/zsat-build. ]]; then
     rm -rf -- "$BUILD" || status=1
@@ -436,12 +412,22 @@ cleanup_build() {
   exit "$status"
 }
 trap cleanup_build EXIT
+trap 'exit 129' HUP
 trap 'exit 130' INT
+trap 'exit 141' PIPE
 trap 'exit 143' TERM
 chmod 0755 "$BUILD"
 install -d -o zsat-build -g zsat-build -m 0700 "$BUILD/work"
 rsync -a --no-owner --no-group --exclude node_modules "$BUNDLE/validator/" "$BUILD/work/app/"
 chown -hR zsat-build:zsat-build "$BUILD/work"
+# The bundle's verification keys are the ones this network pins (deploy.sh checks it too; an operator may have repacked).
+KEY_CHECK="$BUILD/work/app/e2e1/scripts/check-deploy-keys.mjs"
+if [[ -e "$KEY_CHECK" ]]; then
+  sudo -u zsat-build /usr/local/bin/node "$KEY_CHECK" --network "$NETWORK" --build "$BUILD/work/app/e2e1/build" >/dev/null \
+    || die "the bundle's verification keys are not the ones pinned for $NETWORK"
+elif [[ "$NETWORK" != signet ]]; then
+  die "this validator version cannot check its verification keys (scripts/check-deploy-keys.mjs)"
+fi
 # Build at the final absolute path inside the sandbox so pip shebangs stay valid.
 # The bind mount keeps the host's existing venv untouched until publication.
 [[ ! -L "$VENV" ]] || die "$VENV must not be a symlink"
@@ -451,7 +437,22 @@ if [[ -e "$VENV" ]]; then
 fi
 install -d -o root -g root -m 0755 "$VENV"
 install -d -o zsat-build -g zsat-build -m 0755 "$BUILD/work/venv"
-systemd-run --quiet --wait --pipe --collect --unit="$BUILD_UNIT" \
+# Stop the node before its files change: only one process may use the relay carrier index file, old and new node versions
+# must never run side by side, and a clean stop leaves no half-written files behind.
+# Also one that keeps failing and is between two starts, which is not "active".
+stop_node() {
+  if [[ -e /etc/systemd/system/zsat-node.service && "${NODE_DOWN:-0}" != 1 ]]; then
+    # One that was switched off before this run is not started again by a failure.
+    if systemctl is-enabled --quiet zsat-node; then OLD_VERSION_INTACT=1; fi
+    NODE_DOWN=1; systemctl stop zsat-node
+  fi
+}
+# The old node and bitcoind run meanwhile: where memory is short it is the build that must die, not one of them, and it
+# must not push them into swap.
+BUILD_LIMITS=(--property=MemoryMax="${BUILD_MEMORY_MAX_MB}M" --property=OOMScoreAdjust=900)
+build_memory_check
+if [[ "${STOP_NODE_FIRST:-}" == 1 ]]; then stop_node; else BUILD_LIMITS+=(--property=MemorySwapMax=0); fi
+systemd-run --quiet --wait --pipe --collect --unit="$BUILD_UNIT" "${BUILD_LIMITS[@]}" \
   --property=User=zsat-build --property=Group=zsat-build \
   --property=NoNewPrivileges=yes --property=CapabilityBoundingSet= \
   --property=ProtectSystem=strict --property=ProtectHome=yes \
@@ -474,15 +475,35 @@ systemd-run --quiet --wait --pipe --collect --unit="$BUILD_UNIT" \
     fi
     "$2/bin/python" -c "import embit"
     node --input-type=module -e "await import(\"./e2e1/src/formal-replay-callbacks.mjs\")"
-  ' build "$BUILD/work" "$VENV" || die "isolated dependency build failed; nothing published"
+  ' build "$BUILD/work" "$VENV" || die "isolated dependency build failed (out of memory? journalctl -u $BUILD_UNIT); nothing published"
 chown -hR root:root "$BUILD/work"
 chmod -R go-w "$BUILD/work"
 chmod 0755 "$BUILD/work"
 [[ -f "$BUILD/work/app/e2e1/scripts/extract_chain_transactions.py" ]] || die "chain extractor missing from the bundle"
-for vk in "$BUILD/work"/app/e2e1/build/*/verification_key.json; do [[ -s "$vk" ]] || die "verification keys missing from the bundle"; done
+[[ -n "$(find "$BUILD/work/app/e2e1/build" -name verification_key.json -size +0 -print -quit)" ]] || die "verification keys missing from the bundle"
 # Refuse a redirected publication root; recursive removal does not follow links.
 [[ ! -L "$VENV" && ! -L "$BUILD/work/venv" && -d "$BUILD/work/venv" ]] \
   || die "venv publication paths must be real directories"
+NEW_APP="$BUILD/work/app"
+[[ ! -L "$STATE" ]] || die "$STATE must not be a symlink"
+relay_index_check "$NEW_APP"
+node_key_check "$NEW_APP"
+if [[ -e /etc/systemd/system/zsat-node.service ]]; then running_node_check "$NEW_APP"; fi
+API_ORIGIN="https://$API_HOST:$API_PUBLIC_PORT"
+if [[ "$ROLE" == official ]]; then
+  CSP="$(sed -n 's/^[[:space:]]*Content-Security-Policy:[[:space:]]*//p' "$BUNDLE/web/_headers" 2>/dev/null | head -1)"
+  [[ -n "$CSP" ]] || die "web build has no Content-Security-Policy in _headers"
+  # The browser talks to every node the build lists: this server's API plus NODE_URLS.
+  CONNECT="$API_ORIGIN"
+  for url in ${NODE_URLS//,/ }; do [[ "$url" == "$API_ORIGIN" ]] || CONNECT="$CONNECT $url"; done
+  CSP="${CSP/"connect-src 'self'"/"connect-src 'self' $CONNECT"}"
+  grep -q "$API_ORIGIN" <<<"$CSP" || die "could not add the node API origins to connect-src"
+fi
+CHAIN="$(cli getblockchaininfo)"
+BLOCKS="$(jq -r .blocks <<<"$CHAIN")"; HEADERS="$(jq -r .headers <<<"$CHAIN")"
+
+stop_node
+OLD_VERSION_INTACT=0
 rm -rf -- "$VENV"
 mv -T -- "$BUILD/work/venv" "$VENV"
 install -d -o root -g root -m 0755 "$APP"
@@ -493,7 +514,6 @@ sudo -u zsat env PATH="$VENV/bin:/usr/local/bin:/usr/bin:/bin" python3 -c 'impor
   || die "python package embit is not importable for the node"
 sudo -u zsat /usr/local/bin/node --input-type=module -e "await import('$APP/e2e1/src/formal-replay-callbacks.mjs')" \
   || die "node code does not load (missing dependency?)"
-[[ ! -L "$STATE" ]] || die "$STATE must not be a symlink"
 install -d -o zsat -g zsat -m 0700 "$STATE"
 chmod 0700 "$STATE"; chown zsat:zsat "$STATE"
 [[ "$(stat -c '%U %a' "$STATE")" == "zsat 700" ]] || die "$STATE must be owned by zsat with mode 700 (it holds the node and relay keys)"
@@ -511,11 +531,8 @@ fi
 # restored key can never silently restart at index 0). A fresh v1 key file starts at 0; a v2 key without its index is
 # not guessed at: restore the index from the backup instead.
 if [[ $RELAY_SUPPORTED == 1 && ! -e "$STATE/relay-carrier-index.json" ]]; then
-  if head -1 "$STATE/relay-carrier.key" | grep -q '^zsat-relay-carrier-v1$'; then
-    sudo -u zsat bash -c "umask 077; printf 'zsat-relay-carrier-index-v1\nnext_index=0\n' > '$STATE/relay-carrier-index.json'"
-  else
-    die "$STATE/relay-carrier-index.json is missing but the relay key is not a fresh v1 file: restore the index from the backup (README: 恢复), do not create a new one"
-  fi
+  relay_index_check "$APP"
+  sudo -u zsat bash -c "umask 077; printf 'zsat-relay-carrier-index-v1\nnext_index=0\n' > '$STATE/relay-carrier-index.json'"
 fi
 
 # Automatic DIGESTs: the node signs with its own key (mode 600, never printed): kept, imported from the wallet's
@@ -543,83 +560,21 @@ PREVIOUS_UPGRADE_SIGNAL_LINE="$(grep -m1 '^ZSAT_DIGEST_UPGRADE_SIGNAL=' "$ETC/no
 # the node would fall back to the earliest stake with its key, which may be a stranger's. node_served_stakes_preflight
 # validated and normalized it before anything changed.
 PREVIOUS_SERVED_STAKES_LINE="$NODE_SERVED_STAKES_LINE"
-{
-  cat <<EOF
-# Managed by Zerosats install.sh (re-run it to change). The node never logs client addresses.
-ZSAT_NETWORK=$NETWORK
-ZSAT_CONFIG=$APP/e2e1/config.signet.json
-ZSAT_API_HOST=127.0.0.1
-ZSAT_API_PORT=$API_LOCAL_PORT
-ZSAT_BITCOIND_RPC_URL=$RPC_URL
-ZSAT_BITCOIND_CREDENTIALS=$CREDENTIALS
-ZSAT_POLL_SECONDS=15
-EOF
-# nginx (below) terminates TLS on this host and sets X-Real-IP; with this the node counts relay limits per client
-# instead of once for the proxy. Only validators that have node-api/client-address.mjs read it.
-if [[ -f "$APP/e2e1/node-api/client-address.mjs" ]]; then echo "ZSAT_CLIENT_ADDRESS_HEADER=x-real-ip"; fi
-  if [[ $RELAY_SUPPORTED == 1 ]]; then
-    cat <<EOF
-ZSAT_RELAY_ENABLED=true
-ZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX=$NODE_PAYOUT_SCRIPT
-ZSAT_RELAY_CARRIER_KEY_FILE=$STATE/relay-carrier.key
-ZSAT_RELAY_CARRIER_INDEX_FILE=$STATE/relay-carrier-index.json
-ZSAT_RELAY_QUOTES_FILE=$STATE/relay-quotes.json
-EOF
-  fi
-  if [[ $DIGEST_SUPPORTED == 1 ]]; then
-    cat <<EOF
-ZSAT_NODE_SIGN_KEY_FILE=$STATE/node-sign.key
-ZSAT_DIGEST_STATE_FILE=$STATE/digest-state.json
-EOF
-  fi
-  if [[ $PRESIGN_SUPPORTED == 1 ]]; then
-    echo "ZSAT_PRESIGN_STATE_FILE=$STATE/presign-state.json"
-  fi
-  # The node recreates this file empty at every start and replays into it; with off it keeps the index in memory and
-  # an old file is left unused (delete it by hand to free the disk).
-  if [[ "$ORIGIN_INDEX" == on ]]; then echo "ZSAT_ORIGIN_INDEX_FILE=$STATE/origin-index.sqlite"; fi
-  # Voucher auto-pay (M5 3b, official server only) is not in the node yet; when it lands it reads its wallet here.
-  if [[ "$ROLE" == official ]]; then echo "ZSAT_PAYOUT_BITCOIND_WALLET=$HOT_WALLET"; fi
-  if [[ -n "$PREVIOUS_PUBLIC_API_LINE" ]]; then echo "$PREVIOUS_PUBLIC_API_LINE"; fi
-  if [[ -n "$PREVIOUS_UPGRADE_SIGNAL_LINE" ]]; then echo "$PREVIOUS_UPGRADE_SIGNAL_LINE"; fi
-  if [[ -n "$PREVIOUS_SERVED_STAKES_LINE" ]]; then echo "$PREVIOUS_SERVED_STAKES_LINE"; fi
-} > "$ETC/node.env.new"
+# Every other setting added by hand survives as well.
+HAND_SET_LINES="$(hand_set_node_settings "$ETC/node.env")"
+if [[ -n "$HAND_SET_LINES" ]]; then
+  note "kept from node.env: $(cut -d= -f1 <<<"$HAND_SET_LINES" | tr '\n' ' ')"
+fi
+CLIENT_ADDRESS_SUPPORTED=0
+if [[ -f "$APP/e2e1/node-api/client-address.mjs" ]]; then CLIENT_ADDRESS_SUPPORTED=1; fi
+(umask 077; render_node_env > "$ETC/node.env.new")
 chown root:zsat "$ETC/node.env.new"; chmod 0640 "$ETC/node.env.new"; mv "$ETC/node.env.new" "$ETC/node.env"
 
-cat > /etc/systemd/system/zsat-node.service <<EOF
-[Unit]
-Description=Zerosats node data API (signet internal test)
-After=bitcoind-signet.service
-Requires=bitcoind-signet.service
-
-[Service]
-User=zsat
-Group=zsat
-Type=simple
-WorkingDirectory=$APP/e2e1
-EnvironmentFile=$ETC/node.env
-Environment=PATH=$VENV/bin:/usr/local/bin:/usr/bin:/bin
-Environment=NODE_OPTIONS=--max-old-space-size=1600
-ExecStart=/usr/local/bin/node node-api/main.mjs
-Restart=on-failure
-RestartSec=30
-PrivateTmp=true
-ProtectSystem=full
-ProtectHome=true
-NoNewPrivileges=true
-ReadWritePaths=$STATE
-UMask=0077
-MemoryMax=2400M
-
-[Install]
-WantedBy=multi-user.target
-EOF
+render_node_unit > /etc/systemd/system/zsat-node.service
 systemctl daemon-reload
 
-# The node starts only once the validator has frozen MINT_START_HEIGHT for signet. While bitcoind is still in its
+# The node starts only once the validator has frozen MINT_START_HEIGHT for the network. While bitcoind is still in its
 # initial sync the node waits by itself (/status reports syncing, other endpoints 503 NODE_SYNCING).
-CHAIN="$(cli getblockchaininfo)"
-BLOCKS="$(jq -r .blocks <<<"$CHAIN")"; HEADERS="$(jq -r .headers <<<"$CHAIN")"
 NODE_STATE=""
 START_TOOL=node-api/print-mint-start-height.mjs
 MINT_START=""
@@ -629,7 +584,7 @@ if [[ ! -e "$APP/e2e1/$START_TOOL" ]]; then
 elif ! START_OUT="$(cd "$APP/e2e1" && sudo -u zsat /usr/local/bin/node "$START_TOOL" --network "$NETWORK" 2>&1)"; then
   systemctl disable --now zsat-node >/dev/null 2>&1 || true
   if grep -q MINT_START_HEIGHT_NOT_FROZEN <<<"$START_OUT"; then
-    NODE_STATE="not started: the signet start height is not frozen in this validator version yet; deploy the frozen commit"
+    NODE_STATE="not started: the $NETWORK start height is not frozen in this validator version yet; deploy the frozen commit"
   else
     NODE_STATE="not started: $START_TOOL failed: $(tail -1 <<<"$START_OUT")"
   fi
@@ -639,6 +594,7 @@ elif MINT_START="$(tail -1 <<<"$START_OUT" | tr -d '[:space:]')"; [[ ! "$MINT_ST
 else
   systemctl enable zsat-node >/dev/null 2>&1
   systemctl restart zsat-node
+  NODE_DOWN=0
   # What the running node loaded: the TLS step compares against this to decide whether to restart again.
   install -o root -g root -m 0600 "$ETC/node.env" "$DEPLOY_STATE/node.env.applied"
   for _ in $(seq 40); do curl -fsS -m 3 "http://127.0.0.1:$API_LOCAL_PORT/status" >/dev/null 2>&1 && break; sleep 3; done
@@ -654,18 +610,10 @@ fi
 # ---------------------------------------------------------------------------------------------------- website
 step "HTTPS on the IP, no domain ($ROLE)"
 install -d -m 0755 "$ACME_ROOT"
-API_ORIGIN="https://$API_HOST:$API_PUBLIC_PORT"
 if [[ "$ROLE" == official ]]; then
   install -d -m 0755 "$WEB_ROOT"
   rsync -a --delete "$BUNDLE/web/" "$WEB_ROOT/"
   chown -R root:root "$WEB_ROOT"
-  CSP="$(sed -n 's/^[[:space:]]*Content-Security-Policy:[[:space:]]*//p' "$WEB_ROOT/_headers" 2>/dev/null | head -1)"
-  [[ -n "$CSP" ]] || die "web build has no Content-Security-Policy in _headers"
-  # The browser talks to every node the build lists: this server's API plus NODE_URLS.
-  CONNECT="$API_ORIGIN"
-  for url in ${NODE_URLS//,/ }; do [[ "$url" == "$API_ORIGIN" ]] || CONNECT="$CONNECT $url"; done
-  CSP="${CSP/"connect-src 'self'"/"connect-src 'self' $CONNECT"}"
-  grep -q "$API_ORIGIN" <<<"$CSP" || die "could not add the node API origins to connect-src"
 else
   rm -rf "$WEB_ROOT"
 fi
@@ -814,13 +762,14 @@ if [[ $TLS_TRUSTED == 1 ]]; then PUBLIC_API_URL="$API_ORIGIN"; fi
 sed -i '/^ZSAT_PUBLIC_API_URL=/d' "$ETC/node.env"
 echo "ZSAT_PUBLIC_API_URL=$PUBLIC_API_URL" >> "$ETC/node.env"
 if ! cmp -s "$ETC/node.env" "$DEPLOY_STATE/node.env.applied" 2>/dev/null && systemctl is-active --quiet zsat-node; then
-  systemctl restart zsat-node
+  NODE_DOWN=1; systemctl restart zsat-node
+  NODE_DOWN=0
 fi
 install -o root -g root -m 0600 "$ETC/node.env" "$DEPLOY_STATE/node.env.applied"
 
 # ---------------------------------------------------------------------------------------------------- summary
-CONFIG_HOT="$(jq -r '.. | objects | .voucher_hot_payout_script? // empty' "$APP/e2e1/config.signet.json" | head -1)"
-step "done ($ROLE)"
+CONFIG_HOT="$(config_hot_script "$APP/e2e1/$NODE_CONFIG")"
+step "done ($NETWORK, $ROLE)"
 if [[ "$ROLE" == official ]]; then note "website:        https://$PUBLIC_IP/"; fi
 note "node API:       $API_ORIGIN/status"
 note "TLS:            $TLS_STATE"
@@ -829,11 +778,13 @@ if [[ -n "$PUBLIC_API_URL" ]]; then
 else
   note "public_api_url: NOT SET: no trusted certificate, so wallets cannot use this node; fix TLS and re-run"
 fi
-note "bitcoind:       v$BITCOIN_VERSION, blocks $BLOCKS / headers $HEADERS, Tor mode $TOR_MODE"
+note "bitcoind:       $(bitcoind_versions)"
+note "                blocks $BLOCKS / headers $HEADERS, Tor mode $TOR_MODE"
 note "Zerosats node:  $NODE_STATE"
 if [[ -n "$ONION_HOST" ]]; then note "SSH over Tor:   $ONION_HOST (port 22)"; fi
 if [[ $RELAY_SUPPORTED == 1 ]]; then
-  note "relay wallet:   fund with signet coins (at least 2 UTXOs): $RELAY_FUND_ADDRESS"
+  note "relay wallet:   fund with $COINS (at least 2 UTXOs): $RELAY_FUND_ADDRESS"
+  if [[ "$RELAY_MODE" == off ]]; then note "relay:          off; this wallet pays only for this node's DIGESTs"; fi
 else
   note "relay wallet:   created; node code in this bundle has no relay yet (M5 3a not merged)"
 fi
@@ -856,9 +807,9 @@ else
   note "auto DIGEST:    not in this node version"
 fi
 note "node payout:    $PAYOUT_ADDRESS (voucher settlements for relayed transactions are paid here)"
-if [[ "$ROLE" == official ]]; then note "hot wallet:     $HOT_ADDRESS"; fi
-if [[ "$ROLE" == official && -n "$CONFIG_HOT" && "$CONFIG_HOT" != "$HOT_SCRIPT" ]]; then
-  note "ATTENTION:      config.signet.json voucher_hot_payout_script ($CONFIG_HOT) is not this server's hot wallet"
+if [[ "$ROLE" == official ]]; then note "hot wallet:     ${HOT_ADDRESS:-none before phase two; the release that opens it needs the wallet here (README)}"; fi
+if [[ "$ROLE" == official && -n "$HOT_WALLET" && -n "$CONFIG_HOT" && "$CONFIG_HOT" != "$HOT_SCRIPT" ]]; then
+  note "ATTENTION:      $NODE_CONFIG voucher_hot_payout_script ($CONFIG_HOT) is not this server's hot wallet"
   note "                ($HOT_SCRIPT). Settlement from this server only counts after the config uses this script."
 fi
 install -m 0755 "$BUNDLE/deploy/status.sh" /usr/local/sbin/zsat-status

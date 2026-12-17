@@ -14,6 +14,9 @@ import * as currentLedgerModule from "../../packages/zsat-core/src/state/market-
 import * as currentStateModule from "../../packages/zsat-core/src/state/market-state.mjs";
 import * as currentVotingModule from "../../packages/zsat-core/src/state/upgrade-voting.mjs";
 import { gitCommitSkipReason } from "../scripts/helpers/optional-checkouts.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const BASE_COMMIT = "4caffddd8";
 // Without that commit in the git history (the public single-commit snapshot) every comparison below is skipped.
@@ -74,6 +77,7 @@ function nodeLedgerFor(modules, nodeCount) {
     firstDigestDivergence: null,
     marketOpenedAtHeight: null,
     marketCandidateSinceHeight: null,
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: modules.voting.createUpgradeVotingState(),
     network: "regtest",
   };

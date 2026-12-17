@@ -2,6 +2,8 @@
 // reorg. Records, per applied block, what the read-only endpoints serve: block hash, state root, the block's range of
 // note-tree leaves and its protocol payloads. Everything recorded can be recomputed from the chain by any node.
 
+import { ruleVersionsOf } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+import { assertPayloadRuleVersionAtMost } from "../../packages/zsat-core/src/encoding/payload-envelope.mjs";
 import {
   NOTE_TREE_DEPTH,
   getMintStartHeight,
@@ -65,7 +67,7 @@ async function blockNoteRoot(ledger) {
 // is one no rule can decode unless a note commitment came from its transaction (a wallet scan reports that case to the
 // user). Without this, anyone who pays for a few large junk transactions could grow one block's record past the API
 // response cap and stop every wallet's scan.
-function payloadsOf(block, commitmentSources, mintBodyVersion) {
+function payloadsOf(block, commitmentSources, decoding) {
   const sourceTxids = new Set();
   for (const source of commitmentSources.values()) sourceTxids.add(String(source.txid).toLowerCase());
   const payloads = [];
@@ -74,16 +76,16 @@ function payloadsOf(block, commitmentSources, mintBodyVersion) {
     if (typeof payloadHex !== "string" || payloadHex.length === 0) return;
     if (payloadHex.length > MARKET_PAYLOAD_MAX_BYTES * 2) return;
     const txid = String(tx.txid).toLowerCase();
-    if (!sourceTxids.has(txid) && !isDecodablePayloadHex(payloadHex, mintBodyVersion)) return;
+    if (!sourceTxids.has(txid) && !isDecodablePayloadHex(payloadHex, decoding)) return;
     payloads.push({ txid, txIndex, payloadHex: payloadHex.toLowerCase() });
   });
   return payloads;
 }
 
-function isDecodablePayloadHex(payloadHex, mintBodyVersion) {
+function isDecodablePayloadHex(payloadHex, decoding) {
   if (!/^(?:[0-9a-f]{2})+$/i.test(payloadHex)) return false;
   try {
-    decodeFollowedPayload(Bytes.from(payloadHex, "hex"), mintBodyVersion);
+    decodeFollowedPayload(Bytes.from(payloadHex, "hex"), decoding);
     return true;
   } catch {
     return false;
@@ -110,14 +112,18 @@ function requiredSpendingTxid(refund) {
 }
 
 // mintBodyVersion: the MINT body this node's referral mode accepts (mintBodyVersionForReferralMode); body v4 by default.
+// maxRuleVersion: the highest header rule version this node's network reads; it has no default.
 export function buildCommitmentSources(
   events,
   refunds,
   transactions = [],
   stakes = null,
   listings = null,
-  { mintBodyVersion = MINT_BODY_VERSIONS.NOTE_REFERRAL } = {},
+  { mintBodyVersion = MINT_BODY_VERSIONS.NOTE_REFERRAL, maxRuleVersion } = {},
 ) {
+  if (!Number.isSafeInteger(maxRuleVersion)) {
+    throw new TypeError("commitment sources need the network's highest rule version");
+  }
   if (stakes !== null && !(stakes instanceof Map)) {
     throw Object.assign(new TypeError("commitment source stakes must be a Map"), {
       code: "COMMITMENT_SOURCE_STAKES_INVALID",
@@ -131,7 +137,7 @@ export function buildCommitmentSources(
   const commitmentSources = new Map();
   const failedPayloadTxids = new Set();
   const orderedEvents = [...events].sort((left, right) => (left.txIndex ?? -1) - (right.txIndex ?? -1));
-  const payloadsByTxid = decodePublicPayloads(transactions, failedPayloadTxids, mintBodyVersion);
+  const payloadsByTxid = decodePublicPayloads(transactions, failedPayloadTxids, { mintBodyVersion, maxRuleVersion });
   const payloadCommitments = publicPayloadCommitments(payloadsByTxid);
   const payloadCiphertexts = publicPayloadCiphertexts(payloadsByTxid, payloadCommitments, orderedEvents);
   for (const event of orderedEvents) {
@@ -214,7 +220,8 @@ export function buildCommitmentSources(
 // A payload as this node's referral mode reads it: a MINT with the other mode's body (v4 / v5) is undecodable here,
 // as it is to a node that predates body v5 (review 23 H-1, M-4). Block records (payloads, payloadDecodeFailureCount,
 // scanAcc) on a network with the original rule therefore stay what they were before v5 existed.
-function decodeFollowedPayload(bytes, mintBodyVersion) {
+function decodeFollowedPayload(bytes, { mintBodyVersion, maxRuleVersion }) {
+  assertPayloadRuleVersionAtMost(bytes, maxRuleVersion);
   const payload = decodeZsatPayload(bytes);
   if (payload?.type === "MINT" && payload.encodingVersion !== mintBodyVersion) {
     throw new TypeError(`MINT body v${payload.encodingVersion} is not read under this referral mode`);
@@ -222,7 +229,7 @@ function decodeFollowedPayload(bytes, mintBodyVersion) {
   return payload;
 }
 
-function decodePublicPayloads(transactions, failedPayloadTxids, mintBodyVersion) {
+function decodePublicPayloads(transactions, failedPayloadTxids, decoding) {
   const payloadsByTxid = new Map();
   for (const transaction of transactions) {
     const txid = String(transaction.txid ?? "").toLowerCase();
@@ -232,7 +239,7 @@ function decodePublicPayloads(transactions, failedPayloadTxids, mintBodyVersion)
       if (payloadHex.length > MARKET_PAYLOAD_MAX_BYTES * 2)
         throw new RangeError("payload exceeds the protocol size limit");
       if (!/^(?:[0-9a-f]{2})+$/i.test(payloadHex)) throw new TypeError("payload is not canonical hexadecimal");
-      payloadsByTxid.set(txid, decodeFollowedPayload(Bytes.from(payloadHex, "hex"), mintBodyVersion));
+      payloadsByTxid.set(txid, decodeFollowedPayload(Bytes.from(payloadHex, "hex"), decoding));
     } catch {
       // Anyone can pay for junk payloads, so the log is capped per block; the count stays in the block record.
       if (failedPayloadTxids.size < MAX_PAYLOAD_FAILURE_LOGS_PER_BLOCK) {
@@ -465,13 +472,17 @@ export function createChainFollower({
       const nullifiers = orderedEvents
         .filter((event) => event.accepted === true)
         .flatMap((event) => (event.nullifiers ?? []).map((nullifier) => String(nullifier)));
+      const decoding = {
+        mintBodyVersion,
+        maxRuleVersion: ruleVersionsOf(chainState.nodeLedger).maxSupportedVersion,
+      };
       const commitmentSources = buildCommitmentSources(
         orderedEvents,
         refunds,
         block.transactions,
         chainState.nodeLedger.stakes,
         chainState.ledger.listings,
-        { mintBodyVersion },
+        decoding,
       );
       const mints = orderedEvents
         .filter((event) => event.type === "MINT" && event.accepted === true && event.buyerPk !== undefined)
@@ -542,7 +553,7 @@ export function createChainFollower({
         })),
         payloadDecodeFailureCount: commitmentSources.payloadDecodeFailureCount,
         noteRoot,
-        payloads: payloadsOf(block, commitmentSources, mintBodyVersion),
+        payloads: payloadsOf(block, commitmentSources, decoding),
         refunds,
         nullifiers,
         mints,

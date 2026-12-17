@@ -62,7 +62,11 @@ function note(spendSecret, valueAtomic, credits, rho, s) {
 // The formal path: the node decodes the published payload and verifies its proof against the pinned key.
 async function verifyFormally(result) {
   const payload = decodeCanonicalBinaryPayload(Buffer.from(result.payloadHex, "hex"), "TRANSFER");
-  return verifyTransferProof({ payload, verificationKeyPath: buildFile("transfer2x2-referral/verification_key.json") });
+  return verifyTransferProof({
+    network: "regtest",
+    payload,
+    verificationKeyPath: buildFile("transfer2x2-referral/verification_key.json"),
+  });
 }
 
 test("a browser TRANSFER spends two real notes to B's address; B finds it by seed alone and spends it", async () => {
@@ -322,6 +326,7 @@ test("a browser STAKE of MIN_STAKE from two notes each below it passes the forma
     (await deriveTransferNullifier(a.spendSecret, "5002")).toString(),
   ]);
   const verdict = await verifyStakeProof({
+    network: "regtest",
     payload: {
       stakeProof: { ...staked.stakeProof, nullifiers: staked.nullifiers, outputCommitments: staked.outputCommitments },
       hbody: staked.hbody,
@@ -377,6 +382,7 @@ test("a browser LIST from two notes: change and refund identity first, then the 
     (await deriveTransferNullifier(a.spendSecret, "6002")).toString(),
   ]);
   const verdict = await verifyListingProof({
+    network: "regtest",
     payload: {
       listingProof,
       hbody,
@@ -450,10 +456,15 @@ test("a recipient ownerPk outside 1..p-1 is refused before proving", async () =>
 test("cached proving files are private copies the caller cannot change afterwards", async () => {
   const { loadPinnedProofArtifact } = await import("../src/proof-artifacts-browser.mjs");
   const callerBytes = transferFiles.zkey.slice();
-  const first = await loadPinnedProofArtifact("transfer2x2Referral", "zkey", callerBytes);
+  const first = await loadPinnedProofArtifact("transfer2x2Referral", "zkey", callerBytes, "regtest");
   callerBytes[0] ^= 1;
   first.data[1] ^= 1;
-  const fromCache = await loadPinnedProofArtifact("transfer2x2Referral", "zkey", "https://cache.invalid/z.zkey");
+  const fromCache = await loadPinnedProofArtifact(
+    "transfer2x2Referral",
+    "zkey",
+    "https://cache.invalid/z.zkey",
+    "regtest",
+  );
   assert.equal(
     createHash("sha256").update(fromCache.data).digest("hex"),
     PROOF_ARTIFACTS.transfer2x2Referral.zkey.sha256,

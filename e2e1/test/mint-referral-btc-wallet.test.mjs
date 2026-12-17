@@ -64,6 +64,8 @@ async function draftFor({
   referrers = HONEST_REFERRERS,
   confirmedMintReferral = agreedOn({ bindings, referrerPk }),
   fundingScript = PAYER,
+  statusViewFields = {},
+  options = {},
 }) {
   const carrierSecret = new Uint8Array(32);
   carrierSecret[31] = 61;
@@ -76,6 +78,7 @@ async function draftFor({
     referrers,
     referralBindings: bindings,
   };
+  Object.defineProperties(statusView, Object.getOwnPropertyDescriptors(statusViewFields));
   const mintKeyIndex = keyIndex++;
   const draft = await buildMint({
     requestedShares,
@@ -89,12 +92,13 @@ async function draftFor({
     referrerAddress: referrerPk === null ? null : codeFor(referrerPk),
     useNextStageBuffer: buffer,
     confirmedMintReferral,
+    ...options,
   });
   // Consensus view of the same MINT: the referrer resolved by the replay's function from the same state.
   const { buyerPk } = await deriveMintOneTimeKeyFromSeed({ seedHex: mintKeyFixture.seedHex, keyIndex: mintKeyIndex });
   const payerBindingKey = referralBindingKeyFromScriptHex(PAYER);
   const mintReferral = resolveBtcMintReferral({
-    referrerFor: (ownerPk) => statusView.referrers[ownerPk],
+    referrerFor: (ownerPk) => referrers[ownerPk],
     boundReferrerPk: bindings[payerBindingKey] ?? null,
     payloadReferrerPk: draft.decodedPayload.referral.referrerPk,
     buyerPk,
@@ -244,6 +248,77 @@ test("wallet btc-10pct MINT is built only from referral facts the nodes agree on
     read((host) => rawView(host === "b.test" ? lyingReferrers : HONEST_REFERRERS)),
     { code: "MINT_REFERRAL_FACTS_MISMATCH" },
   );
+});
+
+test("wallet btc-10pct MINT without a referral reads no referral entries and needs no confirmation", async () => {
+  const bindings = { [referralBindingKeyFromScriptHex(PAYER)]: A_PK };
+  const unread = () => {
+    throw new Error("the referral entries of the status view were read");
+  };
+  const statusViewFields = {
+    get referrers() {
+      return unread();
+    },
+    get referralBindings() {
+      return unread();
+    },
+  };
+  for (const confirmedMintReferral of [null, agreedOn({ bindings, tradeable: false }), agreedOn({ bindings })]) {
+    const { draft, verdict } = await draftFor({
+      bindings,
+      confirmedMintReferral,
+      statusViewFields,
+      options: { withoutReferral: true },
+    });
+    assert.deepEqual(draft.mintReferral, {
+      mode: BTC,
+      paymentSats: "100000",
+      referralSats: "10000",
+      referralPaidSats: "0",
+      referrerPk: "0",
+      referrerPayoutScriptHex: null,
+      requestedReferrerPk: null,
+      boundReferrerPk: null,
+      ignoredReason: null,
+      withoutReferral: true,
+    });
+    assert.deepEqual(draft.decodedPayload.referral, { referrerPk: "0" });
+    assert.equal(treasuryOf(draft).sats, 100_000);
+    assert.ok(!draft.outputs.some((output) => output.scriptHex === REFERRER_NOW));
+    assert.equal(verdict.ok, true, verdict.reason);
+    assert.equal(verdict.referralVerdict.referralEstablished, false);
+    assert.equal(verdict.allocatedAtomic, ATOMIC_PER_BTC_SHARE.toString());
+  }
+
+  // false is the default: the confirmation is still required, and the result does not name the option.
+  const asDefault = { options: { withoutReferral: false } };
+  await assert.rejects(draftFor({ ...asDefault, confirmedMintReferral: null }), { code: "MINT_REFERRAL_UNCONFIRMED" });
+  const referred = await draftFor({ ...asDefault, referrerPk: A_PK });
+  assert.equal(referred.draft.mintReferral.referralPaidSats, "10000");
+  assert.equal(Object.hasOwn(referred.draft.mintReferral, "withoutReferral"), false);
+
+  // The other checks stay.
+  await assert.rejects(
+    draftFor({
+      statusViewFields: { mint: { mintSoldAtomic: "0", referralMode: "zsat-note-v1" } },
+      options: { withoutReferral: true },
+    }),
+    { code: "MINT_REFERRAL_MODE_MISMATCH" },
+  );
+});
+
+test("wallet MINT refuses withoutReferral with a referrer, in the original mode, or not a boolean", async () => {
+  await assert.rejects(draftFor({ referrerPk: A_PK, options: { withoutReferral: true } }), {
+    code: "MINT_WITHOUT_REFERRAL_CONFLICT",
+  });
+  for (const withoutReferral of [null, 1, "true", "false"]) {
+    await assert.rejects(draftFor({ options: { withoutReferral } }), { code: "MINT_WITHOUT_REFERRAL_INVALID" });
+  }
+  const legacyConfig = structuredClone(config);
+  delete legacyConfig.mint.referral_mode;
+  await assert.rejects(draftFor({ statusViewFields: { config: legacyConfig }, options: { withoutReferral: true } }), {
+    code: "MINT_WITHOUT_REFERRAL_UNSUPPORTED",
+  });
 });
 
 test("wallet MINT refuses a status view whose referral mode differs from the network's (review 23 M-2)", async () => {

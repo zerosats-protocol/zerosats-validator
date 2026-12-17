@@ -68,7 +68,7 @@ export async function recordScanPages() {
     relayTransaction: async () => {
       throw new Error("the scan-pages recorder relays nothing");
     },
-    proofKeySha256: await loadFormalReplayProofKeySha256(),
+    proofKeySha256: await loadFormalReplayProofKeySha256("regtest"),
     logInternalError: (message) => internalErrors.push(message),
     clientAddress: () => "127.0.0.1",
   });

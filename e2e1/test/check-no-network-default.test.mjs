@@ -6,6 +6,9 @@ import { getMintStartHeight } from "../../packages/zsat-core/src/params/consensu
 import { requirePostMintStartCommit } from "../wallet-api/shared.mjs";
 import { requireCommitAfterMintStartForTesting } from "../wallet-api/testing/mint-start-guard.mjs";
 import { buildBuy, buildMint } from "../wallet-api/index.mjs";
+import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
+
+setWalletNetwork("regtest");
 // Rule state a node reports for the next block (statusView.ruleVersion / upgrade), required by every wallet builder.
 const RULE_STATE = { ruleVersion: 1, upgrade: { status: "CURRENT", quietPeriod: false } };
 

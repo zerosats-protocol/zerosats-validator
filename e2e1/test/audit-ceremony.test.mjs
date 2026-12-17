@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { CIRCUITS, E2E1_ROOT } from "../ceremony/lib.mjs";
-import { VERIFICATION_KEY_SHA256 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { VERIFICATION_KEY_SHA256 } from "../../packages/zsat-core/src/params/verification-key-files.mjs";
 
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const blockHash = "ab".repeat(32);
@@ -218,7 +218,7 @@ test("pin rejects an unrelated VK on the last circuit before any installed files
   }
   await writeFile(resolve(dir, "transcript.json"), JSON.stringify(transcript));
   const paths = [
-    resolve(E2E1_ROOT, "../packages/zsat-core/src/params/consensus.mjs"),
+    resolve(E2E1_ROOT, "../packages/zsat-core/src/params/verification-key-files.mjs"),
     ...CIRCUITS.map((circuit) => resolve(E2E1_ROOT, "build", circuit.id, "verification_key.json")),
   ];
   // A future regression must never let this CLI test write to the real installation.
@@ -297,7 +297,7 @@ test("sealing rejects replacement or omission of a previous participant", () => 
 // Project decision: the mainnet launch ceremony covers claim-owner and transfer2x2-referral only; hold waits for its
 // own ceremony, so pinning the launch keys must leave the hold entry untouched.
 const { replacePinnedVerificationKeyHashes } = await import("../ceremony/lib.mjs");
-const consensusSourcePath = resolve(E2E1_ROOT, "../packages/zsat-core/src/params/consensus.mjs");
+const consensusSourcePath = resolve(E2E1_ROOT, "../packages/zsat-core/src/params/verification-key-files.mjs");
 
 test("the launch ceremony covers claim-owner and transfer2x2-referral, not hold", () => {
   assert.deepEqual(

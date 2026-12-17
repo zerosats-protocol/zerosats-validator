@@ -1,4 +1,5 @@
 import { GENESIS_RULE_VERSION, MAX_SUPPORTED_RULE_VERSION } from "../params/consensus.mjs";
+import { ruleVersionsOf } from "../params/rule-versions.mjs";
 import { implementedUpgradeRuleHashes } from "../params/upgrade-rule-hashes.mjs";
 import { markLedgerStateKeyDirty } from "./state-root-v2-cache.mjs";
 import { lotSparseKey } from "./state-root-projection.mjs";
@@ -15,12 +16,12 @@ export function getNodeUpgradeStatus(nodeLedger, height, software = {}) {
 }
 
 // The locked or active upgrade this software does not implement with the highest version, or null.
-export function requiredUnimplementedUpgrade(nodeLedger, software = {}) {
-  const genesisVersion = software.genesisVersion ?? GENESIS_RULE_VERSION;
+export function requiredUnimplementedUpgrade(nodeLedger, simulatedSoftware = {}) {
+  const software = { ...ruleVersionsOf(nodeLedger), ...simulatedSoftware };
   const candidates = (nodeLedger?.upgradeVoting?.proposals ?? []).filter(
     (proposal) =>
       ["LOCKED_IN", "ACTIVE"].includes(proposal.status) &&
-      proposal.version > genesisVersion &&
+      proposal.version > software.genesisVersion &&
       !isImplementedUpgrade(proposal, software),
   );
   candidates.sort((left, right) => right.version - left.version || left.activationHeight - right.activationHeight);
@@ -83,10 +84,11 @@ export function latestActivatedKnownUpgrade(proposals, height, software = {}) {
 // The rule version in force for a transaction at `height`: the highest activated known upgrade, else the genesis
 // version. It uses the activation rule of expirePreUpgradeListings, so a transaction in the activation block already
 // runs under the new version. `versionBounds` takes the same software description as latestActivatedKnownUpgrade.
-export function activeRuleVersionAt(nodeLedger, height, versionBounds = undefined) {
+export function activeRuleVersionAt(nodeLedger, height, versionBounds = {}) {
   if (!Number.isSafeInteger(height) || height < 0) throw new TypeError("height must be a nonnegative integer");
-  const upgrade = latestActivatedKnownUpgrade(nodeLedger?.upgradeVoting?.proposals, height, versionBounds);
-  return upgrade?.version ?? versionBounds?.genesisVersion ?? GENESIS_RULE_VERSION;
+  const software = { ...ruleVersionsOf(nodeLedger), ...versionBounds };
+  const upgrade = latestActivatedKnownUpgrade(nodeLedger?.upgradeVoting?.proposals, height, software);
+  return upgrade?.version ?? software.genesisVersion;
 }
 
 // Marks every open lot confirmed before `activationHeight` as upgrade_expired; returns how many changed.
@@ -106,7 +108,7 @@ export function expireListingsConfirmedBefore(ledger, activationHeight) {
 // Runs once per known upgrade, at its activation height (lot statuses persist, so later blocks need no rescan).
 export function expirePreUpgradeListings(ledger, nodeLedger, height) {
   if (!Number.isSafeInteger(height)) return 0;
-  const upgrade = latestActivatedKnownUpgrade(nodeLedger?.upgradeVoting?.proposals, height);
+  const upgrade = latestActivatedKnownUpgrade(nodeLedger?.upgradeVoting?.proposals, height, ruleVersionsOf(nodeLedger));
   if (!upgrade || upgrade.activationHeight !== height) return 0;
   return expireListingsConfirmedBefore(ledger, upgrade.activationHeight);
 }

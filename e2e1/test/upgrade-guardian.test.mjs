@@ -22,6 +22,9 @@ import {
   createUpgradeVotingState,
   observeUpgradeDigest,
 } from "../../packages/zsat-core/src/state/upgrade-voting.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 // B1 upgrade rule v3 (project decision): signet parameters, never regtest ones (review gap 2026-11-09).
 const NETWORK = "signet";
@@ -63,6 +66,7 @@ function makeLedger(nodeCount, { anchorPk = ANCHOR_PK, digestHeight = START } = 
     firstDigestDivergence: null,
     marketOpenedAtHeight: null,
     marketCandidateSinceHeight: null,
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: createUpgradeVotingState(),
     network: NETWORK,
   };

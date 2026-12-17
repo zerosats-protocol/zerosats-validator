@@ -6,6 +6,9 @@ import assert from "node:assert/strict";
 import { scanAccOverBlocks, scanAccSeed } from "../src/scan-accumulator.mjs";
 import { createChainFollower } from "../node-api/chain-follower.mjs";
 import { chainOf, startNode } from "./helpers/node-api-fixture.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 // All /notes/scan blocks a node serves, read page by page over HTTP as a wallet does.
 async function scanAll(node) {
@@ -113,7 +116,7 @@ function followerFrom(firstHeight, network) {
       spentNullifiers: new Set(),
       listings: new Map(),
     },
-    nodeLedger: { stakes: new Map() },
+    nodeLedger: { ruleVersions: RULE_VERSIONS, stakes: new Map() },
     lastBlockEvents: [],
     stateRoot: "00".repeat(32),
     async apply(block) {

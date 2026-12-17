@@ -30,6 +30,9 @@ import {
   requiredVouchers,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
 import { feeSatsForVsize } from "../../packages/zsat-core/src/rules/fee-rate.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 function makeRelayPreviewQuote(operation, totalVsize, rate, lotCount = undefined) {
   const commitVsize = Math.floor(totalVsize / 2);
@@ -217,6 +220,7 @@ test("voucher accounting excludes an OUTDATED but otherwise active node", () => 
     vouchersOwed: "0",
   };
   const nodeLedger = {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map([[stakeTxid, stake]]),
     digests: [{ stakeTxid, height: 10 }],
     params: { digestIntervalBlocks: 144 },
@@ -256,6 +260,7 @@ test("confirmed TRANSFER credits the active node, changes state root, and restor
     vouchersOwed: "0",
   };
   const nodeLedger = {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map([[stakeTxid, stake]]),
     digests: [{ stakeTxid, height: 1 }],
     digestIntervalBlocks: 144,
@@ -332,6 +337,7 @@ test("confirmed LIST credits its relay node and restores the voucher leaf at reo
     vouchersOwed: "0",
   };
   const nodeLedger = {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map([[stakeTxid, stake]]),
     digests: [{ stakeTxid, height: 1 }],
     digestIntervalBlocks: 144,
@@ -408,6 +414,7 @@ test("confirmed TRANSFER spends vouchers without accounting them to inactive or 
         vouchersOwed: "0",
       };
       const nodeLedger = {
+        ruleVersions: RULE_VERSIONS,
         stakes: new Map([[stakeTxid, stake]]),
         digests: [{ stakeTxid, height: 1 }],
         digestIntervalBlocks: 144,

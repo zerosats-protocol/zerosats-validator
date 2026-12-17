@@ -1,3 +1,4 @@
+import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -180,11 +181,21 @@ test("validator notes in both commitment formats produce a verifying hold proof"
   assert.deepEqual(proof.publicSignals, holdPublicSignals(statement(groupNf, heldAtomic)));
   assert.equal(proof.publicSignals.length, 11);
   assert.equal(groupNf[3], 0n);
-  assert.equal(await verifyHoldProof({ statement: statement(groupNf, heldAtomic), proof: proof.proof }), true);
-  // The proof is bound to every public input.
-  assert.equal(await verifyHoldProof({ statement: statement(groupNf, heldAtomic - 1n), proof: proof.proof }), false);
   assert.equal(
-    await verifyHoldProof({ statement: statement(groupNf, heldAtomic, { epoch: 4n }), proof: proof.proof }),
+    await verifyHoldProof({ network: "regtest", statement: statement(groupNf, heldAtomic), proof: proof.proof }),
+    true,
+  );
+  // The proof is bound to every public input.
+  assert.equal(
+    await verifyHoldProof({ network: "regtest", statement: statement(groupNf, heldAtomic - 1n), proof: proof.proof }),
+    false,
+  );
+  assert.equal(
+    await verifyHoldProof({
+      network: "regtest",
+      statement: statement(groupNf, heldAtomic, { epoch: 4n }),
+      proof: proof.proof,
+    }),
     false,
   );
 });
@@ -217,7 +228,11 @@ test("a self-transferred note cannot be counted again through its spent original
   // The change note is unspent and proves.
   const { proof, groupNf } = await prove([changeOpening], changeNote.valueAtomic);
   assert.equal(
-    await verifyHoldProof({ statement: statement(groupNf, changeNote.valueAtomic), proof: proof.proof }),
+    await verifyHoldProof({
+      network: "regtest",
+      statement: statement(groupNf, changeNote.valueAtomic),
+      proof: proof.proof,
+    }),
     true,
   );
   // Forcing the spent original through its predecessor leaf fails the upper bound in the circuit.
@@ -265,7 +280,11 @@ test("hold proof rejects a sum below the threshold", async () => {
   await assert.rejects(prove([marketOpening], BigInt(marketNote.valueAtomic) + 1n), /Assert Failed/);
   const { proof, groupNf } = await prove([marketOpening], BigInt(marketNote.valueAtomic));
   assert.equal(
-    await verifyHoldProof({ statement: statement(groupNf, marketNote.valueAtomic), proof: proof.proof }),
+    await verifyHoldProof({
+      network: "regtest",
+      statement: statement(groupNf, marketNote.valueAtomic),
+      proof: proof.proof,
+    }),
     true,
   );
 });
@@ -274,7 +293,11 @@ test("hold proof rejects a wrong snapshot root", async () => {
   await assert.rejects(prove([marketOpening], 1n, { root: String(tree.root + 1n) }), /Assert Failed/);
   const { proof, groupNf } = await prove([marketOpening], 1n);
   assert.equal(
-    await verifyHoldProof({ statement: statement(groupNf, 1n, { root: tree.root + 1n }), proof: proof.proof }),
+    await verifyHoldProof({
+      network: "regtest",
+      statement: statement(groupNf, 1n, { root: tree.root + 1n }),
+      proof: proof.proof,
+    }),
     false,
   );
 });
@@ -296,11 +319,18 @@ test("hold proof is bound to the chat key hash", async () => {
   const { proof, groupNf } = await prove([marketOpening], 1n);
   // Malformed proof bytes and statements are invalid, not relay errors.
   const garbage = new Uint8Array(256).fill(0xff);
-  assert.equal(await verifyHoldProof({ statement: statement(groupNf, 1n), proof: garbage }), false);
-  assert.equal(await verifyHoldProof({ statement: statement(groupNf, "x"), proof: proof.proof }), false);
+  assert.equal(await verifyHoldProof({ network: "regtest", statement: statement(groupNf, 1n), proof: garbage }), false);
+  assert.equal(
+    await verifyHoldProof({ network: "regtest", statement: statement(groupNf, "x"), proof: proof.proof }),
+    false,
+  );
   const wrongKey = await chatPkHash("c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5");
   assert.equal(
-    await verifyHoldProof({ statement: statement(groupNf, 1n, { chatPkHash: wrongKey }), proof: proof.proof }),
+    await verifyHoldProof({
+      network: "regtest",
+      statement: statement(groupNf, 1n, { chatPkHash: wrongKey }),
+      proof: proof.proof,
+    }),
     false,
   );
 });
@@ -322,6 +352,7 @@ test("hold proof only counts ZSAT notes", async () => {
 });
 
 test("the browser hold prover checks the pinned files and its proof passes the relay verifier", async () => {
+  setWalletNetwork("regtest");
   const holdBuild = new URL("../build/hold/", import.meta.url);
   const files = {
     wasm: new Uint8Array(await readFile(new URL("hold_js/hold.wasm", holdBuild))),
@@ -340,7 +371,11 @@ test("the browser hold prover checks the pinned files and its proof passes the r
   const proof = await createHoldProofInBrowser({ circuitInput, ...files });
   assert.deepEqual(proof.publicSignals, holdPublicSignals(statement(groupNf, changeNote.valueAtomic)).map(String));
   assert.equal(
-    await verifyHoldProof({ statement: statement(groupNf, changeNote.valueAtomic), proof: proof.proof }),
+    await verifyHoldProof({
+      network: "regtest",
+      statement: statement(groupNf, changeNote.valueAtomic),
+      proof: proof.proof,
+    }),
     true,
   );
   const tampered = files.zkey.slice();

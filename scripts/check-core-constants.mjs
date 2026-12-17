@@ -103,6 +103,10 @@ const numericLiteralAllowlist = new Map([
     "canonical binary map type tag",
   ],
   ["packages/zsat-core/src/encoding/market-payload-values.mjs|if (tag === 5) {", "canonical binary map type tag"],
+  [
+    "packages/zsat-core/src/params/launch-phase.mjs|const PHASE_TWO_RULE_VERSION = 5;",
+    "rule version number of phase two, defined here only",
+  ],
   ["packages/zsat-core/src/encoding/payload-envelope.mjs|CANCEL: 5,", "frozen payload type identifier"],
   [
     "packages/zsat-core/src/encoding/payload-envelope.mjs|header.writeUInt16LE(ruleVersion, 5);",

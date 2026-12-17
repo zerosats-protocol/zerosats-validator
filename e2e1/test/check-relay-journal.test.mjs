@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CHECK_VALUES, inspectRelayJournal } from "../scripts/check-relay-journal.mjs";
-import { RELAY_ADVANCE_FINAL_CONFIRMATIONS, RELAY_MISSING_REVEAL_BLOCKS } from "../node-api/relay-quotes.mjs";
+import { RELAY_ADVANCE_FINAL_CONFIRMATIONS, RELAY_CANCEL_REVEAL_BLOCKS } from "../node-api/relay-quotes.mjs";
 import { RELAY_LOSS_WINDOW_BLOCKS } from "../node-api/relay-loss-guard.mjs";
 import {
   RELAY_DEFAULT_LOSS_BUDGET_SATS,
@@ -31,7 +31,7 @@ function bitcoindWith({ wallet, mempool = [] }) {
 
 test("the check uses the relay's own values", () => {
   assert.equal(CHECK_VALUES.finalConfirmations, RELAY_ADVANCE_FINAL_CONFIRMATIONS);
-  assert.equal(CHECK_VALUES.missingBlocks, RELAY_MISSING_REVEAL_BLOCKS);
+  assert.equal(CHECK_VALUES.cancelBlocks, RELAY_CANCEL_REVEAL_BLOCKS);
   assert.equal(CHECK_VALUES.windowBlocks, RELAY_LOSS_WINDOW_BLOCKS);
   assert.equal(CHECK_VALUES.limitSats, RELAY_DEFAULT_MAX_OUTSTANDING_SATS);
   assert.equal(CHECK_VALUES.limitSats, RELAY_DEFAULT_LOSS_BUDGET_SATS);
@@ -89,8 +89,34 @@ test("an old journal's advances are sorted by what the guard will count", async 
   // 840 quoted, 920 waiting, and 4,980 whose reveals vanished; those leave and cost 250 (the old commit's fee is out of
   // the window).
   assert.deepEqual(report.atStart, { exposureSats: 6_740n, lossSats: 0n, paused: true });
-  assert.deepEqual(report.afterMissingBlocks, { exposureSats: 1_760n, lossSats: 250n, paused: false });
+  assert.deepEqual(report.afterMissingReveals, { exposureSats: 1_760n, lossSats: 250n, paused: false });
   assert.equal(report.recentConfirmedSats, 910n);
+});
+
+test("what the journal or bitcoind leaves out counts as it does in the node", async () => {
+  const journal = {
+    version: 1,
+    // The node finishes a cancellation at startup, so this quote carries nothing then.
+    quotes: [{ status: "cancelling" }],
+    pendingNullifiers: [],
+    advanceLedger: [oldRow("vanished", "400")],
+    advanceLosses: [
+      { quoteId: "no-height", lossSats: "70", height: null },
+      { quoteId: "bad-amount", lossSats: "-5", height: 990 },
+      { quoteId: "old", lossSats: "60", height: 100 },
+      null,
+    ],
+  };
+  const wallet = {
+    vanished: { confirmations: 0, decoded: spends("paid") },
+    paid: { confirmations: 5, blockheight: 996 },
+  };
+  const report = await inspectRelayJournal({ journal, rpc: bitcoindWith({ wallet }), ...limits });
+  assert.equal(report.openQuoteSats, 0n);
+  assert.equal(report.unreadableLosses, 3);
+  assert.equal(report.atStart.lossSats, 10_070n);
+  // No fee for the commit: the whole advance.
+  assert.equal(report.afterMissingReveals.lossSats, 10_470n);
 });
 
 test("an unreadable amount stops the check instead of counting as nothing", async () => {

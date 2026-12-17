@@ -4,7 +4,11 @@ export function createStartupSyncController({
   rpc,
   follower,
   replayStartHeight,
+  // Called with bitcoind's { chain, genesisHash } on its first answer, synced or not; throws to refuse the chain.
+  verifyChain = null,
   onReady = async () => {},
+  // Called with the height the startup replay reached, before the node reports itself ready.
+  onSynced = async () => {},
   onRetry = () => {},
 }) {
   if (!rpc || typeof rpc.getBlockchainInfo !== "function" || typeof rpc.getBlockHash !== "function") {
@@ -29,6 +33,7 @@ export function createStartupSyncController({
   let lastRetryReason = null;
   let pollInFlight = null;
   let onReadyComplete = false;
+  let chainVerified = verifyChain === null;
 
   async function poll() {
     if (ready) return null;
@@ -46,6 +51,18 @@ export function createStartupSyncController({
     } catch (error) {
       if (isRetryableFollowingError(error)) return retry(error);
       throw error;
+    }
+
+    if (!chainVerified) {
+      let genesisHash;
+      try {
+        genesisHash = await rpc.getBlockHash(0);
+      } catch (error) {
+        if (isRetryableFollowingError(error)) return retry(error);
+        throw error;
+      }
+      verifyChain({ chain: info?.chain, genesisHash });
+      chainVerified = true;
     }
 
     if (
@@ -87,6 +104,7 @@ export function createStartupSyncController({
       if (isRetryableFollowingError(error)) return retry(error);
       throw error;
     }
+    await onSynced(follower.height);
     ready = true;
     lastRetryReason = null;
     return null;

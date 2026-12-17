@@ -2,7 +2,9 @@ import {
   canonicalFieldText as field,
   claimOwnerSignalsMatch,
 } from "../../packages/zsat-core/src/rules/claim-owner-signals.mjs";
+import { walletNetworkSetting } from "../wallet-api/wallet-network.mjs";
 
+// The wallet's network decides which proving files are accepted; the Node prover names its network itself.
 export async function createClaimOwnerProofInBrowser({
   ownerId,
   claimPayloadHash,
@@ -10,6 +12,7 @@ export async function createClaimOwnerProofInBrowser({
   wasmUrl,
   zkeyUrl,
   verificationKey,
+  network = walletNetworkSetting(),
 }) {
   const { groth16 } = await import("./groth16-browser.mjs");
   const { loadPinnedProofArtifact } = await import("./proof-artifacts-browser.mjs");
@@ -20,8 +23,8 @@ export async function createClaimOwnerProofInBrowser({
     spendSecret: field(spendSecret, "spendSecret"),
   };
   // Both files are checked against their pinned SHA-256 before snarkjs reads them.
-  const wasm = await loadPinnedProofArtifact("claimOwner", "wasm", wasmUrl);
-  const zkey = await loadPinnedProofArtifact("claimOwner", "zkey", zkeyUrl);
+  const wasm = await loadPinnedProofArtifact("claimOwner", "wasm", wasmUrl, network);
+  const zkey = await loadPinnedProofArtifact("claimOwner", "zkey", zkeyUrl, network);
   const { proof, publicSignals } = await groth16.fullProve(input, wasm, zkey);
   const signals = publicSignals.map(String);
   if (!claimOwnerSignalsMatch(signals, input)) {

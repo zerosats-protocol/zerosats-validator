@@ -18,6 +18,7 @@ export const NODE_ACTIVATION_CODE_HRP = Object.freeze({
   mainnet: "zsnodesecret",
   signet: "tzsnodesecret",
   regtest: "rzsnodesecret",
+  rehearsal: "pzsnodesecret",
 });
 export const NODE_ACTIVATION_CODE_VERSION = 1;
 export const NODE_ACTIVATION_CODE_MAX_INDEX = 0x7fffffff;
@@ -33,7 +34,7 @@ function codeError(code, message) {
 
 function assertNetwork(network) {
   if (!Object.hasOwn(NODE_ACTIVATION_CODE_HRP, network)) {
-    throw new RangeError("node activation code network must be mainnet, signet or regtest");
+    throw new RangeError("node activation code network must be mainnet, signet, regtest or rehearsal");
   }
 }
 

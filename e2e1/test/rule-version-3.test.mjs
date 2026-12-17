@@ -54,6 +54,6 @@ test("every per-version table repeats the version 1 values under version 3", () 
   for (const network of ["mainnet", "regtest", "signet"]) {
     assert.equal(minimumStakeAtomicForRuleVersion(network, 3), NETWORK_MARKET_PARAMETERS[network].minimumStakeAtomic);
   }
-  assert.throws(() => minLotPriceSatsForRuleVersion(4), { code: "ERR_RULE_VERSION_TABLE_MISSING" });
-  assert.throws(() => minimumStakeAtomicForRuleVersion("signet", 4), { code: "ERR_RULE_VERSION_TABLE_MISSING" });
+  assert.throws(() => minLotPriceSatsForRuleVersion(5), { code: "ERR_RULE_VERSION_TABLE_MISSING" });
+  assert.throws(() => minimumStakeAtomicForRuleVersion("signet", 5), { code: "ERR_RULE_VERSION_TABLE_MISSING" });
 });

@@ -83,7 +83,10 @@ async function measure(count, ownerCount) {
   for (const ownerId of usedOwners) {
     const ownerIndex = owners.indexOf(ownerId),
       spendSecret = ownerSecrets[ownerIndex];
-    payload.proofs.push({ ownerId, proof: await createClaimOwnerProof({ ownerId, claimPayloadHash, spendSecret }) });
+    payload.proofs.push({
+      ownerId,
+      proof: await createClaimOwnerProof({ network: "regtest", ownerId, claimPayloadHash, spendSecret }),
+    });
   }
   const bytes = encodeUncappedForProbe(payload);
   return {

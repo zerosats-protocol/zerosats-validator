@@ -8,9 +8,11 @@ import { recordedFloor } from "./explorer.mjs";
 import {
   BN254_SCALAR_MODULUS,
   ATOMIC_PER_ZSAT,
-  MAX_SUPPORTED_RULE_VERSION,
   REFUND_RHO_DOMAIN,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { ruleDocumentsStatusField } from "../../packages/zsat-core/src/rules/rule-documents.mjs";
+import { launchPhaseFor, launchPhaseStatusField } from "../../packages/zsat-core/src/params/launch-phase.mjs";
+import { ruleVersionsOf } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 import {
   createStatusViewRaw,
   jsonSafe,
@@ -92,11 +94,12 @@ function statusProposalOrder(left, right) {
 }
 
 export function nodeUpgradeView(nodeLedger, height) {
+  const ruleVersions = ruleVersionsOf(nodeLedger);
   const nextHeight = Math.max(0, height + 1);
   const required = requiredUnimplementedUpgrade(nodeLedger);
   const lockedUpgrade = nodeLedger?.upgradeRequired ?? null;
   return {
-    runningVersion: MAX_SUPPORTED_RULE_VERSION,
+    runningVersion: ruleVersions.maxSupportedVersion,
     status: getNodeUpgradeStatus(nodeLedger, nextHeight),
     requiredUpgrade: required
       ? { V: required.version, H: required.activationHeight, ruleHash: required.ruleHash }
@@ -115,7 +118,7 @@ export function nodeUpgradeView(nodeLedger, height) {
         ruleHash: proposal.ruleHash,
         proposerStakeTxid: proposal.proposerStakeTxid ?? null,
         status: proposal.status,
-        implemented: isImplementedUpgrade(proposal),
+        implemented: isImplementedUpgrade(proposal, ruleVersions),
         firstSignalHeight: proposal.firstSignalHeight,
         windowEndHeight: proposal.windowEndHeight,
         closedHeight: proposal.closedHeight ?? null,
@@ -138,6 +141,8 @@ export function statusView(
     digest,
     relay = null,
     presignForwarding = null,
+    // Only tests pass another network's phases.
+    launchPhase = launchPhaseFor(network),
   },
 ) {
   assertSupportedNetwork(network);
@@ -184,6 +189,14 @@ export function statusView(
     blockHash: tipBlockHash(snapshot),
     ruleVersion: nextBlockRuleVersion,
     upgrade: nodeUpgradeView(nodeLedger, height),
+    // Networks with rule documents only: the hashes of the rules and of the network's parameters (docs/rules).
+    ...ruleDocumentsStatusField(network),
+    // Staged networks only: which payload types the chain accepts (params/launch-phase.mjs).
+    ...launchPhaseStatusField(launchPhase, {
+      height,
+      mintCloseHeight: ledger.mintCloseHeight,
+      ruleVersionAt: (blockHeight) => activeRuleVersionAt(nodeLedger, Math.max(0, blockHeight)),
+    }),
     stateRoot,
     referrers,
     nodes: publicNodeExclusions(nodeLedger),

@@ -1,5 +1,6 @@
 import { Bytes } from "./bytes.mjs";
-import { GENESIS_RULE_VERSION, MAX_SUPPORTED_RULE_VERSION } from "../params/consensus.mjs";
+import { GENESIS_RULE_VERSION } from "../params/consensus.mjs";
+import { HIGHEST_PAYLOAD_RULE_VERSION } from "../params/rule-versions.mjs";
 export const PAYLOAD_PROTOCOL_ID = Bytes.from("ZSAT", "ascii");
 
 // True when `bytes` starts with the 4-byte protocol id. Compares bytes, so arbitrary on-chain data (including bytes
@@ -17,13 +18,24 @@ export const PAYLOAD_FORMAT_VERSION = 1;
 export const PAYLOAD_RULE_VERSION = GENESIS_RULE_VERSION;
 let payloadRuleVersionForNewPayloads = PAYLOAD_RULE_VERSION;
 
-// The header can carry any rule version this software implements (GENESIS_RULE_VERSION..MAX_SUPPORTED_RULE_VERSION).
+// The header can carry any rule version this software implements on some network (params/rule-versions.mjs).
 // Which one a transaction must carry depends on its height: replay accepts only the version active at that height
 // (validatePayloadRuleVersion), so supporting a newer version never invalidates older payloads.
 export function isSupportedPayloadRuleVersion(ruleVersion) {
   return (
-    Number.isInteger(ruleVersion) && ruleVersion >= GENESIS_RULE_VERSION && ruleVersion <= MAX_SUPPORTED_RULE_VERSION
+    Number.isInteger(ruleVersion) && ruleVersion >= GENESIS_RULE_VERSION && ruleVersion <= HIGHEST_PAYLOAD_RULE_VERSION
   );
+}
+
+// A network whose software stops at a lower version reads a header above it as undecodable, exactly as software without
+// the higher version does, so adding a version for one network changes nothing on the others. Other header faults are
+// left to decodePayloadHeader.
+export function assertPayloadRuleVersionAtMost(input, maxSupportedVersion) {
+  const bytes = Bytes.from(input);
+  if (bytes.length < PAYLOAD_HEADER_LENGTH || !hasPayloadProtocolId(bytes)) return;
+  if (bytes.readUInt8(4) !== PAYLOAD_FORMAT_VERSION) return;
+  const ruleVersion = bytes.readUInt16LE(5);
+  if (ruleVersion > maxSupportedVersion) throw new TypeError("unsupported payload rule version");
 }
 
 // Sets the header rule version for payloads built from now on in this process (wallets and the node's DIGEST

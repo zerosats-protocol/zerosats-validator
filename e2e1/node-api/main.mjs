@@ -16,6 +16,7 @@ import { createChainFollower } from "./chain-follower.mjs";
 import { RelayRejection, createNodeApiServer } from "./server.mjs";
 import { createClientAddressReader } from "./client-address.mjs";
 import {
+  hasMainnetRules,
   mintReferralModeFor,
   resolveMintReplayStartHeight,
   STATUS_DIGEST_INTERVAL_BLOCKS,
@@ -41,6 +42,9 @@ import { createRelaySpendGuard } from "./relay-spend-guard.mjs";
 import { createRelayVoucherIndex } from "./relay-voucher-index.mjs";
 import { createRelayOwnPayoutCheck } from "./relay-own-payout.mjs";
 import { validateNodeStartupConfiguration } from "./network-safety.mjs";
+import { assertNodeRuleDocuments } from "./rule-document-files.mjs";
+import { assertBitcoinChainMatchesNetwork } from "./bitcoin-chain.mjs";
+import { skipWhileRunning } from "./skip-while-running.mjs";
 import { createStartupSyncController } from "./startup-sync.mjs";
 import {
   createDigestAutomation,
@@ -49,7 +53,12 @@ import {
   loadNodeSigningSecret,
   parseUpgradeSignalSetting,
 } from "./digest-automation.mjs";
-import { assignStakeStateFiles, combineDigestAutomations, parseServedStakeTxids } from "./digest-automations.mjs";
+import {
+  assignStakeStateFiles,
+  combineDigestAutomations,
+  discardDigestStateFiles,
+  parseServedStakeTxids,
+} from "./digest-automations.mjs";
 import { currentRelayRuleState, payloadHeaderAtStart, relayRuleRefusal } from "./relay-rule-gate.mjs";
 import { setPayloadRuleVersion } from "../../packages/zsat-core/src/encoding/payload-envelope.mjs";
 import { validateNodePersistencePaths, validatePresignStateFilePath } from "./node-persistence-paths.mjs";
@@ -57,11 +66,18 @@ import { createPresignStore } from "./presig-store.mjs";
 import { createPresignPersistence } from "./presig-persistence.mjs";
 import { createPresignForwarder } from "./presign-forwarding.mjs";
 import { nodeSignPublicKey, signNodeDigest } from "../../packages/zsat-core/src/state/node-signatures.mjs";
+import { launchPhaseFor } from "../../packages/zsat-core/src/params/launch-phase.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
 import { checkExtractorDependencies } from "../src/extractor-runtime.mjs";
 import { createNodeShutdown } from "./node-shutdown.mjs";
 import { assertRequiredNodeVersion } from "./node-version.mjs";
 import { createOriginIndexStore } from "./origin-index-store.mjs";
+import {
+  OPENING_HEIGHT_REPLAY_REASON,
+  openOpeningHeightRecord,
+  parseReplayForOpeningHeight,
+} from "./opening-height-record.mjs";
 import { createAnchorMempoolTracker, openLotAnchors } from "./anchor-mempool.mjs";
 import { DEFAULT_RECENT_SPEND_WINDOW_BLOCKS, createRecentSpendIndex } from "./recent-spend-index.mjs";
 import { createOutspendService } from "./outspend.mjs";
@@ -120,15 +136,39 @@ function logReplayIndex(ledger, height, log, originIndexStore) {
   log(`height=${height} rawUtxos=${ledger.rawUtxos.size} ${origins} undoEntries=${undoEntries}`);
 }
 
-// P2: ZSAT_ORIGIN_INDEX_FILE keeps the carrier origin index on disk (required on mainnet, where it outgrows memory).
-// The node replays from its start height at every start, so the file is recreated empty at startHeight - 1.
-async function openOriginIndexStore(network, startHeight) {
+function originIndexPath(network) {
   const path = process.env.ZSAT_ORIGIN_INDEX_FILE;
   if (!path) {
-    if (network === "mainnet") throw new TypeError("ZSAT_ORIGIN_INDEX_FILE is required on mainnet");
+    if (hasMainnetRules(network)) throw new TypeError(`ZSAT_ORIGIN_INDEX_FILE is required on ${network}`);
     return null;
   }
   if (!isAbsolute(path)) throw new TypeError("ZSAT_ORIGIN_INDEX_FILE must be an absolute path");
+  return path;
+}
+
+// Staged networks only (opening-height-record.mjs); the record is kept beside the origin index.
+async function openOpeningHeightRecordFor(network, indexPath) {
+  const replayFor = parseReplayForOpeningHeight(process.env.ZSAT_REPLAY_FOR_OPENING_HEIGHT);
+  const { staged, phaseTwoOpeningHeight } = launchPhaseFor(network);
+  if (!staged) {
+    if (replayFor !== null) throw new TypeError(`ZSAT_REPLAY_FOR_OPENING_HEIGHT does not apply to ${network}`);
+    return null;
+  }
+  if (!indexPath) throw new TypeError(`ZSAT_ORIGIN_INDEX_FILE is required on ${network}`);
+  return openOpeningHeightRecord({
+    filePath: `${indexPath}.opening-height.json`,
+    network,
+    openingHeight: phaseTwoOpeningHeight,
+    replayFor,
+    fs: fsPromises,
+    log: (message) => process.stderr.write(`zerosats node: ${message}\n`),
+  });
+}
+
+// P2: ZSAT_ORIGIN_INDEX_FILE keeps the carrier origin index on disk (required on mainnet, where it outgrows memory).
+// The node replays from its start height at every start, so the file is recreated empty at startHeight - 1.
+async function openOriginIndexStore(path, startHeight) {
+  if (!path) return null;
   process.stderr.write(
     "zerosats node: the origin index uses node:sqlite; Node 22 prints an ExperimentalWarning for it, which is expected\n",
   );
@@ -146,14 +186,17 @@ async function main() {
   const shutdown = createNodeShutdown();
   process.on("SIGTERM", shutdown.handleSignal);
   process.on("SIGINT", shutdown.handleSignal);
-  await preloadVerificationKeys();
   checkExtractorDependencies({ cwd: E2E_ROOT });
   const network = requiredSetting("ZSAT_NETWORK");
+  const relayEnabled = booleanSetting("ZSAT_RELAY_ENABLED");
+  if (relayEnabled) assertRelayAllowedOnNetwork(network, null);
   const config = JSON.parse(await readFile(requiredSetting("ZSAT_CONFIG"), "utf8"));
   if (config.protocol?.network !== network)
     throw new TypeError(`config is for ${config.protocol?.network}, not ${network}`);
   setWalletNetwork(network);
   validateNodeStartupConfiguration(config);
+  await assertNodeRuleDocuments(network);
+  await preloadVerificationKeys(network);
   const configuredPublicApiUrl = process.env.ZSAT_PUBLIC_API_URL ?? config.nodes?.public_api_url ?? "";
   config.nodes.public_api_url = validateNodeApiUrl(configuredPublicApiUrl, network);
   const suppliedStartHeight = optionalIntegerSetting("ZSAT_START_HEIGHT", null, {
@@ -164,10 +207,12 @@ async function main() {
   const pollMilliseconds = integerSetting("ZSAT_POLL_SECONDS", { minimum: 1, maximum: 3600 }) * 1000;
   const port = integerSetting("ZSAT_API_PORT", { minimum: 1, maximum: 65535 });
   const host = requiredSetting("ZSAT_API_HOST");
-  const relayEnabled = booleanSetting("ZSAT_RELAY_ENABLED");
   const digestSecretPath = process.env.ZSAT_NODE_SIGN_KEY_FILE;
   const digestSecret = digestSecretPath ? await loadNodeSigningSecret(digestSecretPath) : null;
-  const upgradeSignalSetting = parseUpgradeSignalSetting(process.env.ZSAT_DIGEST_UPGRADE_SIGNAL);
+  const upgradeSignalSetting = parseUpgradeSignalSetting(
+    process.env.ZSAT_DIGEST_UPGRADE_SIGNAL,
+    ruleVersionsFor(network),
+  );
   if (upgradeSignalSetting && !digestSecret) {
     throw new TypeError("ZSAT_DIGEST_UPGRADE_SIGNAL needs ZSAT_NODE_SIGN_KEY_FILE");
   }
@@ -189,7 +234,6 @@ async function main() {
       })
     : DEFAULT_DIGEST_MAX_FEE_RATE_SAT_VB;
   if (relayEnabled) {
-    assertRelayAllowedOnNetwork(network, null);
     requiredSetting("ZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX");
     requiredSetting("ZSAT_RELAY_QUOTES_FILE");
   }
@@ -198,7 +242,14 @@ async function main() {
     url: requiredSetting("ZSAT_BITCOIND_RPC_URL"),
     credentialsPath: requiredSetting("ZSAT_BITCOIND_CREDENTIALS"),
   });
-  const originIndexStore = await openOriginIndexStore(network, replayStartHeight);
+  const indexPath = originIndexPath(network);
+  // Before any other state is opened: a node that may not go on changes nothing.
+  const openingHeightRecord = await openOpeningHeightRecordFor(network, indexPath);
+  // Saved DIGESTs carry state roots of the ledger they were made with. Without a record nothing says which that was.
+  if ((openingHeightRecord?.isNew || openingHeightRecord?.replaying) && configuredDigestStateFile) {
+    await discardDigestStateFiles(configuredDigestStateFile);
+  }
+  const originIndexStore = await openOriginIndexStore(indexPath, replayStartHeight);
   const chainState = await createMarketChainState({
     config,
     claimAware: true,
@@ -209,6 +260,7 @@ async function main() {
   });
   const applyMarketBlock = chainState.apply;
   chainState.apply = async (block) => {
+    if (startupSync.isReady) await openingHeightRecord?.recordProcessed(block.height);
     const root = await applyMarketBlock(block);
     logReplayIndex(
       chainState.ledger,
@@ -259,20 +311,27 @@ async function main() {
   let relayWallet = null;
   let relaySpendGuard = null;
   let restoreRelayQuotes = async () => {};
-  if (relayEnabled) {
-    // Reject local relay configuration errors before entering the bitcoind wait loop.
-    const ownPayoutScriptHex = requiredSetting("ZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX").toLowerCase();
+  // The node's hot wallet pays for DIGESTs and for relayed transactions. DIGESTs need it with the relay off too: without
+  // them this node's stake is not valid. A signing key without a carrier key leaves automatic DIGEST unavailable.
+  const carrierKeyConfigured = Boolean(
+    process.env.ZSAT_RELAY_CARRIER_KEY_FILE || process.env.ZSAT_RELAY_CARRIER_SEED_HEX,
+  );
+  if (relayEnabled || (digestSecret && carrierKeyConfigured)) {
+    // Reject local configuration errors before entering the bitcoind wait loop.
     const getCarrierKey = await createRelayCarrierKeyProvider({
       keyFilePath: process.env.ZSAT_RELAY_CARRIER_KEY_FILE,
       seedHex: process.env.ZSAT_RELAY_CARRIER_SEED_HEX,
       indexFilePath: relayCarrierIndexFile,
     });
-    const relayQuoteJournal = createRelayQuoteJournal(requiredSetting("ZSAT_RELAY_QUOTES_FILE"));
     relayWallet = createBitcoindRelayWallet({
       rpc,
       carrierCommitSats: config.market?.carrier_commit_sats ?? config.mint?.carrier_commit_sats,
       getCarrierKey,
     });
+  }
+  if (relayEnabled) {
+    const ownPayoutScriptHex = requiredSetting("ZSAT_RELAY_NODE_PAYOUT_SCRIPT_HEX").toLowerCase();
+    const relayQuoteJournal = createRelayQuoteJournal(requiredSetting("ZSAT_RELAY_QUOTES_FILE"));
     relaySpendGuard = createRelaySpendGuard({ rpc, follower, verifiers: createRelaySpendVerifiers({ config }) });
     relayQuoteService = createRelayQuoteService({
       enabled: true,
@@ -301,6 +360,7 @@ async function main() {
       getRevealOutcome: async (revealTxid) => relayVoucherIndex.outcome(revealTxid),
       getConfirmation: relayWallet.getConfirmation,
       getCommitPayment: relayWallet.getCommitPayment,
+      cancelReveal: relayWallet.cancelReveal,
       maxOutstandingSats: BigInt(
         optionalIntegerSetting("ZSAT_RELAY_MAX_OUTSTANDING_SATS", Number(RELAY_DEFAULT_MAX_OUTSTANDING_SATS), {
           minimum: 0,
@@ -328,7 +388,7 @@ async function main() {
   }
   // /status reports whether the relay wallet can fund quotes, without its balance (relay-funds-status.mjs).
   const relayFunds = createRelayFundsStatus({
-    readFunding: relayWallet ? () => relayWallet.fundingSnapshot() : null,
+    readFunding: relayEnabled ? () => relayWallet.fundingSnapshot() : null,
     isPaused: () => relayQuoteService?.lossGuardStatus().paused === true,
     log: (message) => process.stderr.write(`${message}\n`),
   });
@@ -350,6 +410,64 @@ async function main() {
     cancelQuote: (...args) => relayQuoteService?.cancelQuote(...args),
     retryReveal: (...args) => relayQuoteService?.retryReveal?.(...args),
   };
+  // What automatic DIGESTs do with the hot wallet. One decision for all of it, which /status shows: without it the
+  // automation reports itself unavailable.
+  const digestWallet = digestSecret &&
+    relayWallet && {
+      recoverPendingInputs: (pending) => relayWallet.recoverPendingInputs(pending),
+      isTransactionKnown: (txid) => relayWallet.isTransactionKnown(txid),
+      buildAndBroadcast: async ({
+        snapshot,
+        stake,
+        height,
+        replacementOf,
+        reorg = false,
+        maxFeeRateSatPerVb,
+        upgradeSignal = null,
+      }) => {
+        const fields = digestFieldsForTip({
+          snapshot,
+          stake,
+          height,
+          apiUrl: config.nodes.public_api_url,
+          upgradeSignal,
+        });
+        // The DIGEST header must carry the rule version active at the block that confirms it.
+        setPayloadRuleVersion(digestPayloadRuleVersion(snapshot, height));
+        const sig = signNodeDigest(fields, digestSecret);
+        const markerScriptHex = String(config.market?.p2a_marker_script ?? config.mint?.p2a_marker_script ?? "");
+        const markerSats = String(config.market?.p2a_marker_sats ?? config.mint?.p2a_marker_sats ?? "");
+        const shouldBumpFee = replacementOf && (!reorg || replacementOf.lastAttemptTip !== null);
+        let prepared;
+        try {
+          prepared = await relayWallet.createDigestDraft({
+            fields: { ...fields, sig },
+            markerScriptHex,
+            markerSats,
+            statusView: { config },
+            maxFeeRateSatPerVb,
+            replacement: replacementOf?.replacement ?? null,
+            minimumFeeRateSatPerVb: shouldBumpFee ? replacementOf.feeRateSatPerVb + 1 : 1,
+          });
+        } catch (error) {
+          if (!replacementOf || error?.code !== "DIGEST_FEE_RATE_TOO_HIGH") throw error;
+          return {
+            ...replacementOf,
+            ...(await relayWallet.rebroadcastDigest(replacementOf)),
+            height: replacementOf.height,
+            fields: replacementOf.fields,
+            reusedPrevious: true,
+          };
+        }
+        const sent = await relayWallet.signAndBroadcastDigest(prepared);
+        return {
+          ...sent,
+          fields: { ...fields, sig },
+          replacement: prepared.replacement,
+          feeRateSatPerVb: prepared.feeRateSatPerVb,
+        };
+      },
+    };
   const digestOptions = {
     secretHex: digestSecret,
     publicKey: digestSecret ? nodeSignPublicKey(digestSecret) : null,
@@ -375,62 +493,7 @@ async function main() {
         })
       : DEFAULT_DIGEST_EMERGENCY_BLOCKS,
     getBlockHash: (height) => rpc.getBlockHash(height),
-    recoverPendingInputs: relayWallet ? (pending) => relayWallet.recoverPendingInputs(pending) : undefined,
-    isTransactionKnown: relayWallet ? (txid) => relayWallet.isTransactionKnown(txid) : undefined,
-    buildAndBroadcast:
-      digestSecret && relayEnabled && relayWallet
-        ? async ({
-            snapshot,
-            stake,
-            height,
-            replacementOf,
-            reorg = false,
-            maxFeeRateSatPerVb,
-            upgradeSignal = null,
-          }) => {
-            const fields = digestFieldsForTip({
-              snapshot,
-              stake,
-              height,
-              apiUrl: config.nodes.public_api_url,
-              upgradeSignal,
-            });
-            // The DIGEST header must carry the rule version active at the block that confirms it.
-            setPayloadRuleVersion(digestPayloadRuleVersion(snapshot, height));
-            const sig = signNodeDigest(fields, digestSecret);
-            const markerScriptHex = String(config.market?.p2a_marker_script ?? config.mint?.p2a_marker_script ?? "");
-            const markerSats = String(config.market?.p2a_marker_sats ?? config.mint?.p2a_marker_sats ?? "");
-            const shouldBumpFee = replacementOf && (!reorg || replacementOf.lastAttemptTip !== null);
-            let prepared;
-            try {
-              prepared = await relayWallet.createDigestDraft({
-                fields: { ...fields, sig },
-                markerScriptHex,
-                markerSats,
-                statusView: { config },
-                maxFeeRateSatPerVb,
-                replacement: replacementOf?.replacement ?? null,
-                minimumFeeRateSatPerVb: shouldBumpFee ? replacementOf.feeRateSatPerVb + 1 : 1,
-              });
-            } catch (error) {
-              if (!replacementOf || error?.code !== "DIGEST_FEE_RATE_TOO_HIGH") throw error;
-              return {
-                ...replacementOf,
-                ...(await relayWallet.rebroadcastDigest(replacementOf)),
-                height: replacementOf.height,
-                fields: replacementOf.fields,
-                reusedPrevious: true,
-              };
-            }
-            const sent = await relayWallet.signAndBroadcastDigest(prepared);
-            return {
-              ...sent,
-              fields: { ...fields, sig },
-              replacement: prepared.replacement,
-              feeRateSatPerVb: prepared.feeRateSatPerVb,
-            };
-          }
-        : undefined,
+    ...digestWallet,
     log: (message) => process.stderr.write(`zerosats digest: ${message}\n`),
     upgradeSignalSetting,
   };
@@ -454,8 +517,8 @@ async function main() {
     );
     digestOptions.log(`serving the listed STAKEs ${servedStakeTxids.join(", ")} (ZSAT_NODE_STAKE_TXID)`);
   }
-  if (digestSecret && !relayEnabled) {
-    digestAutomation.setUnavailable("relay hot wallet is disabled");
+  if (digestSecret && !digestWallet) {
+    digestAutomation.setUnavailable("no carrier key: set ZSAT_RELAY_CARRIER_KEY_FILE to send DIGESTs automatically");
   }
   async function initializeAfterBitcoinReady() {
     const genesisHash = await rpc.getBlockHash(0);
@@ -466,14 +529,24 @@ async function main() {
       await restoreRelayQuotes();
     }
   }
-  const proofKeySha256 = await loadFormalReplayProofKeySha256();
+  const proofKeySha256 = await loadFormalReplayProofKeySha256(network);
   const startupSync = createStartupSyncController({
     rpc,
     follower,
     replayStartHeight,
+    verifyChain: (bitcoind) => assertBitcoinChainMatchesNetwork(network, bitcoind),
     onReady: initializeAfterBitcoinReady,
+    onSynced: async (height) => openingHeightRecord?.recordProcessed(height),
     onRetry: (reason) => process.stderr.write(`zerosats node: waiting for bitcoind; retrying: ${reason}\n`),
   });
+  // /status while the node starts; `progress.openingHeightReplay` says that this is an operator's released replay.
+  const syncStatus = () => {
+    const progress = startupSync.status;
+    const replaying = openingHeightRecord?.replaying;
+    return progress && replaying
+      ? { ...progress, openingHeightReplay: { reason: OPENING_HEIGHT_REPLAY_REASON, ...replaying } }
+      : progress;
+  };
   // Sellers' anchor presignatures survive a restart when ZSAT_PRESIGN_STATE_FILE is set (presig-persistence.mjs).
   const presignStateFile = validatePresignStateFilePath(process.env.ZSAT_PRESIGN_STATE_FILE);
   let presignPersistence = null;
@@ -546,7 +619,7 @@ async function main() {
     proofKeySha256,
     publicApiUrl: config.nodes.public_api_url,
     feeEstimates: () => feesView(rpc),
-    getSyncStatus: () => startupSync.status,
+    getSyncStatus: syncStatus,
     getDigestStatus: () => digestAutomation.status,
     getRelayStatus: () => relayFunds.state,
     presignStore,
@@ -558,6 +631,23 @@ async function main() {
   await new Promise((resolve) => server.listen(port, host, resolve));
   process.stdout.write(`zerosats node: ${network}, start height ${replayStartHeight}, API on ${host}:${port}\n`);
 
+  // A pass that outlasts the poll interval is not joined by a second one; chain following goes on meanwhile.
+  const runRelayBookkeeping = skipWhileRunning(async () => {
+    // Separate attempts: each ends with a journal write, and while the journal cannot be written one must not keep the
+    // next (which also retries failed unlocks, or settles the advances) from running.
+    const steps = [
+      () => follower.read(({ ledger }) => relayQuoteService.releaseConfirmedNullifiers(ledger.spentNullifiers)),
+      () => relayQuoteService.reconcileMempoolReservations(),
+      () => relayQuoteService.reconcileAdvanceLedger(),
+    ];
+    for (const step of steps) {
+      try {
+        await step();
+      } catch (error) {
+        process.stderr.write(`zerosats relay: reservation check failed, retrying next poll: ${error.message}\n`);
+      }
+    }
+  });
   const poll = setInterval(async () => {
     if (shutdown.stopping) return;
     if (!startupSync.isReady) {
@@ -622,20 +712,7 @@ async function main() {
     }
     // Not awaited: the first scan of a full mempool takes a while and must not hold up the bookkeeping below.
     void relaySpendGuard.refresh();
-    // Separate attempts: each ends with a journal write, and while the journal cannot be written one must not keep the
-    // next (which also retries failed unlocks, or settles the advances) from running.
-    const relayBookkeeping = [
-      () => follower.read(({ ledger }) => relayQuoteService.releaseConfirmedNullifiers(ledger.spentNullifiers)),
-      () => relayQuoteService.reconcileMempoolReservations(),
-      () => relayQuoteService.reconcileAdvanceLedger(),
-    ];
-    for (const step of relayBookkeeping) {
-      try {
-        await step();
-      } catch (error) {
-        process.stderr.write(`zerosats relay: reservation check failed, retrying next poll: ${error.message}\n`);
-      }
-    }
+    await runRelayBookkeeping();
     await refreshAnchorMempool();
     await relayFunds.refresh();
   }, pollMilliseconds);

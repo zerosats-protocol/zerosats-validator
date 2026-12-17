@@ -35,7 +35,7 @@ import {
   updateMarketGate,
 } from "./node-ledger.mjs";
 import { verifyNodeDigest, verifyNodeUnstake } from "./node-signatures.mjs";
-import { hasPayloadProtocolId, isMintPayload } from "../encoding/payload-envelope.mjs";
+import { assertPayloadRuleVersionAtMost, hasPayloadProtocolId, isMintPayload } from "../encoding/payload-envelope.mjs";
 import { computeMintCloseHeight } from "../rules/mint-claim.mjs";
 import { unitPriceAtShare } from "../rules/mint-pricing.mjs";
 import { nextTick, prevTick } from "../rules/price-ticks.mjs";
@@ -125,7 +125,7 @@ function buyerPayerScript(tx, resolved, anchorOutpoints, carrierInputIndex = nul
   );
 }
 
-function payloadFor(tx, resolvedInputs) {
+function payloadFor(tx, resolvedInputs, maxSupportedRuleVersion) {
   const carrierStatus = payloadCarrierStatus(tx, resolvedInputs);
   // The extractor's own rejection names the actual carrier problem, so it wins over the carrier-input check.
   if (tx.payload_rejection !== undefined) {
@@ -148,6 +148,7 @@ function payloadFor(tx, resolvedInputs) {
         return { ...payload, protocolRuleVersion: bytes.readUInt16LE(5) };
       return payload;
     };
+    assertPayloadRuleVersionAtMost(bytes, maxSupportedRuleVersion);
     if (isMintPayload(bytes)) {
       try {
         return attachPayloadMetadata(decodeZsatPayload(bytes));

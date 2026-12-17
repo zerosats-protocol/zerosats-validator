@@ -1,0 +1,76 @@
+{
+  "protocol": {
+    "name": "",
+    "ticker": "",
+    "asset_id": "",
+    "zsat_decimals": "",
+    "amount_unit": "",
+    "network": "mainnet",
+    "bitcoin_regtest_genesis_hash": ""
+  },
+  "mint": {
+    "sats_per_share": "",
+    "stage_shares": "",
+    "stage_unit_prices": "",
+    "zsat_atomic_per_share": "",
+    "max_shares": "",
+    "voucher_count_per_mint": "",
+    "voucher_price_sats": "",
+    "treasury_address": "",
+    "treasury_script": "",
+    "voucher_pool_address": "",
+    "voucher_pool_script": "",
+    "voucher_payout_script": "",
+    "p2a_marker_sats": "",
+    "p2a_marker_script": "",
+    "oversell_policy": "",
+    "rho_domain": "",
+    "wallet_remaining_share_threshold": "",
+    "wallet_max_shares_near_cap": "",
+    "max_transaction_shares": "",
+    "lock_duration_blocks": "",
+    "claim_rho_domain": "",
+    "claim_rows_max": "",
+    "claim_owners_max": "",
+    "claim_padding_buckets": "",
+    "voucher_hot_payout_address": "",
+    "voucher_hot_payout_script": ""
+  },
+  "referral": {
+    "reward_atomic_zsat_per_share": ""
+  },
+  "market": {
+    "seller_fee_bps": "",
+    "referrer_fee_bps": "",
+    "node_fee_bps": "",
+    "no_referrer_payout_script": "",
+    "no_referrer_payout_address": "",
+    "opening_price_policy": "",
+    "opening_price_fallback_unit_price": "",
+    "seller_payout_bps": "",
+    "buyer_fixed_fee_sats": "",
+    "anchor_refund_sats_per_share": "",
+    "dust_threshold_sats": "",
+    "carrier_commit_sats": "",
+    "min_valid_nodes_to_open": "",
+    "open_warmup_blocks": "",
+    "open_fallback_delay_blocks": "",
+    "refund_rho_domain": "",
+    "buy_rho_domain": "",
+    "min_lot_price_sats": "",
+    "min_buy_total_sats": ""
+  },
+  "transfer": {
+    "anchor_sats": ""
+  },
+  "nodes": {
+    "stake_atomic_zsat": "",
+    "unstake_rho_domain": "",
+    "unstake_delay_blocks": "",
+    "status_digest_interval_blocks": "",
+    "voucher_value_sats": "",
+    "settlement_period_blocks": "",
+    "settlement_multisig_threshold": "",
+    "settlement_multisig_participants": ""
+  }
+}

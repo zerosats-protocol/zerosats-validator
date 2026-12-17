@@ -3,17 +3,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  MAX_SUPPORTED_RULE_VERSION,
   minLotPriceSatsForRuleVersion,
   minimumStakeAtomicForRuleVersion,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { HIGHEST_PAYLOAD_RULE_VERSION } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 import { RULE_VERSION_TABLE_ERROR_CODE } from "../../packages/zsat-core/src/params/rule-version-table-error.mjs";
 import { rethrowVerificationKeyError } from "../../packages/zsat-core/src/rules/verification-key-errors.mjs";
 import { qualifyReferrerFromBuy } from "../../packages/zsat-core/src/state/market-referrer-qualification.mjs";
 import { createNodeLedger, registerStakedNode } from "../../packages/zsat-core/src/state/node-ledger.mjs";
 import config from "../config.json" with { type: "json" };
 
-const UNKNOWN = MAX_SUPPORTED_RULE_VERSION + 1;
+const UNKNOWN = HIGHEST_PAYLOAD_RULE_VERSION + 1;
 const tableError = (message) => ({ name: "RangeError", code: RULE_VERSION_TABLE_ERROR_CODE, message });
 
 test("both tables raise the same typed error for a version or network without an entry", () => {

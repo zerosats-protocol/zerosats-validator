@@ -7,14 +7,13 @@ import {
   EMERGENCY_SIGNAL_BLOCKS,
   MAX_CONCURRENT_PROPOSALS_PER_LANE,
   PROPOSAL_FAILURE_COOLDOWN_BLOCKS,
-  GENESIS_RULE_VERSION,
-  MAX_SUPPORTED_RULE_VERSION,
   NETWORK_MINT_PARAMETERS,
   NORMAL_ACTIVATION_DELAY,
   getMintStartHeight,
   NORMAL_SIGNAL_BLOCKS,
   STATUS_DIGEST_INTERVAL_BLOCKS,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { ruleVersionsOf } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 import { implementedUpgradeRuleHash } from "../../packages/zsat-core/src/params/upgrade-rule-hashes.mjs";
 import { activeRuleVersionAt, getNodeUpgradeStatus } from "../../packages/zsat-core/src/state/upgrade-enforcement.mjs";
 import {
@@ -105,7 +104,7 @@ export function digestFieldsForTip({ snapshot, stake, height, apiUrl, upgradeSig
     height,
     stateRoot: snapshot.stateRoot,
     blockHash: tipRecord.hash,
-    running_version: MAX_SUPPORTED_RULE_VERSION,
+    running_version: ruleVersionsOf(snapshot.nodeLedger).maxSupportedVersion,
     signal: upgradeSignal ?? NO_UPGRADE_SIGNAL,
     apiUrl,
   };
@@ -120,7 +119,7 @@ export function digestPayloadRuleVersion(snapshot, height) {
 // ZSAT_DIGEST_UPGRADE_SIGNAL = "lane:V:rule_hash", lane normal or emergency (spec-upgrade-safety v0.2 item 1, Fable
 // review 2026-11-22 finding 6). V must be an upgrade this software implements and rule_hash its implemented hash, so an
 // operator cannot signal a rule set the node would not run. The node chooses H itself (planUpgradeSignal).
-export function parseUpgradeSignalSetting(text) {
+export function parseUpgradeSignalSetting(text, { genesisVersion, maxSupportedVersion }) {
   if (text === undefined || text === null || String(text).trim() === "") return null;
   const match = /^(normal|emergency):(\d{1,5}):([0-9a-f]{64})$/i.exec(String(text).trim());
   if (!match) {
@@ -129,7 +128,7 @@ export function parseUpgradeSignalSetting(text) {
     );
   }
   const setting = { lane: match[1].toLowerCase(), V: Number(match[2]), ruleHash: match[3].toLowerCase() };
-  if (setting.V <= GENESIS_RULE_VERSION || setting.V > MAX_SUPPORTED_RULE_VERSION) {
+  if (setting.V <= genesisVersion || setting.V > maxSupportedVersion) {
     throw new RangeError(`ZSAT_DIGEST_UPGRADE_SIGNAL version ${setting.V} is not an upgrade this software implements`);
   }
   if (setting.ruleHash !== implementedUpgradeRuleHash(setting.V)) {
@@ -452,7 +451,7 @@ function heldVote(nodeLedger, ownStakeTxid, nextHeight) {
 //   on its own;
 // - pending: otherwise (V - 1 may still lock).
 function previousVersionState(nodeLedger, V, nextHeight) {
-  if (V - 1 <= GENESIS_RULE_VERSION) return { state: "decided" };
+  if (V - 1 <= ruleVersionsOf(nodeLedger).genesisVersion) return { state: "decided" };
   const ruleHash = implementedUpgradeRuleHash(V - 1);
   const previous = (nodeLedger?.upgradeVoting?.proposals ?? []).filter(
     (proposal) => proposal.version === V - 1 && proposal.ruleHash === ruleHash,

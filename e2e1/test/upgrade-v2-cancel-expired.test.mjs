@@ -28,6 +28,9 @@ import { buildBrowserCancel } from "../wallet-api/market-cancel.mjs";
 import { statusViewRawView } from "../node-api/views.mjs";
 import { replayMarketBlocksForTesting } from "./helpers/market-replay-testing.mjs";
 import { withSyntheticPayloadCarriers } from "./helpers/payload-carrier-fixture.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 setWalletNetwork("regtest");
 
@@ -57,6 +60,7 @@ function lockedV2NodeLedger() {
     params: { digestIntervalBlocks: 100_000 },
     digests,
     deviantStakeTxids: [],
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: createUpgradeVotingState(),
     network: "regtest",
   };
@@ -67,6 +71,7 @@ function lockedV2NodeLedger() {
   advanceUpgradeVoting(voting, 100 + 1_007);
   assert.equal(voting.upgradeVoting.proposals[0].status, "LOCKED_IN");
   return {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map(),
     params: { digestIntervalBlocks: 100_000 },
     digests: [],

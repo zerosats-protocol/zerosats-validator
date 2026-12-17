@@ -19,7 +19,7 @@ import {
   verifyStakeProof,
   verifyTransferProof,
 } from "../src/market-listing-verifier.mjs";
-import { verifyClaimOwnerProof } from "../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "../src/claim-owner-proof.mjs";
 import { replayMarketBlocksWithTestConfiguration } from "../../packages/zsat-core/src/testing/market-replay.mjs";
 import { M3_STRICT_MINI_TEST_PARAMETERS as TEST } from "./m3-strict-mini-test-parameters.mjs";
 import { assertRegtestLockHeld } from "./helpers/regtest-lock-guard.mjs";
@@ -297,7 +297,7 @@ export async function replay(files, config, testConfiguration) {
         includeStateProjection: false,
         initialLedger: ledger ?? undefined,
         initialNodeLedger: nodeLedger ?? undefined,
-        verifyClaimOwnerProof,
+        verifyClaimOwnerProof: claimOwnerProofVerifierFor("regtest"),
         verifyMint: (context) =>
           verifyMintTransactionForTesting(
             {
@@ -315,6 +315,7 @@ export async function replay(files, config, testConfiguration) {
           ),
         verifyStake: (context) =>
           verifyStakeProof({
+            network: "regtest",
             payload: context.payload,
             verificationKeyPath: join(root, "build/transfer2x2-referral/verification_key.json"),
           }),
@@ -346,6 +347,7 @@ export async function replay(files, config, testConfiguration) {
           }),
         verifyTransfer: async (context) =>
           verifyTransferProof({
+            network: "regtest",
             payload: context.payload,
             verificationKeyPath: join(root, "build/transfer2x2-referral/verification_key.json"),
           }),

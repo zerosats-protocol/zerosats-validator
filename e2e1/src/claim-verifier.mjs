@@ -2,7 +2,7 @@ import {
   deriveClaimNote,
   verifyClaimTransaction as verifyClaimTransactionCore,
 } from "../../packages/zsat-core/src/rules/claim-verifier.mjs";
-import { verifyClaimOwnerProof } from "./claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "./claim-owner-proof.mjs";
 import { deriveBuyerOneTimeKey } from "./market-settlement.mjs";
 import { rememberBuyerKeyIndex } from "./buyer-index-wallet.mjs";
 import { MAX_BUYER_KEY_INDEX } from "../../packages/zsat-core/src/params/consensus.mjs";
@@ -12,7 +12,7 @@ export { deriveClaimNote };
 export async function verifyClaimTransaction(options) {
   return verifyClaimTransactionCore({
     ...options,
-    verifyOwnerProof: options.verifyOwnerProof ?? verifyClaimOwnerProof,
+    verifyOwnerProof: options.verifyOwnerProof ?? claimOwnerProofVerifierFor(options.config?.protocol?.network),
   });
 }
 

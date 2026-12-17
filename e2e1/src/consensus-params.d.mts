@@ -1,5 +1,5 @@
 // Lightweight entry: constants only (see consensus-params.mjs).
-export type ZsatNetwork = "mainnet" | "signet" | "regtest";
+export type ZsatNetwork = "mainnet" | "signet" | "regtest" | "rehearsal";
 export const VOUCHER_FEE_COVER_SATS: bigint;
 /** Refund note rho domain (same on every network); scanNotesForViewKeys uses it by default. */
 export const REFUND_RHO_DOMAIN: bigint;
@@ -153,7 +153,7 @@ export const NETWORK_MINT_PARAMETERS: Readonly<{
 export const MIN_MINT_SHARES_PER_TX: number;
 export const MAX_CLAIM_RECORDS: number;
 export const MAX_CLAIM_OWNERS: number;
-export function getNoReferrerPayoutAddress(network: "regtest" | "signet" | "mainnet"): string;
+export function getNoReferrerPayoutAddress(network: "regtest" | "signet" | "rehearsal" | "mainnet"): string;
 export const MINT_DURATION_BLOCKS: number;
 export const MINT_BASE_SATS_PER_SHARE: bigint;
 export const MINT_STAGE_SHARES: number;
@@ -189,9 +189,12 @@ export interface ProofArtifactPin {
   readonly bytes: number;
   readonly sha256: string;
 }
-/** Proving files per circuit (development zkeys until the mainnet ceremony); browser provers refuse other bytes. */
-export const PROOF_ARTIFACTS: Readonly<{
+export type ProofArtifactTable = Readonly<{
   transfer2x2Referral: Readonly<{ wasm: ProofArtifactPin; zkey: ProofArtifactPin }>;
   claimOwner: Readonly<{ wasm: ProofArtifactPin; zkey: ProofArtifactPin }>;
   hold: Readonly<{ wasm: ProofArtifactPin; zkey: ProofArtifactPin; verificationKeyCanonicalSha256: string }>;
 }>;
+/** Development proving files, used on regtest and signet; browser provers refuse other bytes. */
+export const PROOF_ARTIFACTS: ProofArtifactTable;
+/** Proving files of one network. Mainnet's entries are empty until the launch ceremony. */
+export function proofArtifactsFor(network: ZsatNetwork): ProofArtifactTable;

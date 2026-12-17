@@ -11,6 +11,9 @@ import {
 import { createMarketLedger } from "../../packages/zsat-core/src/state/market-ledger.mjs";
 import { STATUS_VIEW_PRICE_RECORDS, statusViewRawView } from "../node-api/views.mjs";
 import config from "../config.json" with { type: "json" };
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const hash = (byteHex) => byteHex.repeat(32);
 const OPEN_HEIGHT = 1_000;
@@ -47,6 +50,7 @@ function snapshotAt(height) {
     }
   }
   const nodeLedger = {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map(stakes.map((row) => [row.stakeTxid, row])),
     digests,
     digestConsensusByHeight: [],

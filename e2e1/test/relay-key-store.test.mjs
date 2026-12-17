@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { schnorr } from "@noble/curves/secp256k1.js";
 import { createRelayCarrierKeyProvider, formatRelayCarrierKeyFile } from "../node-api/relay-key-store.mjs";
 import { writeFileAtomically } from "../node-api/atomic-file-write.mjs";
 
@@ -199,5 +200,22 @@ test("carrier key store rejects group-readable secret files", async () => {
       mode: 0o644,
     });
     await assert.rejects(createRelayCarrierKeyProvider({ keyFilePath, indexFilePath }), /permissions must be 0600/);
+  });
+});
+
+test("a carrier's secret is found again by its public key, and a stranger's is not", async () => {
+  await withFiles(async ({ indexFilePath }) => {
+    const options = { seedHex: Buffer.from(seed).toString("hex"), indexFilePath };
+    await writeIndex(indexFilePath, 0);
+    const getCarrierKey = await createRelayCarrierKeyProvider(options);
+    const first = await getCarrierKey();
+    for (let count = 0; count < 70; count += 1) await getCarrierKey();
+    const publicKeyHex = (secretKey) => Buffer.from(schnorr.getPublicKey(secretKey)).toString("hex");
+    const restarted = await createRelayCarrierKeyProvider(options);
+    assert.deepEqual(await restarted.findSecret(publicKeyHex(first.secretKey)), first.secretKey);
+    const stranger = new Uint8Array(32).fill(9);
+    assert.equal(await restarted.findSecret(publicKeyHex(stranger)), null);
+    // The search takes no index.
+    assert.equal((await restarted()).keyIndex, 71n);
   });
 });

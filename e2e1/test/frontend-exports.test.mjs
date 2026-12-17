@@ -28,16 +28,16 @@ test("./consensus/params exposes the frontend constants with their consensus val
   assert.equal(params.minLotPriceSatsForRuleVersion(1), 100_000n);
   assert.equal(params.minLotPriceSatsForRuleVersion(2), 100_000n);
   assert.equal(params.minLotPriceSatsForRuleVersion(3), 100_000n);
-  assert.throws(() => params.minLotPriceSatsForRuleVersion(4), { name: "RangeError" });
+  assert.throws(() => params.minLotPriceSatsForRuleVersion(5), { name: "RangeError" });
   assert.equal(params.minimumStakeAtomicForRuleVersion("mainnet", 1), 10_000_000_000_000n);
   assert.equal(params.minimumStakeAtomicForRuleVersion("signet", 1), 100_000_000_000n);
   assert.equal(params.minimumStakeAtomicForRuleVersion("regtest", 1), 10_000_000_000_000n);
   assert.equal(params.minimumStakeAtomicForRuleVersion("signet", 2), 100_000_000_000n);
   assert.equal(params.minimumStakeAtomicForRuleVersion("signet", 3), 100_000_000_000n);
-  assert.throws(() => params.minimumStakeAtomicForRuleVersion("signet", 4), { name: "RangeError" });
+  assert.throws(() => params.minimumStakeAtomicForRuleVersion("signet", 5), { name: "RangeError" });
   assert.throws(() => params.minimumStakeAtomicForRuleVersion("testnet", 1), { name: "RangeError" });
   assert.equal(params.MIN_VALID_NODES_TO_OPEN, 10);
-  assert.deepEqual(params.BITCOIN_ADDRESS_HRP, { mainnet: "bc", signet: "tb", regtest: "bcrt" });
+  assert.deepEqual(params.BITCOIN_ADDRESS_HRP, { mainnet: "bc", signet: "tb", regtest: "bcrt", rehearsal: "tb" });
   assert.deepEqual(params.NETWORK_MARKET_PARAMETERS.regtest, {
     noReferrerPayoutScriptHex: "51209e3da9e7034f292933c7d6f69d3fb2d11a6804675fe07b348fe73359f7818b60",
     minimumStakeAtomic: 10_000_000_000_000n,

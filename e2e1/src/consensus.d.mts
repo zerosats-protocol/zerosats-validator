@@ -271,17 +271,17 @@ export class ProtocolValueError extends Error {
   readonly code: "STATUS_VIEW_MISMATCH" | "STATUS_PROTOCOL_MISSING" | "PROTOCOL_VALUE_UNSET";
   readonly field: string;
 }
-export function protocolDestinations(network: "mainnet" | "signet" | "regtest"): ProtocolDestinations;
+export function protocolDestinations(network: "mainnet" | "signet" | "regtest" | "rehearsal"): ProtocolDestinations;
 /** Throws ProtocolValueError (code STATUS_VIEW_MISMATCH, field) when a status view field differs from the protocol. */
 /** Checks a node's /status response: it must name the network and carry protocol values equal to the built-in ones. */
-export function assertNodeStatusMatchesProtocol(nodeStatus: unknown, network: "mainnet" | "signet" | "regtest"): void;
-export function assertStatusViewMatchesProtocol(statusView: unknown, network: "mainnet" | "signet" | "regtest"): void;
+export function assertNodeStatusMatchesProtocol(nodeStatus: unknown, network: "mainnet" | "signet" | "regtest" | "rehearsal"): void;
+export function assertStatusViewMatchesProtocol(statusView: unknown, network: "mainnet" | "signet" | "regtest" | "rehearsal"): void;
 export function canonicalVerificationKeySha256(key: unknown): string;
 
 /** Public chain state a node publishes at GET /status-view; JSON-safe, no config and no keys. */
 export interface StatusViewRaw {
   readonly version: 1;
-  readonly network: "mainnet" | "signet" | "regtest";
+  readonly network: "mainnet" | "signet" | "regtest" | "rehearsal";
   readonly height: number;
   readonly stateRoot: string;
   readonly mint: {
@@ -366,7 +366,7 @@ export function createStatusViewRaw(params: {
   nodeLedger: unknown;
   height: number;
   stateRoot: string;
-  network: "mainnet" | "signet" | "regtest";
+  network: "mainnet" | "signet" | "regtest" | "rehearsal";
   /** A regtest node's selected MINT referral mode (mint.referral_mode); other networks use their own. */
   referralMode?: "zsat-note-v1" | "btc-10pct";
 }): StatusViewRaw;
@@ -374,13 +374,13 @@ export function createStatusViewRaw(params: {
 export function buildStatusView(
   statusRaw: StatusViewRaw,
   params: {
-    network: "mainnet" | "signet" | "regtest";
+    network: "mainnet" | "signet" | "regtest" | "rehearsal";
     config: Record<string, unknown>;
     proofKeys?: Record<string, unknown>;
   },
 ): Record<string, unknown>;
 /** Throws when a status view does not match the wallet's network protocol and consensus market parameters. */
-export function verifyStatusViewAgainstParams(statusView: unknown, network: "mainnet" | "signet" | "regtest"): true;
+export function verifyStatusViewAgainstParams(statusView: unknown, network: "mainnet" | "signet" | "regtest" | "rehearsal"): true;
 /** v2 state root group names in commitment order (Node only). */
 export function getStateRootV2GroupNames(): string[];
 /** The "notes" group root a v2 state root commits for a note tree root (decimal string), as 64 lowercase hex. */

@@ -12,19 +12,23 @@ import {
 import { replayMarketBlocksForTesting } from "./helpers/market-replay-testing.mjs";
 import { MAX_STATUS_UPGRADE_PROPOSALS, nodeUpgradeView } from "../node-api/views.mjs";
 import { implementedUpgradeRuleHash } from "../../packages/zsat-core/src/params/upgrade-rule-hashes.mjs";
+import { ruleVersionsFor } from "../../packages/zsat-core/src/params/rule-versions.mjs";
+
+const RULE_VERSIONS = ruleVersionsFor("regtest");
 
 const V2_RULE_HASH = implementedUpgradeRuleHash(2);
 const H = 1_000;
 
 function ledgerWith(proposal) {
   return {
+    ruleVersions: RULE_VERSIONS,
     upgradeVoting: { proposals: [proposal] },
     upgradeRequired: { V: proposal.version, H: proposal.activationHeight },
   };
 }
 
 test("the node's upgrade view follows the locked upgrade for the next block", () => {
-  assert.deepEqual(nodeUpgradeView({ upgradeVoting: { proposals: [] } }, 500), {
+  assert.deepEqual(nodeUpgradeView({ ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals: [] } }, 500), {
     runningVersion: 3,
     status: "CURRENT",
     requiredUpgrade: null,
@@ -103,7 +107,7 @@ test("the status proposal list is capped at 32, live proposals first, then the n
     });
   }
   proposals[2].status = "SIGNALING";
-  const view = nodeUpgradeView({ upgradeVoting: { proposals } }, 100);
+  const view = nodeUpgradeView({ ruleVersions: RULE_VERSIONS, upgradeVoting: { proposals } }, 100);
   assert.equal(MAX_STATUS_UPGRADE_PROPOSALS, 32);
   assert.equal(view.proposalCount, 40);
   assert.equal(view.proposals.length, 32);
@@ -154,6 +158,7 @@ const REPLAY_H = 5_000;
 // A replayed chain at height `height` with an unknown version 3 locked in for activation at REPLAY_H (9 of 10 stakes).
 async function replayedSnapshot(height) {
   const votingLedger = {
+    ruleVersions: RULE_VERSIONS,
     stakes: new Map(),
     params: { digestIntervalBlocks: 100_000 },
     digests: [],
@@ -184,6 +189,7 @@ async function replayedSnapshot(height) {
     config: { mint: {}, market: { opening_price_fallback_unit_price: 10 } },
     initialLedger: createMarketLedger(),
     initialNodeLedger: {
+      ruleVersions: RULE_VERSIONS,
       stakes: new Map(),
       params: { digestIntervalBlocks: 100_000 },
       digests: [],

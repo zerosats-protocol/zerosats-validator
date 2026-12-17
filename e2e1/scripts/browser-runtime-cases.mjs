@@ -281,6 +281,7 @@ export async function runCases({ claimFiles }) {
           wasmUrl: claimFiles.wasm,
           zkeyUrl: claimFiles.zkey,
           verificationKey: claimFiles.verificationKey,
+          network: "regtest",
         });
         // The proof itself is randomized; its statement and its local verification (inside the call) are compared.
         return { publicSignals: result.publicSignals, proofBytes: result.proof.length };

@@ -10,6 +10,7 @@ import {
   minLotPriceSatsForRuleVersion,
   minimumStakeAtomicForRuleVersion,
 } from "../../packages/zsat-core/src/params/consensus.mjs";
+import { HIGHEST_PAYLOAD_RULE_VERSION } from "../../packages/zsat-core/src/params/rule-versions.mjs";
 import {
   implementedUpgradeRuleHash,
   implementedUpgradeRuleHashes,
@@ -50,7 +51,7 @@ test("every per-version table repeats the version 1 values under version 2", () 
     assert.equal(minimumStakeAtomicForRuleVersion(network, 1), atomic);
     assert.equal(minimumStakeAtomicForRuleVersion(network, 2), atomic);
   }
-  const unknown = MAX_SUPPORTED_RULE_VERSION + 1;
+  const unknown = HIGHEST_PAYLOAD_RULE_VERSION + 1;
   assert.throws(() => minLotPriceSatsForRuleVersion(unknown), { code: "ERR_RULE_VERSION_TABLE_MISSING" });
   assert.throws(() => minimumStakeAtomicForRuleVersion("signet", unknown), { code: "ERR_RULE_VERSION_TABLE_MISSING" });
 });

@@ -26,7 +26,7 @@ import { nextTick, prevTick } from "./price-ticks.mjs";
 import { getMarketPriceView } from "./market-price-view.mjs";
 
 import { replayMarketBlocks as replayMarketBlocksCore } from "../../packages/zsat-core/src/state/market-replay.mjs";
-import { verifyClaimOwnerProof } from "./claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "./claim-owner-proof.mjs";
 import { verifyMintTransaction } from "./mint-verifier.mjs";
 import { createFormalReplayCallbacks } from "./formal-replay-callbacks.mjs";
 import { runExtractor } from "./extractor-runtime.mjs";
@@ -34,7 +34,8 @@ import { runExtractor } from "./extractor-runtime.mjs";
 export function replayMarketBlocks(options) {
   const replayOptions = {
     ...options,
-    verifyClaimOwnerProof: options.verifyClaimOwnerProof ?? verifyClaimOwnerProof,
+    verifyClaimOwnerProof:
+      options.verifyClaimOwnerProof ?? claimOwnerProofVerifierFor(options.config?.protocol?.network),
   };
   return replayMarketBlocksCore(replayOptions);
 }

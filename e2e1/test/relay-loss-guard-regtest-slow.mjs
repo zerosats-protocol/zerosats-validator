@@ -1,11 +1,12 @@
-// The relay's loss guard end to end (FIX-NODE-API-20261211 H-2): two real node processes (node-api/main.mjs), each with
+// The relay's loss guard end to end: two real node processes (node-api/main.mjs), each with
 // its own stake and its own bitcoind. The two bitcoinds are not connected; the test carries transactions and blocks
 // across, so "the other node's reveal has not arrived yet" is a state it can hold instead of a race it has to win.
 //   1. The note's other spend has arrived: the second node refuses and spends nothing.
 //   2. It has not arrived (the residual risk): both nodes pay, the loser books the loss, and its budget then holds.
 //   3. A reveal that never broadcasts: the carrier is swept once the note is spent, not 1,008 blocks later.
 //   4. A stranger's payload that names the node but spends no voucher does not turn its credited relays into losses.
-//   5. An upgrade from a release that never settled its advances, one of whose reveals has left the mempool for good.
+//   5. An upgrade from a release that never settled its advances, one of whose reveals has left the mempool for good:
+//      the node cancels it, and cancels a relay of its own whose commit vanished as well.
 // ZSAT_TEST_PREVIOUS_RELEASE_DIR is the release 5 upgrades from; without it, this one writes the older journal format.
 // ZSAT_TEST_RELEASE_DIR runs the nodes from another tree (with node_modules and build), to show what it does here.
 import test from "node:test";
@@ -17,7 +18,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { createBitcoindRpc } from "../node-api/bitcoind-rpc.mjs";
-import { RELAY_COMMITTED_TIMEOUT_BLOCKS, RELAY_MISSING_REVEAL_BLOCKS } from "../node-api/relay-quotes.mjs";
+import {
+  RELAY_CANCEL_REVEAL_BLOCKS,
+  RELAY_COMMITTED_TIMEOUT_BLOCKS,
+  RELAY_MISSING_REVEAL_BLOCKS,
+} from "../node-api/relay-quotes.mjs";
 import { createPrivateRelayQuoteRequest, createPrivateRelaySubmitDraft } from "../wallet-api/relay-draft.mjs";
 import { schnorr } from "@noble/curves/secp256k1.js";
 import { createListingSpendProof } from "../src/listing-proof.mjs";
@@ -89,8 +94,10 @@ test("slow regtest: a payload that spends no voucher books none of the node's cr
   withTwoNodes(t, { noteCount: 4 }, zeroCreditScenario),
 );
 
-test("slow regtest: an upgraded node stops counting an old advance whose reveal vanished", options, (t) =>
-  withTwoNodes(t, { noteCount: 5 }, upgradeScenario),
+test(
+  "slow regtest: advances whose reveals vanished stay at risk until the node has made them impossible",
+  options,
+  (t) => withTwoNodes(t, { noteCount: 5 }, upgradeScenario),
 );
 
 async function zeroCreditScenario({ t, a, b, notes, commitments, mine, settle, minerRpc, walletScriptHex }) {
@@ -145,7 +152,6 @@ async function upgradeScenario({ t, a, b, notes, commitments, credentialsPath, m
   await a.rpc.call("sendrawtransaction", [await b.rpc.call("getrawtransaction", [commitTxid])]);
   await mine();
   await settle();
-  const commitHeight = await b.rpc.call("getblockcount");
   await stopChild(b.process);
   const old = await journalOf(b);
   assert.equal(old.advanceLedger.length, 2);
@@ -161,13 +167,7 @@ async function upgradeScenario({ t, a, b, notes, commitments, credentialsPath, m
   assert.equal(old.advanceLosses, undefined);
   assert.ok(old.advanceLedger.every((row) => row.commitTxid === undefined));
 
-  // bitcoind loses the reveal and does not send it again by itself.
-  await stopChild(b.bitcoind.process);
-  b.bitcoind = await startRegtestBitcoind({
-    ...b.bitcoindOptions,
-    extraArgs: ["-persistmempool=0", "-walletbroadcast=0", `-wallet=${b.name}`],
-  });
-  assert.deepEqual(await b.rpc.call("getrawmempool"), []);
+  await restartWithoutMempool(b);
 
   const vanished = old.advanceLedger.find((row) => row.revealTxid === revealTxid);
   const wallet = await b.walletRpc.call("gettransaction", [commitTxid], { exactNumbers: true });
@@ -178,45 +178,90 @@ async function upgradeScenario({ t, a, b, notes, commitments, credentialsPath, m
   assert.equal(await readFile(b.journalPath, "utf8"), journalBefore, "the check wrote nothing");
   assert.deepEqual(check.advances.map(({ state }) => state).sort(), ["confirmed", "missing"]);
   assert.deepEqual(check.atStart, { exposureSats: vanished.advanceSats, lossSats: "0", paused: true });
-  assert.deepEqual(check.afterMissingBlocks, { exposureSats: "0", lossSats: commitFeeSats, paused: false });
+  assert.deepEqual(check.afterMissingReveals, { exposureSats: "0", lossSats: commitFeeSats, paused: false });
 
   Object.assign(b.env, limits);
   startNodeProcess(b);
   await waitForStatus(b, (status) => status.relay?.state === "paused");
   // The wait starts when the first settlement finds the reveal missing, shortly after the status answers.
   await settle();
-  await mine(RELAY_MISSING_REVEAL_BLOCKS - 1);
+  await mine(RELAY_CANCEL_REVEAL_BLOCKS - 1);
   await settle();
-  assert.equal((await getStatus(b)).relay.state, "paused");
+  assert.equal((await journalOf(b)).advanceLedger[0].cancelTxid, undefined);
+  await mine();
+  await settle();
+  const { cancelTxid, cancelFeeSats } = (await journalOf(b)).advanceLedger[0];
+  const cancel = await b.walletRpc.call("gettransaction", [cancelTxid, true, true], { exactNumbers: true });
+  assert.deepEqual(
+    cancel.decoded.vin.map((input) => [input.txid, Number(input.vout)]),
+    [[commitTxid, 0]],
+  );
+  assert.equal(btcToSats(cancel.decoded.vout[0].value), 50_000n - BigInt(cancelFeeSats));
+  assert.equal((await getStatus(b)).relay.state, "paused", "sent, not confirmed");
+  await carryMempool(b, a);
+  await mine(FINAL_CONFIRMATIONS - 1);
+  await settle();
+  assert.equal((await getStatus(b)).relay.state, "paused", "a reorg can still bring the reveal back");
   await mine();
   await settle();
   assert.equal((await getStatus(b)).relay.state, "ready");
   const upgraded = await journalOf(b);
+  const paidSats = BigInt(commitFeeSats) + BigInt(cancelFeeSats);
+  assert.deepEqual(upgraded.advanceLedger, []);
   assert.deepEqual(
-    upgraded.advanceLedger.map((row) => [row.revealTxid, row.observed]),
-    [[revealTxid, "missing"]],
+    upgraded.advanceLosses.map(({ reason, lossSats }) => [reason, lossSats]),
+    [["REVEAL_CONFLICTED", paidSats.toString()]],
   );
-  assert.deepEqual(
-    upgraded.advanceLosses.map(({ reason, lossSats, height }) => [reason, lossSats, height]),
-    [["REVEAL_MISSING", commitFeeSats, commitHeight]],
-  );
-  assert.equal((await post(b, "/relay/quote", quoteRequest(["7", "8"]))).status, 200, "new quotes are given again");
+  await assertCannotConfirm(b, revealTxid);
 
-  // The reveal comes back after all and is credited: no loss remains.
-  await b.rpc.call("sendrawtransaction", [(await b.walletRpc.call("gettransaction", [revealTxid])).hex]);
-  await carryMempool(b, a);
+  // A relay whose commit vanishes as well, and whose note is spent through the other node meanwhile.
+  await stopChild(b.process);
+  for (const name of Object.keys(limits)) delete b.env[name];
+  startNodeProcess(b);
+  await waitForStatus(b, (status) => status.relay?.state === "ready");
+  const drafts = await draftsOfOneNote({ nodes: [a, b], note: notes[4], commitments });
+  const relayed = await post(b, "/relay/submit", drafts.b);
+  assert.equal(relayed.status, 200, JSON.stringify(relayed.body));
+  await stopChild(b.process);
+  await restartWithoutMempool(b);
+  startNodeProcess(b);
+  await waitForStatus(b, (status) => status.relay?.state === "ready");
+  await settle();
+  assert.equal((await post(a, "/relay/submit", drafts.a)).status, 200);
   await mine();
   await settle();
-  const returned = await journalOf(b);
-  assert.deepEqual([returned.advanceLedger[0].observed, returned.advanceLosses], ["credited", []]);
-  await mine(FINAL_CONFIRMATIONS - 1);
+  await mine(RELAY_MISSING_REVEAL_BLOCKS);
   await settle();
-  assert.deepEqual((await journalOf(b)).advanceLedger, []);
+  const second = (await journalOf(b)).advanceLedger.find((row) => row.revealTxid === relayed.body.revealTxid);
+  assert.ok(second.cancelTxid, "the spent note made the node cancel at once");
+  await carryMempool(b, a);
+  await mine(FINAL_CONFIRMATIONS);
+  await settle();
+  const last = await journalOf(b);
+  assert.deepEqual(last.advanceLedger, []);
+  assert.equal(last.advanceLosses.at(-1).lossSats, second.cancelFeeSats, "nothing but the cancelling fee was paid");
+  for (const txid of [relayed.body.commitTxid, relayed.body.revealTxid]) await assertCannotConfirm(b, txid);
   t.diagnostic(
-    `upgrade from ${previousRelease ? "the previous release" : "a journal in the older format"}: an advance of ` +
-      `${vanished.advanceSats} sats paused the relay for ${RELAY_MISSING_REVEAL_BLOCKS} blocks and then cost ` +
-      `${commitFeeSats} sats, until its reveal came back`,
+    `upgrade from ${previousRelease ? "the previous release" : "an older journal"}: a vanished ` +
+      `advance of ${vanished.advanceSats} sats stayed at risk until it was cancelled and then cost ${paidSats} sats; ` +
+      `one whose commit vanished too cost ${second.cancelFeeSats} sats`,
   );
+}
+
+// The node's bitcoind loses its mempool and does not send its wallet's transactions again by itself.
+async function restartWithoutMempool(node) {
+  await stopChild(node.bitcoind.process);
+  node.bitcoind = await startRegtestBitcoind({
+    ...node.bitcoindOptions,
+    extraArgs: ["-persistmempool=0", "-walletbroadcast=0", `-wallet=${node.name}`],
+  });
+  assert.deepEqual(await node.rpc.call("getrawmempool"), []);
+}
+
+async function assertCannotConfirm(node, txid) {
+  const { hex, confirmations } = await node.walletRpc.call("gettransaction", [txid]);
+  assert.ok(confirmations <= -FINAL_CONFIRMATIONS, `${txid}: ${confirmations}`);
+  await assert.rejects(node.rpc.call("sendrawtransaction", [hex]), /missingorspent|already-known|conflict/i);
 }
 
 async function checkJournal(env) {

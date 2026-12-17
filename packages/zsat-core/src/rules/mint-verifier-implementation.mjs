@@ -87,7 +87,19 @@ export async function verifyMintTransactionInternal(
     max_shares: testMintConfiguration?.maxShares ?? networkParameters.totalShares,
     zsat_atomic_per_share: atomicPerShare,
   };
-  const allocation = allocateMintPayment(record.paymentSats, boundedRequestAtomic, soldAtomic, consensusMintConfig);
+  const referralVerdict = btcReferral
+    ? judgeMintReferralOutputs({
+        paymentSats: record.paymentSats,
+        outputs,
+        treasuryScriptHex: config.mint.treasury_script,
+        referral: mintReferral.referral ?? null,
+        ignoredReason: mintReferral.ignoredReason ?? null,
+      })
+    : null;
+  // "btc-10pct" without an established referral buys only what the treasury received. The other checks come first, so
+  // a refused verdict is reported after them.
+  const allocationSats = referralVerdict?.ok ? referralVerdict.allocationSats : record.paymentSats;
+  const allocation = allocateMintPayment(allocationSats, boundedRequestAtomic, soldAtomic, consensusMintConfig);
   let allocatedAtomic =
     allocatedShares === null ? allocation.allocatedAtomic : BigInt(allocatedShares) * atomicPerShare;
   // bigint-division: floor to the compatibility whole-share display field.
@@ -98,20 +110,10 @@ export async function verifyMintTransactionInternal(
     mintedShares,
     outputs,
     allocated,
-    btcReferral ? { paymentSats: record.paymentSats } : {},
+    btcReferral ? { paymentSats: allocationSats } : {},
   );
   if (!terms.ok) return terms;
-  let referralVerdict = null;
-  if (btcReferral) {
-    referralVerdict = judgeMintReferralOutputs({
-      paymentSats: record.paymentSats,
-      outputs,
-      treasuryScriptHex: config.mint.treasury_script,
-      referral: mintReferral.referral ?? null,
-      ignoredReason: mintReferral.ignoredReason ?? null,
-    });
-    if (!referralVerdict.ok) return reject(referralVerdict.reason);
-  }
+  if (btcReferral && !referralVerdict.ok) return reject(referralVerdict.reason);
   const voucherCount = VOUCHERS_PER_MINT;
   const voucherPrice = VOUCHER_PRICE_SATS;
   if (BigInt(record.voucherSats) !== BigInt(voucherCount) * voucherPrice)
@@ -164,12 +166,12 @@ export async function verifyMintTransactionInternal(
     allocatedShares === null
       ? allocation.chargedSats
       : quoteMintAtomicPayment(allocatedAtomic, soldAtomic, consensusMintConfig);
-  const overpaymentSats = Number(BigInt(record.paymentSats) - chargedSats);
+  const overpaymentSats = Number(BigInt(allocationSats) - chargedSats);
   if (allocatedAtomic === 0n)
     return reject("mint exceeds remaining supply", {
       requestedShares: record.requestedShares,
       shares: 0,
-      overpaymentSats: Number(BigInt(record.paymentSats) + BigInt(record.voucherSats)),
+      overpaymentSats: Number(BigInt(allocationSats) + BigInt(record.voucherSats)),
       notes,
     });
   return {

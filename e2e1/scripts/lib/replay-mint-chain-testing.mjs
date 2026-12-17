@@ -1,7 +1,7 @@
 import { Bytes } from "../../../packages/zsat-core/src/encoding/bytes.mjs";
 import { verifyMintTransactionForTesting } from "../../../packages/zsat-core/src/testing/mint-verifier.mjs";
 import { replayMarketBlocksWithTestConfiguration } from "../../../packages/zsat-core/src/testing/market-replay.mjs";
-import { verifyClaimOwnerProof } from "../../src/claim-owner-proof.mjs";
+import { claimOwnerProofVerifierFor } from "../../src/claim-owner-proof.mjs";
 import { extractMarketBlocks } from "../../src/market-chain-replay.mjs";
 
 export async function replayMintChainWithTestConfiguration({ blockFiles, config, testConfiguration }) {
@@ -11,7 +11,7 @@ export async function replayMintChainWithTestConfiguration({ blockFiles, config,
       blocks,
       config,
       claimAware: true,
-      verifyClaimOwnerProof,
+      verifyClaimOwnerProof: claimOwnerProofVerifierFor(config.protocol.network),
       verifyMint: async ({ tx, payload, mintedShares, mintSoldAtomic, referralRewardOwnerPk }) => {
         const rawPayload = tx.marketPayloadHex ?? tx.zsat_payload_hex;
         if (!rawPayload) return { ok: false, reason: "MINT payload is missing" };

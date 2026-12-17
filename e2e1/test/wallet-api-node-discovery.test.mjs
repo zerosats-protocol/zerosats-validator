@@ -14,6 +14,9 @@ import { createNodeLedger } from "../../packages/zsat-core/src/state/node-ledger
 import { readFile } from "node:fs/promises";
 import { referrerPayoutSeq } from "../../packages/zsat-core/src/rules/referrer-payout-seq.mjs";
 import { getStateRootV2GroupNames } from "../../packages/zsat-core/src/state/state-root-v2.mjs";
+import { setWalletNetwork } from "../wallet-api/wallet-network.mjs";
+
+setWalletNetwork("regtest");
 
 const endpoints = [0, 1, 2, 3].map((index) => ({
   stakeId: String(index),

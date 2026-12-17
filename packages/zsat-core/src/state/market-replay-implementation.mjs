@@ -84,6 +84,7 @@ import {
 import { limitPriceDownshift, prunePriceDownshifts } from "./market-price-rate-limit.mjs";
 import { isPriceEvaluationHeight } from "../rules/price-evaluation.mjs";
 import { advanceUpgradeVoting, updateUpgradeStatus } from "./upgrade-voting.mjs";
+import { ruleVersionsFor, ruleVersionsOf } from "../params/rule-versions.mjs";
 import { activeRuleVersionAt, expirePreUpgradeListings, validatePayloadRuleVersion } from "./upgrade-enforcement.mjs";
 import {
   assertMarketConfigMatchesConsensus,
@@ -91,6 +92,8 @@ import {
   assertNodeConfigMatchesConsensus,
 } from "../params/market-config.mjs";
 import { assertMainnetLaunchParameters } from "../params/mainnet-launch-guard.mjs";
+import { launchPhaseFor } from "../params/launch-phase.mjs";
+import { launchPhaseRejection } from "../rules/launch-phase.mjs";
 
 export async function replayMarketBlocksInternal(
   {
@@ -161,6 +164,7 @@ export async function replayMarketBlocksInternal(
   const mintStartHeight = testConfiguration?.mint?.mintStartHeight ?? getMintStartHeight(network);
   const mintDurationBlocks =
     testConfiguration?.mint?.lockDurationBlocks ?? NETWORK_MINT_PARAMETERS[network].durationBlocks;
+  const launchPhase = testConfiguration?.launchPhase ?? launchPhaseFor(network);
   const strictParameters = testConfiguration === null;
   const marketGateEnabled = testConfiguration?.marketGateEnabled ?? true;
   assertMarketConfigMatchesConsensus(config.market, {
@@ -218,6 +222,7 @@ export async function replayMarketBlocksInternal(
             unstakeDelayBlocks: UNSTAKE_DELAY_BLOCKS,
           },
         });
+  nodeLedger.ruleVersions = testConfiguration?.ruleVersions ?? ruleVersionsFor(network);
   ensurePayoutScriptIndexes(ledger, nodeLedger);
   initializeStakeRecordCount(nodeLedger);
   const hasOwnedStatePair = takeInitialStateOwnership && initialLedger && initialNodeLedger;
@@ -351,7 +356,7 @@ export async function replayMarketBlocksInternal(
       }
       const rawOutputValue = (tx.outputs ?? []).reduce((sum, output) => sum + BigInt(output.sats), 0n);
       const actualFeeSats = rawInputValue - rawOutputValue;
-      const payload = payloadFor(tx, resolved);
+      const payload = payloadFor(tx, resolved, ruleVersionsOf(nodeLedger).maxSupportedVersion);
       if (payload) payloadCarrierIndexes.set(txIndex, payload.carrierInputIndex ?? null);
       // A reserved PAYOUT_RECORD only adds an event; the transaction continues as one without a payload.
       reportReservedPayoutRecord({ tx, payload, block, txIndex, events });
@@ -399,7 +404,18 @@ export async function replayMarketBlocksInternal(
           continue;
         }
       }
-      const versionValidation = validatePayloadRuleVersion(payload, activeRuleVersionAt(nodeLedger, block.height));
+      // Refused by its type alone, so a node verifies no proof for a type that is not open yet.
+      const activeRuleVersion = activeRuleVersionAt(nodeLedger, block.height);
+      const phaseRejection = launchPhaseRejection(payload, {
+        launchPhase,
+        height: block.height,
+        mintCloseHeight: ledger.mintCloseHeight,
+        ruleVersion: activeRuleVersion,
+      });
+      const versionValidation =
+        phaseRejection === null
+          ? validatePayloadRuleVersion(payload, activeRuleVersion)
+          : { ok: false, reason: phaseRejection };
       if (!versionValidation.ok) {
         if ((tx.inputs ?? []).some((input) => ledger.anchorIndex.has(outpoint(input)))) {
           await processMarketSpendTransaction({

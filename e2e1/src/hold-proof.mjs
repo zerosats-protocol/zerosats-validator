@@ -1,15 +1,13 @@
-import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { groth16 } from "./groth16-browser.mjs";
 import { decodeGroth16Proof, encodeGroth16Proof, verifyGroth16 } from "./groth16-proof-binary.mjs";
 import { holdPublicSignals } from "./hold-proof-input.mjs";
+import { proofFilesDir, verificationKeyPathFor } from "./proof-key-files.mjs";
 import { loadVerificationKey } from "./verification-keys.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const buildDir = resolve(root, "build/hold");
+const buildDir = proofFilesDir("hold", "regtest");
 const defaultWasmPath = resolve(buildDir, "hold_js/hold.wasm");
 const defaultZkeyPath = resolve(buildDir, "hold-local-test.zkey");
-const defaultVerificationKeyPath = resolve(buildDir, "verification_key.json");
 
 export async function createHoldProof({ circuitInput, wasmPath = defaultWasmPath, zkeyPath = defaultZkeyPath }) {
   const { proof, publicSignals } = await groth16.fullProve(circuitInput, wasmPath, zkeyPath);
@@ -18,7 +16,12 @@ export async function createHoldProof({ circuitInput, wasmPath = defaultWasmPath
 
 // statement: { root, nfRoot, groupId, epoch, threshold, groupNf[4], chatPkHash }. The relay rebuilds the public
 // signals from its own view of the statement instead of trusting the prover's list.
-export async function verifyHoldProof({ statement, proof, verificationKeyPath = defaultVerificationKeyPath }) {
+export async function verifyHoldProof({
+  statement,
+  proof,
+  network,
+  verificationKeyPath = verificationKeyPathFor("hold", network),
+}) {
   if (!(proof instanceof Uint8Array) || proof.length !== 256) return false;
   let publicSignals;
   try {
@@ -37,6 +40,6 @@ export async function verifyHoldProof({ statement, proof, verificationKeyPath = 
     throw error;
   }
   // The key file must match the hash pinned in params/consensus.mjs.
-  const verificationKey = await loadVerificationKey("hold", verificationKeyPath);
+  const verificationKey = await loadVerificationKey("hold", verificationKeyPath, network);
   return verifyGroth16(verificationKey, publicSignals, decodedProof);
 }

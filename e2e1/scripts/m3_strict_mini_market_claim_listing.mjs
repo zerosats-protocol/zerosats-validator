@@ -98,6 +98,7 @@ export function createClaimListingBuilders(dependencies) {
     };
     const prepared = await prepareClaim(claimArgs);
     const proof = await createClaimOwnerProof({
+      network: "regtest",
       ownerId: selected.ownerPk,
       claimPayloadHash: prepared.claimPayloadHash,
       spendSecret: String(selected.ownerKeyId),

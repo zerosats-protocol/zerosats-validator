@@ -6,8 +6,10 @@ import {
   currentPayloadRuleVersion,
   setPayloadRuleVersion,
 } from "../../packages/zsat-core/src/encoding/payload-envelope.mjs";
+import { isWalletRuleVersion } from "./wallet-network-rules.mjs";
 
 export function setWalletPayloadRuleVersion(ruleVersion) {
+  if (!isWalletRuleVersion(ruleVersion)) throw new RangeError("unsupported payload rule version");
   return setPayloadRuleVersion(ruleVersion);
 }
 

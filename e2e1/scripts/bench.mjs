@@ -108,7 +108,7 @@ function createReplayCallbacks(blockProofTimes, getActiveHeight) {
       )(),
     verifyClaimOwnerProof: async (context) => {
       const startedAt = performance.now();
-      const valid = await verifyClaimOwnerProofForReplay(context);
+      const valid = await verifyClaimOwnerProofForReplay({ ...context, network: "regtest" });
       const durationMs = performance.now() - startedAt;
       const height = getActiveHeight();
       if (Number.isSafeInteger(height)) {
@@ -263,10 +263,7 @@ for (const type of ["LIST", "STAKE", "TRANSFER"]) {
   const verify = () => {
     if (type === "LIST") return verifyFixtureListingProof({ payload: sample.payload, config });
     if (type === "STAKE") return verifyFixtureStakeProof({ payload: sample.payload });
-    return verifyTransferProof({
-      payload: sample.payload,
-      verificationKeyPath,
-    });
+    return verifyTransferProof({ network: "regtest", payload: sample.payload, verificationKeyPath });
   };
   proofResults[type] = await repeatProofVerification(type, verify);
 }
@@ -275,13 +272,10 @@ const poseidon = await buildPoseidon();
 const spendSecret = ((BigInt(`0x${randomBytes(32).toString("hex")}`) % (BN254_SCALAR_MODULUS - 1n)) + 1n).toString();
 const ownerId = poseidon.F.toObject(poseidon([BigInt(spendSecret)])).toString();
 const claimPayloadHash = "12345678901234567890";
-const claimProof = await createClaimOwnerProof({
-  ownerId,
-  claimPayloadHash,
-  spendSecret,
-});
+const claimProof = await createClaimOwnerProof({ network: "regtest", ownerId, claimPayloadHash, spendSecret });
 proofResults.CLAIM = await repeatProofVerification("CLAIM", async () => ({
   valid: await verifyClaimOwnerProofForReplay({
+    network: "regtest",
     ownerId,
     claimPayloadHash,
     proof: claimProof.proof,

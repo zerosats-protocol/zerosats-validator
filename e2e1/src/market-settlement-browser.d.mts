@@ -37,7 +37,7 @@ export function deriveVoucherBuyOneTimeKeyFromSeed(params: {
 export function deriveSpendKeyIdentity(params: {
   readonly spendSecret: string | bigint;
   readonly viewPk: Uint8Array | string;
-  readonly network: "mainnet" | "signet" | "regtest";
+  readonly network: "mainnet" | "signet" | "regtest" | "rehearsal";
 }): Promise<{ readonly ownerPk: string; readonly address: string }>;
 export function computeNullifier(
   note: { readonly rho: string | bigint },
@@ -259,7 +259,7 @@ export function scanNotesForViewKeys(params: {
 }>;
 
 /** Returns the async initial scan cursor immediately before the frozen MINT start height. */
-export function initialScanStart(network: "mainnet" | "signet" | "regtest"): Promise<{
+export function initialScanStart(network: "mainnet" | "signet" | "regtest" | "rehearsal"): Promise<{
   readonly height: number;
   readonly leafCount: 0;
   readonly noteRoot: string;
