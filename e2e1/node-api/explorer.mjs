@@ -78,8 +78,11 @@ export function createExplorerBlockRecord({ block, events, ledger, nodeLedger, h
     for (const field of ["lots", "nullifiers", "commitments"]) {
       if (Array.isArray(transaction[field])) existing[field] = [...(existing[field] ?? []), ...transaction[field]];
     }
-    if (transaction.type === "BUY") {
-      existing.totalPriceSats = (BigInt(existing.totalPriceSats) + BigInt(transaction.totalPriceSats)).toString();
+    // One BUY transaction settles each lot it spends in an event of its own. The total is that of the lots listed: a
+    // rejected event lists none and carries no price, so it adds nothing, whichever event came first.
+    if (transaction.totalPriceSats !== undefined) {
+      const priorSats = existing.totalPriceSats === undefined ? 0n : BigInt(existing.totalPriceSats);
+      existing.totalPriceSats = (priorSats + BigInt(transaction.totalPriceSats)).toString();
     }
   }
   const transactions = [...transactionsById.values()];

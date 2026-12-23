@@ -87,7 +87,7 @@ npm run check                      # everything, including the regtest suites (n
   checkout, these are skipped and print the reason.
 - **Skipped in this repository:** five upgrade differential tests (`upgrade-root-differential.test.mjs` and
   `upgrade-v3-differential.test.mjs`). They compare against code from earlier internal commits, and this repository
-  holds snapshots of internal commits (first `c10d5a6dd`, now `395b3bb08`), so its git history does not include those
+  holds snapshots of internal commits (first `c10d5a6dd`, now `2b61f3326`), so its git history does not include those
   commits.
   `npm test` reports them as skipped and gives the reason.
 

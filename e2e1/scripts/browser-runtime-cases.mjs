@@ -98,6 +98,75 @@ async function captureOutcome(call) {
   }
 }
 
+// The code a call is refused with, or null when it is not refused.
+async function refusalCode(call) {
+  try {
+    await call();
+    return null;
+  } catch (error) {
+    return error.code ?? error.message;
+  }
+}
+
+// Equal results in Node and Chromium could still both be wrong, so a case can name what it must give.
+function expectResult(actual, expected) {
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    throw new Error(`expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
+  }
+  return actual;
+}
+
+// A real MINT draft under rule version 2: the build runs through withStatusRuleVersion and checkedBuildResult, which
+// read the payload header (a Buffer call there broke every browser build).
+function buildMintDraft(mintKeyIndex) {
+  wallet.setWalletNetwork("regtest");
+  const scriptHex = `0014${"07".repeat(20)}`;
+  return wallet.buildMint({
+    requestedShares: 1,
+    fundingUtxos: [{ txid: "a1".repeat(32), index: 0, scriptHex, amountSats: "3000000" }],
+    carrierFundingUtxo: { txid: "a2".repeat(32), index: 0, scriptHex, amountSats: "100000", confirmedHeight: 0 },
+    carrierSigningPubKeyHex: CARRIER_LEAF_HEX.slice(2, 66),
+    feeRateSatVb: 1,
+    statusView: {
+      ruleVersion: 2,
+      upgrade: { status: "CURRENT", quietPeriod: false },
+      protocol: {
+        ...protocolDestinations("regtest"),
+        refundRhoDomain: "6508617716810206805",
+        proofKeySha256: { ...VERIFICATION_KEY_CANONICAL_SHA256 },
+      },
+      height: 100,
+      config,
+      mint: { mintedShares: 0 },
+    },
+    walletSeedHex: mintKeyFixture.seedHex,
+    mintKeyIndex,
+  });
+}
+
+// Reads the facts of a referred MINT from three nodes; payoutScriptOf(host) is the script each names for the referrer.
+function readMintReferral(payoutScriptOf) {
+  const viewOf = (host) => ({
+    height: 100,
+    stateRoot: "ab".repeat(32),
+    upgrade: { status: "CURRENT" },
+    referrers: [["7", { eligible: true, payoutScriptHex: payoutScriptOf(host), registrationHeight: 10 }]],
+    referralBindings: [],
+  });
+  return wallet.readAgreedMintReferral({
+    endpoints: ["a", "b", "c"].map((name) => ({
+      stakeId: name,
+      apiUrl: `http://${name}.test/`,
+      lastDigestHeight: 1,
+      upgradeStatus: "CURRENT",
+    })),
+    payerScriptHex: RUNTIME_PAYER_SCRIPT_HEX,
+    referrerPk: "7",
+    cryptoApi: { getRandomValues: (target) => target.fill(0) },
+    fetchImpl: async (url) => ({ ok: true, json: async () => viewOf(new URL(url).hostname) }),
+  });
+}
+
 // A state proof over a referrers tree of two entries; non-map group roots are fixed filler hashes, which the
 // verifier only folds into the state root.
 function referrerStateProof() {
@@ -304,6 +373,17 @@ export async function runCases({ claimFiles }) {
           keyIndex: 5,
           purpose: VIEW_KEY_PURPOSES.noteScan,
         }),
+      // Expected: HMAC-SHA-256(seed, domain || source || u64le(7)) as docs/ENCODING.md has it, computed in Python.
+      deriveReferralViewSecretFromSeed: () =>
+        expectResult(
+          ["mint", "buy"].map((keySource) =>
+            keyDerivation.deriveReferralViewSecretFromSeed({ seedHex: SEED_HEX, keySource, keyIndex: 7 }),
+          ),
+          [
+            "7f002c3dc734d36ea8d213c58e6b5cdd056da7bcc75212f586e052c4447c8372",
+            "33af4d19f2f38a028b1f2285562677cc9dba40622908dd64da58d676e8cd4559",
+          ],
+        ),
       deriveRefundSpendSecretFromSeed: () =>
         keyDerivation.deriveRefundSpendSecretFromSeed({ seedHex: SEED_HEX, keyIndex: 6 }),
       deriveNodeSigningSecretFromSeed: () =>
@@ -489,37 +569,53 @@ export async function runCases({ claimFiles }) {
       submitRelayedTransaction: () => captureOutcome(() => wallet.submitRelayedTransaction({})),
       buildPsbt: () => captureOutcome(() => wallet.buildPsbt()),
       finalize: () => captureOutcome(() => wallet.finalize("")),
-      // A real MINT draft under rule version 2: the build runs through withStatusRuleVersion and checkedBuildResult,
-      // which read the payload header. It must succeed in both runtimes (a Buffer call there broke every browser
-      // build), so failures are not captured.
+      // It must succeed in both runtimes, so failures are not captured.
       buildMint: async () => {
-        wallet.setWalletNetwork("regtest");
-        const scriptHex = `0014${"07".repeat(20)}`;
-        const draft = await wallet.buildMint({
-          requestedShares: 1,
-          fundingUtxos: [{ txid: "a1".repeat(32), index: 0, scriptHex, amountSats: "3000000" }],
-          carrierFundingUtxo: { txid: "a2".repeat(32), index: 0, scriptHex, amountSats: "100000", confirmedHeight: 0 },
-          carrierSigningPubKeyHex: CARRIER_LEAF_HEX.slice(2, 66),
-          feeRateSatVb: 1,
-          statusView: {
-            ruleVersion: 2,
-            upgrade: { status: "CURRENT", quietPeriod: false },
-            protocol: {
-              ...protocolDestinations("regtest"),
-              refundRhoDomain: "6508617716810206805",
-              proofKeySha256: { ...VERIFICATION_KEY_CANONICAL_SHA256 },
-            },
-            height: 100,
-            config,
-            mint: { mintedShares: 0 },
-          },
-          walletSeedHex: mintKeyFixture.seedHex,
-          mintKeyIndex: 7,
-        });
+        const draft = await buildMintDraft(7);
         if (typeof draft.payloadHex !== "string") throw new Error("the MINT draft has no payloadHex");
         // Header bytes 5-6: the u16 LE rule version.
         const headerRuleVersion = Number.parseInt(draft.payloadHex.slice(12, 14) + draft.payloadHex.slice(10, 12), 16);
         return { operation: draft.operation, headerRuleVersion, psbts: draft.psbts.length };
+      },
+      // The key index of a draft that never reached the signer can be drafted again.
+      releaseUnsignedMintKeyIndex: async () => {
+        const draft = await buildMintDraft(8);
+        const whileHeld = await refusalCode(() => buildMintDraft(8));
+        wallet.releaseUnsignedMintKeyIndex(draft);
+        const rebuilt = await buildMintDraft(8);
+        return expectResult(
+          {
+            whileHeld,
+            rebuiltIndex: rebuilt.mintKeyIndex,
+            releasedTwice: await refusalCode(() => wallet.releaseUnsignedMintKeyIndex(draft)),
+          },
+          { whileHeld: "MINT_KEY_INDEX_DRAFTED", rebuiltIndex: 8, releasedTwice: "MINT_KEY_INDEX_NOT_HELD" },
+        );
+      },
+      // One that was handed to the signer never can.
+      markMintKeyIndexSigning: async () => {
+        const draft = await buildMintDraft(9);
+        wallet.markMintKeyIndexSigning(draft);
+        return expectResult(
+          {
+            released: await refusalCode(() => wallet.releaseUnsignedMintKeyIndex(draft)),
+            draftedAgain: await refusalCode(() => buildMintDraft(9)),
+          },
+          { released: "MINT_KEY_INDEX_ALREADY_SIGNING", draftedAgain: "MINT_KEY_INDEX_USED" },
+        );
+      },
+      // Three nodes that agree give the facts; one that names another payout script stops the MINT.
+      readAgreedMintReferral: async () => {
+        const honest = `0014${"55".repeat(20)}`;
+        const agreed = await readMintReferral(() => honest);
+        const liar = await refusalCode(() =>
+          readMintReferral((host) => (host === "b.test" ? `0014${"66".repeat(20)}` : honest)),
+        );
+        expectResult(
+          { agreedNodes: agreed.agreedNodes, tradeable: agreed.tradeable, liar },
+          { agreedNodes: 3, tradeable: true, liar: "MINT_REFERRAL_FACTS_MISMATCH" },
+        );
+        return agreed;
       },
       scanMintKeys: () => captureOutcome(() => wallet.scanMintKeys({})),
       prepareClaim: () => captureOutcome(() => wallet.prepareClaim({})),

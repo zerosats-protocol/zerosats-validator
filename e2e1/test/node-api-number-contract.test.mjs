@@ -419,9 +419,22 @@ test("/notes/scan sourceData matches the documented per-record shape", () => {
   const otherTypes = ["CLAIM", "STAKE", "LIST", "TRANSFER", "VOUCHER_BUY"];
   const events = [
     { type: "MINT", txid: "01", buyerNoteCommitment: "101", accepted: true },
-    { type: "BUY", txid: "02", listingId: "aa".repeat(32), lotIndex: 0, valueAtomic: "7", noteCommitment: "102" },
-    { type: "UNSTAKE_RELEASE", stakeTxid: "03", noteCommitment: "103" },
-    ...otherTypes.map((type, index) => ({ type, txid: `0${index + 4}`, noteCommitment: String(104 + index) })),
+    {
+      type: "BUY",
+      txid: "02",
+      listingId: "aa".repeat(32),
+      lotIndex: 0,
+      valueAtomic: "7",
+      noteCommitment: "102",
+      accepted: true,
+    },
+    { type: "UNSTAKE_RELEASE", stakeTxid: "03", noteCommitment: "103", accepted: true },
+    ...otherTypes.map((type, index) => ({
+      type,
+      txid: `0${index + 4}`,
+      noteCommitment: String(104 + index),
+      accepted: true,
+    })),
   ];
   const listings = new Map([
     [

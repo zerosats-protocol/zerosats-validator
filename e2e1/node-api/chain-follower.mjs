@@ -136,14 +136,34 @@ export function buildCommitmentSources(
   }
   const commitmentSources = new Map();
   const failedPayloadTxids = new Set();
-  const orderedEvents = [...events].sort((left, right) => (left.txIndex ?? -1) - (right.txIndex ?? -1));
+  const allEvents = [...events].sort((left, right) => (left.txIndex ?? -1) - (right.txIndex ?? -1));
+  // Every payload is decoded, accepted or not: payloadDecodeFailureCount counts the block's undecodable payloads.
   const payloadsByTxid = decodePublicPayloads(transactions, failedPayloadTxids, { mintBodyVersion, maxRuleVersion });
-  const payloadCommitments = publicPayloadCommitments(payloadsByTxid);
-  const payloadCiphertexts = publicPayloadCiphertexts(payloadsByTxid, payloadCommitments, orderedEvents);
+  // A transaction's payload speaks for its notes only when replay accepted an event of the payload's own type for it.
+  // Any transaction can repeat another one's commitments with ciphertexts of its own; read from a rejected one, they
+  // would replace that note's source and ciphertext.
+  const payloadTxids = new Set();
+  for (const event of allEvents) {
+    const txid = eventTxid(event);
+    if (event.accepted === true && event.type === payloadsByTxid.get(txid)?.type) payloadTxids.add(txid);
+  }
+  // Every event of such a transaction is read in the old order, its rejected ones included: in a TRANSFER that also
+  // spends a listing anchor, the anchor's rejected UNKNOWN event comes last and names the outputs UNKNOWN. That is kept
+  // so that records stay byte for byte those of nodes before this change (and scanAcc with them); do not "correct" it
+  // here. Of any other transaction only accepted events count, and only with the commitments replay computed for them.
+  const orderedEvents = allEvents.filter((event) => payloadTxids.has(eventTxid(event)) || event.accepted === true);
+  const trustedPayloads = new Map([...payloadsByTxid].filter(([txid]) => payloadTxids.has(txid)));
+  const payloadCommitments = publicPayloadCommitments(trustedPayloads);
+  const payloadCiphertexts = publicPayloadCiphertexts(trustedPayloads, payloadCommitments, allEvents);
   for (const event of orderedEvents) {
-    const txid = String(event.txid ?? event.stakeTxid ?? "").toLowerCase();
+    const txid = eventTxid(event);
+    const ownPayload = payloadTxids.has(txid);
     const eventCommitments = [
-      ...(payloadCommitments.get(txid) ?? event.outputCommitments ?? []),
+      // Not from the payload of a transaction that is not ownPayload; an accepted event's own outputCommitments are the
+      // public inputs its proof was verified with.
+      ...(ownPayload
+        ? (payloadCommitments.get(txid) ?? event.outputCommitments ?? [])
+        : (event.outputCommitments ?? [])),
       event.buyerNoteCommitment,
       event.referralNoteCommitment,
       event.noteCommitment,
@@ -153,14 +173,15 @@ export function buildCommitmentSources(
       // Provenance fields are taken from public payload facts, not private replay note openings.
       // Include the source facts needed when a paged wallet scan starts after the BUY, STAKE, or LIST block.
       const sourceData = {};
-      const ciphertextHex = payloadCiphertexts.get(String(commitment));
+      // The ciphertext from this event's own transaction, never from another one naming the same commitment.
+      const ciphertextHex = payloadCiphertexts.get(txid)?.get(String(commitment));
       if (event.type === "MINT") {
         sourceData.role = String(commitment) === String(event.buyerNoteCommitment) ? "buyer" : "referral";
       }
       if (event.type === "BUY") {
         sourceData.listingTxid = String(event.listingId).toLowerCase();
         sourceData.lotIndex = event.lotIndex;
-        const buyPayload = payloadsByTxid.get(txid);
+        const buyPayload = trustedPayloads.get(txid);
         if (buyPayload?.buyerPk !== undefined && buyPayload?.buyerKeyIndex !== undefined) {
           sourceData.buyerPk = String(buyPayload.buyerPk);
           sourceData.buyerKeyIndex = String(buyPayload.buyerKeyIndex);
@@ -217,6 +238,10 @@ export function buildCommitmentSources(
   return commitmentSources;
 }
 
+function eventTxid(event) {
+  return String(event.txid ?? event.stakeTxid ?? "").toLowerCase();
+}
+
 // A payload as this node's referral mode reads it: a MINT with the other mode's body (v4 / v5) is undecodable here,
 // as it is to a node that predates body v5 (review 23 H-1, M-4). Block records (payloads, payloadDecodeFailureCount,
 // scanAcc) on a network with the original rule therefore stay what they were before v5 existed.
@@ -251,9 +276,12 @@ function decodePublicPayloads(transactions, failedPayloadTxids, decoding) {
   return payloadsByTxid;
 }
 
+// The ciphertexts each transaction's payload carries, by txid and then by note commitment.
 function publicPayloadCiphertexts(payloadsByTxid, commitmentsByTxid, events) {
-  const ciphertextsByCommitment = new Map();
+  const ciphertextsByTxid = new Map();
   for (const [txid, payload] of payloadsByTxid) {
+    const ciphertextsByCommitment = new Map();
+    ciphertextsByTxid.set(txid, ciphertextsByCommitment);
     const descriptors = PAYLOAD_CIPHERTEXT_OUTPUTS[payload.type] ?? [];
     const commitments = commitmentsByTxid.get(txid) ?? [];
     for (const descriptor of descriptors) {
@@ -293,7 +321,7 @@ function publicPayloadCiphertexts(payloadsByTxid, commitmentsByTxid, events) {
       }
     }
   }
-  return ciphertextsByCommitment;
+  return ciphertextsByTxid;
 }
 
 function publicPayloadCommitments(payloadsByTxid) {

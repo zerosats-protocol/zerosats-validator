@@ -60,6 +60,7 @@ test("frontend STAKE payload creates ciphertext-bearing node commitment records 
       {
         txid: fixture.txid,
         type: "STAKE",
+        accepted: true,
         txIndex: 0,
         outputCommitments: commitments,
       },
@@ -105,7 +106,7 @@ test("M3 v21 and M4 v28 fixture STAKE outputs retain their mapped ciphertexts", 
         const decoded = decodeMarketPayloadBrowser(payloadHex);
         const commitments = decoded.stakeProof.outputCommitments.map(String);
         const sources = buildCommitmentSources(
-          [{ txid: transaction.txid, type: "STAKE", outputCommitments: commitments }],
+          [{ txid: transaction.txid, type: "STAKE", accepted: true, outputCommitments: commitments }],
           [],
           [{ txid: transaction.txid, marketPayloadHex: payloadHex }],
           null,
@@ -190,7 +191,7 @@ test("payload decoder failures are logged by the node and counted by node record
   let sources;
   try {
     sources = buildCommitmentSources(
-      [{ txid, type: "STAKE", outputCommitments: ["456"], txIndex: 0 }],
+      [{ txid, type: "STAKE", accepted: true, outputCommitments: ["456"], txIndex: 0 }],
       [],
       [{ txid, marketPayloadHex: "not-hex" }],
       null,
@@ -598,7 +599,7 @@ test("9-byte MINT decode failure is recorded while the follower advances and the
       this.height = block.height;
       if (block.height === 0) {
         ledger.noteCommitments.push("789");
-        this.lastBlockEvents = [{ type: "STAKE", txid, txIndex: 0, outputCommitments: ["789"] }];
+        this.lastBlockEvents = [{ type: "STAKE", txid, txIndex: 0, accepted: true, outputCommitments: ["789"] }];
       } else {
         this.lastBlockEvents = [];
       }
