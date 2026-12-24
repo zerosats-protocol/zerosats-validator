@@ -10,6 +10,20 @@ export function requireSecretContributions(contributions) {
   }
 }
 
+/**
+ * Refuse a chain in which a participant's contribution is a beacon: its "secret" is derived from a public value, so it
+ * adds nothing, and a key with one can never be sealed (the record's rounds would not be the key's contributions).
+ */
+export function requireNoBeacon(contributions) {
+  const beacon = contributions.find((entry) => entry.beaconHash);
+  if (beacon) {
+    throw new Error(
+      `CEREMONY_CONTRIBUTION_KIND: contribution #${beacon.index} (${beacon.name}) is a beacon, ` +
+        "not a secret contribution",
+    );
+  }
+}
+
 export function requireContributionPrefix(actual, expected) {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
     throw new Error("CEREMONY_CONTRIBUTIONS: contribution list differs from the transcript or previous round");
@@ -22,6 +36,7 @@ export function verifySealedContributions(contributions, blockHash, previous) {
     throw new Error("CEREMONY_BLOCK_HASH: beacon blockHash must be 64 hex characters");
   }
   requireSecretContributions(contributions.slice(0, -1));
+  requireNoBeacon(contributions.slice(0, -1));
   const finalBeaconHash = contributions.at(-1)?.beaconHash;
   if (!finalBeaconHash || finalBeaconHash !== blockHash) {
     throw new Error("CEREMONY_BEACON: final key is not sealed by the announced beacon");

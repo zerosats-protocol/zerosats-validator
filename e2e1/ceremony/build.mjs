@@ -1,5 +1,6 @@
-// Step 1 (coordinator, and anyone auditing): compile every ceremony circuit with the pinned compiler and record
-// the SHA-256 of each R1CS. The ceremony is only meaningful if anyone can rebuild byte-identical R1CS files.
+// Step 1 (coordinator, and anyone auditing): compile every ceremony circuit with the pinned compiler and record the
+// SHA-256 of each R1CS, which must be the frozen circuit's (lib.mjs). The ceremony is only meaningful if anyone can
+// rebuild byte-identical R1CS files.
 // Usage: node ceremony/build.mjs --out=<dir> [--expect=<manifest.json>]
 import { spawnSync } from "node:child_process";
 import { mkdir, readFile } from "node:fs/promises";
@@ -32,6 +33,14 @@ for (const circuit of CIRCUITS) {
     sourceSha256: await sha256File(resolve(E2E1_ROOT, circuit.source)),
     r1csSha256: await sha256File(resolve(dir, circuit.r1cs)),
   });
+}
+
+for (const [index, circuit] of CIRCUITS.entries()) {
+  if (circuits[index].r1csSha256 !== circuit.r1csSha256) {
+    throw new Error(
+      `${circuit.id}: compiles to ${circuits[index].r1csSha256}, not to the frozen ${circuit.r1csSha256}`,
+    );
+  }
 }
 
 const manifest = { compiler: { circom2: circomVersion, circomlib: circomlibVersion, flags: "--O2" }, circuits };

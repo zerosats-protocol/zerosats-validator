@@ -1,0 +1,118 @@
+{
+  "format": "ZSAT-CEREMONY-v2",
+  "entries": [
+    {
+      "type": "start",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "purpose": "rehearsal-only",
+      "note": "Made by the project alone, so the project could forge proofs on the rehearsal network. Its tokens are worth nothing. The beacon is not a block hash. Never use these keys on mainnet.",
+      "build": {
+        "compiler": {
+          "circom2": "0.2.23",
+          "circomlib": "2.0.5",
+          "flags": "--O2"
+        },
+        "circuits": [
+          {
+            "id": "claim-owner",
+            "source": "circuits/claim_owner.circom",
+            "sourceSha256": "559cf41692a99963871ab03e01a29cf5e4229c22098d364bc159fb12abfbd476",
+            "r1csSha256": "e59975dfc448ba0d66fe8e021213a20dd5d3866eb868473abc0ff4a0698e9995"
+          },
+          {
+            "id": "transfer2x2-referral",
+            "source": "circuits/transfer2x2-referral.circom",
+            "sourceSha256": "cc35d344dc52afd3d97138137ebcdd766fa27d13661861748d724aadc5e89159",
+            "r1csSha256": "90988f78c85a1231fb2fd2a9634ddd77a9a3325002a2d6ba1ff3b8c6f4f53d80"
+          }
+        ]
+      },
+      "phase1": {
+        "file": "powersOfTau28_hez_final_17.ptau",
+        "sha256": "6b662a324867139fb1a20a324d90b6ff61856dfb23f59326909f14b0e2483ae0"
+      },
+      "hash": "e53e38d1b79f33be8b83bdb9340f1e01dc0d9eab1e1b702291aaa6b2bf51a283"
+    },
+    {
+      "type": "round",
+      "previous": "e53e38d1b79f33be8b83bdb9340f1e01dc0d9eab1e1b702291aaa6b2bf51a283",
+      "round": "0000",
+      "zkeys": {
+        "claim-owner": "f639d1a886360a69948628316fa72d1b422f26c445419e4e00ba2602fa491a12",
+        "transfer2x2-referral": "24a2f5bbc54e5d05d53129c681fd4a4d94eaf722f8eaa213b12ce29052adaa04"
+      },
+      "hash": "a29199265cc6bfc30f6253218466edcfa6aa7dc5bc16d115a08c4ceaaf0c1803"
+    },
+    {
+      "type": "round",
+      "previous": "a29199265cc6bfc30f6253218466edcfa6aa7dc5bc16d115a08c4ceaaf0c1803",
+      "round": "0001",
+      "participant": "rehearsal-only (project)",
+      "external": false,
+      "contributionHashes": {
+        "claim-owner": "191794fa5a04396ffdfbace5f0138c0c245e2a951f4c03ae58da8c68dfd60c93a769cd6eeda9ca3d61fdd6e539f90a2d5f8a790e371d42c2dc9dcbf3a2023fc5",
+        "transfer2x2-referral": "7d5d51523f1c1ee8c93b0dcc488ba828c3ff0d70d14eea2cb988c18f3faa2980db167aadb63b8d9a828bb26c61ec888ceee840c123dcc0dc60244d1e2c2a4d47"
+      },
+      "zkeys": {
+        "claim-owner": "c6a53e9ee678860c9138e223be1960608d355461b0a4a556d6eef587613ad818",
+        "transfer2x2-referral": "67e3eb5c0ca806e43825a324c0b22a866cdd7f4445bace57f00e06752d4b4d40"
+      },
+      "hash": "3f9c989eae5d48dd926c2511a36ac950b9a9b0a016008303dba4916979407043"
+    },
+    {
+      "type": "beacon-height",
+      "previous": "3f9c989eae5d48dd926c2511a36ac950b9a9b0a016008303dba4916979407043",
+      "height": 432,
+      "atTip": 0,
+      "hash": "f9a83dd880aff9d8482ac83d7939db63ee884ab417288b0199a5bd949f7f88c8"
+    },
+    {
+      "type": "seal",
+      "previous": "f9a83dd880aff9d8482ac83d7939db63ee884ab417288b0199a5bd949f7f88c8",
+      "beacon": {
+        "blockHeight": 432,
+        "blockHash": "dbccc5aa89decec61de65ba0fe9a5619957f7c2275a348845b4a51d26923d74e",
+        "iterationsExp": 10
+      },
+      "final": {
+        "claim-owner": {
+          "consensusKey": "claimOwner",
+          "zkeySha256": "333d88b8bdb0fa5bcfa184214790dd0cd810d340ea8a345788bba6e3cceeae72",
+          "verificationKeySha256": "836179b72ef1864c4aaaa3d0a4bec2f81578cab0fc7014eacd1f11528cca0274",
+          "contributions": [
+            {
+              "index": 1,
+              "name": "rehearsal-only (project)",
+              "hash": "191794fa5a04396ffdfbace5f0138c0c245e2a951f4c03ae58da8c68dfd60c93a769cd6eeda9ca3d61fdd6e539f90a2d5f8a790e371d42c2dc9dcbf3a2023fc5"
+            },
+            {
+              "index": 2,
+              "name": "Bitcoin block 432",
+              "hash": "da5595eaad26b0a5c48ff99688d2b9520ea366b66b76986fb4eed4ffea76d922123ff4eedfc2b8262c995f243cbd4fe938324205b704eeb1f2d3aa142415d2a8",
+              "beaconHash": "dbccc5aa89decec61de65ba0fe9a5619957f7c2275a348845b4a51d26923d74e"
+            }
+          ]
+        },
+        "transfer2x2-referral": {
+          "consensusKey": "transfer2x2Referral",
+          "zkeySha256": "d04e9bfc42c497d570ef27df87334c9d22f6a02d46dfb45ae38eeda9d6ee05b2",
+          "verificationKeySha256": "7136eab76b45b4b12c0a01b3c4e8c4ded2dc2ac0a85ebd89bcdd0ca5c8c9de4d",
+          "contributions": [
+            {
+              "index": 1,
+              "name": "rehearsal-only (project)",
+              "hash": "7d5d51523f1c1ee8c93b0dcc488ba828c3ff0d70d14eea2cb988c18f3faa2980db167aadb63b8d9a828bb26c61ec888ceee840c123dcc0dc60244d1e2c2a4d47"
+            },
+            {
+              "index": 2,
+              "name": "Bitcoin block 432",
+              "hash": "2d43a88ca0c421295f3b26fa9f334b8c9574e5806544deaff083835d6a0d705797dcb8a753063bc4645ea572d6bb63204b57e9cfdc069201b0a50dd6de9988f3",
+              "beaconHash": "dbccc5aa89decec61de65ba0fe9a5619957f7c2275a348845b4a51d26923d74e"
+            }
+          ]
+        }
+      },
+      "hash": "a145b6f6cd4e4e62bb64a4e8756e145b3ff98e5439bce150e395606d38897615"
+    }
+  ]
+}

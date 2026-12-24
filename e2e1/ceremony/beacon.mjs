@@ -12,15 +12,18 @@ import {
   capturingLogger,
   parseArgs,
   readJson,
+  requireFrozenR1cs,
   sha256File,
   verifyChain,
-  writeJson,
   zKey,
   zkeyName,
 } from "./lib.mjs";
+import { appendToRecord, readRecord, requireExternalContributions, requireRoundsInKeys } from "./record.mjs";
+import { verifyStatements } from "./statements.mjs";
 import {
   exportVerificationKeyBytes,
   requireContributionPrefix,
+  requireNoBeacon,
   requireSecretContributions,
   verifySealedContributions,
 } from "./audit.mjs";
@@ -32,14 +35,16 @@ if (!/^[0-9a-f]{64}$/.test(blockHash)) throw new TypeError("--block-hash must be
 const blockHeight = Number(args["block-height"]);
 if (!Number.isSafeInteger(blockHeight) || blockHeight < 1) throw new TypeError("--block-height is invalid");
 
-const transcriptPath = resolve(ceremonyDir, "transcript.json");
-const transcript = await readJson(transcriptPath);
+const { entries, state: transcript } = await readRecord(ceremonyDir);
 if (transcript.beacon) throw new Error("this ceremony is already sealed");
 if (transcript.announcedBeaconHeight !== blockHeight)
   throw new Error("the beacon height must equal transcript.announcedBeaconHeight, set before the last contribution");
+requireExternalContributions(transcript);
+verifyStatements(transcript);
 const last = await readJson(resolve(ceremonyDir, "rounds", args.last, "manifest.json"));
 // Verify all input chains before creating any final output; round labels/manifests alone are not evidence.
 if ((await sha256File(resolve(args.ptau))) !== transcript.phase1.sha256) throw new Error("phase-1 file differs");
+await requireFrozenR1cs(resolve(args.build));
 for (const circuit of CIRCUITS) {
   const input = resolve(ceremonyDir, "rounds", args.last, zkeyName(circuit.id));
   if ((await sha256File(input)) !== last.zkeys[circuit.id]) throw new Error(`${circuit.id}: last round file changed`);
@@ -49,8 +54,10 @@ for (const circuit of CIRCUITS) {
     zkeyPath: input,
   });
   requireSecretContributions(result.contributions);
+  requireNoBeacon(result.contributions);
   requireContributionPrefix(result.contributions, last.contributions[circuit.id]);
 }
+requireRoundsInKeys(transcript, last.contributions);
 const finalDir = resolve(ceremonyDir, "final");
 await mkdir(finalDir, { recursive: true });
 
@@ -81,9 +88,8 @@ for (const circuit of CIRCUITS) {
   console.log(`${circuit.id}: sealed, vk sha256 ${keys[circuit.id].verificationKeySha256}`);
 }
 
-transcript.beacon = { blockHeight, blockHash, iterationsExp: BEACON_ITERATIONS_EXP };
-transcript.final = keys;
-await writeJson(transcriptPath, transcript);
+const beacon = { blockHeight, blockHash, iterationsExp: BEACON_ITERATIONS_EXP };
+await appendToRecord(ceremonyDir, entries, [{ type: "seal", beacon, final: keys }]);
 console.log("Done. Publish final/ and transcript.json, then run ceremony/pin.mjs in the validator repository.");
 // snarkjs keeps curve worker threads alive; exit explicitly once the work is done.
 process.exit(0);

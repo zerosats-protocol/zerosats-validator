@@ -6,13 +6,22 @@ import { randomBytes } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
-import { CIRCUITS, capturingLogger, parseArgs, sha256File, zKey, zkeyName } from "./lib.mjs";
+import {
+  CIRCUITS,
+  PARTICIPANT_NAME_RULE,
+  capturingLogger,
+  isParticipantName,
+  parseArgs,
+  sha256File,
+  zKey,
+  zkeyName,
+} from "./lib.mjs";
 
 const args = parseArgs(process.argv.slice(2), ["in", "out", "name"]);
 const inDir = resolve(args.in);
 const outDir = resolve(args.out);
 const name = args.name.trim();
-if (!/^[\x20-\x7e]{1,64}$/.test(name)) throw new TypeError("--name must be 1-64 printable ASCII characters");
+if (!isParticipantName(name)) throw new TypeError(`--name must be ${PARTICIPANT_NAME_RULE}`);
 
 // The coordinator publishes manifest.json beside each round; a participant only builds on the published files.
 const manifest = JSON.parse(await readFile(resolve(inDir, "manifest.json"), "utf8"));
@@ -52,7 +61,15 @@ extra = "";
 const text = attestation.join("\n") + "\n";
 await writeFile(resolve(outDir, "attestation.txt"), text);
 console.log(text);
-console.log("Send the whole output folder to the coordinator. Publish attestation.txt yourself (signed if you can),");
-console.log("and after the ceremony check that your contribution hashes appear in the final transcript.");
+console.log(
+  "Say in public that this contribution is yours: without that the ceremony cannot show who took part. Either",
+);
+console.log("sign attestation.txt with an SSH key that you have published:");
+console.log("  ssh-keygen -Y sign -f <your private key> -n zsat-ceremony attestation.txt");
+console.log("or post both contribution hashes in a place that is known to be yours.");
+console.log("Send the output folder to the coordinator, with attestation.txt.sig and the address of your key, or the");
+console.log(
+  "address of your post. Never send the private key. After the ceremony check the final record for your hashes.",
+);
 // snarkjs keeps curve worker threads alive; exit explicitly once the work is done.
 process.exit(0);
