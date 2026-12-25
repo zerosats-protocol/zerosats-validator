@@ -54,6 +54,7 @@ export function launchBinding(network) {
 }
 // About 3 days: nobody can know the beacon block's hash when its height is announced.
 export const MIN_BLOCKS_AHEAD = 432;
+export const MAX_BLOCKS_AHEAD = 4_320; // About 30 days: an announced height stays, so no typing error may pass.
 const FIRST_PREVIOUS = "0".repeat(64);
 // Every field an entry of each kind may have, besides type, previous and hash. An entry with any other is refused:
 // nothing is on record that these rules do not read.
@@ -200,6 +201,10 @@ const RULES = {
     requireThat(isHeight(height) && isHeight(atTip), "heights must be integers");
     requireThat(height >= atTip + MIN_BLOCKS_AHEAD, `beacon height must be at least ${MIN_BLOCKS_AHEAD} blocks ahead`);
     requireTip(state, atTip);
+    requireThat(
+      !isLaunchPurpose(state.purpose) || height <= atTip + MAX_BLOCKS_AHEAD,
+      `beacon height must be at most ${MAX_BLOCKS_AHEAD} blocks ahead`,
+    );
     requireExternalContributions(state);
     Object.assign(state, { announcedBeaconHeight: height, announcedAtTip: atTip, lastTip: atTip });
   },

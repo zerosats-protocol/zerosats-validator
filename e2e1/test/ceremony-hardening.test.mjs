@@ -765,7 +765,7 @@ transfer2x2-referral output zkey sha256: ${row.zkeys["transfer2x2-referral"]}
   assert.equal((await entriesOf(dir)).at(-1).statement.message, written);
 });
 
-test("a launch ceremony's height is announced only from a tip that mainnet can have, given in digits", async () => {
+test("a launch ceremony's height is announced only from a tip mainnet can have, and not too far ahead", async () => {
   const dir = await copyOf(open);
   const toAnnounce = (entries) => entries.filter((entry) => entry.type !== "beacon-height");
   await rewriteRecord(dir, toAnnounce);
@@ -781,6 +781,8 @@ test("a launch ceremony's height is announced only from a tip that mainnet can h
     ["982432", "98200", tooLow],
     ["900431", "899999", tooLow],
     ["900431", "900000", /beacon height must be at least 432 blocks ahead/],
+    ["904321", "900000", /beacon height must be at most 4320 blocks ahead/],
+    ["9004320", "900000", /beacon height must be at most 4320 blocks ahead/],
   ]) {
     const refused = announce(dir, height, tip);
     assert.equal(refused.status, 1);
@@ -788,6 +790,12 @@ test("a launch ceremony's height is announced only from a tip that mainnet can h
     assert.deepEqual(await entriesOf(dir), before);
   }
   passed(announce(dir, "900432", "900000"));
+  await rewriteRecord(dir, toAnnounce);
+  passed(announce(dir, "904320", "900000"));
+  // Whoever reads a record applies the limit too.
+  const tooFar = (entry) => (entry.type === "beacon-height" ? { ...entry, height: 904_321 } : entry);
+  await rewriteRecord(dir, (entries) => entries.map(tooFar));
+  await assert.rejects(readRecord(dir), /beacon height must be at most 4320 blocks ahead/);
   // The same for the tip of a deviation, before anything else gave one.
   await rewriteRecord(dir, toAnnounce);
   const deviate = (tip) =>
@@ -805,6 +813,8 @@ test("a launch ceremony's height is announced only from a tip that mainnet can h
   const practice = await copyOf(dryRun);
   await rewriteRecord(practice, (entries) => toAnnounce(entries).slice(0, -1));
   passed(announce(practice, "432", "0"));
+  await rewriteRecord(practice, toAnnounce);
+  passed(announce(practice, "4321", "0"));
   const rehearsal = (await readRecord(resolve(E2E1_ROOT, "ceremony/rehearsal-only"))).state;
   assert.equal(rehearsal.announcedAtTip, 0);
 });
