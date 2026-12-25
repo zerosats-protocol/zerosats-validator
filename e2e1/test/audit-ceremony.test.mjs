@@ -23,7 +23,7 @@ import {
   readRecord,
   requirePublishedHashes,
 } from "../ceremony/record.mjs";
-import { statementIdentity } from "../ceremony/statements.mjs";
+import { attestationText, statementIdentity } from "../ceremony/statements.mjs";
 import { encodeSegwitAddress } from "../../packages/zsat-core/src/encoding/bech32.mjs";
 import { proofFilesDir } from "../src/proof-key-files.mjs";
 import { pinTarget, standInDigests, standInPreload } from "./helpers/ceremony-stand-ins.mjs";
@@ -37,7 +37,8 @@ import { REFUSED_REHEARSAL_KEY_DIGESTS } from "../../packages/zsat-core/src/para
 import { REHEARSAL_PROOF_ARTIFACTS } from "../../packages/zsat-core/src/params/proof-artifacts.mjs";
 
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const blockHash = "ab".repeat(32);
+// As a mainnet block hash looks: a launch ceremony's record takes no other.
+const blockHash = `${"0".repeat(20)}${"ab".repeat(22)}`;
 const participant = { index: 1, name: "test participant", hash: "12".repeat(64) };
 const outside = [2, 3, 4].map((index) => ({ index, name: `outside ${index}`, hash: `${index}a`.repeat(64) }));
 const beacon = { index: 2, name: "test beacon", hash: "34".repeat(64), beaconHash: blockHash };
@@ -46,6 +47,8 @@ const vkBytes = JSON.stringify({ protocol: "test fixture" }, null, 1) + "\n";
 // The project's contribution, three from outside and the beacon: the fewest that a ceremony may be sealed with.
 const complete = [participant, ...outside, { ...beacon, index: 5 }];
 const bothHashes = (contributionHash) => Object.fromEntries(CIRCUITS.map(({ id }) => [id, contributionHash]));
+// The hash of each round's zkeys, which attestation.txt names too.
+const zkeysOf = (index) => bothHashes(`c${index}`.repeat(32));
 const roundsOf = (contributions) => [
   { round: "0000", zkeys: {} },
   ...contributions
@@ -55,7 +58,7 @@ const roundsOf = (contributions) => [
       participant: name,
       external: index > 1,
       contributionHashes: bothHashes(contributionHash),
-      zkeys: {},
+      zkeys: zkeysOf(index),
     })),
 ];
 
@@ -76,8 +79,13 @@ function sign(text, signer = "outside 2", namespace = "zsat-ceremony") {
   assert.equal(spawnSync("ssh-keygen", ["-Y", "sign", "-f", key, "-n", namespace, path]).status, 0);
   return { signature: readFileSync(`${path}.sig`, "utf8"), publicKey: signers.get(signer) };
 }
-const attestationOf = ({ name, hash: contributionHash }) =>
-  [`participant: ${name}`, ...CIRCUITS.map(({ id }) => `${id} contribution hash: ${contributionHash}`), ""].join("\n");
+const attestationOf = ({ index, name, hash: contributionHash }) =>
+  attestationText({
+    participant: name,
+    previousRound: String(index - 1).padStart(4, "0"),
+    contributionHashes: bothHashes(contributionHash),
+    zkeys: zkeysOf(index),
+  });
 const signedStatement = (entry, signer = entry.name) => {
   const message = attestationOf(entry);
   const { signature, publicKey } = sign(message, signer);
@@ -137,9 +145,9 @@ async function fixture(contributions = complete) {
     build: { circuits: [] },
     rounds: roundsOf(contributions),
     statements: statementsOf(contributions),
-    announcedBeaconHeight: 1_000,
-    announcedAtTip: 500,
-    beacon: { blockHeight: 1_000, blockHash, iterationsExp: 10 },
+    announcedBeaconHeight: 901_000,
+    announcedAtTip: 900_500,
+    beacon: { blockHeight: 901_000, blockHash, iterationsExp: 10 },
     final: {},
   };
   await mkdir(resolve(dir, "final"));
@@ -238,7 +246,7 @@ test("beacon refuses zero contributions before invoking the beacon operation", a
     await writeFile(resolve(dir, "rounds/0000", `${circuit.id}.zkey`), "zkey fixture");
   }
   await writeFile(resolve(dir, "rounds/0000/manifest.json"), JSON.stringify(manifest));
-  const result = run("beacon.mjs", dir, ["--last=0000", "--block-height=1000", `--block-hash=${blockHash}`]);
+  const result = run("beacon.mjs", dir, ["--last=0000", "--block-height=901000", `--block-hash=${blockHash}`]);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /secret contribution/);
   assert.doesNotMatch(result.stderr, /TEST_BEACON_REACHED/);
@@ -552,7 +560,7 @@ test("a record that breaks the rules is not sealed, pinned or passed by the audi
   const discount = {
     type: "contributions-discounted",
     discountedRounds: ["0004"],
-    atTip: 600,
+    atTip: 900_600,
     reason: "a long reason",
   };
   const changes = [
@@ -568,7 +576,7 @@ test("a record that breaks the rules is not sealed, pinned or passed by the audi
     [
       "a signed text about something else",
       (t) => (t.statements[0].statement = signedStatement({ ...outside[0], hash: "ee".repeat(64) })),
-      /CEREMONY_STATEMENT: round 0002: the signed text lacks/,
+      /CEREMONY_STATEMENT: round 0002: the signed text is not this contribution's attestation\.txt\. Line 5 must be/,
     ],
     [
       "another key than the one that signed",
@@ -590,7 +598,7 @@ test("a record that breaks the rules is not sealed, pinned or passed by the audi
 
     await writeTranscript(dir, { ...transcript, beacon: undefined });
     await putRound(dir, "0004", complete.slice(0, -1));
-    const seal = () => run("beacon.mjs", dir, ["--last=0004", "--block-height=1000", `--block-hash=${blockHash}`]);
+    const seal = () => run("beacon.mjs", dir, ["--last=0004", "--block-height=901000", `--block-hash=${blockHash}`]);
     assert.match(seal().stderr, reason, name);
     // The same files with the right record go on to the beacon.
     await writeTranscript(dir, { ...right, beacon: undefined });
@@ -645,7 +653,7 @@ test("each step prints the record hash, and the audit finds a record rewritten a
   for (const { id } of CIRCUITS) transcript.final[id].verificationKeySha256 = hash(vkBytes);
   await writeTranscript(dir, { ...transcript, announcedBeaconHeight: undefined, beacon: undefined });
   const beforeSeal = (await entriesOf(dir)).map((entry) => entry.hash);
-  const steps = [deviate(dir, 500, "--discount=0004"), announceAt(dir, 1_000, 500)];
+  const steps = [deviate(dir, 900_500, "--discount=0004"), announceAt(dir, 901_000, 900_500)];
   for (const { status, stdout, stderr } of steps) {
     assert.equal(status, 0, stderr);
     beforeSeal.push(/Current record hash \(entry \d+, [a-z-]+\): ([0-9a-f]{64})\n/.exec(stdout)[1]);
@@ -684,7 +692,7 @@ test("each step prints the record hash, and the audit finds a record rewritten a
   );
   const withoutHeight = published.toSpliced(published.length - 2, 1);
   assert.match((await audit(withoutHeight)).stderr, /your list .* lacks the beacon-height entry/);
-  await writeEntries(dir, [...honest.slice(0, -2), { type: "beacon-height", height: 1_000, atTip: 501 }, seal]);
+  await writeEntries(dir, [...honest.slice(0, -2), { type: "beacon-height", height: 901_000, atTip: 900_501 }, seal]);
   assert.match((await audit(beforeSeal.slice(0, -1))).stderr, /your list .* lacks the beacon-height entry/);
   await writeEntries(dir, honest);
   assert.match((await audit(published.toReversed())).stderr, /CEREMONY_PUBLISHED: [0-9a-f]{64} is out of order/);
@@ -715,7 +723,7 @@ test("the audit prints each participant with both hashes, what to check, and eve
   const { dir, transcript } = await fixture([...complete.slice(0, 4), fifth, { ...beacon, index: 6 }]);
   for (const { id } of CIRCUITS) transcript.final[id].verificationKeySha256 = hash(vkBytes);
   const reason = "outside 4 says that the randomness leaked";
-  transcript.deviations = [{ type: "contributions-discounted", discountedRounds: ["0004"], atTip: 600, reason }];
+  transcript.deviations = [{ type: "contributions-discounted", discountedRounds: ["0004"], atTip: 900_600, reason }];
   // Other spellings of one site are still that site.
   transcript.statements[2].statement.url = "https://www.Example.com./person-4/post";
   await writeTranscript(dir, transcript);
@@ -753,7 +761,7 @@ test("the audit prints each participant with both hashes, what to check, and eve
   assert.match(stdout, /round 0004: outside 4, outside the project, does not count\n/);
   assert.match(stdout, /Compare each with that person's own statement/);
   assert.ok(
-    stdout.includes(`Deviation: contributions-discounted {"discountedRounds":["0004"],"atTip":600}: ${reason}\n`),
+    stdout.includes(`Deviation: contributions-discounted {"discountedRounds":["0004"],"atTip":900600}: ${reason}\n`),
   );
   assert.match(
     stdout,
@@ -821,15 +829,38 @@ test("a statement is recorded once, for an outside round, after its signature is
   const text = attestationOf(outside[0]);
   const otherText = attestationOf({ ...outside[0], hash: "ee".repeat(64) });
   const good = sign(text);
+  const notOneSignature =
+    /CEREMONY_STATEMENT: round 0002: the signature file is not one SSH signature and nothing else/;
+  const signedOtherwise = async (cases) => {
+    const results = [];
+    for (const [changed, reason] of cases) {
+      assert.notEqual(changed, text);
+      const { stderr } = await recordSigned(changed, sign(changed));
+      assert.ok(stderr.includes("round 0002: the signed text is not this contribution's attestation.txt. Line "));
+      results.push([{ stderr }, new RegExp(reason.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&"))]);
+    }
+    return results;
+  };
   for (const [result, reason] of [
     [record("0001", "--url=https://example.com/1"), /round 0001 is not an outside contribution/],
     [record("0007", "--url=https://example.com/1"), /round 0007 is not an outside contribution/],
     [record("0002", "--url=http://example.com/1"), /not an https address/],
     [record("0002"), /give either --url, or/],
-    [await recordSigned(`${text}more\n`, good), /the signature is not valid/],
+    // Signed or not, only the text that contribute.mjs wrote goes on record.
+    ...(await signedOtherwise([
+      [`${text}more\n`, 'Line 9 must be "", and is "more"'],
+      [`a letter\n${text}`, 'Line 1 must be "ZSAT ceremony contribution", and is "a letter"'],
+      [text.slice(0, -1), 'Line 9 must be "", and is no line'],
+      [text.replaceAll("\n", "\r\n"), 'and is "ZSAT ceremony contribution?"'],
+      [text.replace("previous round: 0001", "previous round: 0000"), 'Line 3 must be "previous round: 0001"'],
+      [text.replaceAll("c2".repeat(32), "c3".repeat(32)), 'Line 6 must be "claim-owner output zkey sha256: c2c2'],
+      [`${text}\u001b[2J${"x".repeat(2_000_000)}`, `Line 9 must be "", and is "?[2J${"x".repeat(196)}"`],
+      [otherText, 'Line 5 must be "claim-owner contribution hash: 2a2a'],
+    ])),
+    [await recordSigned(text, { ...good, signature: `${good.signature}a letter\n` }), notOneSignature],
+    [await recordSigned(text, { ...good, signature: `a letter\n${good.signature}` }), notOneSignature],
     [await recordSigned(text, { ...good, publicKey: sign(text, "outside 3").publicKey }), /signature is not valid/],
     [await recordSigned(text, sign(text, "outside 2", "file")), /the signature is not valid/],
-    [await recordSigned(otherText, sign(otherText)), /the signed text lacks/],
     [await recordSigned(text, { ...good, publicKey: "outside 2" }), /not an SSH public key/],
   ]) {
     assert.match(result.stderr, reason);

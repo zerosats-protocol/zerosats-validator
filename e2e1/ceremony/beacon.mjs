@@ -13,6 +13,7 @@ import {
   parseArgs,
   readJson,
   requireFrozenR1cs,
+  requireLaunchBlockHash,
   sha256File,
   verifyChain,
   zKey,
@@ -37,6 +38,7 @@ if (!Number.isSafeInteger(blockHeight) || blockHeight < 1) throw new TypeError("
 
 const { entries, state: transcript } = await readRecord(ceremonyDir);
 if (transcript.beacon) throw new Error("this ceremony is already sealed");
+requireLaunchBlockHash(transcript.purpose, blockHash);
 if (transcript.announcedBeaconHeight !== blockHeight)
   throw new Error("the beacon height must equal transcript.announcedBeaconHeight, set before the last contribution");
 requireExternalContributions(transcript);

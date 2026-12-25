@@ -4,12 +4,12 @@
 // Publish the record hash right after. A height is announced once; record-deviation.mjs can void it if too few outside
 // contributions count.
 // Usage: node ceremony/announce-beacon.mjs --ceremony=<dir> --height=<n> --current-tip=<n>
-import { parseArgs } from "./lib.mjs";
+import { parseArgs, parseHeight } from "./lib.mjs";
 import { appendToRecord, readRecord } from "./record.mjs";
 
 const args = parseArgs(process.argv.slice(2), ["ceremony", "height", "current-tip"]);
-const height = Number(args.height);
-const atTip = Number(args["current-tip"]);
+const height = parseHeight(args.height, "height");
+const atTip = parseHeight(args["current-tip"], "current-tip");
 const { entries } = await readRecord(args.ceremony);
 await appendToRecord(args.ceremony, entries, [{ type: "beacon-height", height, atTip }]);
 console.log(`Beacon fixed to Bitcoin block ${height} (tip was ${atTip}). Publish that too, now.`);

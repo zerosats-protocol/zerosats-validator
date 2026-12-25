@@ -16,9 +16,11 @@ import {
   isParticipantName,
   jsonText,
   LAUNCH_PHASE1,
+  MIN_LAUNCH_TIP,
   PARTICIPANT_NAME_RULE,
   PURPOSES,
   REHEARSAL_ONLY,
+  requireLaunchBlockHash,
   writeJson,
 } from "./lib.mjs";
 import { STATEMENT_FIELDS, statementIdentity } from "./statements.mjs";
@@ -238,6 +240,7 @@ const RULES = {
       beacon.iterationsExp === BEACON_ITERATIONS_EXP,
       `CEREMONY_BEACON_ITERATIONS: the beacon must be of 2^${BEACON_ITERATIONS_EXP} iterations`,
     );
+    requireLaunchBlockHash(state.purpose, beacon.blockHash);
     requireExternalContributions(state);
     requireRoundsInKeys(state, Object.fromEntries(CIRCUITS.map(({ id }) => [id, final[id].contributions])));
     Object.assign(state, { beacon, final });
@@ -276,6 +279,10 @@ function requireTip(state, tip) {
   requireThat(
     isHeight(tip) && tip >= state.lastTip,
     `the current tip must be an integer, at least ${state.lastTip}, the last recorded one`,
+  );
+  requireThat(
+    !isLaunchPurpose(state.purpose) || tip >= MIN_LAUNCH_TIP,
+    `CEREMONY_TIP: ${tip} is not the current height of Bitcoin mainnet, which passed ${MIN_LAUNCH_TIP} in 2025`,
   );
 }
 

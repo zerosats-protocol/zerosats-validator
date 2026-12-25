@@ -16,6 +16,7 @@ import {
   zKey,
   zkeyName,
 } from "./lib.mjs";
+import { attestationText } from "./statements.mjs";
 
 const args = parseArgs(process.argv.slice(2), ["in", "out", "name"]);
 const inDir = resolve(args.in);
@@ -39,7 +40,8 @@ if (args.extra) {
 }
 
 await mkdir(outDir, { recursive: true });
-const attestation = [`ZSAT ceremony contribution`, `participant: ${name}`, `previous round: ${manifest.round}`, ""];
+const contributionHashes = {};
+const zkeys = {};
 for (const circuit of CIRCUITS) {
   // A fresh secret per circuit: snarkjs hashes the entropy string with BLAKE2b before deriving the scalar.
   const entropy = randomBytes(64).toString("hex") + extra;
@@ -52,13 +54,13 @@ for (const circuit of CIRCUITS) {
     logger,
   );
   if (!hash) throw new Error(`contribution to ${circuit.id} failed: ${logger.errors.join("; ")}`);
-  const hex = Buffer.from(hash).toString("hex");
-  attestation.push(`${circuit.id} contribution hash: ${hex}`);
-  attestation.push(`${circuit.id} output zkey sha256: ${await sha256File(resolve(outDir, zkeyName(circuit.id)))}`);
+  contributionHashes[circuit.id] = Buffer.from(hash).toString("hex");
+  zkeys[circuit.id] = await sha256File(resolve(outDir, zkeyName(circuit.id)));
 }
 extra = "";
 
-const text = attestation.join("\n") + "\n";
+// The coordinator's step takes only this text back, byte for byte (record-statement.mjs).
+const text = attestationText({ participant: name, previousRound: manifest.round, contributionHashes, zkeys });
 await writeFile(resolve(outDir, "attestation.txt"), text);
 console.log(text);
 console.log(

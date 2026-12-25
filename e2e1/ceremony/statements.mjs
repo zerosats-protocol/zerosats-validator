@@ -1,6 +1,6 @@
 // What an outside participant says in public about their own contribution. The coordinator writes the record, so only
 // this ties a contribution to a person who is not the coordinator. Either kind is on record with the round:
-//   ssh-signature  the participant's attestation.txt, signed with a key they have published (README, step 4b)
+//   ssh-signature  the participant's attestation.txt, signed with a key they have published (README, step 5a)
 //   public-post    the address of a post of theirs that has both contribution hashes; a person has to look at it
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -16,6 +16,39 @@ export const STATEMENT_FIELDS = Object.freeze({
   "ssh-signature": Object.freeze(["kind", "message", "signature", "publicKey", "publicKeyUrl"]),
 });
 const PUBLIC_KEY = /^(?:ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp(?:256|384|521)|sk-[a-z0-9@.-]+) [A-Za-z0-9+/]+=*$/;
+
+// What ssh-keygen -Y sign writes, and nothing before or after it: ssh-keygen -Y verify ignores what follows the block.
+const SIGNATURE =
+  /^-----BEGIN SSH SIGNATURE-----\r?\n[A-Za-z0-9+/=\r\n]{1,16384}\n-----END SSH SIGNATURE-----(?:\r?\n)?$/;
+
+/**
+ * attestation.txt, the one text that a contribution has. contribute.mjs writes it, and a signed statement is taken only
+ * with exactly this text, made again from the record's round: nothing that a participant adds gets on record.
+ */
+export function attestationText({ participant, previousRound, contributionHashes, zkeys }) {
+  const lines = ["ZSAT ceremony contribution", `participant: ${participant}`, `previous round: ${previousRound}`, ""];
+  for (const { id } of CIRCUITS) {
+    lines.push(`${id} contribution hash: ${contributionHashes[id]}`, `${id} output zkey sha256: ${zkeys[id]}`);
+  }
+  return lines.join("\n") + "\n";
+}
+
+/** Refuse a signed text that is not the round's attestation.txt, and say where it differs. */
+function requireAttestation({ round, participant, contributionHashes, zkeys }, message) {
+  const previousRound = String(Number(round) - 1).padStart(4, "0");
+  const expected = attestationText({ participant, previousRound, contributionHashes, zkeys });
+  if (message === expected) return;
+  const [needed, given] = [expected, message].map((text) => text.split("\n"));
+  const index = needed.findIndex((line, i) => line !== given[i]);
+  const at = index === -1 ? needed.length : index;
+  // The file is a stranger's: shown short, and in printable ASCII only.
+  const shown = (line) =>
+    line === undefined ? "no line" : JSON.stringify(line.slice(0, 200).replace(/[^\x20-\x7e]/g, "?"));
+  throw new Error(
+    `CEREMONY_STATEMENT: round ${round}: the signed text is not this contribution's attestation.txt. Line ${at + 1} ` +
+      `must be ${shown(needed[at])}, and is ${shown(given[at])}`,
+  );
+}
 
 /** A public key as published, without its comment. */
 export function normalizePublicKey(text) {
@@ -84,21 +117,18 @@ const signatureIsValid = ({ message, signature, publicKey }) => {
   }
 };
 
-/** Refuse a statement that does not cover this round: its participant, and its hash on every circuit. */
-export function verifyStatement({ round, participant, contributionHashes }, statement) {
+/** Refuse a statement that is not about this round (a row of the record): `row` has all that attestation.txt says. */
+export function verifyStatement(row, statement) {
+  const { round } = row;
   if (statement.kind === "public-post") {
     assertHttpsUrl(statement.url);
     return;
   }
   if (statement.kind !== "ssh-signature") throw new Error(`round ${round}: unknown statement ${statement.kind}`);
   assertHttpsUrl(statement.publicKeyUrl);
-  const lines = statement.message.split("\n");
-  const needed = [
-    `participant: ${participant}`,
-    ...CIRCUITS.map(({ id }) => `${id} contribution hash: ${contributionHashes[id]}`),
-  ];
-  for (const line of needed) {
-    if (!lines.includes(line)) throw new Error(`CEREMONY_STATEMENT: round ${round}: the signed text lacks "${line}"`);
+  requireAttestation(row, statement.message);
+  if (!SIGNATURE.test(statement.signature)) {
+    throw new Error(`CEREMONY_STATEMENT: round ${round}: the signature file is not one SSH signature and nothing else`);
   }
   if (!signatureIsValid(statement)) throw new Error(`CEREMONY_STATEMENT: round ${round}: the signature is not valid`);
 }

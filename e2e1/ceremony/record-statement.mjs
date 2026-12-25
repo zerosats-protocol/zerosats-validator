@@ -1,6 +1,7 @@
-// Step 4b (coordinator, after an outside contribution is verified; before sealing at the latest): record what the
+// Step 5a (coordinator, after an outside contribution is verified; before sealing at the latest): record what the
 // participant said in public about it. Sealing needs this for 3 outside contributions.
-// Signed: the participant's attestation.txt from the round's directory, its signature made with
+// Signed: the participant's attestation.txt from the round's directory, which must be byte for byte the text that
+// contribute.mjs wrote for the round on record (statements.mjs), its signature made with
 //   ssh-keygen -Y sign -f <private key> -n zsat-ceremony attestation.txt
 // and the public key, with the address where the participant published that key.
 // Usage: node ceremony/record-statement.mjs --ceremony=<dir> --round=<NNNN> --signature=<file> --public-key=<file>

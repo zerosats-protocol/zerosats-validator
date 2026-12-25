@@ -65,8 +65,8 @@
 
 - **协调人**：发起、逐轮验证、公布文件、最后封印。协调人看不到任何人的秘密，但手里的权力不止“拒收某人的贡献”。工具替读者查掉的：用哪一份 phase-1 文件（写死）、封印的迭代次数（写死）、记录与密钥里的贡献是否逐份一致、高度是否提前 432 块公布。工具查不了、要靠公开位置的时间戳和读者自己核对的：
   - 谁算“项目方之外”（`--external` 是协调人填的；帖子类声明程序不看内容）；
-  - 信标区块哈希填的是不是那个高度的真实哈希（工具不连链）；
-  - 公布高度时填的“当前高度”是不是真的；
+  - 信标区块哈希填的是不是那个高度的真实哈希（工具不连链，只拦下不可能是主网区块哈希的值）；
+  - 公布高度时填的“当前高度”是不是真的（工具只拦下低于 900,000 的）；
   - 有没有丢掉某人的贡献（那个人事后查不到自己的哈希，已公布的记录哈希也会对不上）；
   - 记录有没有被整份重写（只有已公布的哈希能证明）。
 - **参与者**：各自在自己的电脑上跑一条命令，然后把输出文件夹交回来。
@@ -126,6 +126,7 @@ node ceremony/contribute.mjs --in=<上一轮> --out=<新一轮> --name="<公开�
 node ceremony/verify-round.mjs --ceremony=$C --build=$B --ptau=<ptau> --round=0003 --prev=0002 --external=yes
 ```
 `--external` 写明这一份是不是项目方之外的人贡献的。脚本从文件里看不出来，所以每一份新贡献都必须写 `yes` 或 `no`，漏写会在耗时的验证之前就报错。第 0001 轮是项目方自己的，不能写 `yes`，计数时也一律不算。同一个昵称只算一位，但只认一模一样的写法：`alice` 和 `Alice` 在工具眼里是两位。**同一个人换个昵称、换个账号再来一轮，工具认不出**，会算成两位；这只能靠协调人和读者去看声明是不是不同的人（第 5a 步、第 8 步）。
+**每一轮都要对照公布的参与者名单核对昵称。** 运行之前先看交回的 `attestation.txt` 里 `participant:` 一行，和名单上这一轮的人是不是一字不差（大小写、空格都算）；运行之后再看记录里的 `participant`。工具不知道名单：写错的昵称照样记入，之后改不了；和前面某一轮同名的，只有先出现的那一轮计入 3 份。对不上就不要运行，请参与者用名单上的昵称重做。
 脚本会从 R1CS 和 phase-1 开始验证整条链，并检查新一轮正好比上一轮多一个贡献、之前的贡献一个不少、两条链上署名一致。通过后公布这一轮。
 
 被拒收的一轮不会写进记录，上一轮原样有效，请这位参与者（或下一位）从上一轮重新做：
@@ -142,14 +143,14 @@ node ceremony/verify-round.mjs --ceremony=$C --build=$B --ptau=<ptau> --round=00
 | `phase-1 file differs` | `--ptau` 不是初始化时那一份 | 换回核对过的文件 |
 | `expected N contributions` / `differs from the previous round` | 少了或换了前面的贡献，或文件不是在上一轮基础上做的 | 拒收，请参与者从公布的上一轮重做 |
 
-**每一步之后都要公布记录哈希。** `transcript.json` 是一条哈希链：初始化、每一轮、每份声明、公布高度、偏离、封印各是一项，每项含前一项的哈希。每个会写记录的脚本最后都打印"当前记录哈希"（`Current record hash`）。协调人必须在做下一步之前，把它和新的 `transcript.json` 一起提交到公开的仪式记录仓库；**最后一轮、公布高度、封印**这三步的哈希还要发到第二处公开位置（项目的公开账号）。每个哈希都包含它前面的全部内容，所以这三个就锁住了整份记录。
+**每一步之后都要公布记录哈希。** `transcript.json` 是一条哈希链：初始化、每一轮、每份声明、公布高度、偏离、封印各是一项，每项含前一项的哈希。每个会写记录的脚本最后都打印"当前记录哈希"（`Current record hash`）。协调人必须在做下一步之前，把它和新的 `transcript.json` 一起提交到公开的仪式记录仓库；**最后一轮、公布高度、封印**这三步的哈希还要发到第二处公开位置（项目的公开账号）。每个哈希都包含它前面的全部内容，所以这三个就锁住了整份记录。这三条消息发出后，各在一个第三方网页存档服务上存一份，把存档地址也写进仪式记录仓库：帖子以后被删或改过，读者还能看到当时的内容和时间。
 - 记录是协调人手里的文件，用编辑器可以改，连哈希也可以全部重算。改不掉的只有已经公布出去的哈希，所以少公布一次，那一步就少一份证据。
 - 一次运行可能写两项（作废高度时同时剔除贡献），公布最后那个哈希即可，它包含前面全部内容。
 
 ### 5a. 记录参与者的公开声明
 "来自外部"是协调人的一面之词，只有参与者自己公开说过的话能佐证。封印要求至少 3 份计入的外部贡献附有声明，两种任选：
 
-签名（脚本自动验签）。参与者用自己早已公开的 SSH 密钥签 `attestation.txt`，把 `.sig` 文件、公钥和公钥的公开地址交给协调人：
+签名（脚本自动验签）。脚本先用记录里这一轮的昵称、上一轮编号、两个贡献哈希和两个 zkey 哈希重新生成 `attestation.txt` 应有的内容，和 `rounds/<轮次>/attestation.txt` 逐字节比较；多一个字、少一个换行都拒绝（`CEREMONY_STATEMENT: … the signed text is not this contribution's attestation.txt`，并指出是哪一行）。签名文件里也只能有一段 SSH 签名。这样写进记录的只有标准文本，参与者加不进别的内容。被拒绝时，请参与者拿 `contribute.mjs` 写出的原文件重新签一次，不用重做贡献。参与者用自己早已公开的 SSH 密钥签 `attestation.txt`，把 `.sig` 文件、公钥和公钥的公开地址交给协调人：
 ```
 ssh-keygen -Y sign -f <自己的私钥> -n zsat-ceremony attestation.txt
 node ceremony/record-statement.mjs --ceremony=$C --round=0003 --signature=<attestation.txt.sig> --public-key=<公钥文件> --public-key-url=<公钥的公开地址>
@@ -169,6 +170,7 @@ node ceremony/record-statement.mjs --ceremony=$C --round=0003 --url=<帖子地�
 ```
 node ceremony/announce-beacon.mjs --ceremony=$C --height=<H> --current-tip=<当前高度>
 ```
+两个高度都只写数字。正式仪式的当前高度低于 900,000（比特币主网 2025 年 6 月已经超过）就拒绝（`CEREMONY_TIP`）；高一点或低一点的错工具看不出来，请两个人各自查一次。
 马上公布记录哈希和 `transcript.json`。
 
 - **公布高度就是贡献截止。** 高度一公布，工具不再收任何一轮（`CEREMONY_ROUNDS_CLOSED`）。所以先确认：最后一轮已经验证、它的记录哈希已经在两处公开位置公布、要收的声明都已记录，再公布高度。
@@ -195,8 +197,29 @@ node ceremony/beacon.mjs --ceremony=$C --build=$B --ptau=<ptau> --last=<最后�
 
 - 信标是“高度 H 的比特币主网区块哈希，做 2^10 次 SHA-256 迭代”。迭代次数写死在 `lib.mjs`，并且每次读任何一条链都从密钥文件本身核对：最终密钥里的信标不是 2^10 次，封印、固定、公开复查全部拒绝（`CEREMONY_BEACON_ITERATIONS`），记录里写成多少都没用。
 - 协调人看到区块哈希之后还剩什么可挑，如实说：迭代次数没有余地（写死）；轮次没有余地（高度公布后工具不再收，见第 5b 步）；高度本身只有在计入的外部贡献不足 3 份时才能作废。这三条里后两条**靠的是公开位置的时间戳**：工具只能保证“公布高度那一项”排在所有轮次之后，保证不了那一项真的是在区块 H 之前公布的。协调人如果事后整份重写记录，哈希会和早先公布的不同，但只有去看公布时间的读者才看得出来（第 8 步“看时间”）。
+- 正式仪式的区块哈希必须是 64 位小写十六进制，前 16 位都是 0，否则拒绝（`CEREMONY_BLOCK_HASH`）。这只拦得住抄成别的东西、或字节顺序反了的哈希，拦不住抄成另一个区块的哈希。
 - 区块哈希是手填的，工具不连链。请至少两个人各自在不同的区块浏览器或自己的节点上查高度 H 的哈希，再填。填错了公开复查的读者会发现，那时只能整场作废。
 - 报 `CEREMONY_ROUNDS`、`CEREMONY_CONTRIBUTION_KIND`：最后一轮的密钥和记录对不上，不要绕过。回到第 5 步重新验证最后一轮，找出是哪一轮的文件被换了。
+
+### 6b. 固定之前：用最终密钥真实生成一个证明
+验证通过说明密钥和电路配套；再实际用一次，确认这几个文件真的能给钱包和节点用。对主网铸造一开始就要用的 `claim-owner` 做：
+```
+node -e '
+const [wasm, zkey, vkFile] = process.argv.slice(1);
+const { groth16 } = require("snarkjs");
+(async () => {
+  const poseidon = await require("circomlibjs").buildPoseidon();
+  const spendSecret = BigInt("0x" + require("crypto").randomBytes(31).toString("hex"));
+  const ownerId = poseidon.F.toObject(poseidon([spendSecret]));
+  const { proof, publicSignals } = await groth16.fullProve({ ownerId, claimPayloadHash: 7n, spendSecret }, wasm, zkey);
+  const vk = JSON.parse(require("fs").readFileSync(vkFile, "utf8"));
+  const good = await groth16.verify(vk, publicSignals, proof);
+  const bad = await groth16.verify(vk, publicSignals.with(-1, "8"), proof);
+  console.log(good && !bad ? "OK: the final key proves, and refuses another statement" : "FAILED");
+  process.exit(good && !bad ? 0 : 1);
+})();' $B/claim-owner/claim_owner_js/claim_owner.wasm $C/final/claim-owner.zkey $C/final/claim-owner.verification_key.json
+```
+必须打印 `OK: …`，退出码 0；否则不要固定。这条命令 2026-12-25 用演练专用密钥（同一份冻结电路）跑过。`transfer2x2-referral` 没有现成的同类命令，它在第一阶段不启用；启用它的那次发布之前也要这样试一次。
 
 ### 7. 把 VK 固定进验证器
 ```
@@ -254,6 +277,14 @@ node ceremony/fix-parameters.mjs --network=mainnet
 规则文档和编码文档的哈希已经固定，这里不动。锚节点签名公钥不在参数文档里，缺了它由启动守卫拒绝。
 
 ### 8. 公开复查（任何人）
+**完整复查要等发布提交公布之后才能做**（固定了密钥的那个提交，由项目公布哈希）。在那之前可以核对记录哈希、参与者的声明和区块哈希，但下面的脚本最后一步必然失败。
+
+先看工具和电路在仪式之后有没有被改过：
+```
+git diff <仪式提交> <发布提交> -- e2e1/ceremony e2e1/circuits
+```
+（在仓库根目录运行。）脚本和电路里应当只有 `e2e1/ceremony/sealed-record.mjs` 的变化，也就是填上了封印哈希。说明文字（`README.md`）如果改过也会列出来，逐行看一遍。别的文件有变化，就先问清楚为什么，不要直接相信复查脚本的结论。
+
 ```
 node ceremony/verify-all.mjs --ceremony=$C --ptau=<ptau> --published=<已公布的记录哈希列表> [--participant-hash=<你的贡献哈希>]
 ```

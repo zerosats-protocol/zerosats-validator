@@ -724,3 +724,114 @@ test("CER-7: pin installs only the frozen circuits' witness generators", async (
     { buildDir: swapped },
   );
 });
+
+test("a signed statement is on record only with the attestation.txt that contribute.mjs wrote", async () => {
+  const dir = await copyOf(started);
+  passed(contribute(dir, 2, "alice"));
+  passed(verifyRound(dir, 2));
+  const row = (await readRecord(dir)).state.rounds.at(-1);
+  const path = resolve(roundDir(dir, 2), "attestation.txt");
+  const written = await readFile(path, "utf8");
+  assert.equal(
+    written,
+    `ZSAT ceremony contribution
+participant: alice
+previous round: 0001
+
+claim-owner contribution hash: ${row.contributionHashes["claim-owner"]}
+claim-owner output zkey sha256: ${row.zkeys["claim-owner"]}
+transfer2x2-referral contribution hash: ${row.contributionHashes["transfer2x2-referral"]}
+transfer2x2-referral output zkey sha256: ${row.zkeys["transfer2x2-referral"]}
+`,
+  );
+  const key = resolve(work, "alice-key");
+  assert.equal(spawnSync("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-C", "", "-f", key]).status, 0);
+  const signAndRecord = async (text) => {
+    await writeFile(path, text);
+    await rm(`${path}.sig`, { force: true });
+    assert.equal(spawnSync("ssh-keygen", ["-Y", "sign", "-f", key, "-n", "zsat-ceremony", path]).status, 0);
+    const files = [`--signature=${path}.sig`, `--public-key=${key}.pub`, "--public-key-url=https://example.com/key"];
+    return cli("record-statement.mjs", `--ceremony=${dir}`, "--round=0002", ...files);
+  };
+  const before = await entriesOf(dir);
+  const refused = await signAndRecord(`${written}Read my page: https://example.com/\n`);
+  assert.equal(refused.status, 1);
+  assert.match(
+    refused.stderr,
+    /CEREMONY_STATEMENT: round 0002: the signed text is not .* Line 9 must be "", and is "Read my page: https:/,
+  );
+  assert.deepEqual(await entriesOf(dir), before);
+  passed(await signAndRecord(written));
+  assert.equal((await entriesOf(dir)).at(-1).statement.message, written);
+});
+
+test("a launch ceremony's height is announced only from a tip that mainnet can have, given in digits", async () => {
+  const dir = await copyOf(open);
+  const toAnnounce = (entries) => entries.filter((entry) => entry.type !== "beacon-height");
+  await rewriteRecord(dir, toAnnounce);
+  const before = await entriesOf(dir);
+  const announce = (ceremony, height, tip) =>
+    cli("announce-beacon.mjs", `--ceremony=${ceremony}`, `--height=${height}`, `--current-tip=${tip}`);
+  const noHeight = /TypeError: --current-tip must be a block height, in digits/;
+  const tooLow = /CEREMONY_TIP: \d+ is not the current height of Bitcoin mainnet, which passed 900000 in 2025/;
+  for (const [height, tip, reason] of [
+    ...["", "tip", "900000.5", "9e5", " 900000", "-1", "0x100000", "0900000"].map((text) => ["982432", text, noHeight]),
+    ["", "982000", /TypeError: --height must be a block height, in digits/],
+    ["982432", "0", tooLow],
+    ["982432", "98200", tooLow],
+    ["900431", "899999", tooLow],
+    ["900431", "900000", /beacon height must be at least 432 blocks ahead/],
+  ]) {
+    const refused = announce(dir, height, tip);
+    assert.equal(refused.status, 1);
+    assert.match(refused.stderr, reason, `${height} ${tip}`);
+    assert.deepEqual(await entriesOf(dir), before);
+  }
+  passed(announce(dir, "900432", "900000"));
+  // The same for the tip of a deviation, before anything else gave one.
+  await rewriteRecord(dir, toAnnounce);
+  const deviate = (tip) =>
+    cli(
+      "record-deviation.mjs",
+      `--ceremony=${dir}`,
+      `--current-tip=${tip}`,
+      "--reason=the randomness leaked",
+      "--discount=0004",
+    );
+  assert.match(deviate("").stderr, noHeight);
+  assert.match(deviate("0").stderr, tooLow);
+  passed(deviate("900000"));
+  // A dry run is on no chain. The rehearsal's keys were announced from a tip of 0 and are still read.
+  const practice = await copyOf(dryRun);
+  await rewriteRecord(practice, (entries) => toAnnounce(entries).slice(0, -1));
+  passed(announce(practice, "432", "0"));
+  const rehearsal = (await readRecord(resolve(E2E1_ROOT, "ceremony/rehearsal-only"))).state;
+  assert.equal(rehearsal.announcedAtTip, 0);
+});
+
+test("a launch ceremony is sealed only with what can be a mainnet block hash", async () => {
+  const dir = await copyOf(open);
+  const reason =
+    /CEREMONY_BLOCK_HASH: a launch ceremony's beacon is a Bitcoin mainnet block hash: .* first 16 of them 0/;
+  const reversed = BLOCK_HASH.match(/../g).toReversed().join("");
+  for (const blockHash of ["ab".repeat(32), reversed, `${"0".repeat(15)}1${"ab".repeat(24)}`]) {
+    const refused = cli("beacon.mjs", ...withFiles(dir), ...SEAL.slice(0, 2), `--block-hash=${blockHash}`);
+    assert.equal(refused.status, 1);
+    assert.match(refused.stderr, reason);
+    await assert.rejects(readdir(resolve(dir, "final")), { code: "ENOENT" });
+  }
+  // The record has the rule itself: whoever reads a sealed record applies it.
+  const read = async (blockHash) => {
+    const copy = await copyOf(sealed);
+    const withHash = (seal) => ({ ...seal, beacon: { ...seal.beacon, blockHash } });
+    await rewriteRecord(copy, (entries) => entries.with(-1, withHash(entries.at(-1))));
+    return (await readRecord(copy)).state.beacon.blockHash;
+  };
+  await assert.rejects(read(`${"0".repeat(15)}1${"ab".repeat(24)}`), reason);
+  await assert.rejects(read(BLOCK_HASH.toUpperCase()), reason);
+  const fewest = `${"0".repeat(16)}${"ab".repeat(24)}`;
+  assert.equal(await read(fewest), fewest);
+  // The rehearsal's keys were sealed with the hash of a fixed text.
+  const rehearsal = (await readRecord(resolve(E2E1_ROOT, "ceremony/rehearsal-only"))).state;
+  assert.match(rehearsal.beacon.blockHash, /^[1-9a-f][0-9a-f]{63}$/);
+});

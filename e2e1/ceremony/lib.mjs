@@ -75,6 +75,27 @@ export const PURPOSES = Object.freeze([...LAUNCH_NETWORKS, REHEARSAL_ONLY, DRY_R
 export const isLaunchPurpose = (purpose) => LAUNCH_NETWORKS.includes(purpose);
 // A launch ceremony's beacon is the hash of the Bitcoin mainnet block at a height announced in advance (README, 5b).
 export const BEACON_SOURCE = "bitcoin-mainnet-block-hash";
+// Bitcoin mainnet passed this height in June 2025, long before these tools existed. A lower current tip in a launch
+// ceremony is a typing error, and one of 0 would let a height be announced whose block everybody knows already.
+export const MIN_LAUNCH_TIP = 900_000;
+// A mainnet block hash, as explorers show it, starts with at least this many zero digits (64 zero bits): the difficulty
+// has asked for that since March 2014, and in 2026 asks for 19. So the margin is a factor of thousands, and yet no
+// other hash, no mistyped first digits and no hash with its bytes in reverse order pass by accident.
+const BLOCK_HASH_ZERO_DIGITS = 16;
+const LAUNCH_BLOCK_HASH = new RegExp(`^0{${BLOCK_HASH_ZERO_DIGITS}}[0-9a-f]{${64 - BLOCK_HASH_ZERO_DIGITS}}$`);
+
+/**
+ * Refuse a launch ceremony's beacon that cannot be a mainnet block hash. Whether it is the hash of the announced
+ * height's block, only a look at the chain shows (README, step 6). A rehearsal may use any 32 bytes.
+ */
+export function requireLaunchBlockHash(purpose, blockHash) {
+  if (isLaunchPurpose(purpose) && !LAUNCH_BLOCK_HASH.test(blockHash)) {
+    throw new Error(
+      "CEREMONY_BLOCK_HASH: a launch ceremony's beacon is a Bitcoin mainnet block hash: 64 lower-case hex digits, " +
+        `the first ${BLOCK_HASH_ZERO_DIGITS} of them 0`,
+    );
+  }
+}
 // A participant's public name: what contribute.mjs accepts, and all that verify-round.mjs and a record take. No colon:
 // snarkjs prints "contribution #N <name>: <hash>", and the name is read back from that line.
 const PARTICIPANT_NAME = /^(?!.*:)[\x21-\x7e](?:[\x20-\x7e]{0,62}[\x21-\x7e])?$/;
@@ -213,6 +234,13 @@ export function parseArgs(argv, required = []) {
   }
   for (const name of required) if (typeof args[name] !== "string") throw new TypeError(`--${name}=... is required`);
   return args;
+}
+
+/** A block height as an argument: decimal digits and nothing else. Number("") would be 0. */
+export function parseHeight(text, name) {
+  const height = /^(?:0|[1-9][0-9]*)$/.test(text) ? Number(text) : NaN;
+  if (!Number.isSafeInteger(height)) throw new TypeError(`--${name} must be a block height, in digits`);
+  return height;
 }
 
 export function sha256File(path) {
